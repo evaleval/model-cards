@@ -1,0 +1,85 @@
+{
+ "model": "bigcode/starcoder2-3b",
+ "repository": "bigcode/starcoder2-3b",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "bigcode/starcoder2-3b",
+   "revision": null,
+   "developed_by": "bigcode",
+   "model_type": "text-generation",
+   "license": "bigcode-openrail-m",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": null,
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "starcoder2",
+   "num_parameters": 3000000000,
+   "context_length": 16384,
+   "precision": [
+    "BF16"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "bigcode/the-stack-v2-train"
+   ],
+   "training_data_size": {
+    "value": 3000000000000,
+    "unit": "tokens"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "pretrained-only"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": null
+  },
+  "links": {
+   "tech_report": [
+    "https://huggingface.co/papers/2402.19173"
+   ],
+   "code_repository": [
+    "https://github.com/bigcode-project/starcoder2"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 3535,
+  "completion_tokens": 1812,
+  "cost": 0.00078181656
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 22
+}

@@ -1,0 +1,85 @@
+{
+ "model": "lemon07r/Gemma-2-Ataraxy-9B",
+ "repository": "lemon07r/Gemma-2-Ataraxy-9B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "lemon07r/Gemma-2-Ataraxy-9B",
+   "revision": "bd317fdfe5bd917d1d9d2b60071738b6d24178e8",
+   "developed_by": "lemon07r",
+   "model_type": "text-generation",
+   "license": "gemma",
+   "release_date": "2024-08-14"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "nbeerbower/gemma2-gutenberg-9B",
+     "relationship": "merge"
+    },
+    {
+     "id": "princeton-nlp/gemma-2-9b-it-SimPO",
+     "relationship": "merge"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "gemma2",
+   "num_parameters": 10159209984,
+   "context_length": 8192,
+   "precision": [
+    "BF16"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6384,
+  "completion_tokens": 1918,
+  "cost": 0.0010070088
+ },
+ "schema_valid": false,
+ "invalid": [
+  "training_context.adaptations"
+ ],
+ "errors": [
+  "training_context.adaptations: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "training_context.adaptations"
+ ],
+ "fields_given": 29,
+ "fields_filled": 22
+}

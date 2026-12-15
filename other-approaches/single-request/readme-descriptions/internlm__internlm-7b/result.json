@@ -1,0 +1,76 @@
+{
+ "model": "internlm/internlm-7b",
+ "repository": "internlm/internlm-7b",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "internlm/internlm-7b",
+   "revision": null,
+   "developed_by": "internlm",
+   "model_type": "text-generation",
+   "license": null,
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": null,
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": null,
+   "num_parameters": 7000000000,
+   "context_length": null,
+   "precision": null,
+   "languages": null,
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "pretrained-only"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": [
+    "https://github.com/InternLM/InternLM"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 4222,
+  "completion_tokens": 1942,
+  "cost": 0.00088736256
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 15
+}

@@ -1,0 +1,91 @@
+{
+ "model": "prithivMLmods/Gauss-Opus-14B-R999",
+ "repository": "prithivMLmods/Gauss-Opus-14B-R999",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "prithivMLmods/Gauss-Opus-14B-R999",
+   "revision": "9afffe850012930627d52009505314f52b66f08c",
+   "developed_by": "prithivmlmods",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2025-03-03"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "Qwen/Qwen2.5-14B-Instruct",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "qwen2",
+   "num_parameters": 14770033664,
+   "context_length": 131072,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en",
+    "zh",
+    "fr",
+    "es",
+    "pt",
+    "de",
+    "it",
+    "ru",
+    "ja",
+    "ko",
+    "vi",
+    "th",
+    "ar"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5126,
+  "completion_tokens": 3815,
+  "cost": 0.00151444888
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 23
+}

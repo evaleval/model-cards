@@ -1,0 +1,124 @@
+{
+ "identity": {
+  "model_id": "PocketDoc/Dans-PersonalityEngine-V1.2.0-24b",
+  "revision": "43ca915b61bbd6611908aa6545328b6dcced6f48",
+  "developed_by": "PocketDoc",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2025-02-17"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "mistralai/Mistral-Small-24B-Base-2501",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": [
+   "PocketDoc/Dans-PersonalityEngine-V1.3.0-24b"
+  ]
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 23572403200,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "PocketDoc/Dans-MemoryCore-CoreCurriculum-Small",
+   "AquaV/US-Army-Survival-Sharegpt",
+   "AquaV/Multi-Environment-Operations-Sharegpt",
+   "AquaV/Resistance-Sharegpt",
+   "AquaV/Interrogation-Sharegpt",
+   "AquaV/Chemical-Biological-Safety-Applications-Sharegpt",
+   "AquaV/Energetic-Materials-Sharegpt",
+   "PocketDoc/Dans-Mathmaxx",
+   "PocketDoc/Dans-Mathmaxx-Numina-CoT",
+   "PJMixers/Math-Multiturn-1K-ShareGPT",
+   "PocketDoc/Dans-Benchmaxx-COT",
+   "PocketDoc/Dans-Codemaxx-LeetCode",
+   "PocketDoc/Dans-Codemaxx-CodeFeedback-Conversations",
+   "PocketDoc/Dans-Codemaxx-CodeFeedback-SingleTurn",
+   "PocketDoc/Dans-Codemaxx-Bigcode-SelfInstruct",
+   "PocketDoc/Dans-Taskmaxx",
+   "PocketDoc/Dans-Taskmaxx-DataPrepper",
+   "PocketDoc/Dans-Taskmaxx-ConcurrentQA-Reworked",
+   "PocketDoc/Dans-Taskmaxx-TableGPT",
+   "PocketDoc/Dans-Taskmaxx-SciRIFF",
+   "PocketDoc/Dans-Taskmaxx-Edit",
+   "PocketDoc/Dans-Toolmaxx-Agent",
+   "PocketDoc/Dans-Toolmaxx-ShellCommands",
+   "PocketDoc/Dans-Toolmaxx-Functions-Toolbench",
+   "PocketDoc/Dans-Toolmaxx-Functions-ToolACE",
+   "PocketDoc/Dans-ASCIIMaxx-Wordart",
+   "PocketDoc/Dans-Prosemaxx-Gutenberg",
+   "PocketDoc/Dans-Prosemaxx-Cowriter-3-XL",
+   "PocketDoc/Dans-Prosemaxx-Adventure",
+   "PocketDoc/Dans-Failuremaxx-Adventure-3",
+   "PocketDoc/Dans-Prosemaxx-InstructWriter-ZeroShot-2",
+   "PocketDoc/Dans-Prosemaxx-InstructWriter-Continue-2",
+   "PocketDoc/Dans-Assistantmaxx-Sharegpt",
+   "PocketDoc/Dans-Assistantmaxx-OpenAssistant2",
+   "PocketDoc/Dans-Assistantmaxx-Opus-Merge",
+   "PocketDoc/Dans-Assistantmaxx-sonnetorca-subset",
+   "PocketDoc/Dans-Assistantmaxx-sonnetorca-subset-2",
+   "PocketDoc/Dans-Assistantmaxx-NoRobots",
+   "PocketDoc/Dans-Assistantmaxx-Synthia",
+   "PocketDoc/Dans-Assistantmaxx-ASL",
+   "PocketDoc/Dans-Assistantmaxx-PersonaLLM-Opus",
+   "PocketDoc/Dans-Assistantmaxx-UnnaturalInstructions-GPT4",
+   "PocketDoc/Dans-Assistantmaxx-LongAlign",
+   "PocketDoc/Dans-Assistantmaxx-EvolKit",
+   "PocketDoc/Dans-Assistantmaxx-Camel-GPT4",
+   "PocketDoc/Dans-Assistantmaxx-OpenLeecher-Instruct",
+   "PocketDoc/Dans-Assistantmaxx-Tulu3-IF",
+   "PocketDoc/Dans-Systemmaxx",
+   "PocketDoc/Dans-Logicmaxx-Skunkworks",
+   "PocketDoc/Dans-Logicmaxx-FI-VeriMed",
+   "PocketDoc/Dans-Logicmaxx-SAT-AP",
+   "PocketDoc/Dans-Logicmaxx-Magpie-Ultra",
+   "PJMixers/grimulkan_theory-of-mind-ShareGPT",
+   "PJMixers/grimulkan_physical-reasoning-ShareGPT",
+   "PocketDoc/Dans-Personamaxx",
+   "PocketDoc/Dans-Personamaxx-Rainy",
+   "PocketDoc/Dans-Personamaxx-C1",
+   "PocketDoc/Dans-Personamaxx-VN"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:59:22Z",
+  "registry_revision": "f84e8aec"
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "model": "Trappu/Magnum-Picaro-0.7-v2-12b",
+ "repository": "Trappu/Magnum-Picaro-0.7-v2-12b",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "Trappu/Magnum-Picaro-0.7-v2-12b",
+   "revision": null,
+   "developed_by": "trappu",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "Trappu/Nemo-Picaro-12B",
+     "relationship": "merge"
+    },
+    {
+     "id": "anthracite-org/magnum-v2-12b",
+     "relationship": "merge"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": null,
+   "num_parameters": 12000000000,
+   "context_length": null,
+   "precision": [
+    "BF16"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": null
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": null
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 3679,
+  "completion_tokens": 1666,
+  "cost": 0.00075300456
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 13
+}

@@ -1,0 +1,64 @@
+{
+ "identity": {
+  "model_id": "Rakuten/RakutenAI-7B",
+  "revision": "eb61524c1ab1a7c656457bd68be4a423371cbacb",
+  "developed_by": "Rakuten",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-03-18"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "mistralai/Mistral-7B-v0.1",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 7372804096,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en",
+   "ja"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2403.15484"
+  ],
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:59:42Z",
+  "registry_revision": "f84e8aec"
+ }
+}

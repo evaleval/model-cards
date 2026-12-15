@@ -1,0 +1,92 @@
+{
+ "model": "llava-hf/llava-v1.6-34b-hf",
+ "repository": "llava-hf/llava-v1.6-34b-hf",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "llava-hf/llava-v1.6-34b-hf",
+   "revision": "84e4488fffae48f9da316ec31288b7c03f102ec7",
+   "developed_by": "llava-hf",
+   "model_type": "image-text-to-text",
+   "license": null,
+   "release_date": "2024-03-17"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llava_next",
+   "num_parameters": 34752083968,
+   "context_length": 4096,
+   "precision": [
+    "F16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text",
+    "image"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://llava-vl.github.io/blog/2024-01-30-llava-next/"
+   ],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5538,
+  "completion_tokens": 3129,
+  "cost": 0.00126796712
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 26
+}

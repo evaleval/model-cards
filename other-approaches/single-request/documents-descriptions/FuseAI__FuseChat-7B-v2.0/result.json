@@ -1,0 +1,91 @@
+{
+ "model": "FuseAI/FuseChat-7B-v2.0",
+ "repository": "FuseAI/FuseChat-7B-v2.0",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "FuseAI/FuseChat-7B-v2.0",
+   "revision": "65fdb310c09f56b9aca01b89a849f06f39faeb75",
+   "developed_by": "fuseai",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2024-08-16"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "openchat/openchat_3.5",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "mistral",
+   "num_parameters": 7241748480,
+   "context_length": 8192,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "FuseAI/FuseChat-Mixture"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2408.07990"
+   ],
+   "code_repository": [
+    "https://github.com/fanqiwan/FuseLLM"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 10039,
+  "completion_tokens": 2595,
+  "cost": 0.00163724288
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors"
+ ],
+ "fields_given": 29,
+ "fields_filled": 27
+}

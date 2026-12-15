@@ -1,0 +1,96 @@
+{
+ "model": "upstage/SOLAR-10.7B-Instruct-v1.0",
+ "repository": "upstage/SOLAR-10.7B-Instruct-v1.0",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "upstage/SOLAR-10.7B-Instruct-v1.0",
+   "revision": "090d405e6fe7b4c7b0b999a67f5c6dee0514a7ad",
+   "developed_by": "upstage",
+   "model_type": "text-generation",
+   "license": "cc-by-nc-4.0",
+   "release_date": "2023-12-12"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "upstage/SOLAR-10.7B-v1.0",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 10731524096,
+   "context_length": 4096,
+   "precision": [
+    "F16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "c-s-ale/alpaca-gpt4-data",
+    "Open-Orca/OpenOrca",
+    "Intel/orca_dpo_pairs",
+    "allenai/ultrafeedback_binarized_cleaned"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2312.15166"
+   ],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5955,
+  "completion_tokens": 1922,
+  "cost": 0.00095397512
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors",
+  "links.code_repository"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "links.code_repository"
+ ],
+ "fields_given": 29,
+ "fields_filled": 27
+}

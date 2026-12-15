@@ -1,0 +1,104 @@
+{
+ "model": "zake7749/gemma-2-2b-it-chinese-kyara-dpo",
+ "repository": "zake7749/gemma-2-2b-it-chinese-kyara-dpo",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "zake7749/gemma-2-2b-it-chinese-kyara-dpo",
+   "revision": "9a75215f64a7cfb24207a9a05fe91b257b2cd3b3",
+   "developed_by": "zake7749",
+   "model_type": "text-generation",
+   "license": "gemma",
+   "release_date": "2024-08-18"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "google/gemma-2-2b-it",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "gemma2",
+   "num_parameters": 2614341888,
+   "context_length": 8192,
+   "precision": [
+    "F32"
+   ],
+   "languages": [
+    "zh",
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": [
+    "zake7749/kyara-chinese-math-sft-s0-30K",
+    "zake7749/kyara-chinese-preference-rl-dpo-s0-30K",
+    "zake7749/chinese-sft-stem-zh-hant",
+    "zake7749/chinese-sft-stem-zh-hans",
+    "teknium/OpenHermes-2.5",
+    "arcee-ai/The-Tome",
+    "proj-persona/PersonaHub",
+    "argilla/ultrafeedback-binarized-preferences",
+    "xinlai/Math-Step-DPO-10K",
+    "Magpie-Align/Magpie-Qwen2-Pro-200K-Chinese",
+    "hfl/stem_zh_instruction",
+    "FreedomIntelligence/Evol-Instruct-Chinese-GPT4",
+    "zake7749/kyara-chinese-preference-dpo-s0-30K"
+   ],
+   "training_data_size": {
+    "value": 4510000000,
+    "unit": "tokens"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://doi.org/10.5281/zenodo.14001627",
+    "https://doi.org/10.5281/zenodo.14001626"
+   ],
+   "code_repository": [
+    "https://github.com/zake7749/kyara",
+    "https://github.com/zake7749/kyara-rag"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 9210,
+  "completion_tokens": 3776,
+  "cost": 0.00190321488
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 25
+}

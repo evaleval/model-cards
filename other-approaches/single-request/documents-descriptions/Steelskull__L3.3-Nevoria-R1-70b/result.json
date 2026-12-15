@@ -1,0 +1,95 @@
+{
+ "model": "Steelskull/L3.3-Nevoria-R1-70b",
+ "repository": "Steelskull/L3.3-Nevoria-R1-70b",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "Steelskull/L3.3-Nevoria-R1-70b",
+   "revision": "37b0d176714bd86a68c76264ceec559d0defea31",
+   "developed_by": "steelskull",
+   "model_type": "text-generation",
+   "license": "eva-llama3.3",
+   "release_date": "2025-01-23"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "nbeerbower/Llama-3.1-Nemotron-lorablated-70B",
+     "relationship": "merge"
+    },
+    {
+     "id": "SicariusSicariiStuff/Negative_LLAMA_70B",
+     "relationship": "merge"
+    },
+    {
+     "id": "TheDrummer/Anubis-70B-v1",
+     "relationship": "merge"
+    },
+    {
+     "id": "EVA-UNIT-01/EVA-LLaMA-3.33-70B-v0.1",
+     "relationship": "merge"
+    },
+    {
+     "id": "deepseek-ai/DeepSeek-R1-Distill-Llama-70B",
+     "relationship": "merge"
+    },
+    {
+     "id": "Sao10K/L3.3-70B-Euryale-v2.3",
+     "relationship": "merge"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 70553706496,
+   "context_length": 131072,
+   "precision": [
+    "BF16"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": null
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 16738,
+  "completion_tokens": 2511,
+  "cost": 0.00226904888
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 21
+}

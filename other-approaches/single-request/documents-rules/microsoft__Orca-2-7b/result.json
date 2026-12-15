@@ -1,0 +1,91 @@
+{
+ "model": "microsoft/Orca-2-7b",
+ "repository": "microsoft/Orca-2-7b",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "microsoft/Orca-2-7b",
+   "revision": "60e31e6bdcf582ad103b807cb74b73ee1d2c4b17",
+   "developed_by": "microsoft",
+   "model_type": "text-generation",
+   "license": "microsoft-research-license",
+   "release_date": "2023-11-14"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": null,
+   "context_length": 4096,
+   "precision": null,
+   "languages": [],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/pdf/2311.11045.pdf"
+   ],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5871,
+  "completion_tokens": 2362,
+  "cost": 0.00107510312
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "specifications.languages",
+  "training_context.adaptations",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "specifications.languages: [] should be non-empty",
+  "training_context.adaptations: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "specifications.languages",
+  "training_context.adaptations",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 23
+}

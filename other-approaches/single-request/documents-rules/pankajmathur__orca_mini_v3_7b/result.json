@@ -1,0 +1,92 @@
+{
+ "model": "pankajmathur/orca_mini_v3_7b",
+ "repository": "pankajmathur/orca_mini_v3_7b",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "pankajmathur/orca_mini_v3_7b",
+   "revision": "0cbb2b50ef8b6c4d512055dfdbf550fe5ce043c0",
+   "developed_by": "pankajmathur",
+   "model_type": "text-generation",
+   "license": null,
+   "release_date": "2023-08-07"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 6738415616,
+   "context_length": 4096,
+   "precision": [
+    "F16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": [
+    "psmathur/orca_mini_v1_dataset",
+    "ehartford/dolphin"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6823,
+  "completion_tokens": 2954,
+  "cost": 0.00134244712
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "links.tech_report: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report"
+ ],
+ "fields_given": 29,
+ "fields_filled": 24
+}

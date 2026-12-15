@@ -1,0 +1,93 @@
+{
+ "model": "deepseek-ai/DeepSeek-V2.5",
+ "repository": "deepseek-ai/DeepSeek-V2.5",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "deepseek-ai/DeepSeek-V2.5",
+   "revision": "c85b5ede86f2a598af339624cac5723861e557ed",
+   "developed_by": "deepseek-ai",
+   "model_type": "text-generation",
+   "license": "deepseek",
+   "release_date": "2024-09-05"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": "deepseek_v2",
+   "num_parameters": 235741434880,
+   "context_length": 163840,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [],
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2405.04434"
+   ],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 8535,
+  "completion_tokens": 2016,
+  "cost": 0.00123445112
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "specifications.languages",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "specifications.languages: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "specifications.languages",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 27
+}

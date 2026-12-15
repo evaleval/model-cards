@@ -1,0 +1,87 @@
+{
+ "model": "HelpingAI/HelpingAI2.5-10B",
+ "repository": "HelpingAI/HelpingAI2.5-10B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "HelpingAI/HelpingAI2.5-10B",
+   "revision": null,
+   "developed_by": "helpingai",
+   "model_type": "text-generation",
+   "license": "helpingai",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": null,
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": null,
+   "num_parameters": 10000000000,
+   "context_length": 4096,
+   "precision": null,
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": [
+    "SentimentSynth",
+    "EmotionalIntelligence-1M",
+    "HelpingAI2.0-150M",
+    "HelpingAIemo"
+   ],
+   "training_data_size": {
+    "value": 15350000,
+    "unit": "examples"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": [
+    "https://github.com/HelpingAI"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 3491,
+  "completion_tokens": 3139,
+  "cost": 0.00116764256
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 19
+}

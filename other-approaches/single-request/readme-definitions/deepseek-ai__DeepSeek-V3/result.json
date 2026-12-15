@@ -1,0 +1,93 @@
+{
+ "model": "deepseek-ai/DeepSeek-V3",
+ "repository": "deepseek-ai/DeepSeek-V3",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "told the definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "deepseek-ai/DeepSeek-V3",
+   "revision": null,
+   "developed_by": "deepseek-ai",
+   "model_type": "text-generation",
+   "license": "model-license",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": "deepseek",
+   "num_parameters": 671000000000,
+   "context_length": 128000,
+   "precision": [
+    "FP8"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": {
+    "value": 14800000000000,
+    "unit": "tokens"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned",
+    "distilled"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://github.com/deepseek-ai/DeepSeek-V3/blob/main/DeepSeek_V3.pdf",
+    "https://arxiv.org/abs/2412.19437"
+   ],
+   "code_repository": [
+    "https://github.com/deepseek-ai/DeepSeek-V3"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 8239,
+  "completion_tokens": 4397,
+  "cost": 0.00194196016
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision",
+  "lineage.base_models",
+  "lineage.successors"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'",
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors"
+ ],
+ "fields_given": 29,
+ "fields_filled": 24
+}

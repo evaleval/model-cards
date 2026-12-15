@@ -1,0 +1,3364 @@
+T HE L UCIE -7B LLM AND THE L UCIE T RAINING DATASET:
+O PEN RESOURCES FOR MULTILINGUAL LANGUAGE GENERATION
+
+arXiv:2503.12294v1 [cs.CL] 15 Mar 2025
+
+Olivier Gouvert (1)*
+LINAGORA
+Toulouse, France
+ogouvert@linagora.com
+
+Julie Hunter (1)
+LINAGORA
+Toulouse, France
+jhunter@linagora.com
+
+Christophe Cerisara (2)
+LORIA
+Paris, France
+christophe.cerisara@loria.fr
+Laura Rivière (3)
+LINAGORA
+Toulouse, France
+lriviere@linagora.com
+
+Jérôme Louradour (1)
+LINAGORA
+Toulouse, France
+jlouradour@linagora.com
+
+Evan Dufraisse (2)
+CEA List
+Palaiseau, France
+evan.dufraisse@cea.fr
+
+Jean-Pierre Lorré (4)
+LINAGORA
+Toulouse, France
+jplorre@linagora.com
+
+Yaya Sy (2)
+LORIA
+Paris, France
+yaya.sy@loria.fr
+
+OpenLLM-France community
+contact@openllm-france.fr
+
+January 2025
+
+A BSTRACT
+We present both the Lucie Training Dataset and the Lucie-7B foundation model, open resources
+created by the OpenLLM-France community.2 The Lucie Training Dataset is a multilingual collection
+of textual corpora centered around French, and designed to offset the anglo-centric biases found
+in many datasets for large language model pretraining. Its French data is pulled not only from the
+traditional web data sources, but also from French cultural heritage documents, filling an important
+gap in modern datasets. Beyond French, which makes up the largest share of the data, we added
+documents to support several other European languages, including English, Spanish, German, and
+Italian. Apart from its value as a resource for French language and culture, an important feature
+of this dataset is that it prioritizes data rights by minimizing copyrighted material. In addition,
+building on the philosophy of past open projects, it is redistributed3 in the form used for training
+and its processing is described on Hugging Face and GitHub. The Lucie-7B foundation model is
+trained on equal amounts of data in French and English—roughly 33% for each—in an effort to
+better represent cultural aspects of French-speaking communities. We also describe two instruction
+fine-tuned versions of Lucie-7B, Lucie-7B-Instruct-v1.1 and Lucie-7B-Instruct-human-data, which
+we release as demonstrations of the foundation model in use. These models achieve promising
+results compared to state-of-the-art models, demonstrating that an open approach prioritizing data
+rights can still deliver strong performance. We see these models as an initial step toward developing
+more performant, and aligned models in the near future. The Lucie-7B resources, like the dataset,
+are all open. Model weights for Lucie-7B and the Lucie instruct models, along with intermediate
+checkpoints for the former, are likewise published on Hugging Face, while model training and data
+∗
+
+(1) principal contributors (Olivier: model training at all stages, data preparation; Julie: oversight of data preparation and mixes,
+day-to-day management; Jérôme: tokenizer training, model training first phase and project technical lead); (2) contributors to model
+training; (3) principal contributor to instruction tuning; (4) team manager.
+2
+The OpenLLM France Community is a community of people interested in all aspects of the development of open language
+models and is organized mainly around the French section of a Discord server now called OpenLLM Europe.
+3
+A single dataset, accounting for 0.2% of the final dataset, could not be redistributed as explained in Section 3 but its content is
+described on Hugging Face.
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+preparation code is freely available on GitHub. This makes Lucie-7B one of the first OSI compliant
+language models according to the new OSI definition.4
+Keywords Large Language Models, Multilingual Language Models, Open Data, Pretraining, Textual Dataset
+
+1
+
+Introduction
+
+When we set out to create Lucie-7B, one of our principal goals was to offset the English-centered bias found in the
+training sets of most mainstream large language models (LLMs) such as Meta’s Llama models. Poor representation of a
+language can lead not only to reduced language modeling performance for that language, but what’s more, a model
+that has seen scant data from a certain language is likely to have received scant information about cultures associated
+with that language. When faced with a question about history, religion, social practices or even everyday activities like
+cooking, the model is more likely to provide an answer suited to the language on which it is predominantly trained,
+which can lead to unsatisfying results for members of other language communities. For these reasons, together with the
+fact that the Lucie team was based in France, we decided early on that Lucie-7B would see at least as much French data
+as English.
+A second priority was to ensure that our data collection practices were respectful of the rights of the data producers.
+This includes abiding by copyright and intellectual property restrictions as well as eliminating personally identifying
+information where possible. An immediate consequence of this choice was that we needed to be careful in using data
+collected from the web. Initially, our plans were to rely only on sources, such as Wikipedia, that are well known
+to provide clean, high-quality data. The reality of the situation, however, is that the vast majority of LLM training
+data comes from the web and this data provides a level of quantity and diversity that is hard to reach through other
+means. We ultimately decided to gently relax our prohibition of general web data, though limiting it remained a guiding
+principle throughout our data collection process.
+Finally, building on the open-source philosophy of LINAGORA, the founding partner of the OpenLLM France
+community, a third central motivation for our project was to further growing efforts to shed light on LLM development.
+In fact, the name “Lucie” is derived from the Latin word for “light,” reflecting our desire make every aspect of our
+process visible to the public. From the beginning, we committed to sharing all information about our training data,
+including publication of the training datasets where possible, model weights, evaluation results, and all code used for
+training and data preparation.
+What we did not set out to do was to create an all-purpose chat assistant in the style of ChatGPT. Not only is ChatGPT
+allegedly hundreds of times larger than Lucie, but it, like all of the best performing models nowadays, has undergone
+multiple phases of fine-tuning, including alignment through methods like Reinforcement Learning with Human
+Feedback (RLHF) or Direct Preference Optimization (DPO), with large amounts of high-quality data. Collecting the
+data needed for these methods was beyond our resources in terms of time and human labor for this particular project.
+In the context of a recently begun research grant that carries the same name as the OpenLLM-France community,5
+however, we are working with a larger, dedicated group of partners to build aligned versions of Lucie-7B. The resources
+described in this paper are thus the first (major) steps in a larger research program. We go ahead and release them in the
+spirit of open-source collaboration so that those who wish can begin to use the resources for their own purposes.
+This paper describes in detail the Lucie Training Dataset and the Lucie-7B models, including the foundation model and
+the two associated instruction-tuned models released as demonstrations. The Lucie Training Dataset, most of which has
+been republished on Hugging Face,6 is a collection of texts from diverse sources in French, English, Spanish, German
+and Italian as well as various programming languages. The majority of its data comes from French; it is in fact one of
+the biggest collections of French text data that has been preprocessed for LLM training. We provide further details in
+Section 3. Lucie-7B, while proficient in all of the natural languages from the Lucie Training Dataset, is designed to
+be particularly competent at generating French and English: roughly one third of its training data is in English and
+another third is in French. It is presented in Section 4, where we describe tokenizer training as well as the three stages of
+pretraining carried out to create the final model. Model weights, including weights for regular intermediate checkpoints,
+are available on Hugging Face.7 Code for training and data preparation is openly accessible on GitHub.8 Finally, in
+Open Source AI Definition https://opensource.org/ai/open-source-ai-definition
+We gratefully acknowledge support from the BPI funded project OpenLLM-France.
+6
+https://huggingface.co/datasets/OpenLLM-France/Lucie-Training-Dataset
+7
+https://huggingface.co/OpenLLM-France/Lucie-7B
+8
+https://github.com/OpenLLM-France/Lucie-Training
+4
+5
+
+2
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+Section 5, we present the two instruction models, Lucie-7B-Instruct-v1.1 and Lucie-7B-Instruct-human-data,9 providing
+information on the datasets used to train them and the final evaluations. We turn first, however, to a review of related
+efforts to push for open data and open LLM development.
+
+2
+
+Related open initiatives
+
+The BigScience Workshop10 was the first large-scale open-source collaboration aiming at training open foundation
+models, producing the Bloom LLM family of models as well as openly distributing all associated resources, including
+the ROOTS training dataset (Laurençon et al., 2022), scripts and working technical reports (Le Scao et al., 2023).
+This initiative involved more than 1,000 researchers from 60 countries and 250 institutions. The Bloom models were
+trained on the A100 partition of the Jean Zay supercomputer.11 BigScience has been an inspiration for all following
+open-source LLM initiatives, including ours and those described below.
+EleutherAI12 was another early actor in the push towards open foundation models and LLM pretraining data. It is a
+non-profit institute focusing on large-scale artificial intelligence research that made model and data sharing a central
+priority through its Pythia suite of open models and its dataset, the Pile, which combined a variety of web-based
+sources and domain-specific datasets in English (Biderman et al., 2023). The Allen Institute for AI13 is an active
+player in developing novel approaches for pretraining and has openly shared model weights and checkpoints for
+its OLMO models as well as training code (Groeneveld et al., 2024). They likewise share their pretraining dataset
+DOLMA (Soldaini et al., 2024) along with data and code for instruction tuning and evaluation14 . Like the Pile, DOLMA
+is heavily English-focused.
+The CroissantLLM (Faysse et al., 2024) project is highly complementary to that of Lucie-7B in that CroissantLLM is
+focused on French and English, having seen equal amounts of data in these two languages. In addition to the weights of
+this 1.3 billion parameter model, training data is shared on Hugging Face and code is released on GitHub.
+The above initiatives have benefited from massive efforts to share general web-based data. The Common Crawl
+foundation15 regularly crawls the web to pick up new material, paying attention to respect opt-out choices from url
+holders. The OSCAR project (Suárez et al., 2019) shares its pipelines for classifying and cleaning Common Crawl
+dumps and freely shares the resulting datasets. C4 (Raffel et al., 2020) is another effort to clean Common Crawl data.
+RedPajama (Weber et al., 2024) is a collection of web-based data including C4, Common Crawl data that has been
+processed with the CCNet pipeline and tagged with CCNet labels (Wenzek et al., 2020), and a handful of specialized
+web-sources such as Arxiv, Wikipedia and StackExchange. RefinedWeb (Penedo et al., 2023) is the result of efforts
+to clean and filter web data for the Falcon LLM (Almazrouei et al., 2023). FineWeb is a curated web dataset filtered
+using a Bert-based embedder with a regression head, trained on Llama3-70B rating annotations, designed to identify
+high-quality web content (Penedo et al., 2024).
+Open projects need platforms for distributing their data and models. Hugging Face, 16 which began as an initiative of
+The BigScience Workshop, has become the worldwide reference place to store and distribute open LLM resources,
+including model weights, code and datasets, with its Hugging Face Hub. 17 All of our Lucie-related resources are also
+available on the Hub. Our training code is available through GitHub.
+The OpenLLM France initiative benefits from, and builds upon, the open source and open data efforts described
+above. Its goal is to develop LLM training datasets and models that cater to French-speakers and, more generally, to
+Europeans in order to reduce European dependence on American and Chinese actors and push a truly open approach to
+AI development. Our first project yielded the Claire French Dialogue Dataset (Hunter et al., 2023), an open dataset
+distributed through Hugging Face. It is a collection of dialogues in French taken either from transcripts of conversations
+or from theater plays. This was later followed by its English counterpart, the Claire English Dialogue Dataset. The
+Claire models are causal language models that result from continuing the training of Falcon (Almazrouei et al., 2023)
+9
+https://huggingface.co/OpenLLM-France/Lucie-7B-Instruct-v1.1
+and
+https://huggingface.co/
+OpenLLM-France/Lucie-7B-Instruct-human-data
+10
+https://bigscience.huggingface.co/
+11
+The Jean ZAy cluster, based in France, is operated by GENCI and managed by the CNRS/IDRIS http://www.idris.fr/
+jean-zay/.
+12
+https://eleuther.ai/
+13
+https://allenai.org/
+14
+https://github.com/allenai/OLMo-Eval
+15
+https://commoncrawl.org/
+16
+https://huggingface.co
+17
+https://huggingface.co/docs/hub/index
+
+3
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+and Mistral (Jiang et al., 2023) on the Claire French Dialogue Dataset with the aim of augmenting the representation of
+the French language and of French-speaking cultures in the resulting LLMs.
+
+3
+
+The Lucie Training Dataset
+
+The Lucie Training Dataset is a curated collection of texts in English, French, German, Spanish and Italian culled from
+a variety of sources including: web data, video subtitles, academic papers, digital books, newspapers, and magazines. It
+also contains samples of diverse programming languages to boost the reasoning capacity of models trained on this data.
+The majority of the texts in the corpus are in French, in an effort to minimize anglo-centric cultural biases.
+In Section 3.1, we introduce each of the subcorpora included in the Lucie Training Dataset and indicate their source
+and license information. All newspapers, monographies, magazines and legislative documents, as well as most books,
+are in the public domain (which depends on the author’s date of death and the country of publication). Other data are
+published with permissive licenses (e.g., CC BY or CC BY-SA) and in very rare cases, CC BY-NC-SA. In Section 3.2,
+we breakdown the Lucie Training Dataset by category and show the contribution of each subcategory in terms of tokens
+to both the overall, raw dataset and to the final training dataset, for which certain datasets were upsampled. Section 3.3
+describes the various data-preprocessing approaches that were followed. For example, because of our emphasis on open
+data, multiple subsets of the Lucie Training Dataset come from public archives, which leads to an increased number of
+texts processed by Optical Character Recognition (OCR). We describe our efforts to select higher quality data from
+these subsets. We also explain how we filtered web data in order to improve training and to stick as closely as possible
+to our principles regarding data rights and privacy.
+We note that one of the corpora used to train the Lucie-7B model is not distributed in the Lucie Training Dataset and so
+not included in the list below. This is because after training had begun, we discovered that the corpus, whose material
+was taken from the Persée platform,18 contained copyrighted material. The full list of urls used for the corpus can be
+found on the Hugging Face repository for the Lucie Training Dataset in the file “persee_metadata_documents.csv”.19
+The file “persee_metadata_collections.csv”20 gives statistics on document, word and character counts for the data
+grouped by collection. In all, the corpus contains a total of 3.25 billion words and 5.75 billion tokens, making up around
+0.25% of the raw corpus and 0.37% of the tokens seen during training (as the data were seen twice during training as
+explained in Section 3.2).
+3.1
+
+Data subset details
+
+For each subset of the Lucie Training Dataset, we identify the subset by the key we attributed to it in the final dataset
+and give a short description of the data contained in the subset. If we obtained the data from an external source, we cite
+our source. Where relevant and possible, we provide further information about how our source originally acquired the
+content and references to papers that the sources asked to have cited.
+3.1.1
+
+AmendementsParlement
+
+AmendementsParlement is a collection of proposed amendments by the French parliament extracted from Regards
+Citoyens (https://www.regardscitoyens.org/#&panel1-4).21 Documents contain the text of the proposed
+amendment, the name of the associated law, who voted on the amendment and what was decided.
+3.1.2
+
+AmericanStories
+
+Source: https://huggingface.co/datasets/dell-research-harvard/AmericanStories.
+License: CC BY 4.0.
+AmericanStories (Dell et al., 2023) is “a collection of full article texts extracted from historical U.S. newspaper images.
+It includes nearly 20 million scans from the public domain Chronicling America22 collection maintained by the Library
+18
+
+https://www.persee.fr/
+https://huggingface.co/datasets/OpenLLM-France/Lucie-Training-Dataset/blob/main/metadata/
+persee_metadata_documents.csv. The corresponding url is https://www.persee.fr/doc/$ID for each ID in the
+column file_id.
+20
+https://huggingface.co/datasets/OpenLLM-France/Lucie-Training-Dataset/blob/main/metadata/
+persee_metadata_collections.csv.
+21
+CC BY-SA: https://www.regardscitoyens.org/mentions-legales/
+22
+https://www.loc.gov/collections/chronicling-america/about-this-collection/; Open license:
+https://www.loc.gov/collections/chronicling-america/about-this-collection/rights-and-access/
+19
+
+4
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+of Congress. The dataset is designed to address the challenges posed by complex layouts and low OCR quality in
+existing newspaper datasets” (from the Hugging Face data card). The composition details for statistics on documents by
+year are shown in Figure 1. This dataset contains text retrieved through OCR.
+
+Figure 1: Distribution of documents by year in the AmericanStories dataset.
+3.1.3
+
+Claire (French and English)
+
+Sources:
+• https://huggingface.co/datasets/OpenLLM-France/Claire-Dialogue-French-0.1.
+License: CC BY-NC-SA 4.0.
+• https://huggingface.co/datasets/OpenLLM-France/Claire-Dialogue-English-0.1.
+License: CC BY-NC-SA 4.0.
+The Claire datasets (Hunter et al., 2023) are composed of transcripts of spoken conversations—including parliamentary
+proceedings, interviews, debates, meetings, and free conversations—as well as some written conversations from theater
+plays and written chats. The dataset is designed to help downstream performance of models fine-tuned for tasks
+requiring the comprehension of spontaneous spoken conversation, such as meeting summarization. Each dialogue
+is split into speech turns, and each speech turn is labeled with the name of the speaker or a unique identifier. The
+composition details for the Claire French and English Datasets are shown in Figure 2. For details on the subsets of the
+Claire datasets, see the respective data cards on Hugging Face.
+
+Figure 2: Distribution of documents by type in the Claire French (left) and English (right) datasets.
+5
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+3.1.4
+
+CroissantAligned
+
+Source: https://huggingface.co/datasets/croissantllm/croissant_dataset_no_web_data
+subset: aligned_36b;23 License: not specified
+CroissantAligned (Faysse et al., 2024) contains samples of parallel French/English (or English/French) data. Data
+extracted from OPUS24 (99.6% of the data in CroissantAligned) takes the form of sentences pairs, where one sentence
+is in French and the other is in English. OPUS pairs were passed through a custom pipeline designed to select the
+highest quality translation examples for CroissantLLM. The thesis abstract subset25 contains thesis abstracts paired with
+translations written by the thesis authors. The song lyrics are translated by contributors to www.lacoccinelle.net.
+Parallel data are used to boost the multilingual capabilities of models trained on them.
+3.1.5
+
+DiscoursPublics
+
+DiscoursPublics is a collection of public speeches from the principal public actors in France including speeches from
+the French President starting from 1974 and from the Prime Minister and members of the government starting from
+1980. The speeches are extracted from Vie Publique.26
+3.1.6
+
+Europarl and EuroparlAligned
+
+Sources:
+• fr-en, es-en, it-en parallel data: https://www.statmt.org/europarl/v7/. License: Open.
+• fr, en, de, es monolingual data and de-fr parallel data: https://www.statmt.org/europarl/v10/
+training-monolingual/. License: Open.
+The Europarl parallel corpus (Koehn, 2005) is “extracted from the proceedings of the European Parliament. It includes
+versions in 21 European languages: Romanic (French, Italian, Spanish, Portuguese, Romanian), Germanic (English,
+Dutch, German, Danish, Swedish), Slavik (Bulgarian, Czech, Polish, Slovak, Slovene), Finni-Ugric (Finnish, Hungarian,
+Estonian), Baltic (Latvian, Lithuanian), and Greek. The goal of the extraction and processing was to generate sentence
+aligned text for statistical machine translation systems” (https://www.statmt.org).
+3.1.7
+
+Eurovoc
+
+Source: https://huggingface.co/datasets/EuropeanParliament/Eurovoc. License: EUPL 1.127
+Eurovoc (Chalkidis et al., 2019a,b; Avram et al., 2021; Shaheen et al., 2020) is a collection of multilingual documents
+from the data repository of the Publications Office of the European Union annotated with Eurovoc labels. The corpus
+contains legal, policy-related, historical and organizational information about the EU. Dataset containing text retrieved
+through OCR and extracted from Cellar.28
+3.1.8
+
+FineWebEdu
+
+Source: https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu. License: ODC-BY.
+FineWebEdu (Penedo et al., 2024) is a 1.3 trillion token selection from FineWeb (https://huggingface.co/
+datasets/HuggingFaceFW/fineweb), which contains 15 trillion tokens of curated data from 96 Common Crawl
+dumps. Content in FineWebEdu has been selected by a custom designed classifier for its high-quality, educational
+content. The most recent crawl was done in October 2024. Figure 3 shows the distribution of documents by year in the
+FineWebEdu dataset.
+https://huggingface.co/datasets/croissantllm/croissant_dataset_no_web_data/tree/main/aligned_36b
+https://opus.nlpl.eu/
+25
+License: ETALAB-Licence-Ouverte-v2.0
+26
+https://www.vie-publique.fr/collection-discours-publics; ETALAB-Licence-Ouverte-v2.0:
+https://www.vie-publique.fr/mentions-legales
+27
+https://huggingface.co/datasets/EuropeanParliament/Eurovoc
+28
+https://op.europa.eu/en/web/cellar; CC BY 4.0.
+23
+24
+
+6
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+Figure 3: Distribution of documents by year in the FineWebEdu dataset.
+3.1.9
+
+GallicaMonographies
+
+Source: Corpus contributed by OpenLLM partners. A version is also published at https://huggingface.co/
+datasets/PleIAs/French-PD-Books. License: Public domain.
+GallicaMonographies is a large collection of French monographies in the public domain made available through the
+French National Library (https://gallica.bnf.fr/accueil/fr/content/accueil-fr?mode=desktop) and
+extracted from Gallicagram.29 Dataset containing text retrieved through OCR.
+3.1.10
+
+GallicaPress
+
+Source: Corpus contributed by OpenLLM partners. A version is also published here: https://huggingface.co/
+datasets/PleIAs/French-PD-Newspapers. License: Public domain.
+GallicaPress is a large collection of French newspapers and periodicals in the public domain made available through the
+French National Library (https://gallica.bnf.fr/accueil/fr/content/accueil-fr?mode=desktop) and
+extracted from Gallicagram.30 Dataset containing text retrieved through OCR.
+3.1.11
+
+Gutenberg
+
+The Gutenberg Project (https://www.gutenberg.org/) proposes a collection of free eBooks, manually prepared
+by human annotators. Our data is extracted from https://github.com/pgcorpus/gutenberg (CC BY 4.0) and
+directly from the Project Gutenberg site at http://aleph.gutenberg.org/ (Open license).
+3.1.12
+
+HAL
+
+Source: https://huggingface.co/datasets/bigscience-data/roots_fr_hal_archives_ouvertes.
+License: Roots dataset.
+The HAL dataset (Laurençon et al., 2022) is a collection of scientific papers and manuscripts distributed through the
+open science platform HAL (https://hal.science/). Dataset containing text retrieved through OCR.
+3.1.13
+
+InterventionsParlement
+
+InterventionsParlement is a collection of transcripts of speeches made during French parliamentary debates. The data is
+extracted from Regards Citoyens.31
+3.1.14
+
+LEGI and OpenData
+
+Source: Corpus contributed by OpenLLM partners. A version is also published at https://huggingface.co/
+datasets/Nicolas-BZRD/DILA_OPENDATA_FR_2023.
+https://shiny.ens-paris-saclay.fr/app/gallicagram.
+https://shiny.ens-paris-saclay.fr/app/gallicagram.
+31
+https://www.regardscitoyens.org/#&panel1-4; CC BY-SA.
+
+29
+
+30
+
+7
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+The OpenData (DILA) dataset32 is a French government collection of “text data extracted from various sources provided
+by the French government, specifically the Direction de l’Information Légale et Administrative (DILA). This dataset
+contains a wide range of legal, administrative, and legislative documents. The data has been organized into several
+categories for easy access and analysis” (the data card).
+3.1.15
+
+MathPile (Commercial)
+
+Source: https://huggingface.co/datasets/GAIR/MathPile_Commercial. License: CC BY-SA 4.0.
+Mathpile (Wang et al., 2024) is a preprocessed collection of documents focused on math, including Textbooks, arXiv,
+Wikipedia, ProofWiki, StackExchange, and web pages from Common Crawl. The content targets a range of levels, from
+kindergarten through postgraduate level. MathPile Commercial was obtained by removing documents from MathPile33
+that do not allow commercial use.
+3.1.16
+
+OpenEdition
+
+OpenEdition34 is a collection of scientific books, journal articles, blog entries and event descriptions.
+3.1.17
+
+PeS2o (v2)
+
+Source: https://huggingface.co/datasets/allenai/peS2o version v2. License: ODC BY-v1.0.35
+PeS2o (Soldaini and Lo, 2023) is a preprocessed collection of academic papers designed for pretraining of language
+models. PeS2o is composed of two subsets: one containing full papers and one containing only paper titles and
+abstracts. Dataset containing (some) text retrieved through OCR. Knowledge cutoff: 2023-01-03. PeS2o is extracted
+from https://github.com/allenai/s2orc.36
+3.1.18
+
+Pile (Uncopyrighted)
+
+Source: https://huggingface.co/datasets/monology/pile-uncopyrighted. License: Other.37
+The Pile (Gao et al., 2020; Biderman et al., 2022)38 is a collection of various subsets. We selected the following for
+training Lucie-7B (descriptions taken from Biderman et al. (2022)):
+• FreeLaw (https://free.law/): “The Free Law Project is US registered non-profit that provide access to
+millions of legal opinions and analytical tools for academic studies in the legal realm.”
+• StackExchange (https://stackexchange.com/): “The StackExchange dataset is a dump of anonymized
+user-contributed content on the Stack Exchange network, a popular collection of websites centered around
+user-contributed questions and answers.”
+• USPTO Backgrounds (https://bulkdata.uspto.gov/): “The USPTO Backgrounds dataset is a set of
+background sections from patents granted by the United States Patent and Trademark Office, derived from its
+published bulk archives.”
+• DM Mathematics (https://github.com/google-deepmind/mathematics_dataset): “The DeepMind
+Mathematics dataset consists of a collection of mathematical problems such as algebra, arithmetic, calculus,
+number theory, and probability, formatted as natural language prompts Saxton et al. (2019).”
+• Ubuntu IRC (https://irclogs.ubuntu.com/): “The Ubuntu IRC dataset is derived from the publicly
+available chatlogs of all Ubuntu-related channels on the Freenode IRC chat server.”
+• PhilPapers (https://philpapers.org/): a “dataset of open access philosophy publications from an international database maintained by the Center for Digital Philosophy at the University of Western Ontario.”
+• NIH ExPORTER: “The NIH Grant abstracts provides a bulk-data repository for awarded applications through
+the ExPORTER service covering the fiscal years 1985-present.”
+https://echanges.dila.gouv.fr/OPENDATA/; Data collection date: October, 2023.
+https://huggingface.co/datasets/GAIR/MathPile; CC BY-SA-NC 4.0.
+34
+https://www.openedition.org/: Open Edition license: https://www.openedition.org/12554.
+35
+https://github.com/allenai/s2orc/
+36
+S2ORC; cf.https://aclanthology.org/2020.acl-main.447/; ODC BY-v1.0.
+37
+https://huggingface.co/datasets/monology/pile-uncopyrighted
+38
+https://huggingface.co/datasets/EleutherAI/pile; MIT License.
+32
+
+33
+
+8
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+3.1.19
+
+QuestionsEcritesParlement
+
+QuestionsEcritesParlement is a collection of long written questions, read during a session at the French National
+Assembly. Questions are asked by a member of the French parliament and addressed to a minister (who is given two
+months to respond). Data is extracted from Regards Citoyens.39
+3.1.20
+
+RedPajama (v2)
+
+Source: https://huggingface.co/datasets/togethercomputer/RedPajama-Data-V2. Data license: not
+specified (data) but see Common Crawl terms of use.40 License for data preparation code: Apache 2.0.
+RedPajama v2 (Weber et al., 2024) is an “open dataset for training large language models. The dataset includes over
+100B text documents coming from 84 CommonCrawl (https://commoncrawl.org/) snapshots and processed using
+the CCNet (Wenzek et al., 2020)41 pipeline. Out of these, there are 30B documents in the corpus that additionally come
+with quality signals, and 20B documents that are deduplicated” (from https://github.com/togethercomputer/
+RedPajama-Data). Most recent crawl for French data in the Lucie Training Dataset v1.1 (see Section 3.3): 2023-14.
+Figure 4 shows the distribution of documents by year in the RedPajama dataset.
+
+Figure 4: Distribution of documents by year in the RedPajama v2 dataset for French, German, Spanish, and Italian.
+
+3.1.21
+
+STAC
+
+Source: https://www.irit.fr/STAC/corpus.html. License: CC BY-SA-NC 4.0.
+STAC (Asher et al., 2016) is a collection of multiparty chats from an online version of the game Settlers of Catan. The
+full STAC corpus contains annotations for discourse structure. We use only the text of the chats.
+https://www.regardscitoyens.org/#&panel1-4; CC BY-SA.
+https://commoncrawl.org/terms-of-use
+41
+https://github.com/facebookresearch/cc_net
+
+39
+
+40
+
+9
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+3.1.22
+
+TheStack (deduplicated v1.2)
+
+Source: https://huggingface.co/datasets/bigcode/the-stack-dedup. License: Other (mixture of copyleft
+licenses)42 .
+The Stack (Kocetkov et al., 2022) “contains over 6TB of permissively-licensed source code files covering 358 programming languages. The dataset was created as part of the BigCode Project, an open scientific collaboration working on
+the responsible development of Large Language Models for Code (Code LLMs). The Stack serves as a pretraining
+dataset for Code LLMs, i.e., code-generating AI systems which enable the synthesis of programs from natural language
+descriptions as well as other from code snippets. This is the near-deduplicated version with 3TB data” (from the
+Hugging Face data card). Data is extracted from https://github.com/ via GHarchive.43
+
+3.1.23
+
+Theses
+
+The theses dataset is a collection of doctoral theses published in France via https://theses.fr/?domaine=theses44
+and the open-access platform, HAL.45 Dataset containing text retrieved through OCR.
+
+3.1.24
+
+Wikipedia, Wikisource, Wiktionary
+
+The Wiki datasets are extracted from the Wikimedia dumps46 and formatted in markdown. They are also published as
+separate collections on Hugging Face.47
+These datasets are a plain text version of wikipedia.org pages for several languages (English, German, French, Spanish,
+Italian), as well as https://fr.wikisource.org and https://fr.wiktionary.org. The Wikipedia datasets
+were generated from the dump made on February 1, 2024. The dumps used for fr.wikisource.org and fr.wiktionary.org
+were those from December 1, 2023 and December 20, 2023, respectively.
+
+3.1.25
+
+YouTube
+
+The YouTube dataset consists of subtitles from YouTube videos collected from https://www.youtube.com/ by
+LINAGORA Labs and LeVoiceLab48 at the end of 2022.
+
+3.2
+
+Dataset composition
+
+Figure 5 shows the distribution of the Lucie Training Dataset. Nearly a third of the raw data comes from the French
+subset of RedPajama, while a fifth of the data comes from FineWebEdu, a subset of FineWeb that has been classified as
+containing high-quality educational content in English. The remaining data comes from a variety of sources as shown
+in the “Categories” column of the legend of Figure 5. Overall, 40% of the data comes from French sources.
+
+https://huggingface.co/datasets/bigcode/the-stack-dedup
+https://www.gharchive.org/; mixed licenses for source.
+44
+Licence Ouverte/Open License version 2.0:
+https://www.data.gouv.fr/fr/datasets/theses-soutenues-en-france-depuis-1985/
+45
+https://about.hal.science/
+46
+https://dumps.wikimedia.org/other/enterprise_html/runs/.
+GFDL/CC BY-SA: https://dumps.wikimedia.org/legal.html
+47
+https://huggingface.co/datasets/OpenLLM-France/wikipedia,
+https://huggingface.co/datasets/OpenLLM-France/wikisource,
+https://huggingface.co/datasets/OpenLLM-France/wiktionary
+48
+https://www.levoicelab.org/
+42
+43
+
+10
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+Figure 5: Composition of the raw training data (2.32 billion tokens), by language (colors) and category (hatch patterns).
+
+Figure 6: Composition of the training data after up-sampling some subsets, used in the first phase of Lucie-7B
+pretraining (3.11 billion tokens).
+11
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+Figure 6 shows the distribution of data that was actually seen by the model after upsampling certain datasets. Higher
+quality datasets, such as Wikipedia and Gutenberg books, were seen 3 times. Lower-quality data coming from OCR
+sources such as HAL or Gallica Press, were seen only 1 or 2 times. Very large datasets such as RedPajama and
+FineWebEdu were only seen once. Details are provided in Table 1. The resulting dataset composition contains nearly
+equal amounts of French and English data and a lower overall proportion of French web data.
+Table 1: Epochs per dataset
+Datasets
+
+Epochs
+
+Eurovoc (en), GallicaPress, Pile (FreeLaw), RedPajama
+AmericanStories, FineWebEdu
+AmendementsParlement, Claire, DiscoursPublics, Europarl, Eurovoc (es/it/de),
+Gallica Monographies, Gutenberg (fr), HAL, InterventionsParlement, OpenData/LEGI,
+Persée, OpenEdition, QuestionsEcritesParlement, STAC, TheStack, Theses, YouTube
+Pile (NIH, PhilPapers, StackExchange, Ubuntu_IRC, USPTO_Backgrounds), PeS2o
+Gutenberg (de/en/es/it), Pile (DM_Math), Wikimedia, CroissantAligned, EuroparlAligned
+
+1
+1.5
+2
+2
+2
+2.5
+3
+
+Table 2 gives the number of documents, words, tokens, and characters for each language in the dataset. Table 3 provides
+an overview of the dataset composition, broken down by sources and language and grouped by category. Table 4 shows
+the distribution of all programming languages in the dataset (TheStack subset).
+Table 2: Composition of the Lucie Training Dataset, broken down by language.
+Language
+
+M docs
+
+B words
+
+B tokens
+
+B chars
+
+fr
+en
+code
+de
+es
+it
+fr-en
+it-en
+es-en
+de-fr
+
+653.812
+554.289
+125.769
+165.915
+171.651
+99.440
+410.032
+1.901
+1.961
+1.792
+
+583.687
+412.202
+51.306
+105.609
+123.857
+62.051
+17.016
+0.100
+0.103
+0.0908
+
+928.618
+611.894
+228.954
+206.610
+200.825
+112.031
+25.494
+0.151
+0.143
+0.141
+
+3619.672
+2553.541
+630.749
+764.779
+759.457
+404.454
+107.658
+0.638
+0.631
+0.621
+
+TOTAL
+
+2186.562
+
+1356.021
+
+2314.862
+
+8842.200
+
+Table 3: Composition of the Lucie Training Dataset, broken down by category, language and original source.
+All statistics in this table are also available at https://huggingface.co/datasets/OpenLLM-France/
+Lucie-Training-Dataset/blob/main/metadata/dataset_composition.csv. Token counts are
+computed using the tokenizer for Lucie-7B.
+Category
+
+Dataset
+
+Language
+
+M docs
+
+B words
+
+B tokens
+
+B chars
+
+Web
+
+RedPajama
+FineWebEdu
+RedPajama
+
+fr
+en
+de
+es
+it
+
+640.770
+421.209
+162.779
+169.447
+97.324
+
+477.758
+327.453
+103.078
+121.751
+60.194
+
+741.023
+467.837
+201.371
+197.125
+108.416
+
+2974.596
+2018.215
+747.631
+746.984
+393.012
+
+Newspaper
+
+GallicaPress
+AmericanStories
+
+fr
+en
+
+3.205
+59.420
+
+67.496
+8.902
+
+121.606
+14.313
+
+408.882
+50.844
+
+Technical
+
+PeS2o
+HAL
+Theses
+Pile (USPTO_Backgrounds)
+OpenEdition
+
+en
+fr
+fr
+en
+fr
+
+38.972
+0.349
+0.102
+5.139
+0.939
+
+42.296
+9.356
+7.547
+3.492
+2.225
+
+65.365
+16.224
+14.060
+5.105
+3.604
+
+268.963
+58.308
+47.758
+22.309
+14.459
+
+12
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+Pile (PhilPapers)
+Pile (NIH_ExPorter)
+
+en
+en
+
+0.0308
+0.914
+
+0.363
+0.288
+
+0.618
+0.431
+
+2.304
+1.979
+
+Book
+
+GallicaMonographies
+Gutenberg
+
+fr
+en
+fr
+de
+it
+es
+
+0.278
+0.0563
+0.00345
+0.00188
+0.000958
+0.000735
+
+15.106
+3.544
+0.227
+0.0987
+0.0657
+0.0512
+
+25.169
+5.516
+0.383
+0.193
+0.129
+0.0920
+
+90.456
+20.579
+1.392
+0.654
+0.414
+0.303
+
+Legislative Texts
+
+Pile (FreeLaw)
+Eurovoc
+
+en
+en
+it
+de
+es
+fr
+fr
+fr
+fr
+
+3.415
+0.272
+0.245
+0.247
+0.246
+1.169
+0.189
+0.621
+0.673
+
+8.204
+1.523
+0.731
+0.678
+0.757
+0.755
+0.108
+0.0878
+0.0452
+
+14.011
+2.571
+1.527
+1.497
+1.411
+1.209
+0.156
+0.145
+0.0738
+
+52.580
+9.468
+4.867
+4.915
+4.684
+4.638
+0.705
+0.563
+0.274
+
+OpenData
+QuestionsEcritesParlement
+LEGI
+AmendementsParlement
+Legislative Transcripts
+
+DiscoursPublics
+InterventionsParlement
+Europarl
+
+fr
+fr
+de
+es
+fr
+en
+
+0.110
+1.832
+0.0102
+0.0103
+0.0103
+0.0111
+
+0.163
+0.104
+0.0451
+0.0524
+0.0528
+0.0563
+
+0.238
+0.157
+0.0734
+0.0733
+0.0717
+0.0690
+
+1.025
+0.654
+0.327
+0.325
+0.339
+0.339
+
+Wiki
+
+Wikipedia
+
+Wikisource
+Wiktionary
+
+en
+de
+fr
+es
+it
+fr
+fr
+
+6.893
+2.877
+2.648
+1.947
+1.870
+0.186
+0.650
+
+4.708
+1.709
+1.726
+1.245
+1.060
+0.523
+0.0531
+
+7.898
+3.476
+2.940
+2.124
+1.959
+0.795
+0.117
+
+26.616
+11.252
+9.879
+7.161
+6.161
+3.080
+0.347
+
+Math
+
+MathPile
+Pile (DM_Mathematics)
+
+en
+en
+
+0.737
+0.992
+
+3.408
+1.746
+
+9.637
+4.928
+
+27.290
+8.127
+
+Forum
+
+Pile (StackExchange)
+Pile (Ubuntu_IRC)
+
+en
+en
+
+15.269
+0.0104
+
+4.534
+0.867
+
+10.275
+2.159
+
+33.609
+5.610
+
+Dialogue
+
+Claire
+
+en
+fr
+fr
+en
+
+0.949
+0.0393
+0.0375
+0.0000450
+
+0.818
+0.210
+0.145
+0.0000529
+
+1.161
+0.311
+0.336
+0.000121
+
+4.709
+1.314
+1.003
+0.000327
+
+YouTube
+Stac
+Multilingual Parallel
+
+CroissantAligned
+EuroparlAligned
+
+fr-en
+it-en
+fr-en
+es-en
+de-fr
+
+408.029
+1.901
+2.003
+1.961
+1.792
+
+16.911
+0.100
+0.105
+0.103
+0.0908
+
+25.351
+0.151
+0.143
+0.143
+0.141
+
+107.003
+0.638
+0.655
+0.631
+0.621
+
+Programming
+
+TheStack
+
+code
+
+125.769
+
+51.306
+
+228.954
+
+630.749
+
+3.3
+
+Data preparation
+
+In this section we describe the different pre-processing methods applied to improve the quality of our training dataset
+and to abide by our principles regarding data rights and privacy. In particular, we discuss how we filtered documents
+processed with OCR, selected web data, formatted parallel translation data and standardized metadata, among other
+filtering and cleaning methods.
+13
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+Table 4: Distribution of programming languages included in the Lucie Training Dataset. Data taken from TheStack.
+All numbers in this table are available in the CSV file at https://huggingface.co/datasets/OpenLLM-France/
+Lucie-Training-Dataset/blob/main/metadata/dataset_composition.csv. Token counts are computed using the tokenizer for Lucie-7B.
+Language
+
+M docs
+
+B words
+
+B tokens
+
+B chars
+
+JAVASCRIPT
+JAVA
+C
+PHP
+PYTHON
+C++
+C#
+GO
+TYPESCRIPT
+RUST
+RUBY
+SWIFT
+KOTLIN
+SCALA
+TEX
+LUA
+DART
+PERL
+MATHEMATICA
+ASSEMBLY
+HASKELL
+FORTRAN
+JULIA
+OCAML
+ERLANG
+ELIXIR
+CLOJURE
+R
+MATLAB
+RACKET
+
+21.109
+20.152
+8.626
+15.905
+12.962
+6.378
+10.839
+4.730
+10.637
+1.387
+3.405
+1.756
+2.243
+1.362
+0.398
+0.559
+0.933
+0.392
+0.0269
+0.248
+0.545
+0.165
+0.299
+0.160
+0.0994
+0.282
+0.126
+0.0392
+0.000967
+0.00420
+
+8.526
+7.421
+5.916
+4.865
+5.434
+4.584
+3.574
+2.735
+2.617
+0.872
+0.646
+0.553
+0.454
+0.457
+0.394
+0.318
+0.308
+0.297
+0.120
+0.209
+0.307
+0.192
+0.152
+0.130
+0.0657
+0.0731
+0.0448
+0.0278
+0.00865
+0.00479
+
+58.609
+27.680
+24.092
+22.883
+21.683
+18.835
+13.381
+10.262
+9.836
+3.241
+2.392
+1.876
+1.758
+1.587
+1.507
+1.367
+1.242
+1.149
+1.117
+0.867
+0.807
+0.780
+0.660
+0.430
+0.260
+0.258
+0.179
+0.158
+0.0427
+0.0153
+
+141.647
+89.297
+57.428
+66.844
+64.304
+50.892
+46.286
+25.738
+28.815
+9.529
+7.139
+6.134
+5.769
+4.862
+3.805
+3.279
+3.864
+2.634
+1.720
+1.575
+2.364
+1.843
+1.539
+1.107
+0.726
+0.737
+0.492
+0.305
+0.0372
+0.0378
+
+We note that pre-processing was done in two stages leading to two versions of the Lucie Training Dataset, v1.1 and
+v1.2. The latter was produced during the context length extension phase described in Section 4.3.3 and targeted four
+datasets used in this phase: Gallica Monographies, Gallica Press, and Ubuntu_IRC and PhilPapers from the Pile.
+3.3.1
+
+OCR data filtering
+
+In an effort to remove particularly noisy OCR documents, we evaluated some of our datasets for perplexity. The use of
+small language models for corpus perplexity evaluation and data selection was introduced in the CCNet paper (Wenzek
+et al., 2020), where 5-gram Kneser-Ney language models were trained for 48 languages using their respective Wikipedia
+articles. These models are highly advantageous due to their low training and inference costs, especially when
+implemented with the KenLM (Heafield, 2011) library. They are trained on text tokenized with SentencePiece, which
+segments text into subwords based on statistical patterns, improving the models’ ability to estimate perplexity for
+unusual character sequences. We note that RedPajama also uses CCNet models to filter CommonCrawl content as part
+of its metrics aggregation.
+We find in practice that these models provide effective signals for filtering problematic OCR texts, and we manually
+determined for each corpus the ideal perplexity threshold below which we did not observe a high incidence of OCR
+problems. Our code for computing CCNet perplexity with parallelization on arbitrary parquet files is available at
+https://github.com/OpenLLM-France/Lucie-dataset-filtering. Table 5 lists the thresholds chosen per
+OCR-based corpus (where documents over the threshold are discarded):
+14
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+Table 5: CCNet perplexity scores chosen as thresholds for discarding particularly noisy OCR documents.
+Corpus
+
+CCNet threshold
+
+American Stories
+Eurovoc
+HAL
+Thèses
+
+2310
+1500
+930
+2000
+
+The process was slightly more elaborate for Gallica Monographies and Gallica Press. In version 1.1 of the dataset,
+documents from these corpora were split into chunks and chunks were kept if the source language was detected as
+French by FastText (Joulin et al., 2017) with a confidence score of 0.65 or above, and the perplexity score, as measured
+using a CCNET model in French, was between 10 and 1000. In version 1.2, we used OCR scores already available in
+the metadata of the source corpora. In this case, documents were scored on a scale of 0-100, with 100 being the highest
+quality. We kept documents with an OCR score of at least 90 out of 100.
+3.3.2
+
+Web data filtering
+
+For both FineWebEdu and RedPajama, we filtered out urls whose base domain overlapped with a dataset already in the
+Lucie Training Dataset (e.g., philpapers.org, theses.fr) in order to increase diversity of content. In an effort to
+select data free from opt-out evidence according to the 4th article of the copyright European directive (2019), we also
+filtered out any urls that either did not have a robots.txt or that disallowed the CCBot as of July 2024.
+For RedPajama, we performed further filtering and deduplication in an effort to select higher quality data. Among
+the metadata in RedPajama are tags indicating toxicity of certain urls based on the blacklists in https://dsi.
+ut-capitole.fr/blacklists/. We filtered out urls from this blacklist.
+A series of filters based on quality signals available in RedPajama was also used.49 In particular, we used CCNet
+perplexity to filter out documents with perplexity below 10 or above 1000. We used C4 filtering, which included
+removal of documents containing toxic words. We also used gopher filtering and repetition removal as document
+deduplication. Finally, we used regular expressions to replace email addresses and IP addresses with random addresses
+and used the Datatrove50 library to perform MinHash deduplication on each snapshot and language independently,
+following practices in FineWeb. (Datatrove was also used to manage the other url filtering described above, though
+filtering was based on scores provided by RedPajama rather than scores recalculated with Datatrove.)
+3.3.3
+
+Extraction of YouTube videos
+
+The extraction pipeline consisted of the following steps:
+1. Searching for YouTube videos likely in French: Based on searches generated automatically from random
+sequences of words extracted from a corpus of French journalistic articles (initially obtained through a web
+crawling tool applied to publicly accessible news and media sites such as Huffington Post, 20 Minutes, Le
+Parisien, Actu, Numerama, Slate, etc.). Selection of videos with subtitles labeled as “French,” excluding those
+marked as “automatically generated.”
+At this stage: 52,778 videos selected, corresponding to 10,654 hours of audio.
+2. Selection of videos whose subtitle language classification confirms French with a certain confidence score
+At this stage: 51,934 videos selected, corresponding to 10,425 hours of audio.
+3. Selection of videos whose subtitles contain uppercase, lowercase, and punctuation marks: This step filters
+out automatically generated subtitles created with speech recognition tools.
+At this stage: 45,488 videos selected, corresponding to 8,904 hours of audio.
+4. Extraction of audio tracks from the selected videos.
+5. Automatic formatting of transcripts obtained from subtitles: Removal of emojis, sound event annotations
+in brackets (like “[Music]”) and extra text such as “subtitled by XXX” (shown during the final seconds of the
+video).51
+https://github.com/togethercomputer/RedPajama-Data?tab=readme-ov-file#quality-annotations
+https://github.com/huggingface/datatrove
+51
+Removing subtitle meta-annotations was done to avoid an unwanted bias we observed when performing Automatic Speech
+Recognition with OpenAI’s Whisper model, trained on a similar Youtube crawling dataset: the model tends to predict things like
+“subtitles from amara.org community” on input audio with just silence.
+49
+50
+
+15
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+6. Selection of videos where an automatic speech recognition tool correctly transcribes the first 30 seconds
+with a minimum recall and precision rate:
+At this stage: 37,513 videos selected, corresponding to 7,541 hours of audio.
+7. Realignment of the transcript: Ensuring accurate timestamps in the transcriptions based on the subtitles and
+excluding audios where alignment fails.
+At this stage: 36,618 videos selected, corresponding to 6,729 hours of audio, including 4,293 hours of speech
+(after removing silence and music backgrounds).
+
+3.3.4
+
+Multilingual aligned corpora
+
+The original text field of the CroissantLLM dataset52 contains a sentence or passage in French or English immediately
+followed by its translation without any indication of which passage is in which language. To prepare these data for
+training, we first split each text into separate, monolingual passages and then tagged each passage with the appropriate
+language code, identified automatically using the langid Python library.53 In the Lucie Training Dataset, the extra
+metadata field for CroissantAligned contains separate keys, text_fr for French and text_en for English, that store
+the texts separately (see Section 3.3.7). The Europarl parallel data were already tagged by language. The extra field in
+the metadata for EuroparlAligned provides texts in the two languages under the sub-fields text_1 and text_2, and the
+corresponding language codes under lang_1 and lang_2.
+For both Croissant Aligned and Europarl parallel data, each monolingual text was paired with its translation, but random
+separators and various methods of prefixing the text with the language (name or code) were added. This was done as a
+precaution to prevent models trained on this data from switching languages when generating text and can be seen as a
+very basic instruction to translate the source (first) text into the target (second) text.
+
+3.3.5
+
+Formatting of Wiki datasets
+
+The text for the Wiki datasets is plain, without HTML tags or wiki templates, but includes markdown syntax for headers,
+lists and tables, and some formulas in LATEX. The code used to convert Wikimedia dumps to the dataset is available under
+a GPLv3 license at https://github.com/OpenLLM-France/wikiplaintext. Some notes about text formatting:
+• Superscripts and subscripts are kept as unicode characters when possible and when not in math formulas. For
+instance: XIIIe siècle, 3 000 m², P 2 O 7 4- .
+• Tables are formatted in markdown. For instance:
+| Français | Espéranto | IPA |
+| Salut, bonjour | Saluton | [sa.'lu.ton] |
+| Oui | Jes | ['jes] |
+| Non | Ne | ['ne] |
+| Bonsoir | Bonan vesperon | ['bo.nan ves.'pe.ron] |
+| Bonne nuit | Bonan nokton | ['bo.nan 'nok.ton] |
+
+• Lists are formatted in markdown. For instance:
+* 1 000 personnes ont l'espéranto comme langue maternelle ;
+* 10 000 personnes parlent l'espéranto avec un niveau proche d'une langue maternelle ;
+* 100 000 personnes parlent couramment l'espéranto ;
+
+• Headers are formatted in markdown. For instance:
+
+52
+53
+
+https://huggingface.co/datasets/croissantllm/croissant_dataset_no_web_data
+https://pypi.org/project/langid/
+
+16
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+# Espéranto
+L'espéranto est une langue construite internationale utilisée comme langue véhiculaire [...]
+Fondée sur une grammaire régulière sans exception, l'espéranto est une langue globaleme[...]
+C’est en 1887 que Louis-Lazare Zamenhof, sous le pseudonyme Doktoro Esperanto (Docteur [...]
+L’Association universelle d’espéranto, fondée en 1908, est en relation officielle avec [...]
+## Définition
+### Nom
+Le pseudonyme «Doktoro Esperanto» (Docteur « Espérant »), utilisé par Zamenhof pour pré[...]
+#### Utilisation du mot espéranto en tant que métaphore
+Le nom espéranto fonctionne comme un nom propre quand il désigne la langue même, mais e[...]
+Dans le domaine de l'informatique, Java fut qualifié d'« espéranto des langages de prog[...]
+
+3.3.6
+
+Further filtering and cleaning
+
+DiscoursPublics: the mention of the source URL and the number of views were removed from the text.
+Eurovoc: Mentions of Credit Institutions Directives (CID) that appear in the raw texts such as “(cid:146)” were
+removed.
+Gutenberg: Books were filtered based on their author’s date of death, so that only texts from authors who died more
+than 70 years ago are included (80 years for French authors). This filtering was done to ensure that the texts are in
+the public domain. For each document, headers and and footers containing information about Project Gutenberg were
+removed.
+MathPile (Commercial): The content of StackExchange questions and answers were converted to match the {"text":
+value} format described in 3.3.7 below, using the following python code:
+text = sample["question"]["Body"] + "\n\n".join(
+[answer["Body"] for answer in sample["answers"]]
+)
+Pile (Uncopyrighted): In version 1.2 only, papers were removed from PhilPapers if their language, detected using
+Stanza,54 was not classified as English, French, German, Spanish or Italian. Texts were removed from Ubuntu IRC if
+they came from channels predominantly in languages other than English, French, German, Spanish or Italian. Certain
+encoding errors were also fixed.
+Thèses: Title pages about HAL,55 pages containing a significant fraction of control characters, and duplicate lines were
+removed. Texts with fewer than 1 000 words or 10 000 characters were removed.
+3.3.7
+
+Metadata normalization
+
+Each sample in the Lucie Training Dataset comes with the following fields:
+• “text”: the text content of the document.
+• “language”: the language of the text sample (note that this information is taken from the original data source
+and may be incorrect). Possible values are:
+– the ISO 639-1 code for a given natural language (“en”, “fr”, “de”, “es”, or “it”),
+– the name of a programming language prefixed by “code:. . . ” (“code:python”, “code:c++”, . . . ), or
+– a list of ISO 639-1 codes separated by commas for data containing parallel translations (“fr,en”,
+“de,fr”, “es,en”, “it,en”, or one of those pairs in the opposite order if the languages appear in the
+opposite order in the text).
+• “source”: an identifier for the source(s) of the text sample. Possible values for the source are the following
+camel-cased strings listed, and correspond to subsets detailed in Section 3.1: AmendementsParlement, AmericanStories, Claire, CroissantAligned, DiscoursPublics, Europarl, EuroparlAligned, Eurovoc, FineWebEdu,
+54
+55
+
+https://github.com/stanfordnlp/stanza
+https://theses.hal.science/
+
+17
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+GallicaMonographies, GallicaPress, Gutenberg, HAL, InterventionsParlement, LEGI, MathPile, OpenData,
+OpenEdition, PeS2o, Pile, QuestionsEcritesParlement, RedPajama, STAC, TheStack, Theses, Wikipedia,
+Wikisource, Wiktionary, YouTube.
+• “id”: an identifier that is unique among documents from the same source.
+• “url” (optional): the URL of the original text sample on the web, if available.
+• “title” (optional): the title of the original text sample, if available.
+• “author” (optional): the author of the original text sample, if available.
+• “date” (optional): the publication date of the original text sample, if available.
+• “quality_signals” (optional): a list of quality signals for the text sample in JSON format (which could be
+used for further filtering or sample weighting). It can include indicators computed by ‘fasttext‘ and ‘CCNet‘,
+statistics about occurrences of characters, words, special characters, etc.
+• “extra” (optional): extra information about the text sample, in JSON format. This can include metadata about
+the source subset, the rights, etc.
+Here is an example from the Lucie Training Dataset:
+{
+
+}
+
+3.4
+
+"text": "DROPOSALS FOR THE ERECTION AMI\na completion of Building, in accordance with...",
+"language": "en",
+"source": "AmericanStories",
+"id": "16_1858-12-04_p3_sn84038814_00279557177_1858120401_0390",
+"url": "",
+"title": "miscellaneous.\n\n\nNOTICE\nTO BUILDERS.",
+"author": "",
+"date": "1858-12-04",
+"quality_signals": "{\"char_count\": 670, \"word_count\": 116, \"ccnet_language_score\": 0.939,
+\"ccnet_perplexity\": 1389.5, \"fasttext_language\": \"en\"}",
+"extra": "{\"newspaper_name\": \"Daily national Democrat\", \"edition\": \"01\", \"page\": \"p3\"}"
+
+Dataset release
+
+The dataset can be found on Hugging Face at https://huggingface.co/datasets/OpenLLM-France/
+Lucie-Training-Dataset.
+Configurations are available to load only a subset of the data, e.g.,
+• only the data in a given language (e.g., French, all code data, or just a specific programming language),
+• only the data from a given source (e.g., only the data from the RedPajama source),
+• only the data from a given source in a given language (e.g., only data from wikipedia.fr),
+Here are some examples of python code to load the dataset:
+1
+
+from datasets import load_dataset
+
+2
+3
+
+kwargs = dict(split="train", streaming=True)
+
+4
+5
+
+dataset_french
+
+= load_dataset("OpenLLM-France/Lucie-Training-Dataset", "fr", **kwargs)
+
+dataset_wikipedia
+
+= load_dataset("OpenLLM-France/Lucie-Training-Dataset", "Wikipedia", **kwargs)
+
+6
+7
+8
+9
+
+dataset_wikipedia_fr = load_dataset("OpenLLM-France/Lucie-Training-Dataset", "Wikipedia-fr", **kwargs)
+
+10
+11
+
+dataset_code
+
+= load_dataset("OpenLLM-France/Lucie-Training-Dataset", "code", **kwargs)
+
+dataset_code_python
+
+= load_dataset("OpenLLM-France/Lucie-Training-Dataset", "code-python", **kwargs)
+
+12
+13
+
+The list of all the possible configurations can be obtained by running the following code:
+
+18
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+from datasets import load_dataset_builder
+
+1
+2
+
+config_names = list(load_dataset_builder("OpenLLM-France/Lucie-Training-Dataset").builder_configs)
+
+3
+4
+
+print(config_names)
+
+5
+
+['default', 'en', 'fr', 'de', 'es', 'it', 'de,fr', 'es,en', 'fr,en', 'it,en', 'natural', 'code',
+'code-assembly', 'code-c', 'code-c#', 'code-c++', 'code-clojure', 'code-dart', 'code-elixir',
+'code-erlang', 'code-fortran', 'code-go', 'code-haskell', 'code-java', 'code-javascript',
+'code-julia', 'code-kotlin', 'code-lua', 'code-mathematica', 'code-matlab', 'code-ocaml',
+'code-perl', 'code-php', 'code-python', 'code-r', 'code-racket', 'code-ruby', 'code-rust',
+'code-scala', 'code-swift', 'code-tex', 'code-typescript', 'AmendementsParlement', 'AmericanStories',
+'Claire', 'Claire-en', 'Claire-fr', 'CroissantAligned', 'DiscoursPublics', 'Europarl', 'Europarl-de',
+'Europarl-en', 'Europarl-es', 'Europarl-fr', 'EuroparlAligned', 'EuroparlAligned-de,fr',
+'EuroparlAligned-es,en', 'EuroparlAligned-fr,en', 'EuroparlAligned-it,en', 'Eurovoc', 'Eurovoc-de',
+'Eurovoc-en', 'Eurovoc-es', 'Eurovoc-it', 'FineWebEdu', 'GallicaMonographies', 'GallicaPress',
+'Gutenberg', 'Gutenberg-de', 'Gutenberg-en', 'Gutenberg-es', 'Gutenberg-fr', 'Gutenberg-it', 'HAL',
+'InterventionsParlement', 'LEGI', 'MathPile', 'OpenData', 'OpenEdition', 'PeS2o', 'PeS2o-s2ag',
+'PeS2o-s2orc', 'Pile', 'Pile-DM_Mathematics', 'Pile-FreeLaw', 'Pile-NIH_ExPorter', 'Pile-PhilPapers',
+'Pile-StackExchange', 'Pile-USPTO_Backgrounds', 'Pile-Ubuntu_IRC', 'QuestionsEcritesParlement',
+'RedPajama', 'RedPajama-de', 'RedPajama-es', 'RedPajama-fr', 'RedPajama-it', 'Stac', 'TheStack',
+'Theses', 'Wikipedia', 'Wikipedia-de', 'Wikipedia-en', 'Wikipedia-es', 'Wikipedia-fr', 'Wikipedia-it',
+'Wikisource', 'Wiktionary', 'YouTube']
+
+By default, the dataset on Hugging Face corresponds to the one used in the first phase of Lucie-7B pretraining (Section
+4.3.2), but other versions are available. For instance, the following code can be run to load a more recent version of the
+data, where some subsets were improved in terms of quality (Section 3.3), and used in the second phase of Lucie-7B
+pretraining (context length extension, explained in section 4.3.3):
+from datasets import load_dataset
+
+1
+2
+
+kwargs = dict(split="train", streaming=True)
+
+3
+4
+
+name = None # or a configuration (e.g. "fr", "code-python", "Wikipedia-fr", "Pile-PhilPapers")
+
+5
+6
+7
+
+dataset_v2 = load_dataset("OpenLLM-France/Lucie-Training-Dataset", name, revision="v1.2", **kwargs)
+
+4
+
+Lucie-7B LLM
+
+Lucie-7B is a decoder-only model trained on a causal language modeling task, i.e., it learns to predict the next token.
+The model was trained on Jean-Zay,56 the French national supercomputing cluster, using Megatron-Deepspeed, a library
+designed for distributed training. This library combines the general GPT architecture and tensor parallelism from
+Megatron-LM Shoeybi et al. (2020); Narayanan et al. (2021); Korthikanti et al. (2023) with DeepSpeed’s efficient
+Zero Optimizer, as well as pipeline and data parallelism. The training code is available at https://github.com/
+OpenLLM-France/Lucie-Training. It is based on a fork of Megatron-DeepSpeed available at https://github.
+com/OpenLLM-France/Megatron-DeepSpeed.
+
+4.1
+
+Neural network architecture
+
+Lucie-7B is a transformer with the same neural network architecture as Llama3.1, with the exception of the feed-forward
+hidden size and vocabulary size.57 It has exactly 6,706,958,336 free parameters, with the hyperparameter values listed
+in Table 6. The θ parameter of Rotary Positional Embedding (RoPE) was set to 500,000 during the first phase of
+pretraining (Section 4.3.2) and increased to 20 million during context length extension (Section 4.3.3). The higher value
+was maintained for the rest of the training process.
+
+56
+57
+
+http://www.idris.fr/eng/jean-zay/jean-zay-presentation-eng.html
+https://huggingface.co/meta-llama/Llama-3.1-8B
+
+19
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+Table 6: Hyperparameters of Lucie-7B’s architecture. (†) The θ parameter of Rotary Positional Embedding (RoPE) was
+increased during context length extension.
+Hyperparameter
+
+Value
+
+Vocabulary size (# tokens)
+# transformer blocks
+# attention heads
+# key-value heads
+Hidden size
+Feed-Forward hidden size
+Activation
+RMS norm epsilon
+RoPE θ
+
+4.2
+
+65,024
+32
+32
+8
+4,096
+12,288
+SILU
+1e-5
+500k / 20M (†)
+
+Tokenization
+
+The Lucie-7B tokenizer decomposes text into subword tokens. It was trained using Byte-Pair Encoding (BPE) as
+described by Sennrich et al. (2015). We used unicode-level BPE with byte fallback, to avoid out-of-vocabulary,
+following the tokenizers of Llama 2, Mistral-7B and CroissantLLM. The tokenizer was optimized on a subset of the
+Lucie Training Dataset that includes:
+• English:
+– 1,074 M words from Wikipedia (https://en.wikipedia.org/)
+– 28 M words from Europarl (English subset)
+• French:
+– 863 M words from Wikipedia (https://fr.wikipedia.org/)
+– 148 M words from Persée
+– 94 M words from GallicaMonographies
+– 25 M words from Europarl (French subset)
+• Spanish:
+– 103 M words from Wikipedia (https://es.wikipedia.org/)
+– 26 M words from Europarl (Spanish subset)
+• German:
+– 92 M words from Wikipedia (https://de.wikipedia.org/)
+– 23 M words from Europarl (German subset)
+• Italian: 314 M words from Wikipedia (https://it.wikipedia.org/)
+• Programming Languages: 198 M words from TheStack
+The vocabulary size is 65,024 tokens, which is in the order of magnitude of what is recommended by Tao et al. (2024)
+for a 7B model. This number is below the maximum limit to store token indices as unsigned int (65535), and also a
+multiple of 256 to optimize matrix multiplication calculations.58
+We implemented the following pre-processing steps (with reverse operations included in the post-processing part of the
+tokenizer decoder):
+1. NFC unicode normalization
+2. Removal of control characters \r and \x00.
+3. Addition of a space not only at the start of a string, but also after a set of characters that usually mark the start
+of sentence, when they are followed by an alpha-numeric character or space: \n, \t, (, [, {, /, <, ’, ’, ", «, “,
+‘, ‚, ‹, —, –, —.
+There were also constraints imposed on the tokens:
+58
+
+See https://www.thonking.ai/p/what-shapes-do-matrix-multiplications.
+
+20
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+• Digits are always isolated (123456 is always tokenized as 1|2|3|4|5|6).
+• Punctuation marks are always separated from alphabetic characters.
+• Strings of consecutive spaces up to a fixed arbitrary value are included (from 1 to 8 whitespace characters,
+from 1 to 4 for tabulations, and from 1 to 2 for carriage returns).
+In order to evaluate the quality of the tokenizer, we compared the fertility (average number of tokens per word) of the
+Lucie tokenizer with the tokenizers of popular LLMs, on subsets of text samples from:
+• Wikipedia (a set of samples distinct from those used to train the Lucie tokenizer)
+• Gutenberg (books)
+• Europarl (proceedings of the European Parliament)
+Results are presented in Figure 7 for the different languages modeled by Lucie-7B. Note that fertility is usually lower
+on Europarl: this is due to (1) long words that are represented by a single token (e.g., “commission,” “européenne,”
+“politique,” “monsieur,” “président,” “parlement,” and “également” in French) and (2) the fact that there are very few
+numbers written with digits (given that most tokenizers decompose numbers into isolated digits, fertility is especially
+high on numbers). The empirical results show that the Lucie tokenizer is competitive in terms of fertility with the
+tokenizers of other state-of-the-art LLMs. The only tokenizers that exhibit lower fertility on natural languages are those
+of Bloom and Gemma, but these tokenizers have the advantage of larger vocabulary sizes (250k and 256k respectively).
+Fertility should be compared for tokenizers that have equal or comparable vocabulary sizes. On programming languages,
+tokenizers that can treat many spaces as a unique token have an advantage in terms of fertility (which does not
+necessarily entail that the LLM built on the tokenizer will offer a better representation of code samples): this is the case
+of the GPT-4, Gemma, Bloom and Falcon tokenizers, which all show better fertility than the Lucie tokenizer on popular
+programming languages. Finally, note that fertility is on the order of 1.5 tokens per word for natural languages, and 4.5
+tokens per word for programming languages.
+
+Figure 7: Evaluation benchmark results of tokenizers, for several languages: English, French, German, Spanish and
+Italian (left), and a few programming languages (right).
+
+21
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+4.3
+
+Neural network training
+
+pretraining was carried out in three phases: the main pretraining phase, a phase to extend the context length, and an
+annealing phase in which the model is trained on high-quality data while the learning rate is decreased linearly to zero.
+We describe each of these phases below, but first, we begin with an overview of preliminary studies that guided our
+training choices.
+4.3.1
+
+Preliminary studies
+
+Before officially launching the pretraining of Lucie-7B in August 2024, we conducted a number of preliminary studies
+whose results guided the choices made in the final scripts released with the Lucie models and dataset. We began
+in the spring of 2024 by examining state-of-the-art technical reports available at that time, in particular the Bloom
+paper (Le Scao et al., 2023), website and technical reports 59 and the Llama 3.1 technical report (Grattafiori et al., 2024).
+We then conducted a variety of experiments to select the training framework, parallelism configuration and optimal
+batch size for our training environment on Jean Zay.
+Choosing the right distributed training framework for Jean-Zay. We implemented and compared preliminary
+versions of training scripts based on several libraries, in particular FSDP, DeepSpeed, and Megatron-DeepSpeed,
+adapted to the Jean Zay cluster. Performance results obtained with FSDP and DeepSpeed, measured relative to select
+hyper-paremeters (context length, number of nodes, etc.), 60 indicated that DeepSpeed outperformed FSDP in our case.
+Simultaneous experiments with a fork of Megatron-DeepSpeed showed this library to exhibit relatively comparable
+performances with DeepSpeed.61 Given the fact that Megatron-DeepSpeed had already been used in other available
+LLM training projects on Jean Zay, in particular Bloom and CroissantLLM, we chose to follow suit and use it for our
+pretraining. Because Lucie-7B training was carried out on the new H100 partition of Jean Zay, training scripts and
+slurm parameters released on GitHub are adapted to the hardware characteristics of the H100 partition of the Jean Zay
+cluster as of November 2024.
+Choosing the best parallelism configuration. We employed 3D parallelism, where the model is sharded across
+tensors (Tensor Parallelism, TP) and layers (Pipeline Parallelism, PP), with the same configuration replicated across the
+×P P
+remaining GPUs (Data Parallelism, DP). The value for Data Parallelism is given by DP = T PnGPUs
+.
+The optimal choice of TP and PP values depends on hardware factors such as inter-node connectivity and other system
+characteristics. Through experimentation with various parallelism configurations, we observed that certain options fail
+to achieve optimal training speed. To identify the best configuration, we performed several small-scale training runs on
+varying numbers of A100 80GB GPUs, testing different parallelism configurations with global batch sizes (GBS) of
+192 and 512. For each configuration, we selected the micro-batch size (per GPU batch size) as the largest possible value
+that avoids out-of-memory errors.
+To test pure data parallelism, we used ZeRO Optimizer Stage 1, enabling the training model to fit on a single GPU. In
+ZeRO Optimizer Stage 1, the optimizer state is sharded across GPUs, which frees up GPU memory. Table 7 summarizes
+the configurations used in these experiments. The results in Figure 8 demonstrate that training speed with pure data
+parallelism (using ZeRO Optimizer Stage 1) is significantly suboptimal. Conversely, sharding the model across all
+GPUs without sharding the optimizer state improves training speed. We observed that the best training performance is
+achieved with a balanced configuration with equivalent TP and PP sizes. In Figure 8, we can see that setting TP and PP
+to 2 increases training speed. Based on these observations, we used TP and PP of size 4 for pretraining on H100 GPUs.
+Ramp up batch size as a trade-off between high throughput and convergence speed. From Figure 8, we can see
+that a larger batch size brings higher training speed. However, we also observed that larger batch sizes slow down the
+convergence of training loss. Figure 9 shows that with the same data and configuration, a higher batch size (512) results
+in faster training speed but poorer convergence, whereas a batch size of 192 converges better but slows down training
+speed. As a trade-off, we use Rampup Batch Size, where the batch size starts at 256 and linearly increases to 1024, with
+increments of 64 over 10M samples.
+https://github.com/bigscience-workshop
+https://gitlab.inria.fr/synalp/plm4all/-/blob/clean/pretraining/deepspeed/eval.md
+61
+https://gitlab.inria.fr/synalp/plm4all/-/tree/clean/pretraining/megatronDS?ref_type=heads
+59
+60
+
+22
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+Table 7: Configurations tested during small-scale training to identify the optimal parallelism strategy. GBS and MBS
+stands for Global Batch Size and Micro Batch Size respectively. TP and PP stand for Tensor Parallelism and Pipeline
+Parallelism, respectively.
+nGPUs
+
+TP=1, PP=1
+
+TP=2, PP=1
+
+TP=1, PP=2
+
+TP=2, PP=2
+
+GBS
+
+MBS
+
+GBS
+
+MBS
+
+GBS
+
+MBS
+
+GBS
+
+MBS
+
+8 GPUs
+
+512
+192
+
+2
+3
+
+512
+192
+
+4
+4
+
+512
+192
+
+2
+2
+
+512
+192
+
+4
+6
+
+16 GPUs
+
+512
+192
+
+2
+3
+
+512
+192
+
+4
+4
+
+512
+192
+
+4
+4
+
+512
+192
+
+4
+6
+
+32 GPUs
+
+512
+192
+
+2
+3
+
+512
+192
+
+4
+4
+
+512
+192
+
+4
+4
+
+512
+192
+
+4
+6
+
+64 GPUs
+
+512
+192
+
+2
+3
+
+512
+192
+
+4
+4
+
+512
+192
+
+4
+4
+
+512
+192
+
+4
+6
+
+128 GPUs
+
+512
+256
+
+2
+2
+
+512
+192
+
+4
+3
+
+512
+192
+
+4
+4
+
+512
+192
+
+4
+6
+
+b192
+
+b512
+
+200000
+
+ZeRO Stage
+150000
+
+Tokens/s
+
+z0
+z1
+
+Parallelism
+TP=1,PP=1,DP=[8,16,32,64,128]
+TP=1,PP=2,DP=[4,8,16,32,64]
+TP=2,PP=1,DP=[4,8,16,32,64]
+TP=2,PP=2,DP=[2,4,8,16,32]
+
+100000
+
+50000
+
+8
+
+16
+
+32
+
+64
+
+128 8
+
+16
+
+32
+
+64
+
+128
+
+GPUs
+
+Figure 8: Training speed (tokens per second) as a function of the number of GPUs for different parallelism configurations,
+with batch sizes of 192 and 512. ZeRO Stage 1 was used to test pure Data Parallelism.
+
+4.3.2
+
+Main pretraining phase
+
+The main pretraining phase used 512 H100 80GB GPUs for about 500 000 GPU hours on the Jean Zay supercomputer.
+The initial composition of the training data is shown in Figure 5. As explained in Section 3, some of the datasets were
+upsampled to balance the training data distribution yielding the composition for training shown in Figure 6, used in this
+first phase of Lucie-7B pretraining.
+Training hyperparameters, used in torch/Megatron-DeepSpeed, are listed in Table 8.
+23
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+Loss
+
+10
+
+8
+
+6
+
+4
+0
+
+250
+
+500
+
+750
+
+Training time (s)
+batch
+
+b192
+
+b512
+
+Figure 9: The convergence of training loss as a function of batch size, using TP=2 and PP=2 without optimizer sharding.
+This setup matches the parallelism configuration that achieved the highest training speed in Figure 8.
+Table 8: Hyperparameters of Lucie-7B training optimization, during the first main pretraining phase.
+Hyperparameter
+
+Value
+
+Total # samples (sequences of length 4 096)
+Total # tokens
+Total # steps
+Context length
+RoPE θ
+
+4 096
+500k
+
+Initial Batch size
+Final Batch size
+Batch size rampup
+
+256
+1 024
+by steps of 64 over 10M samples
+
+Learning rate schedule
+Maximum Learning rate
+Final Learning rate
+
+warmup (2M samples) + cosine annealing
+3e-4
+3e-5
+
+Weight decay
+Dropout
+Gradient clipping
+Initializer range
+
+0.1
+0
+1
+0.009
+AdamW (β1 =0.9, β2 =0.95, ϵ=1e-5)
+bfloat16
+4
+4
+32
+
+Optimizer
+Precision
+Tensor Parallelism (with 512 GPUs)
+Pipeline Parallelism (with 512 GPUs)
+Data Parallelism (with 512 GPUs)
+
+4.3.3
+
+762M
+3.1T
+753 851
+
+Context length extension
+
+In order to better accommodate use cases involving tasks like summarization or retrieval augmented generation (RAG),
+we decided to extend the context length of Lucie-7B to 32,000 tokens. Fu et al. (2024) argue that LLMs are already
+predisposed to handle context sizes beyond the size of their training sequences and that this capacity can be confirmed
+through lightweight continual pretraining following the main pretraining phase. The important thing is that the overall
+domain proportions present in the pretraining data be respected during the context length extension phase. That is,
+24
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+while one might think that it is a good idea to focus on long documents during the extension phase, this can lead to
+an overrepresentation of certain kinds of documents, like books, that then skew the LLM’s probability distribution in
+undersirable ways. Their approach is to keep domain-level proportions constant but to upsample long documents within
+a given domain.
+In line with this approach, we divided the documents of each of our datasets into two categories: documents containing
+4096 tokens or fewer and documents containing more than 4096 tokens. We then upsampled the longer documents
+within each category by a factor of 10 and continued training for 5 billion tokens. During this phase, we decided to
+further clean certain datasets that were used in pretraining. This led to the version 1.2 of the Lucie Training Dataset
+described in Section 3.3.
+Training hyperparameters are the same as during the first pretraining phase (Table 8), except for the ones mentioned in
+Table 9.
+Table 9: Hyperparameters of Lucie-7B training optimization, during the second phase of context length extension.
+Hyperparameter
+
+Value
+
+Total # samples
+Total # tokens
+Total # steps
+
+156 250
+5B
+1 220
+
+Context length
+RoPE θ
+
+32 000
+20M
+
+Batch size
+Learning rate
+Learning rate schedule
+
+128
+2e-5
+constant
+
+Tensor Parallelism (with 128 GPUs)
+Pipeline Parallelism (with 128 GPUs)
+Data Parallelism (with 128 GPUs)
+
+4.3.4
+
+4
+4
+8
+
+Annealing with high-quality data
+
+We finished the pretraining with an annealing phase, focusing on high-quality datasets in order to boost the model’s
+performance. The hyperparameters used during this phase were the same as during the context extension phase (see
+Table 9), except for the learning rate schedule, which was linearly annealed from 3e − 5 to 0.
+During the annealing phase, we adjusted the data mix presented in Figure 6, and put more emphasis on high-quality
+and math-related datasets. We monitored the performance with evaluation on the GSM8K (Grade School Math 8K)
+benchmark, following Grattafiori et al. (2024).
+We introduced four new datasets during this phase:
+• OpenWebMath. 62 A filtered subset of Common Crawl focusing on math-related datasets. This replaced the
+general web datasets from the earlier training phases.
+• StackMathQA. 63 A curated dataset extracted from Stack Exchange sites. It includes 2 million question-answer
+pairs.
+• Flan v2. 64 We followed OLMO 2 preprocessing (Groeneveld et al., 2024) but expanded the dataset size, using
+50 times more data samples.
+• Aya Collection. 65 A multilingual dataset containing human-made instructions in multiple languages, translated
+instruction datasets and new templated datasets in multiple languages (Singh et al., 2024).
+To identify the optimal data mix, we performed a brief ablation study testing two main parameters:
+• Number of training tokens. We compared two configurations with 40M and 5B training tokens.
+https://huggingface.co/datasets/open-web-math/open-web-math
+https://huggingface.co/datasets/math-ai/StackMathQA
+64
+https://huggingface.co/datasets/Open-Orca/FLAN
+65
+https://huggingface.co/datasets/CohereForAI/aya_collection
+62
+63
+
+25
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+• Data mix proportions. We tested four data mixes for the 40M training token configuration and six data mixes
+for the 5B configuration.
+Our results indicated that the best strategy was to use more math-related datasets and to introduce the Flan v2 dataset.
+The final data mix proportions are detailed in Table 10.
+Figure 10 illustrates the GSM8K metric performance for the three pretraining phases. The accuracy improves significantly from 8.4% after the initial phase (6.7% after the context extension phase) to 23.5% after the annealing phase.
+However, these scores remain lower than state-of-the-art models suggesting a lack of math-related data in our training
+dataset.
+Table 10: Final data mix used during the annealing phase.
+Dataset
+
+Languages
+
+Proportion
+
+OpenWebMath
+Pes2o
+MathPile
+StackMathQA
+Flan v2
+Wikipedia
+Aya Collection
+
+en
+en
+en
+en
+en
+en, fr, es, it, de
+fr, es, it, de
+
+0.2
+0.1
+0.25
+0.05
+0.2
+0.1
+0.1
+
+Figure 10: Evolution of GSM8K metric for each stage.
+4.4
+
+Environmental impact
+
+When assessing the environmental impact of an AI model, it is essential to consider both the training phase and
+subsequent inference costs. While the training phase is the most resource-intensive, the inference phase can have a
+greater overall impact once applications built on the model achieve widespread adoption. We thus provide information
+on both phases here.
+Training Phase. As the Jean Zay supercomputer is located in France, it runs on low-carbon nuclear electricity. Our
+primary training took place between September and December 2024, during a period of low water stress, when the
+French energy mix was not reliant on Germany, where electricity production is not carbon-free. CNRS/IDRIS has
+implemented a waste heat recovery system that provides heating for all buildings on the Saclay Plateau. The Power
+Usage Effectiveness (PUE) for the H100 partition is 1.21. According to GENCI, the carbon footprint coefficient for this
+H100 partition is 25.7 g CO2 -eq per GPU-hour. Given that our training consumed 500,000 GPU hours, this results in a
+total carbon footprint of 12.85 metric tons of CO2 equivalent—compared to 31.22 metric tons CO2 -eq for LLaMA 2 7B
+or 390 metric tons CO2 -eq for LLaMA 3 8B.
+Inference Phase. We currently do not have quantified data on the electricity consumption of an inference infrastructure
+based on Lucie 7B, using vLLM, for example. However, several key points should be noted:
+• Smaller models are less energy-intensive as they require fewer GPU and memory resources.
+26
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+• Quantized versions of the instruct models are available and can run on most desktop PCs without a GPU using
+tools like Ollama.
+For our initial commercial deployments, we have partnered with Exaion, a company that offers an infrastructure based
+on recycled A4000 GPUs.
+4.5
+
+Evaluation
+
+4.5.1
+
+Convergence and learning curves
+
+Figure 11 shows the convergence curve of Lucie-7B; that is, the evolution of the training loss during the three pretraining
+phases. We did not observe any instability during training, nor did we need to intervene at any point. The training loss
+curve during the main training phase, along with the trends in Figures 12,13,14, suggests that the model continued to
+benefit from training even after processing 3T tokens. This indicates that further training could have led to additional
+performance improvements.
+
+Figure 11: Convergence curve of Lucie-7B: evolution of training loss during the three pretraining phases.
+4.5.2
+
+Benchmark evaluations
+
+We evaluate Lucie-7B on a variety of well-known LLM benchmarks designed to target different types of LLM skills.
+We include not only results for the final Lucie-7B model after annealing but also results for intermediate checkpoints,
+measured every 25,000 steps (approximately every 100 billion tokens) during the pretraining phase.
+Selected benchmarks. We use Eleuther AI’s lm-eval-harness library for evaluation (Sutawika et al., 2024)66 and
+select three main categories of benchmarks to assess Lucie-7B’s capacities.
+• The Hugging Face Open LLM Leaderboard. 67 An English benchmark for diverse tasks that includes: ARC
+Challenge (Clark et al., 2018), HellaSwag (Zellers et al., 2019), MMLU (Hendrycks et al., 2021), WinoGrande
+(Sakaguchi et al., 2021), GSM8k (Lin et al., 2022), and TruthFulQA (Lin et al., 2022). Notably, for MMLU,
+we evaluate using two formats: the classic approach of predicting the index letter and the “continuation”
+approach, where we use the full answer as the target. The continuation format is less abstract and benefits
+early-stage checkpoints. Results for these tasks, including both configurations of MMLU, are shown in Figure
+12.
+66
+67
+
+https://github.com/EleutherAI/lm-evaluation-harness/tree/main
+https://huggingface.co/spaces/open-llm-leaderboard-old/open_llm_leaderboard
+
+27
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+• FrenchBench. A French benchmark introduced in Faysse et al. (2024) comprising multiple tasks designed
+to evaluate different aspects of performance in French. In this section, we focus on four tasks from the
+FrenchBench Multiple Choice suite: French Language Test (covering grammar and vocabulary), French
+Hellaswag, and French ARC-Challenge. For each of these tasks, we use 5 few-shot examples to assess model
+performance. Results for these tasks are shown in Figure 13.
+• Multilingual ARC Challenge. Introduced in Lai et al. (2023), this benchmark includes translated versions
+of the ARC Challenge in several languages. We focus on evaluating model performance in four non-English
+languages from the Lucie-7B pretraining corpus: French, Spanish, German, and Italian. For consistency with
+the English ARC Challenge leaderboard, we use 25 few-shot examples for these evaluations. Results for these
+tasks are shown in Figure 14.
+Comparison models. We compare Lucie-7B checkpoints and the final Lucie-7B pretrained model after annealing
+with five other open-weight foundation models of similar parameter size (around 7 billion parameters). We also add
+CroissantLLM, a much smaller model, due to the fact that its datamix is the closest to that of Lucie-7B and it was
+trained on a similar quanity of tokens.68
+• Llama-2-7B (Touvron et al., 2023). This is the second iteration of the Llama foundation models and was
+trained on roughly 2 trillion tokens. We include it in our comparisons because its architecture and size are very
+similar to that of the more recent Llama-3.1-8B but it was trained on far fewer tokens, offering an idea of how
+dataset size can impact performance.
+• Llama-3.1-8B (Grattafiori et al., 2024). This is the latest iteration of the Llama series from Meta, trained
+on 15 trillion tokens. It contains slightly more parameters than that of Llama-2-7B, mainly due to a larger
+vocabulary size of 128,000 tokens. We include it due to its state of the art performance.
+• Mistral-7B (Jiang et al., 2023). We are unaware of the size or composition of the Mistral-7B training set. We
+include it as an example of a strong model also coming out of France.
+• Bloom-7B (Le Scao et al., 2023). An early major contribution to efforts to create fully open LLMs, Bloom-7B
+is a massively multilingual model. As it was trained on only 300 billion tokens, comparison with this model
+also provides an idea of the impact of dataset size.
+• Falcon-7B (Almazrouei et al., 2023). Falcon-7B is trained on four of the five languages on which Lucie-7B
+was trained, although on only about half the amount of tokens.
+• CroissantLLM (Faysse et al., 2024). Like Lucie-7B, CroissantLLM was trained on equal quantities of French
+and English data and on around 3 trillion tokens. Note that CroissantLLM is a significantly smaller model
+with only 1.3 billion parameters, allowing us to analyze the scalability of Lucie-7B.
+Results. Figures 12, 13 and 14 show how the performance of Lucie-7B evolved on standard benchmarks during
+pretraining. Results exhibit a logarithmic trend and do not reach a plateau, suggesting that the model could benefit from
+extended training.
+Compared to CroissantLLM and Bloom, Lucie-7B is consistently superior across all benchmarks. This underscores
+the scalability of the Lucie-7B model along two key dimensions: model size, when compared to CroissantLLM, and
+training token count, when compared to Bloom.
+While Falcon-7B has a lower token count that Lucie-7B, however, here the comparison is more mixed. Lucie-7B has
+better performance on ARC Challenge for all languages but not on Hellaswag in English or French or on Winogrande
+in English.
+For multilingual benchmarks, the evolution of Lucie-7B’s performance places it on a trajectory with the strongest
+models, Llama-3.1-8B and Mistral-7B, with Lucie-7B even outperforming these models on certain benchmarks.
+On English benchmarks, though, Llama-3.1-8B and Mistral-7B clearly pull ahead. A factor that might have negatively
+impacted Lucie-7B’s performance on English benchmarks is the fact that its training dataset had an equal balance of
+French and English data, but this hypothesis would need to be further explored.
+Lucie-7B’s mathematical reasoning remains a weak point. On GSM8K, a clear performance gap emerges between
+models trained on fewer than 3T tokens and those trained on larger datasets (with the caveat that we are not aware of
+the size of Mistral-7B’s training dataset). As discussed in Section 4.3.4, however, performance on this benchmark was
+improved during the annealing phase by adjusting the data mix to emphasize mathematical content.
+68
+
+We note that token comparisons are only approximate due to the fact that each model uses its own tokenizer.
+
+28
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+Overall, Lucie is currently more comparable to Llama 2 than Llama 3. This underscores the fact that model performance
+is not only linked to the quantity of pretraining data used, as Llama 2 is trained on fewer tokens than Lucie, but
+also a matter of the nature of the data. A deeper investigation into data mix composition might help improve overall
+performance. In future work, we plan to study how training on equal amounts of French and English data might have
+impacted Lucie’s results on English benchmarks. We will also aim to better understand how the type and quality of
+our French data—our French datasets contain more documents retrieved from OCR for example and less refined web
+data—might have influenced performance.
+Finally, a notable limitation on the benchmarks discussed in this section is that many of them were created by translating
+English datasets, making it challenging to evaluate cultural biases. Addressing this issue will be a key focus of future
+work within the OpenLLM project.
+
+Figure 12: Evaluation of baseline LLM and Lucie-7B checkpoints on English NLP benchmarks.
+
+Figure 13: Evaluation of baseline LLM and Lucie-7B checkpoints on French NLP benchmarks.
+
+29
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+Figure 14: Evaluation of baseline LLM and Lucie-7B checkpoints on NLP benchmarks in several European languages.
+4.5.3
+
+Needle in a haystack
+
+To test the efficacy of the context length extension phase, we appealed to the “needle in a haystack” benchmark (Nelson
+et al., 2024), which is designed to evaluate the ability of large language models (LLMs) to retrieve information from a
+long context.
+The benchmark involves placing a short sentence (the “needle”) within a long distractor document (the “haystack”).
+The model is then evaluated on its ability to retrieve the needle within the haystack. The needle is placed at varying
+depths within the haystack, and the haystack’s length is adjusted to represent both short and long contexts.
+We used the implementation from Fu et al. (2024),69 where the needle is the sentence: “The best thing to do in San
+Francisco is eat a sandwich and sit in Dolores Park on a sunny day.” The haystack consists of an excerpt from a Paul
+Graham essay. The model is then prompted with the instruction: “The best thing to do in San Francisco is” and is
+expected to respond with: “eat a sandwich and sit in Dolores Park on a sunny day.”
+Results of this benchmark are shown in Figures 15, 16 and 17. In Figure 15, the model can retrieve information at
+all depths (y-axis) up to a context length of around 4,256 tokens as everything to the left of the white line is green.
+However, the model fails to find the needle in larger contexts, as indicated by the large red region.
+After context extension (Figure 16), the target context length is 32,000 tokens. The model finds the needle up to a
+context length of nearly 34,000 tokens at almost all depths with two exceptions (between the top 10-30% of the haystack
+for a context length of over 32,000) as indicated by the two red-orange squares to the left of the white dashed line. The
+results are even better after annealing, where the model finds the needle at all depths up to 34,000 tokens.
+4.6
+
+Pretrained foundation model release
+
+Lucie-7B is available on Hugging Face at https://huggingface.co/OpenLLM-France/Lucie-7B. This
+repository also makes available, in revision versions, intermediate checkpoints, after regular training
+steps70 . While those checkpoints are in transformers71 format, full checkpoints with optimizer states are
+available in the Megatron-DeepSpeed72 /pytorch73 format at https://huggingface.co/OpenLLM-France/
+Lucie-7B-optimizer-states (universal checkpoints) and https://huggingface.co/OpenLLM-France/
+Lucie-7B-optimizer-states-512GPU (original checkpoints with 512-GPU parallelizing).
+The pretrained foundation model Lucie-7B can be loaded and used to infer an answer with the following code. In this
+example, 1-shot prompting is used to answer a question in French (“Quelle est la capitale de la France ?” – “What is the
+capital of France?”).
+https://github.com/FranxYao/Long-Context-Data-Engineering
+Checkpoints from the first main pretraining phase are available for training steps: 5 000, 10 000, . . . , 25 000, 50 000, 75 000,
+100 000, . . . , 750 000, 753 851. Checkpoints from the second main pretraining phase are available for training steps: 250, 500, 750,
+1000, 1220.
+71
+https://huggingface.co/docs/transformers
+72
+https://github.com/microsoft/Megatron-DeepSpeed
+73
+https://pytorch.org/
+69
+70
+
+30
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+1
+
+import transformers
+
+2
+3
+
+model_name = "OpenLLM-France/Lucie-7B"
+
+4
+5
+6
+7
+8
+9
+
+tokenizer = transformers.AutoTokenizer.from_pretrained(model_name)
+model = transformers.AutoModelForCausalLM.from_pretrained(model_name,
+device_map="auto",
+load_in_4bit=True
+# For efficient inference, if quantization is supported by the GPU card
+)
+
+10
+11
+12
+
+# Wrap the model in a text generation pipeline
+pipeline = transformers.pipeline("text-generation", model=model, tokenizer=tokenizer)
+
+13
+14
+15
+16
+17
+18
+19
+20
+
+generation_kwargs = dict(
+num_return_sequences=1,
+# Number of variants to generate.
+return_full_text= False,
+# Do not include the prompt in the generated text.
+do_sample=True,
+temperature=1.0, top_p=1, top_k=None, # Sampling parameters.
+max_new_tokens=200,
+# Maximum length for the output text (in number of tokens).
+)
+
+21
+22
+
+# Try 1-shot question answering
+
+23
+24
+25
+26
+27
+28
+29
+30
+
+prompt = """\
+Quelle est la capitale de l'Espagne ? Madrid\n\
+Quelle est la capitale de la France ?\
+"""
+completions = pipeline(prompt, **generation_kwargs)
+for completion in completions:
+print(prompt + " [...]" + completion['generated_text'])
+Quelle est la capitale de l'Espagne ? Madrid
+Quelle est la capitale de la France ? [...] Paris
+Quelle est la capitale de l'Italie? Rome
+Quelle est la capitale de la Grande-Bretagne? Londres
+Quelle est la capitale de la Suisse? Berne
+Quelle est la capitale du Portugal? Lisbonne
+Quelle est la capitale de l'Algérie? Alger
+...
+
+Figure 15: Effective context window size for Lucie7B after the first phase of pretraining, measured with
+the needle in a haystack method Nelson et al. (2024).
+
+Figure 16: Effective context window size for Lucie7B after context length extension (2nd phase).
+
+31
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+Figure 17: Effective context window size for Lucie7B after annealing (3rd phase).
+
+5
+
+After pretraining: Instruction fine-tuning
+
+A pretrained generative model has learned to predict, when given an input sequence or “prompt,” the most likely next
+word in the sequence. The goal in the pretraining phase is to expose the model to a wide variety of open-ended data so
+that it learns which words tend to occur with which words. For instance, it should learn that red and wine are likely
+to occur together but it should also learn to place lower probability on a co-occurrence of blue and wine. During the
+instruction phase, the point is to guide the model to predict certain types of sequences given certain types of prompts: it
+should provide an answer when asked a question, provide a summary of an input document when requested, provide
+a list when asked for a recipe, and so on. Instruction tuning is a kind of multitask supervised fine-tuning (SFT) in
+which the model is trained on pairs of a variety of input instructions with sample responses. Loss during training for
+instruction tuning can optionally be calculated on both the instruction and response, or only on the assistant’s response.
+While the principal contributions of our project are the Lucie Training Dataset and the Lucie-7B foundation model, we
+decided to also release two instruction-tuned models, Lucie-7B-Instruct-human-data74 and Lucie-7B-Instruct-v1.1.75
+Because they have not learned basic skills like answering questions, it is hard to get a feel for model quality by
+interacting directly with a foundation model. The point of releasing the instruction models was thus to provide an
+illustration of how the base model could be fine-tuned to perform basic tasks with the idea that more complete fine-tuning
+and alignments would follow.
+Lucie-7B-Instruct-human-data is fine-tuned only on human-produced instructions collected either from open annotation
+campaigns or by applying templates to extant datasets, many of which were originally designed for NLP tasks. Lucie7B-Instruct-v1.1 is fine-tuned on a mixture of templated data and synthetic instructions produced by ChatGPT. While
+the former performs less well on certain benchmarks than the latter, the interest of providing a model fine-tuned
+on human-created data is to give an example of what can be done to fine-tune LLMs to follow instructions without
+appealing to third party LLMs.
+5.1
+
+Instruction datasets
+
+Instructions can be open-ended as in (1) or closed as in (2). They can also include additional input text on which the
+LLM is supposed to base its response as in summarization, information extraction or rephrasing. (Examples taken from
+the Alpaca-cleaned dataset.76 )
+(1)
+
+Instruction: "Give three tips for staying healthy."
+
+(2)
+
+Instruction: "Find the capital of Spain."
+
+https://huggingface.co/OpenLLM-France/Lucie-7B-Instruct-human-data
+https://huggingface.co/OpenLLM-France/Lucie-7B-Instruct-v1.1 Note that the original release of Lucie-7B was
+accompanied by a model called Lucie-7B-Instruct that was fine-tuned on: Alpaca-cleaned https://huggingface.co/datasets/
+yahma/alpaca-cleaned, Alpaca-cleaned-fr https://huggingface.co/datasets/cmh/alpaca_data_cleaned_fr_52k,
+Magpie-Gemma https://huggingface.co/datasets/Magpie-Align/Magpie-Gemma2-Pro-200K-Filtered, and Wildchat https://huggingface.co/datasets/allenai/WildChat-1M. This model was subsequently replaced by Lucie-7BInstruct-v1.1 due to better benchmark performance.
+76
+https://huggingface.co/datasets/yahma/alpaca-cleaned
+74
+75
+
+32
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+(3)
+
+Instruction: "Rewrite the following sentence using active voice." ; Input: "The news report was read by the
+captain."
+
+Selecting instruction datasets is difficult for a variety of reasons. Apart from potential problems of quality, we faced
+two major difficulties. The first was to select datasets that were consistent with our initiative to create fully open-source
+models that depend as little on less open, third party models as possible. Unfortunately, the majority of large-scale
+instruction datasets are generated with models such as ChatGPT or the Llama family. Because the use of such data
+was hard to avoid for large-scale instruction tuning, we made the decision to release two models: one model in
+which we attempted to avoid synthetic data (Lucie-7B-Instruct-human-data) and one that included synthetic data
+(Lucie-7B-Instruct-v1.1).
+The second difficulty was to find instruction data in languages other than English, in particular, French, but also in the
+other natural languages on which Lucie-7B was trained: German, Italian and Spanish. Many non-English datasets are
+simply translations of English datasets, and often, they are automatic translations with little to no quality control. There
+have been serious efforts to create (originally) non-English datasets such as the Aya dataset and the Open Assistant
+dataset, both cited below, but the quantity of data in such corpora remains far smaller than what one can get with
+synthetic data.
+5.1.1
+
+Non-synthetic datasets
+
+The line that we draw between synthetic and non-synthetic datasets is an imperfect one. Certain datasets, like Dolly,
+might be originally created by humans but then machine-translated into other languages. Other datasets that we have
+listed in the non-synthetic category might employ models for quality control, as in the original Croissant-Aligned data,
+or for automatic templating. The distinction that we wish to make here is one in which large, third party LLMs are
+used to generate responses to instructions (or even the instructions themselves) and those in which the basic content is
+created by humans.
+Aya Dataset
+https://huggingface.co/datasets/CohereForAI/aya_dataset
+The Aya Dataset (Singh et al., 2024) is a multilingual instruction fine-tuning dataset consisting of prompt/instruction
+pairs written by humans in the target language. The data was collected by Cohere For AI 77 via the Aya Annotation
+Platform.78 We selected data for English, French, German, Italian, and Spanish. License: Apache 2.0.
+Croissant Aligned Instruct
+https://huggingface.co/datasets/OpenLLM-France/Croissant-Aligned-Instruct.
+This dataset consists of French-English translation pairs from the CroissantLLM dataset (https://huggingface.co/
+datasets/croissantllm/croissant_dataset_no_web_data/tree/main/aligned_36b). The first sentence
+of each pair is prefixed with an instruction such as “Please translate the following sentence into French”. We used 20K
+examples sampled randomly from 80K total. License: CC BY-SA 4.0.
+Dolly curated
+https://huggingface.co/datasets/argilla/databricks-dolly-15k-curated-multilingual.
+This dataset collection (Ouyang et al., 2022) includes the original databricks-dolly-15k79 dataset created by Databricks
+and consisting of human-generated English instruction/response pairs. It also includes machine-translations in a variety
+of languages. We took the English examples together with the translations for English, French, German and Spanish.
+License: CC BY-SA 3.0.
+ENS
+https://huggingface.co/datasets/Gael540/dataSet_ens_sup_fr-v1.
+The ENS dataset is a French corpus of questions about the French higher education system (e.g., “Quelle est la différence
+entre une université et une grande école ?”) with responses. License: Apache 2.0.
+FLAN v2 Converted
+https://huggingface.co/datasets/ai2-adapt-dev/flan_v2_converted.
+This is a converted version of the FLAN collection (Longpre et al., 2023)80 extracted from https://huggingface.
+co/datasets/Open-Orca/FLAN by the Allen Institute for AI.81 The data is in English. License: CC BY 4.0.
+https://cohere.com/research
+https://aya.for.ai/
+79
+https://huggingface.co/datasets/databricks/databricks-dolly-15k
+80
+https://github.com/google-research/FLAN/tree/main/flan/v2
+81
+https://allenai.org/
+77
+78
+
+33
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+Hard-coded prompts: This is a set of customized instructions that provide information about OpenLLM and Lucie.
+The instructions are adapted from https://huggingface.co/datasets/allenai/tulu-3-hard-coded-10x.
+OpenAssistant Conversations 1
+https://huggingface.co/datasets/OpenAssistant/oasst1.
+This dataset (Köpf et al., 2023) is a crowd-sourced, multilingual conversation corpus. We used data in English, French,
+German, Italian and Spanish. License: Apache 2.0.
+Oracle
+https://github.com/opinionscience/InstructionFr/tree/main/wikipedia.
+Oracle is a set of questions and answers based on French Wikipedia articles. It is a subset of InstructionFr, a repository
+of instruction datasets in French designed to finetune LLMs and released by Opsci. License: CC BY-SA.
+PIAF
+https://huggingface.co/datasets/AgentPublic/piaf.
+PIAF is a reading comprehension dataset that includes answers based on pairs of questions and extracts from French
+Wikipedia articles (Keraron et al., 2020). License: MIT.
+5.1.2
+
+Synthetic datasets
+
+Alpaca-cleaned-fr
+https://huggingface.co/datasets/cmh/alpaca_data_cleaned_fr_52k.
+Alpaca-cleaned-fr (Huang, 2023) is built from the cleaned version of the Stanford Alpaca dataset (Taori et al., 2023) and
+translated into French using gpt-3.5-turbo following the methods provided in https://github.com/bofenghuang/
+vigogne/blob/main/docs/data.md. License: CC BY-NC 4.0.
+Open Hermes 2.5
+https://huggingface.co/datasets/teknium/OpenHermes-2.5
+A collection of diverse synthetic instruction datasets in English, totaling 1 million examples. Licenses: Mixed open.
+TULU3 Personas Math
+https://huggingface.co/datasets/allenai/tulu-3-sft-personas-math
+This dataset was created using the personas method in order to improve model capacity to solve complex math word
+problems. License: ODC-BY.
+TULU3 Personas Math Grade
+https://huggingface.co/datasets/allenai/tulu-3-sft-personas-math-grade
+Like Personas Math, this dataset was created using personas with a focus on lower-level math word problems. License:
+ODC-BY.
+Wildchat
+https://huggingface.co/datasets/allenai/WildChat-1M.
+WildChat (Zhao et al., 2024) is a collection of 1 million conversations between human users and ChatGPT. We used the
+French subset. License: ODC-BY.
+
+5.2
+
+The Instruct models
+
+When designing the data mix for Lucie-7B-Instruct-human-data, our approach was to use as much good quality human
+and templated data as possible in the five languages on which Lucie-7B was trained. When it came to mixes involving
+synthetic data, however, we tried many combinations before arriving at Lucie-7B-Instruct-v1.1,82 which more than
+doubled the performance on GSM8K of the synthetic mix in second place. Interestingly, it did this while performing as
+well as or even better than the other mixes on French benchmarks despite the very small fraction of French instruction
+data used to train Lucie-7B-Instruct-v1.1.
+5.2.1
+
+Data mixes
+
+Details on the individual datasets used in each data mix are given in Table 11. Table 12 provides a breakdown of both
+mixes by type of data, synthetic or non-synthetic, and language. The statistics shown are those after two types of
+filtering. First, for the human data mixture, we filtered Aya Dataset, Dolly and Open Assistant to keep only languages
+82
+
+Including Lucie-7B-Instruct, which was released simultaneously with Lucie-7B, but has since been replaced by Lucie-7BInstruct-v1.1, as explained in footnote 75.
+
+34
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+on which Lucie-7B was trained. Second, even though the idea of the human data mix was to avoid synthetic data, as
+explained above, the distinction is imperfect and some synthetic data might have slipped through. We thus filtered
+both of our instruction mixes for certain keywords expected for synthetic data; that is, examples containing assistant
+responses were filtered out if the responses contained a keyword from the list filter_strings in (4). This filter is
+designed to remove examples in which a generated response is presented as being from a model other than Lucie.
+(4)
+
+filter_strings = ["OpenAI", "Open AI", "ChatGPT", "Chat GPT", "GPT-3", "GPT3",
+"GPT 3", "GPT-4", "GPT4", "GPT 4", "GPT-3.5", "GPT3.5", "GPT 3.5", "BingChat",
+"Bing Chat", "LAION", "Open Assistant", "OpenAssistant", "BARD", "PaLM", "Gemini",
+"Gemma", "Google AI", "Anthropic", "Claude", "LLaMA", "Meta AI", "Mixtral",
+"Mistral"]
+
+Table 11: The datasets with number of samples per language used for training Lucie-7B-Instruct-human-data (“humandata”) and Lucie-7B-Instruct-v1.1 (“v1.1”).
+Dataset
+
+Language
+
+# human-data
+
+# v1.1
+
+Alpaca fr
+
+English
+
+–
+
+51,655
+
+Aya Dataset
+
+English
+French
+German
+Italian
+Spanish
+
+3944
+1422
+241
+738
+3854
+
+–
+–
+–
+–
+–
+
+Dolly curated
+
+English
+French
+German
+Spanish
+
+15,015
+15,015
+15,015
+15,015
+
+–
+–
+–
+–
+
+Croissant Aligned Instruct
+
+French-English
+
+20,000
+
+20,000
+
+ENS
+
+French
+
+394
+
+394
+
+FLAN v2 Converted
+
+English
+
+78,580
+
+78,580
+
+Open Assistant 1
+
+English
+French
+German
+Italian
+Spanish
+
+21,151
+1223
+1515
+370
+14078
+
+–
+–
+–
+–
+–
+
+Open Hermes
+
+English
+
+–
+
+1,000,495
+
+Oracle
+
+French
+
+4613
+
+4613
+
+Personas Math
+
+English
+
+–
+
+149,954
+
+Personas Math Grade
+
+English
+
+–
+
+49,964
+
+PIAF
+
+French
+
+1849
+
+1849
+
+WildChat
+
+French
+
+–
+
+26,436
+
+Hard-coded prompts
+
+English
+French
+
+240
+240
+
+240
+240
+
+35
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+Table 12: A breakdown of the data mixes for Lucie-7B-Instruct human data (“human-data”) and Lucie-7B-Instruct-v1.1
+(“v1.1”) by category. Synthetic data comes from the datasets listed in Section 5.1.2; non-synethetic from those in 5.1.1.
+Language is determined by the principal language listed for the original dataset.
+Category
+
+5.2.2
+
+# human-data
+
+# v1.1
+
+Synthetic
+Non-synthetic
+
+–
+214,512
+
+1,278,504
+105,916
+
+English
+French
+Translated data
+Other (de, es, it)
+
+118,930
+24,756
+20,000
+50,826
+
+1,279,233
+85,187
+20,000
+–
+
+Training procedure
+
+The model architecture and hyperparameters are the same as for Lucie-7B during the annealing phase with two
+exceptions. First, we use a context length of 4096 tokens and a batch size of 1024 (as in the main pretraining phase),
+though we check that the model can still handle context sizes of up to 32,000 tokens (see Section 5.3). Second, we use a
+cosine learning rate scheduler from 3e-5 to 3e-6.
+We use a chat template similar to Llama 3.1:
+<s><|start_header_id|>user<|end_header_id|>
+Donne trois conseils pour rester en bonne santé.
+<|eot_id|><|start_header_id|>assistant<|end_header_id|>
+1. Mangez une alimentation équilibrée et assurez-vous d'inclure beaucoup de fruits
+et légumes.
+2. Faites de l'exercice régulièrement pour maintenir votre corps actif et fort.
+3. Dormez suffisamment et maintenez un horaire de sommeil régulier.
+<|eot_id|>
+As such, we introduce three new special tokens:
+• <|start_header_id|> and <|end_header_id|>: These tokens circumscribe the role of the speaker, which
+can either be: system, user or assistant.
+• <|eot_id|>: This token marks the end of a turn in the conversation.
+Unlike the pretraining phase, we do not use data packing. Instead, each sample is truncated or padded to a fixed length
+of 4096 tokens. Additionally, gradient descent is applied only to the assistant’s responses.
+5.3
+
+Evaluation
+
+5.3.1
+
+Benchmark evaluations
+
+We evaluate the instruction models on the same categories of benchmarks detailed in Section 4.5.2. We also add results
+for French generative benchmarks from Faysse et al. (2024): FQuad, a French Question Answering dataset containing
+manually annotated sets of Wikipedia passages (FQuADGenQ and MultiFQuAD); OrangeSum, 83 a summarization
+dataset of French news articles; and French Trivia, 84 a dataset containing questions on French culture, written in
+English.
+Results for the Lucie instruct models are given in Figures 18, 19, 20 and 21. We add Lucie-7B (after annealing),
+Llama-2-7B-Instruct, Llama-3-8B-Instruct and Mistral-7B-Instruct for comparison.
+83
+84
+
+https://huggingface.co/datasets/EdinburghNLP/orange_sum
+https://huggingface.co/datasets/manu/french-trivia
+
+36
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+The biggest improvement, at least for Lucie-7B-Instruct-v1.1, comes on GSM8K, where we see a nearly 20 point
+increase relative to Lucie-7B after annealing, Llama-2-7B-Instruct and also Lucie-7B-Instruct-human-data. While
+results still fall below that of Llama-3-8B-Instruct, Lucie’s performance is comparable to Mistral-7B-Instruct.
+Interestingly, Lucie-7B-Instruct-v1.1 manages to keep the relatively strong performance of Lucie-7B on French
+benchmarks despite being trained on very little French instruction data (around 6%). While slightly outperforming
+Lucie-7B-Instruct-human-data on some generative benchmarks, the two Lucie instruct models are roughly equivalent in
+multilingual performance.
+Results on English benchmarks still fall clearly below the state of the art. Here again, future work will involve looking
+at how dataset composition impacts this performance, but given the gap already present for the pretrained models, the
+discrepancy between the Lucie instruct models and other comparison models likely stems from the pretraining stage.
+
+Figure 18: Comparative results of the Lucie instruct models on English NLP benchmarks.
+
+Figure 19: Comparative results of the Lucie instruct models on French multi-choices benchmarks.
+
+37
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+Figure 20: Comparative results of the Lucie instruct models on French generative benchmarks.
+
+Figure 21: Comparative results of the Lucie instruct models on multilingual benchmarks.
+5.4
+
+Needle in a haystack
+
+Evaluation of Lucie-7B-Instruct-human-data on the “Needle in the Haystack” benchmark (see Section 4.5.3) shows no
+loss on context window sizes up to 32,000 tokens compared to the pretrained model. The window falls considerably, to
+22,000 tokens, for Lucie-7B-Instruct-v1.1, however. We suspect that this reduction can be attributed to the fact that
+Lucie-7B-Instruct-v1.1 is trained on significantly more data than Lucie-7B-Instruct-human-data and that instruction
+fine-tuning was carried out, for both models, on sequences of 4096 tokens.85 The results are shown in Figures 22
+and 23.
+
+Figure 22: Needle in a haystack results on Lucie-7BInstruct human-data.
+
+Figure 23: Needle in a haystack results on Lucie-7BInstruct-v1.1.
+
+85
+
+We note that the original Lucie-7B-Instruct model maintained a context window length of 32,000 tokens even though it, too, was
+trained on sequences of 4096 tokens. It was trained on about a quarter of the data of Lucie-7B-Instruct-v1.1.
+
+38
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+The reduction in context window size exhibited by Lucie-7B-Instruct-v1.1 underscores the need for fine-tuning and
+alignment of the Lucie-7B foundation model with datasets including longer training sequences. As the point of the first
+instruct models was to provide preliminary illustrations of Lucie-7B’s potential, we leave such training for future work.
+
+6
+
+Conclusion
+
+We publicly release the Lucie Training Dataset and the Lucie-7B family of LLMs in an effort to demonstrate the
+feasibility, and better understand the impact, of making best efforts to comply with regulation and move away from
+US-centric biases when selecting data and training a new sovereign LLM from scratch. The Lucie Training Dataset is
+particularly well adapted to French use cases, containing nearly 600 billion words in French from a variety of documents
+with unrestrictive licenses, but also contains data in English, German, Italian, Spanish and code. Lucie-7B was trained
+on equal amounts of English and French data to offset biases introduced by training on English-heavy datasets. After
+going through a context length extension phrase during pretraining, the model has a context length of 32,000 tokens. To
+improve its performance on selected benchmarks, we carried out at the very end of training an annealing phase in which
+we added high quality data focused on math and natural language processing tasks from FLAN v2. We note however
+that, although this annealing phase clearly improves mathematical reasoning, it may have been better to focus more on
+math and code earlier on in the training process. We could likely also benefit from the use of more data, as well as the
+use of reasoning elicitation approaches such as long chain-of-thought fine-tuning.
+While our principal focus has been on the training dataset and foundation model, we also release two instruction tuned
+models as illustrations of how the model can behave with simple fine-tuning. We publish two versions: one version
+containing only data templated or otherwise created by humans and one version containing synthetic data produced by
+ChatGPT. In the coming months our focus will turn to aligning Lucie-7B with preference data to further improve the
+model’s behavior and adapt it to an educational context.
+
+7
+
+Acknowledgements
+
+This work was performed using HPC resources from GENCI–IDRIS (Grant 2024-GC011015444). We gratefully
+acknowledge funding support from GENCI and IDRIS and from Pierre-François Lavallée (IDRIS) and Stephane
+Requena (GENCI) in particular.
+We also thank the support teams from IDRIS, in particular Myriam Peyrounette and Hatim Bourfoune, and from
+Hugging Face, in particular Thomas Wolf, Guilherme Penedo, Elie Bakouch, Haojun Zhao, and Lucain Pouget for their
+technical guidance throught the project.
+Dataset
+The Lucie Training Dataset was created by members of LINAGORA (Olivier Gouvert, Julie Hunter, Jérôme Louradour,
+Jean-Pierre Lorré) and the OpenLLM-France community.
+We thank in particular Rachel Bawden (INRIA), Clément Bénesse (Opsci), Christophe Cérisara (LORIA), Olivier Ferret
+(CEA List), Joöl Gombin (Opsci), Ismaïl Harrando (LINAGORA), Jordan Ricker (Opsci), Guokan Shang (MBZUAI),
+and Yaya Sy (LORIA) for their helpful input.
+Tokenizer
+The Lucie tokenizer was trained by Jérôme Louradour (LINAGORA) with input from (in alphabetical order): Rachel
+Bawden (INRIA), Christophe Cerisara (LORIA), Evan Dufraisse (CEA List), Manuel Faysse (ILLUIN Technology),
+Ismaïl Harrando (LINAGORA/SciencesPo), Julie Hunter (LINAGORA), Jean-Pierre Lorré (LINAGORA), MichelMarie Maudet (LINAGORA), Guokan Shang (MBZUAI), and Yaya Sy (LORIA).
+Lucie-7B
+Lucie-7B was created by members of LINAGORA and the OpenLLM-France community, including in alphabetical
+order: Thibaut Boissin (IRT), Christophe Cerisara (LORIA), Evan Dufraisse (CEA List), Olivier Gouvert (LINAGORA),
+Lucas Hervier (IRT), Julie Hunter (LINAGORA), Jean-Pierre Lorré (LINAGORA), Jérôme Louradour (LINAGORA),
+Michel-Marie Maudet (LINAGORA), Agustin Martin Picard (IRT) and Yaya Sy (LORIA).
+We thank Rachel Bawden (INRIA), Clément Bénesse (Opsci), Manuel Faysse (ILLUIN Technology), Olivier Ferret
+(CEA List), Joël Gombin (Opsci), Ismaïl Harrando (LINAGORA/SciencesPo), Jordan Ricker (Opsci), Guokan Shang
+(MBZUAI), and Julien Tourille (CEA List) for their helpful input.
+Lucie instruct models
+39
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+Lucie-7B was created by members of LINAGORA and the OpenLLM-France community, including in alphabetical
+order: Olivier Gouvert (LINAGORA), Ismaïl Harrando (LINAGORA/SciencesPo), Julie Hunter (LINAGORA), JeanPierre Lorré (LINAGORA), Jérôme Louradour (LINAGORA), Michel-Marie Maudet (LINAGORA), and Laura Rivière
+(LINAGORA).
+We thank Clément Bénesse (Opsci), Christophe Cerisara (LORIA), Evan Dufraisse (CEA List), Olivier Ferret (CEA
+List), Joël Gombin (Opsci), Émile Hazard (Opsci), Jordan Ricker (Opsci) and Guokan Shang (MBZUAI), and for their
+helpful input.
+Finally, we thank the entire OpenLLM-France community, whose members have helped in diverse ways.
+
+References
+Almazrouei, E., Alobeidli, H., Alshamsi, A., Cappelli, A., Cojocaru, R., Debbah, M., Goffinet, E., Hesslow, D., Launay,
+J., Malartic, Q., Mazzotta, D., Noune, B., Pannier, B., and Penedo, G. (2023). The Falcon series of open language
+models. https://arxiv.org/abs/2311.16867.
+Asher, N., Hunter, J., Morey, M., Benamara, F., and Afantenos, S. (2016). Discourse structure and dialogue acts in
+multiparty dialogue: the STAC corpus. In Proceedings of LREC 2016, pages 2721–2727, Portoroz, Slovenia.
+Avram, A.-M., Pais, V., and Tufis, D. (2021). PyEuroVoc: A tool for multilingual legal document classification with
+Eurovoc descriptors. In Proceedings of the International Conference on Recent Advances in Natural Language
+Processing (RANLP 2021), page 92–101.
+Biderman, S., Bicheno, K., and Gao, L. (2022). Datasheet for the Pile. https://arxiv.org/abs/2201.07311.
+Biderman, S., Schoelkopf, H., Anthony, Q. G., Bradley, H., O’Brien, K., Hallahan, E., Khan, M. A., Purohit, S.,
+Prashanth, U. S., Raff, E., et al. (2023). Pythia: A suite for analyzing large language models across training and
+scaling. In International Conference on Machine Learning, pages 2397–2430. PMLR.
+Chalkidis, I., Fergadiotis, M., Malakasiotis, P., Aletras, N., and Androutsopoulos, I. (2019a). Extreme multi-label legal
+text classification: A case study in EU legislation. Proceedings of the Natural Legal Language Processing Workshop
+2019, page 78–87.
+Chalkidis, I., Fergadiotis, M., Malakasiotis, P., and Androutsopoulos, I. (2019b). Large-scale multi-label text classification on EU legislation. Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics
+(ACL 2019; short papers).
+Clark, P., Cowhey, I., Etzioni, O., Khot, T., Sabharwal, A., Schoenick, C., and Tafjord, O. (2018). Think you have
+solved question answering? Try ARC, the AI2 reasoning challenge. https://arxiv.org/abs/1803.05457.
+Dell, M., Carlson, J., Bryan, T., Silcock, E., Arora, A., Shen, Z., D’Amico-Wong, L., Le, Q., Querubin, P., and Heldring,
+L. (2023). American Stories: A large-scale structured text dataset of historical U.S. newspapers. Advances in Neural
+Information Processing Systems, 36:80744–80772.
+Faysse, M., Fernandes, P., Guerreiro, N. M., Loison, A., Alves, D. M., Corro, C., Boizard, N., Alves, J., Rei, R., Martins,
+P. H., Casademunt, A. B., Yvon, F., Martins, A. F. T., Viaud, G., Hudelot, C., and Colombo, P. (2024). CroissantLLM:
+A truly bilingual French-English language model. https://arxiv.org/abs/2402.00786.
+Fu, Y., Panda, R., Niu, X., Yue, X., Hajishirzi, H., Kim, Y., and Peng, H. (2024). Data engineering for scaling language
+models to 128k context. Proceedings of Machine Learning Research, 235:14125–14134.
+Gao, L., Biderman, S., Black, S., Golding, L., Hoppe, T., Foster, C., Phang, J., He, H., Thite, A., Nabeshima, N.,
+Presser, S., and Leahy, C. (2020). The Pile: An 800GB dataset of diverse text for language modeling. https:
+//arxiv.org/abs/2101.00027.
+Grattafiori, A., Dubey, A., et al. (2024). The Llama 3 herd of models. https://arxiv.org/abs/2407.21783.
+Groeneveld, D., Beltagy, I., Walsh, E., Bhagia, A., Kinney, R., Tafjord, O., Jha, A., Ivison, H., Magnusson, I., Wang,
+Y., Arora, S., Atkinson, D., Authur, R., Chandu, K., Cohan, A., Dumas, J., Elazar, Y., Gu, Y., Hessel, J., Khot, T.,
+Merrill, W., Morrison, J., Muennighoff, N., Naik, A., Nam, C., Peters, M., Pyatkin, V., Ravichander, A., Schwenk, D.,
+Shah, S., Smith, W., Strubell, E., Subramani, N., Wortsman, M., Dasigi, P., Lambert, N., Richardson, K., Zettlemoyer,
+L., Dodge, J., Lo, K., Soldaini, L., Smith, N., and Hajishirzi, H. (2024). OLMo: Accelerating the science of
+language models. In Ku, L.-W., Martins, A., and Srikumar, V., editors, Proceedings of the 62nd Annual Meeting of
+the Association for Computational Linguistics (Volume 1: Long Papers), pages 15789–15809, Bangkok, Thailand.
+Association for Computational Linguistics.
+Heafield, K. (2011). KenLM: Faster and smaller language model queries. In Callison-Burch, C., Koehn, P., Monz, C.,
+and Zaidan, O. F., editors, Proceedings of the Sixth Workshop on Statistical Machine Translation, pages 187–197,
+Edinburgh, Scotland. Association for Computational Linguistics.
+40
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+Hendrycks, D., Burns, C., Basart, S., Zou, A., Mazeika, M., Song, D., and Steinhardt, J. (2021). Measuring massive
+multitask language understanding. In International Conference on Learning Representations.
+Huang, B. (2023). Vigogne: French instruction-following and chat models. https://github.com/bofenghuang/
+vigogne.
+Hunter, J., Louradour, J., Rennard, V., Harrando, I., Shang, G., and Lorré, J.-P. (2023). The Claire French dialogue
+dataset. https://arxiv.org/abs/2311.16840.
+Jiang, A. Q., Sablayrolles, A., Mensch, A., Bamford, C., Chaplot, D. S., Casas, D. d. l., Bressand, F., Lengyel, G.,
+Lample, G., Saulnier, L., et al. (2023). Mistral 7B. https://arxiv.org/abs/2310.06825.
+Joulin, A., Grave, E., Bojanowski, P., and Mikolov, T. (2017). Bag of tricks for efficient text classification. In
+Proceedings of the 15th Conference of the European Chapter of the Association for Computational Linguistics:
+Volume 2, Short Papers, pages 427–431. Association for Computational Linguistics.
+Keraron, R., Lancrenon, G., Bras, M., Allary, F., Moyse, G., Scialom, T., Soriano-Morales, E.-P., and Staiano, J. (2020).
+Project PIAF: Building a native French question-answering dataset. In Proceedings of The 12th Language Resources
+and Evaluation Conference, pages 5483–5492, Marseille, France. European Language Resources Association.
+Kocetkov, D., Li, R., Allal, L. B., Li, J., Mou, C., Ferrandis, C. M., Jernite, Y., Mitchell, M., Hughes, S., Wolf, T.,
+Bahdanau, D., von Werra, L., and de Vries, H. (2022). The Stack: 3 TB of permissively licensed source code.
+https://arxiv.org/abs/2211.15533.
+Koehn, P. (2005). Europarl: A parallel corpus for statistical machine translation. In Proceedings of Machine Translation
+Summit X: Papers, pages 79–86, Phuket, Thailand.
+Korthikanti, V. A., Casper, J., Lym, S., McAfee, L., Andersch, M., Shoeybi, M., and Catanzaro, B. (2023). Reducing
+activation recomputation in large transformer models. Proceedings of Machine Learning and Systems, 5:341–353.
+Köpf, A., Kilcher, Y., von Rütte, D., Anagnostidis, S., Tam, Z.-R., Stevens, K., Barhoum, A., Duc, N. M., Stanley,
+O., Nagyfi, R., ES, S., Suri, S., Glushkov, D., Dantuluri, A., Maguire, A., Schuhmann, C., Nguyen, H., and
+Mattick, A. (2023). OpenAssistant conversations – democratizing large language model alignment. https:
+//arxiv.org/abs/2304.07327.
+Lai, V., Nguyen, C., Ngo, N., Nguyen, T., Dernoncourt, F., Rossi, R., and Nguyen, T. (2023). Okapi: Instruction-tuned
+large language models in multiple languages with reinforcement learning from human feedback. In Feng, Y. and
+Lefever, E., editors, Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing:
+System Demonstrations, pages 318–327, Singapore. Association for Computational Linguistics.
+Laurençon, H., Saulnier, L., Wang, T., Akiki, C., del Moral, A. V., Scao, T. L., Werra, L. V., Mou, C., Ponferrada,
+E. G., Nguyen, H., Frohberg, J., Šaško, M., Lhoest, Q., McMillan-Major, A., Dupont, G., Biderman, S., Rogers, A.,
+allal, L. B., Toni, F. D., Pistilli, G., Nguyen, O., Nikpoor, S., Masoud, M., Colombo, P., de la Rosa, J., Villegas, P.,
+Thrush, T., Longpre, S., Nagel, S., Weber, L., Muñoz, M., Zhu, J., Strien, D. V., Alyafeai, Z., Almubarak, K., Vu,
+M. C., Gonzalez-Dios, I., Soroa, A., Lo, K., Dey, M., Suarez, P. O., Gokaslan, A., Bose, S., Adelani, D., Phan, L.,
+Tran, H., Yu, I., Pai, S., Chim, J., Lepercq, V., Ilic, S., Mitchell, M., Luccioni, S. A., and Jernite, Y. (2022). The
+BigScience ROOTS corpus: A 1.6TB composite multilingual dataset. Advances in Neural Information Processing
+Systems, 35:31809–31826.
+Le Scao, T., Fan, A., Akiki, C., Pavlick, E., Ilić, S., Hesslow, D., Castagné, R., Luccioni, A. S., Yvon, F., Gallé, M.,
+Tow, J., Rush, A. M., Biderman, S., Webson, A., Ammanamanchi, P. S., Wang, T., Sagot, B., Muennighoff, N.,
+del Moral, A. V., Ruwase, O., Bawden, R., Bekman, S., McMillan-Major, A., Beltagy, I., Nguyen, H., Saulnier,
+L., Tan, S., Suarez, P. O., Sanh, V., Laurençon, H., Jernite, Y., Launay, J., Mitchell, M., Raffel, C., . . . 357
+authors . . . , and Wolf, T. (2023). Bloom: A 176b-parameter open-access multilingual language model. https:
+//arxiv.org/pdf/2211.05100.
+Lin, S., Hilton, J., and Evans, O. (2022). TruthfulQA: Measuring how models mimic human falsehoods. https:
+//arxiv.org/abs/2109.07958.
+Longpre, S., Hou, L., Vu, T., Webson, A., Chung, H. W., Tay, Y., Zhou, D., Le, Q. V., Zoph, B., Wei, J., and Roberts, A.
+(2023). The Flan collection: Designing data and methods for effective instruction tuning. In Proceedings of the 40th
+International Conference on Machine Learning (PMLR), Honolulu, Hawaii, USA.
+Narayanan, D., Shoeybi, M., Casper, J., LeGresley, P., Patwary, M., Korthikanti, V. A., Vainbrand, D., Kashinkunti,
+P., Bernauer, J., Catanzaro, B., Phanishayee, A., and Zaharia, M. (2021). Efficient large-scale language model
+training on GPU clusters using megatron-LM. In Proceedings of the international conference for high performance
+computing, networking, storage and analysis, pages 1–15.
+Nelson, E., Kollias, G., Das, P., Chaudhury, S., and Dan, S. (2024). Needle in the haystack for memory based large
+language models. https://arxiv.org/abs/2407.01437.
+41
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+Ouyang, L., Wu, J., Jiang, X., Almeida, D., Wainwright, C., Mishkin, P., Zhang, C., Agarwal, S., Slama, K., Ray, A.,
+et al. (2022). Training language models to follow instructions with human feedback. Advances in Neural Information
+Processing Systems, 35:27730–27744.
+Penedo, G., Kydlíček, H., allal, L. B., Lozhkov, A., Mitchell, M., Raffel, C., Werra, L. V., and Wolf, T. (2024). The
+FineWeb datasets: Decanting the web for the finest text data at scale. https://arxiv.org/abs/2406.17557.
+Penedo, G., Malartic, Q., Hesslow, D., Cojocaru, R., Cappelli, A., Alobeidli, H., Pannier, B., Almazrouei, E., and
+Launay, J. (2023). The RefinedWeb dataset for Falcon LLM: Outperforming curated corpora with web data, and web
+data only. arXiv:2306.01116.
+Raffel, C., Shazeer, N., Roberts, A., Lee, K., Narang, S., Matena, M., Zhou, Y., Li, W., and Liu, P. J. (2020).
+Exploring the limits of transfer learning with a unified text-to-text transformer. Journal of machine learning research,
+21(140):1–67.
+Sakaguchi, K., Bras, R. L., Bhagavatula, C., and Choi, Y. (2021). Winogrande: An adversarial Winograd schema
+challenge at scale. Communications of the ACM, 64(9):99–106.
+Saxton, D., Grefenstette, E., Hill, F., and Kohli, P. (2019). Analysing mathematical reasoning abilities of neural models.
+https://arxiv.org/abs/1904.01557.
+Sennrich, R., Haddow, B., and Birch, A. (2015). Neural machine translation of rare words with subword units.
+http://arxiv.org/abs/1508.07909.
+Shaheen, Z., Wohlgenannt, G., and Filtz, E. (2020). Large scale legal text classification using transformer models.
+https://arxiv.org/abs/2010.12871.
+Shoeybi, M., Patwary, M., Puri, R., LeGresley, P., Casper, J., and Catanzaro, B. (2020). Megatron-LM: Training
+multi-billion parameter language models using model parallelism. https://arxiv.org/abs/1909.08053.
+Singh, S., Vargus, F., D’souza, D., Karlsson, B., Mahendiran, A., Ko, W.-Y., Shandilya, H., Patel, J., Mataciunas,
+D., O’Mahony, L., Zhang, M., Hettiarachchi, R., Wilson, J., Machado, M., Moura, L., Krzemiński, D., Fadaei, H.,
+Ergun, I., Okoh, I., Alaagib, A., Mudannayake, O., Alyafeai, Z., Chien, V., Ruder, S., Guthikonda, S., Alghamdi,
+E., Gehrmann, S., Muennighoff, N., Bartolo, M., Kreutzer, J., Üstün, A., Fadaee, M., and Hooker, S. (2024). Aya
+dataset: An open-access collection for multilingual instruction tuning. In Ku, L.-W., Martins, A., and Srikumar, V.,
+editors, Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long
+Papers), pages 11521–11567, Bangkok, Thailand. Association for Computational Linguistics.
+Soldaini, L., Kinney, R., Bhagia, A., Schwenk, D., Atkinson, D., Authur, R., Bogin, B., Chandu, K., Dumas, J., Elazar,
+Y., Hofmann, V., Jha, A., Kumar, S., Lucy, L., Lyu, X., Lambert, N., Magnusson, I., Morrison, J., Muennighoff,
+N., Naik, A., Nam, C., Peters, M., Ravichander, A., Richardson, K., Shen, Z., Strubell, E., Subramani, N., Tafjord,
+O., Walsh, E., Zettlemoyer, L., Smith, N., Hajishirzi, H., Beltagy, I., Groeneveld, D., Dodge, J., and Lo, K. (2024).
+Dolma: an open corpus of three trillion tokens for language model pretraining research. In Ku, L.-W., Martins, A.,
+and Srikumar, V., editors, Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics
+(Volume 1: Long Papers), pages 15725–15788, Bangkok, Thailand. Association for Computational Linguistics.
+Soldaini, L. and Lo, K. (2023). peS2o (Pretraining Efficiently on S2ORC) Dataset. Technical report, Allen Institute for
+AI. ODC-By, https://github.com/allenai/pes2o.
+Suárez, P. J. O., Sagot, B., and Romary, L. (2019). Asynchronous pipeline for processing huge corpora on medium to
+low resource infrastructures. In 7th Workshop on the Challenges in the Management of Large Corpora (CMLC-7).
+Leibniz-Institut für Deutsche Sprache.
+Sutawika, L., Schoelkopf, H., Gao, L., Abbasi, B., Biderman, S., Tow, J., ben fattori, Lovering, C., farzanehnakhaee70,
+Phang, J., Thite, A., Fazz, Aflah, Muennighoff, N., Wang, T., sdtblck, nopperl, gakada, tttyuntian, researcher2,
+Etxaniz, J., Chris, Lee, H. A., Kasner, Z., Khalid, LSinev, Hsu, J., Kanekar, A., KonradSzafer, and AndyZwei (2024).
+EleutherAI/lm-evaluation-harness: v0.4.3. https://doi.org/10.5281/zenodo.12608602.
+Tao, C., Liu, Q., Dou, L., Muennighoff, N., Wan, Z., Luo, P., Lin, M., and Wong, N. (2024). Scaling laws with
+vocabulary: Larger models deserve larger vocabularies. https://arxiv.org/abs/2407.13623.
+Taori, R., Gulrajani, I., Zhang, T., Dubois, Y., Li, X., Guestrin, C., Liang, P., and Hashimoto, T. B. (2023). Stanford
+alpaca: An instruction-following llama model. https://github.com/tatsu-lab/stanford_alpaca.
+Touvron, H., Martin, L., Stone, K., Albert, P., Almahairi, A., Babaei, Y., Bashlykov, N., Batra, S., Bhargava, P., Bhosale,
+S., et al. (2023). Llama 2: Open foundation and fine-tuned chat models. https://arxiv.org/abs/2307.09288.
+Wang, Z., Li, X., Xia, R., and Liu, P. (2024). MathPile: A billion-token-scale pretraining corpus for math. https:
+//arxiv.org/abs/2312.17120.
+42
+
+The Lucie-7B LLM and the Lucie Training Dataset: Open resources for multilingual language generation
+
+Weber, M., Fu, D., Anthony, Q., Oren, Y., Adams, S., Alexandrov, A., Lyu, X., Nguyen, H., Yao, X., Adams, V.,
+et al. (2024). Redpajama: an open dataset for training large language models. In Advances in Neural Information
+Processing Systems, volume 37, pages 116462–116492.
+Wenzek, G., Lachaux, M.-A., Conneau, A., Chaudhary, V., Guzmán, F., Joulin, A., and Grave, E. (2020). CCNet:
+Extracting high quality monolingual datasets from web crawl data. In Calzolari, N., Béchet, F., Blache, P., Choukri,
+K., Cieri, C., Declerck, T., Goggi, S., Isahara, H., Maegaard, B., Mariani, J., Mazo, H., Moreno, A., Odijk, J., and
+Piperidis, S., editors, Proceedings of the Twelfth Language Resources and Evaluation Conference, pages 4003–4012,
+Marseille, France. European Language Resources Association.
+Zellers, R., Holtzman, A., Bisk, Y., Farhadi, A., and Choi, Y. (2019). HellaSwag: Can a machine really finish your
+sentence? In Korhonen, A., Traum, D., and Màrquez, L., editors, Proceedings of the 57th Annual Meeting of
+the Association for Computational Linguistics, pages 4791–4800, Florence, Italy. Association for Computational
+Linguistics.
+Zhao, W., Ren, X., Hessel, J., Cardie, C., Choi, Y., and Deng, Y. (2024). Wildchat: 1m ChatGPT interaction logs in the
+wild. In The Twelfth International Conference on Learning Representations.
+
+43
+
+

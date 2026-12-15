@@ -1,0 +1,95 @@
+{
+ "model": "moondream/moondream3-preview",
+ "repository": "moondream/moondream3-preview",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "moondream/moondream3-preview",
+   "revision": "5112966d1a723413b1c9a1e8bea272b72e647b35",
+   "developed_by": "moondream",
+   "model_type": "image-text-to-text",
+   "license": "business-source-license-1.1-with-an-additional-use-grant-no-third-party-service",
+   "release_date": "2025-09-11"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": "moondream3",
+   "num_parameters": 9268626928,
+   "context_length": null,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [],
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": false,
+   "input_modalities": [
+    "text",
+    "image"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5253,
+  "completion_tokens": 3640,
+  "cost": 0.00139027112
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report",
+  "specifications.languages",
+  "training_context.adaptations",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "links.tech_report: [] should be non-empty",
+  "specifications.languages: [] should be non-empty",
+  "training_context.adaptations: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report",
+  "specifications.languages",
+  "training_context.adaptations",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 24
+}

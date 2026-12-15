@@ -1,0 +1,92 @@
+{
+ "model": "Nekochu/Luminia-13B-v3",
+ "repository": "Nekochu/Luminia-13B-v3",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "Nekochu/Luminia-13B-v3",
+   "revision": null,
+   "developed_by": "nekochu",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "meta-llama/Llama-2-13b-chat-hf",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 13000000000,
+   "context_length": 4096,
+   "precision": null,
+   "languages": [
+    "en"
+   ],
+   "library": "peft",
+   "custom_code": null,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": [
+    "Nekochu/discord-unstable-diffusion-SD-prompts",
+    "glaiveai/glaive-function-calling-v2",
+    "TIGER-Lab/MathInstruct",
+    "Open-Orca/SlimOrca",
+    "GAIR/lima",
+    "sahil2801/CodeAlpaca-20k",
+    "garage-bAInd/Open-Platypus"
+   ],
+   "training_data_size": {
+    "value": 100000,
+    "unit": "examples"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": null
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 4014,
+  "completion_tokens": 3818,
+  "cost": 0.00141852256
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 18
+}

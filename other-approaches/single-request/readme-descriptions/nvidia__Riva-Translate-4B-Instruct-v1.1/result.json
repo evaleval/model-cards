@@ -1,0 +1,96 @@
+{
+ "model": "nvidia/Riva-Translate-4B-Instruct-v1.1",
+ "repository": "nvidia/Riva-Translate-4B-Instruct-v1.1",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "nvidia/Riva-Translate-4B-Instruct-v1.1",
+   "revision": null,
+   "developed_by": "nvidia",
+   "model_type": "translation",
+   "license": "nvidia-community-model-license",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "nvidia/Mistral-NeMo-12B-Base",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": [
+    "nvidia/Riva-Translate-4B-Instruct-v2"
+   ]
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "mistral",
+   "num_parameters": 4000000000,
+   "context_length": 8192,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en",
+    "de",
+    "es",
+    "fr",
+    "pt",
+    "ru",
+    "zh",
+    "ja",
+    "ko",
+    "ar"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned",
+    "distilled"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": null
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 4381,
+  "completion_tokens": 3347,
+  "cost": 0.00131601456
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 21
+}

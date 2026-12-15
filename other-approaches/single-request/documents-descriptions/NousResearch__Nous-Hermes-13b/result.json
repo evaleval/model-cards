@@ -1,0 +1,95 @@
+{
+ "model": "NousResearch/Nous-Hermes-13b",
+ "repository": "NousResearch/Nous-Hermes-13b",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "NousResearch/Nous-Hermes-13b",
+   "revision": "24e8c03148ffd1f3e469744dfc24ad2ad82848f8",
+   "developed_by": "nousresearch",
+   "model_type": "text-generation",
+   "license": "gpl",
+   "release_date": "2023-06-03"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "elinas/llama-13b-hf-transformers-4.29",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 13015874560,
+   "context_length": 2048,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": {
+    "value": 300000,
+    "unit": "examples"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "distilled"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": [
+    "https://github.com/teknium1/alpaca-discord",
+    "https://github.com/teknium1/alpaca-roleplay-discordbot"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 3174,
+  "completion_tokens": 3849,
+  "cost": 0.00133314888
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors",
+  "links.tech_report"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty",
+  "links.tech_report: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "links.tech_report"
+ ],
+ "fields_given": 29,
+ "fields_filled": 27
+}

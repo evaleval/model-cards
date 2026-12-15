@@ -1,0 +1,88 @@
+{
+ "model": "poolside/Laguna-M.1",
+ "repository": "poolside/Laguna-M.1",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "told the definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "poolside/Laguna-M.1",
+   "revision": null,
+   "developed_by": "poolside",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": "laguna",
+   "num_parameters": 225000000000,
+   "context_length": 262144,
+   "precision": [
+    "BF16"
+   ],
+   "languages": null,
+   "library": "vllm",
+   "custom_code": true,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": null
+  },
+  "links": {
+   "tech_report": [
+    "https://poolside.ai/assets/laguna/laguna-m1-xs2-technical-report.pdf"
+   ],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6014,
+  "completion_tokens": 5817,
+  "cost": 0.00214139016
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision",
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'",
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository"
+ ],
+ "fields_given": 29,
+ "fields_filled": 22
+}

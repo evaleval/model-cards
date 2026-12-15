@@ -1,0 +1,88 @@
+{
+ "model": "reflection/Beam-1.0-501B-A23B",
+ "repository": "reflection/Beam-1.0-501B-A23B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "reflection/Beam-1.0-501B-A23B",
+   "revision": null,
+   "developed_by": "reflection",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": null,
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": null,
+   "num_parameters": 501300000000,
+   "context_length": 1000000,
+   "precision": [
+    "BF16",
+    "FP8",
+    "NVFP4"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": null,
+   "custom_code": null,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": "2026-06-30",
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": null
+  },
+  "links": {
+   "tech_report": [
+    "https://huggingface.co/papers/2611.26358"
+   ],
+   "code_repository": [
+    "https://github.com/reflection-oss"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 15935,
+  "completion_tokens": 1442,
+  "cost": 0.00188823656
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision",
+  "training_context.data_cutoff"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'",
+  "training_context.data_cutoff: '2026-06-30' does not match '^\\\\d{4}(-\\\\d{2})?$'"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "training_context.data_cutoff"
+ ],
+ "fields_given": 29,
+ "fields_filled": 19
+}

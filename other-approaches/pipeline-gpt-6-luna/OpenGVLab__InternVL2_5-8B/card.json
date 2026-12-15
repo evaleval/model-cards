@@ -1,0 +1,70 @@
+{
+ "identity": {
+  "model_id": "OpenGVLab/InternVL2_5-8B",
+  "revision": "e9e4c0dc1db56bfab10458671519b7fa3dd29463",
+  "developed_by": "OpenGVLab",
+  "model_type": "image-text-to-text",
+  "license": "mit",
+  "release_date": "2024-11-20"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "OpenGVLab/InternViT-300M-448px-V2_5",
+    "relationship": "merge"
+   },
+   {
+    "id": "internlm/internlm2_5-7b-chat",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "internvl_chat",
+  "num_parameters": 8075365376,
+  "context_length": null,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": true,
+  "conversational": true,
+  "input_modalities": [
+   "text",
+   "image"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "HuggingFaceFV/finevideo"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": [
+   "https://github.com/OpenGVLab/InternVL"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:58:48Z",
+  "registry_revision": "f84e8aec"
+ }
+}

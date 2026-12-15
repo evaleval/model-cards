@@ -1,0 +1,96 @@
+{
+ "model": "nothingiisreal/L3.1-8B-Celeste-V1.5",
+ "repository": "nothingiisreal/L3.1-8B-Celeste-V1.5",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "nothingiisreal/L3.1-8B-Celeste-V1.5",
+   "revision": "e7ea0e3d2727c8cf66c0481ffa251f28cb85429f",
+   "developed_by": "nothingiisreal",
+   "model_type": "text-generation",
+   "license": "llama3.1",
+   "release_date": "2024-07-27"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 8030261248,
+   "context_length": 131072,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "nothingiisreal/c2-logs-cleaned",
+    "kalomaze/Opus_Instruct_25k",
+    "nothingiisreal/Reddit-Dirty-And-WritingPrompts"
+   ],
+   "training_data_size": {
+    "value": 5200,
+    "unit": "examples"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 9141,
+  "completion_tokens": 1307,
+  "cost": 0.00108539312
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "links.tech_report: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report"
+ ],
+ "fields_given": 29,
+ "fields_filled": 28
+}

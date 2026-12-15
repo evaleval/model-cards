@@ -1,0 +1,93 @@
+{
+ "model": "NousResearch/Nous-Hermes-13b",
+ "repository": "NousResearch/Nous-Hermes-13b",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "NousResearch/Nous-Hermes-13b",
+   "revision": "24e8c03148ffd1f3e469744dfc24ad2ad82848f8",
+   "developed_by": "nousresearch",
+   "model_type": "text-generation",
+   "license": "gpl",
+   "release_date": "2023-06-03"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": null,
+   "context_length": 2048,
+   "precision": null,
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": {
+    "value": 300000,
+    "unit": "examples"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 4079,
+  "completion_tokens": 2068,
+  "cost": 0.00081305112
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "links.tech_report: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 24
+}

@@ -1,0 +1,93 @@
+{
+ "model": "aisingapore/Qwen-SEA-LION-v4-32B-IT",
+ "repository": "aisingapore/Qwen-SEA-LION-v4-32B-IT",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "told the definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "aisingapore/Qwen-SEA-LION-v4-32B-IT",
+   "revision": null,
+   "developed_by": "aisingapore",
+   "model_type": "text-generation",
+   "license": "mit",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "Qwen/Qwen3-32B",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": [
+    "aisingapore/Qwen-SEA-LION-v4.5-27B-IT"
+   ]
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "qwen3",
+   "num_parameters": 32000000000,
+   "context_length": 32768,
+   "precision": null,
+   "languages": [
+    "en",
+    "zh",
+    "vi",
+    "id",
+    "th",
+    "fil",
+    "ta",
+    "ms",
+    "km",
+    "lo",
+    "my"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 4412,
+  "completion_tokens": 2703,
+  "cost": 0.00106887816
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 20
+}

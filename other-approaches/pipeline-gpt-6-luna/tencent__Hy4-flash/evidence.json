@@ -1,0 +1,318 @@
+{
+ "model_id": "tencent/Hy4-flash",
+ "requested_as": "tencent/Hy4-flash",
+ "revision": "1e3e4005da28b6ef7f53c1298b09c8e00bfc659e",
+ "run": {
+  "id": "2026-12-15T01-09-26Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "38d56864",
+    "model": "openai/gpt-6-luna",
+    "provider": "openai",
+    "reasoning": "low",
+    "passages": 210,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 7766,
+    "completion_tokens": 492,
+    "cost": 0.001216675,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/tencent/Hy4-flash",
+   "fetched_at": "2026-12-15T01:00:44Z",
+   "status": "fetched",
+   "sha256": "84905da4dd8c4d9a48e86e5055d01e153e9f1eca8157e63dfb0ca65bc38a6783",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/tencent/Hy4-flash/resolve/1e3e4005da28b6ef7f53c1298b09c8e00bfc659e/config.json",
+   "fetched_at": "2026-12-15T01:00:44Z",
+   "status": "fetched",
+   "sha256": "7d5bc3f3c80dce47e3b55c10fb39f9f1d9ccf7bd230c21f0527d7daac649753e",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/tencent/Hy4-flash/resolve/1e3e4005da28b6ef7f53c1298b09c8e00bfc659e/README.md",
+   "fetched_at": "2026-12-15T01:00:44Z",
+   "status": "fetched, read",
+   "sha256": "0f10bfef5fad95cde1bb6e1fab42c7a39ae95455c038aa98511ac569453bd90b",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T01:09:26Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/tencent/Hy4-flash"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/tencent/Hy4-flash"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license_name",
+   "declared_as": "other",
+   "url": "https://huggingface.co/api/models/tencent/Hy4-flash"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/tencent/Hy4-flash"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "expert counts of the configuration",
+   "expert_keys": {
+    "text_config.n_routed_experts": 512,
+    "text_config.num_experts_per_tok": 16
+   },
+   "url": "https://huggingface.co/tencent/Hy4-flash/resolve/1e3e4005da28b6ef7f53c1298b09c8e00bfc659e/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/tencent/Hy4-flash"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/tencent/Hy4-flash"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "text_config.max_position_embeddings",
+   "url": "https://huggingface.co/tencent/Hy4-flash/resolve/1e3e4005da28b6ef7f53c1298b09c8e00bfc659e/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/tencent/Hy4-flash"
+  },
+  "specifications.languages": {
+   "filled_by": null,
+   "reason": "neither the metadata nor the text of the README names a language for this model"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/tencent/Hy4-flash"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/tencent/Hy4-flash"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/tencent/Hy4-flash"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "image": [
+     "task image-text-to-text",
+     "config.json",
+     "chat template"
+    ],
+    "text": [
+     "task image-text-to-text",
+     "tag text-generation"
+    ],
+    "video": [
+     "chat template"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/tencent/Hy4-flash"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/tencent/Hy4-flash"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [
+    "reasoning_effort"
+   ],
+   "marks": [
+    "reasoning_content"
+   ],
+   "url": "https://huggingface.co/api/models/tencent/Hy4-flash"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": true,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/tencent/Hy4-flash"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 138,
+     "to": 138,
+     "line_from": 188,
+     "line_to": 188,
+     "section": [
+      "Practicality and Cost Efficiency",
+      "Optimization Approach"
+     ],
+     "quote": "- **Post-training**: Self-distillation from Hy4 establishes strong general intelligence, while reinforcement learning cuts average end-to-end output tokens by **50%**.",
+     "about": "model",
+     "value": [
+      "distilled"
+     ],
+     "url": "https://huggingface.co/tencent/Hy4-flash/blob/1e3e4005da28b6ef7f53c1298b09c8e00bfc659e/README.md?code=true#L188-L188"
+    },
+    {
+     "from": 160,
+     "to": 160,
+     "line_from": 232,
+     "line_to": 232,
+     "section": [
+      "Model Links"
+     ],
+     "quote": "| Hy4 flash | Instruct model | [Model](https://huggingface.co/tencent/Hy4-flash) | [Model](https://modelscope.cn/models/Tencent-Hunyuan/Hy4-flash) | [Model](https://ai.gitcode.com/tencent_hunyuan/Hy4-flash) |",
+     "about": "model",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/tencent/Hy4-flash/blob/1e3e4005da28b6ef7f53c1298b09c8e00bfc659e/README.md?code=true#L232-L232"
+    }
+   ],
+   "url": "https://huggingface.co/tencent/Hy4-flash/resolve/1e3e4005da28b6ef7f53c1298b09c8e00bfc659e/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 148,
+   "first": "model-00001-of-00148.safetensors",
+   "url": "https://huggingface.co/api/models/tencent/Hy4-flash"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/tencent/Hy4-flash"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 3,
+     "to": 3,
+     "line_from": 36,
+     "line_to": 40,
+     "section": [],
+     "quote": "<p align=\"center\">\n  <a href=\"https://hy.tencent.ai/research/hy4-flash\"><b>Official Website</b></a>&nbsp;&nbsp;|&nbsp;&nbsp;\n  <a href=\"https://github.com/Tencent-Hunyuan/Hy4-flash\"><b>GitHub</b></a>&nbsp;&nbsp;|&nbsp;&nbsp;\n  <a href=\"https://huggingface.co/AngelSlim/Hy4-flash-GGUF\"><b>GGUF</b></a>\n</p>",
+     "about": "model",
+     "value": "https://github.com/Tencent-Hunyuan/Hy4-flash",
+     "url": "https://huggingface.co/tencent/Hy4-flash/blob/1e3e4005da28b6ef7f53c1298b09c8e00bfc659e/README.md?code=true#L36-L40"
+    }
+   ],
+   "url": "https://huggingface.co/tencent/Hy4-flash/resolve/1e3e4005da28b6ef7f53c1298b09c8e00bfc659e/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/tencent/Hy4-flash"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

@@ -1,0 +1,95 @@
+{
+ "model": "Qwen/Qwen3.8-Flash-Next",
+ "repository": "Qwen/Qwen3.8-Flash-Next",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "Qwen/Qwen3.8-Flash-Next",
+   "revision": "812d96e10a0dd82b69d749e68693698cf6c36daa",
+   "developed_by": "qwen",
+   "model_type": "image-text-to-text",
+   "license": "qwen-community-1.0",
+   "release_date": "2026-08-24"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": "qwen4_exp",
+   "num_parameters": 179999981459,
+   "context_length": 262144,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://github.com/QwenLM/Qwen3.8-Flash-Next/blob/main/tech_report.pdf"
+   ],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 30379,
+  "completion_tokens": 1425,
+  "cost": 0.00320140912
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "specifications.languages",
+  "training_context.adaptations",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "specifications.languages: [] should be non-empty",
+  "training_context.adaptations: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "specifications.languages",
+  "training_context.adaptations",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 27
+}

@@ -1,0 +1,106 @@
+{
+ "model": "arcee-ai/Trinity-Large-Thinking",
+ "repository": "arcee-ai/Trinity-Large-Thinking",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "told the definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "arcee-ai/Trinity-Large-Thinking",
+   "revision": null,
+   "developed_by": "arcee-ai",
+   "model_type": "text-generation",
+   "license": "openmdw-1.1",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "arcee-ai/Trinity-Large-Base",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": "afmoe",
+   "num_parameters": 398000000000,
+   "context_length": 512000,
+   "precision": [
+    "BF16",
+    "FP32"
+   ],
+   "languages": [
+    "en",
+    "es",
+    "fr",
+    "de",
+    "it",
+    "pt",
+    "ru",
+    "ar",
+    "hi",
+    "ko",
+    "zh"
+   ],
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": null
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2602.17004"
+   ],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6401,
+  "completion_tokens": 2363,
+  "cost": 0.00116384016
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision",
+  "lineage.successors",
+  "links.code_repository",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'",
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "links.code_repository",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 24
+}

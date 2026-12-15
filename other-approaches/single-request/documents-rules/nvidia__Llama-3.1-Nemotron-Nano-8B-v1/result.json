@@ -1,0 +1,99 @@
+{
+ "model": "nvidia/Llama-3.1-Nemotron-Nano-8B-v1",
+ "repository": "nvidia/Llama-3.1-Nemotron-Nano-8B-v1",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "nvidia/Llama-3.1-Nemotron-Nano-8B-v1",
+   "revision": "54641c1611fcff44fa4865626462445e0a153fc7",
+   "developed_by": "nvidia",
+   "model_type": "text-generation",
+   "license": "nvidia-open-model-license",
+   "release_date": "2025-03-16"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 8030261248,
+   "context_length": 131072,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en",
+    "de",
+    "fr",
+    "it",
+    "pt",
+    "hi",
+    "es",
+    "th"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2505.00949"
+   ],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 7900,
+  "completion_tokens": 2041,
+  "cost": 0.00117957112
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 27
+}

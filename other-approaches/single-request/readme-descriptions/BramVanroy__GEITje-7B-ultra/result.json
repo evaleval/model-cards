@@ -1,0 +1,97 @@
+{
+ "model": "BramVanroy/GEITje-7B-ultra",
+ "repository": "BramVanroy/GEITje-7B-ultra",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "BramVanroy/GEITje-7B-ultra",
+   "revision": null,
+   "developed_by": "bramvanroy",
+   "model_type": "text-generation",
+   "license": "cc-by-nc-4.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "BramVanroy/GEITje-7B-ultra-sft",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "mistral",
+   "num_parameters": 7000000000,
+   "context_length": 2048,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "nl"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": [
+    "BramVanroy/ultra_feedback_dutch"
+   ],
+   "training_data_size": {
+    "value": 56137090,
+    "unit": "tokens"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": null
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2412.04092"
+   ],
+   "code_repository": [
+    "https://github.com/huggingface/alignment-handbook/"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 4162,
+  "completion_tokens": 3128,
+  "cost": 0.00123016656
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision",
+  "lineage.successors"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'",
+  "lineage.successors: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors"
+ ],
+ "fields_given": 29,
+ "fields_filled": 23
+}

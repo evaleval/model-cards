@@ -1,0 +1,73 @@
+{
+ "model": "inclusionAI/Ling-3.0-flash",
+ "repository": "inclusionAI/Ling-3.0-flash",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "inclusionAI/Ling-3.0-flash",
+   "revision": "fcc60a52b34c69c6271d0ac8a8cb0815020b6a43",
+   "developed_by": "inclusionai",
+   "model_type": "text-generation",
+   "license": "mit",
+   "release_date": "2026-08-02"
+  },
+  "lineage": {
+   "base_models": null,
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": "bailing_hybrid",
+   "num_parameters": 127486405600,
+   "context_length": 262144,
+   "precision": [
+    "BF16",
+    "F32"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 8337,
+  "completion_tokens": 2135,
+  "cost": 0.00133520688
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 21
+}

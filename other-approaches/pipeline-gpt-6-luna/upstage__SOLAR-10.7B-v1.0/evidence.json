@@ -1,0 +1,277 @@
+{
+ "model_id": "upstage/SOLAR-10.7B-v1.0",
+ "requested_as": "upstage/SOLAR-10.7B-v1.0",
+ "revision": "5a06298f374dae1fb918d73fba72c7722ce71d36",
+ "run": {
+  "id": "2026-12-15T01-09-27Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "deb892cc",
+    "model": "openai/gpt-6-luna",
+    "provider": "openai",
+    "reasoning": "low",
+    "passages": 54,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 2505,
+    "completion_tokens": 253,
+    "cost": 0.00043955,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/upstage/SOLAR-10.7B-v1.0",
+   "fetched_at": "2026-12-15T01:01:08Z",
+   "status": "fetched",
+   "sha256": "e06910de702744ea4a52db19bd5d262925e805fa104a29153cfb39014ff955f8",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/upstage/SOLAR-10.7B-v1.0/resolve/5a06298f374dae1fb918d73fba72c7722ce71d36/config.json",
+   "fetched_at": "2026-12-15T01:01:08Z",
+   "status": "fetched",
+   "sha256": "23e8200df67a48ebb6cdef348d7d8103b59733e2061c29a55e189278a8e84d0f",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/upstage/SOLAR-10.7B-v1.0/resolve/5a06298f374dae1fb918d73fba72c7722ce71d36/README.md",
+   "fetched_at": "2026-12-15T01:01:09Z",
+   "status": "fetched, read",
+   "sha256": "161425b7eb25d49bf71867899ffc1023dbfca39ef93cd9f3895b433e14691d7c",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2312.15166.txt",
+   "url": "https://arxiv.org/abs/2312.15166",
+   "status": "names the model",
+   "sha256_of_pdf": "a0a4b4e747313e685306b2b953cc0519da0ad6a4eaa6bab775a82d9beb1114f6",
+   "fetched_at": "2026-12-15T01:01:11Z",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T01:09:28Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/upstage/SOLAR-10.7B-v1.0"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/upstage/SOLAR-10.7B-v1.0"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/upstage/SOLAR-10.7B-v1.0"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/upstage/SOLAR-10.7B-v1.0"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/upstage/SOLAR-10.7B-v1.0/resolve/5a06298f374dae1fb918d73fba72c7722ce71d36/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/upstage/SOLAR-10.7B-v1.0"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/upstage/SOLAR-10.7B-v1.0"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/upstage/SOLAR-10.7B-v1.0/resolve/5a06298f374dae1fb918d73fba72c7722ce71d36/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/upstage/SOLAR-10.7B-v1.0"
+  },
+  "specifications.languages": {
+   "filled_by": null,
+   "reason": "neither the metadata nor the text of the README names a language for this model"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/upstage/SOLAR-10.7B-v1.0"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/upstage/SOLAR-10.7B-v1.0"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/upstage/SOLAR-10.7B-v1.0"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/upstage/SOLAR-10.7B-v1.0"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/upstage/SOLAR-10.7B-v1.0"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 32,
+     "to": 32,
+     "line_from": 46,
+     "line_to": 46,
+     "section": [
+      "Usage Instructions"
+     ],
+     "quote": "This model is pre-trained and is capable of just generating random text.",
+     "about": "model",
+     "value": [
+      "pretrained-only"
+     ],
+     "url": "https://huggingface.co/upstage/SOLAR-10.7B-v1.0/blob/5a06298f374dae1fb918d73fba72c7722ce71d36/README.md?code=true#L46-L46"
+    }
+   ],
+   "url": "https://huggingface.co/upstage/SOLAR-10.7B-v1.0/resolve/5a06298f374dae1fb918d73fba72c7722ce71d36/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 5,
+   "first": "model-00001-of-00005.safetensors",
+   "url": "https://huggingface.co/api/models/upstage/SOLAR-10.7B-v1.0"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/upstage/SOLAR-10.7B-v1.0"
+  },
+  "links.tech_report": {
+   "filled_by": "checked",
+   "papers": [
+    {
+     "arxiv_id": "2312.15166",
+     "url": "https://arxiv.org/abs/2312.15166",
+     "named_as": "SOLAR-10.7B-v1.0",
+     "search": "exact name of the repository"
+    }
+   ]
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/upstage/SOLAR-10.7B-v1.0"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

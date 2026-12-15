@@ -1,0 +1,98 @@
+{
+ "model": "mistralai/Voxtral-Small-24B-2507",
+ "repository": "mistralai/Voxtral-Small-24B-2507",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "mistralai/Voxtral-Small-24B-2507",
+   "revision": null,
+   "developed_by": "mistralai",
+   "model_type": "audio-text-to-text",
+   "license": "apache-2.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "mistralai/Mistral-Small-24B-Base-2501",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": "mistral",
+   "num_parameters": 24000000000,
+   "context_length": 32000,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en",
+    "fr",
+    "de",
+    "es",
+    "it",
+    "pt",
+    "nl",
+    "hi"
+   ],
+   "library": "vllm",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "audio",
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": null
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "manual"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2507.13264"
+   ],
+   "code_repository": [
+    "https://github.com/vllm-project/vllm",
+    "https://github.com/huggingface/transformers"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6260,
+  "completion_tokens": 2320,
+  "cost": 0.00119821856
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision",
+  "lineage.successors"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'",
+  "lineage.successors: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors"
+ ],
+ "fields_given": 29,
+ "fields_filled": 21
+}

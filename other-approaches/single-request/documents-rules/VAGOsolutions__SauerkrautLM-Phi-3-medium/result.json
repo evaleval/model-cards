@@ -1,0 +1,96 @@
+{
+ "model": "VAGOsolutions/SauerkrautLM-Phi-3-medium",
+ "repository": "VAGOsolutions/SauerkrautLM-Phi-3-medium",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "VAGOsolutions/SauerkrautLM-Phi-3-medium",
+   "revision": "14c8e34288d9ea6386826c17388d5ce200b88080",
+   "developed_by": "vagosolutions",
+   "model_type": "text-generation",
+   "license": "mit",
+   "release_date": "2024-06-09"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "mistral",
+   "num_parameters": 13960238080,
+   "context_length": 4096,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "de",
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": {
+    "value": 70000,
+    "unit": "examples"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 4416,
+  "completion_tokens": 2226,
+  "cost": 0.00089252912
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "links.tech_report: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 28
+}

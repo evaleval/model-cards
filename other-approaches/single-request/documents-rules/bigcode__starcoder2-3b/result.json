@@ -1,0 +1,93 @@
+{
+ "model": "bigcode/starcoder2-3b",
+ "repository": "bigcode/starcoder2-3b",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "bigcode/starcoder2-3b",
+   "revision": "733247c55e3f73af49ce8e9c7949bf14af205928",
+   "developed_by": "bigcode",
+   "model_type": "text-generation",
+   "license": "bigcode-openrail-m",
+   "release_date": "2023-11-29"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "starcoder2",
+   "num_parameters": 3030371328,
+   "context_length": 16384,
+   "precision": [
+    "F32"
+   ],
+   "languages": [],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": [
+    "bigcode/the-stack-v2-train"
+   ],
+   "training_data_size": {
+    "value": 3000000000000,
+    "unit": "tokens"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "pretrained-only"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://huggingface.co/papers/2402.19173"
+   ],
+   "code_repository": [
+    "https://github.com/bigcode-project/starcoder2"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5403,
+  "completion_tokens": 2188,
+  "cost": 0.00097808312
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "lineage.successors",
+  "specifications.languages"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty",
+  "specifications.languages: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors",
+  "specifications.languages"
+ ],
+ "fields_given": 29,
+ "fields_filled": 26
+}

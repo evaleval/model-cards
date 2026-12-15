@@ -1,0 +1,95 @@
+{
+ "model": "baichuan-inc/Baichuan-M2-32B",
+ "repository": "baichuan-inc/Baichuan-M2-32B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "baichuan-inc/Baichuan-M2-32B",
+   "revision": "360f684d3cd527a4ef986c54071015eb0e6def58",
+   "developed_by": "baichuan-inc",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2025-08-10"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "Qwen/Qwen2.5-32B",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "qwen2",
+   "num_parameters": 32763876352,
+   "context_length": 131072,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en",
+    "zh"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2509.02208"
+   ],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6769,
+  "completion_tokens": 4109,
+  "cost": 0.00167672512
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors",
+  "links.code_repository",
+  "training_context.adaptations",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "training_context.adaptations: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "links.code_repository",
+  "training_context.adaptations",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 27
+}

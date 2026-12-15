@@ -1,0 +1,92 @@
+{
+ "model": "speakleash/Bielik-11B-v2",
+ "repository": "speakleash/Bielik-11B-v2",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "speakleash/Bielik-11B-v2",
+   "revision": "dfcec89c468c384d1eb55c95b281cdc56f6bc2e8",
+   "developed_by": "speakleash",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2024-08-26"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "mistral",
+   "num_parameters": 11168796672,
+   "context_length": 32768,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "pl"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "pretrained-only"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6689,
+  "completion_tokens": 3340,
+  "cost": 0.00144279912
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "links.tech_report: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 25
+}

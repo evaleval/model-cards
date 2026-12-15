@@ -1,0 +1,84 @@
+{
+ "model": "Qwen/Qwen3Guard-Gen-8B",
+ "repository": "Qwen/Qwen3Guard-Gen-8B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "Qwen/Qwen3Guard-Gen-8B",
+   "revision": "4505cb1a6f1864f21f8b27f7daf1b9a1aab6edbb",
+   "developed_by": "qwen",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2025-09-23"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "Qwen/Qwen3-8B",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "qwen3",
+   "num_parameters": 8190735360,
+   "context_length": 32768,
+   "precision": [
+    "BF16"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": {
+    "value": 1190000,
+    "unit": "examples"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2510.14276"
+   ],
+   "code_repository": [
+    "https://github.com/QwenLM/Qwen3Guard"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5808,
+  "completion_tokens": 2275,
+  "cost": 0.00112852488
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 24
+}

@@ -1,0 +1,83 @@
+{
+ "model": "icefog72/IceLemonTeaRP-32k-7b",
+ "repository": "icefog72/IceLemonTeaRP-32k-7b",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "icefog72/IceLemonTeaRP-32k-7b",
+   "revision": "f99de98afc94f15e12c96fdd4170493f0ee15170",
+   "developed_by": "icefog72",
+   "model_type": "text-generation",
+   "license": "cc-by-nc-4.0",
+   "release_date": "2024-04-03"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "icefog72/Kunokukulemonchini-32k-7b",
+     "relationship": "merge"
+    },
+    {
+     "id": "icefog72/Mixtral_AI_Cyber_3.m1-BigL",
+     "relationship": "merge"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "mistral",
+   "num_parameters": 7241732096,
+   "context_length": 32768,
+   "precision": [
+    "F16"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "pretrained-only"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": [
+    "https://github.com/cg123/mergekit"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6191,
+  "completion_tokens": 4503,
+  "cost": 0.00182109088
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 23
+}

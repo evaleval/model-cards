@@ -1,0 +1,77 @@
+{
+ "model": "mattshumer/Reflection-Llama-3.1-70B",
+ "repository": "mattshumer/Reflection-Llama-3.1-70B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "mattshumer/Reflection-Llama-3.1-70B",
+   "revision": "a376762159d10b8077c6a162ebd2f72267fe8a2f",
+   "developed_by": "mattshumer",
+   "model_type": "text-generation",
+   "license": "llama3.1",
+   "release_date": "2024-09-05"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "meta-llama/Meta-Llama-3.1-70B-Instruct",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 70553804800,
+   "context_length": 8192,
+   "precision": [
+    "F32"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6055,
+  "completion_tokens": 1721,
+  "cost": 0.00098985488
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 21
+}

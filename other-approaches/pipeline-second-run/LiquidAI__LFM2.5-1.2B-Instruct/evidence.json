@@ -1,0 +1,383 @@
+{
+ "model_id": "LiquidAI/LFM2.5-1.2B-Instruct",
+ "requested_as": "LiquidAI/LFM2.5-1.2B-Instruct",
+ "revision": "b9d816ab510f9a28dca37cb182e9da8b0226e13c",
+ "run": {
+  "id": "2026-12-15T01-09-22Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "0884d3cc",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 112,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 4838,
+    "completion_tokens": 1552,
+    "cost": 0.00052887856,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/LiquidAI/LFM2.5-1.2B-Instruct",
+   "fetched_at": "2026-12-15T00:55:10Z",
+   "status": "fetched",
+   "sha256": "d1c3d126a85b8eb97a98482c6565b7a5b8f7b0f091829d193b45ba4b684e6597",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct/resolve/b9d816ab510f9a28dca37cb182e9da8b0226e13c/config.json",
+   "fetched_at": "2026-12-15T00:55:10Z",
+   "status": "fetched",
+   "sha256": "15d6157fb6df3f8272e2fe90e18f57727ccf02a125c94469198b0f3281510185",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct/resolve/b9d816ab510f9a28dca37cb182e9da8b0226e13c/README.md",
+   "fetched_at": "2026-12-15T00:55:11Z",
+   "status": "fetched, read",
+   "sha256": "b685a20de8241fc8de6a2562e57134697f0cd2b524cc2868570c6a3a1f6c43f6",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2511.23404.txt",
+   "url": "https://arxiv.org/abs/2511.23404",
+   "status": "does not name the model",
+   "sha256_of_pdf": "5bedd78570753385f6a8e817a29e1f218fbad39be79969122872761e92484c0d",
+   "fetched_at": "2026-12-15T00:55:24Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T01:09:23Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/LiquidAI/LFM2.5-1.2B-Instruct"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/LiquidAI/LFM2.5-1.2B-Instruct"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license_name",
+   "declared_as": "other",
+   "url": "https://huggingface.co/api/models/LiquidAI/LFM2.5-1.2B-Instruct"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/LiquidAI/LFM2.5-1.2B-Instruct"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "url": "https://huggingface.co/api/models/LiquidAI/LFM2.5-1.2B-Instruct"
+  },
+  "lineage.successors": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.new_version",
+   "url": "https://huggingface.co/api/models/LiquidAI/LFM2.5-1.2B-Instruct"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct/resolve/b9d816ab510f9a28dca37cb182e9da8b0226e13c/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/LiquidAI/LFM2.5-1.2B-Instruct"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/LiquidAI/LFM2.5-1.2B-Instruct"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct/resolve/b9d816ab510f9a28dca37cb182e9da8b0226e13c/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/LiquidAI/LFM2.5-1.2B-Instruct"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 26,
+     "to": 26,
+     "line_from": 68,
+     "line_to": 68,
+     "section": [
+      "LFM2.5-1.2B-Instruct",
+      "🗒️ Model Details"
+     ],
+     "quote": "- **Languages**: English, Arabic, Chinese, French, German, Japanese, Korean, Spanish",
+     "about": "model",
+     "value": [
+      "en",
+      "ar",
+      "zh",
+      "fr",
+      "de",
+      "ja",
+      "ko",
+      "es"
+     ],
+     "url": "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct/blob/b9d816ab510f9a28dca37cb182e9da8b0226e13c/README.md?code=true#L68-L68"
+    }
+   ],
+   "metadata_codes": [
+    "en",
+    "ar",
+    "zh",
+    "fr",
+    "de",
+    "ja",
+    "ko",
+    "es"
+   ],
+   "url": "https://huggingface.co/api/models/LiquidAI/LFM2.5-1.2B-Instruct"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/LiquidAI/LFM2.5-1.2B-Instruct"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/LiquidAI/LFM2.5-1.2B-Instruct"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/LiquidAI/LFM2.5-1.2B-Instruct"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/LiquidAI/LFM2.5-1.2B-Instruct"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/LiquidAI/LFM2.5-1.2B-Instruct"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [
+    "thinking"
+   ],
+   "marks": [
+    "</think>",
+    "<think>",
+    "reasoning_content"
+   ],
+   "url": "https://huggingface.co/api/models/LiquidAI/LFM2.5-1.2B-Instruct"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": true,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/LiquidAI/LFM2.5-1.2B-Instruct"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 8,
+     "to": 8,
+     "line_from": 43,
+     "line_to": 43,
+     "section": [
+      "LFM2.5-1.2B-Instruct"
+     ],
+     "quote": "- **Scaled training**: Extended pre-training from 10T to 28T tokens and large-scale multi-stage reinforcement learning.",
+     "words": "28T",
+     "about": "family",
+     "value": {
+      "value": 28000000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct/blob/b9d816ab510f9a28dca37cb182e9da8b0226e13c/README.md?code=true#L43-L43"
+    },
+    {
+     "from": 22,
+     "to": 22,
+     "line_from": 64,
+     "line_to": 64,
+     "section": [
+      "LFM2.5-1.2B-Instruct",
+      "🗒️ Model Details"
+     ],
+     "quote": "- **Training budget**: 28T tokens",
+     "words": "28T",
+     "about": "model",
+     "value": {
+      "value": 28000000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct/blob/b9d816ab510f9a28dca37cb182e9da8b0226e13c/README.md?code=true#L64-L64"
+    }
+   ],
+   "url": "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct/resolve/b9d816ab510f9a28dca37cb182e9da8b0226e13c/README.md"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model. 1 answer of the reading model failed a check (see refused). The README speaks of a cutoff, so the chat template does not count",
+   "chat_template": {
+    "value": null,
+    "filled_by": null,
+    "reason": "the chat template names no cutoff"
+   }
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 14,
+     "to": 14,
+     "line_from": 54,
+     "line_to": 54,
+     "section": [
+      "LFM2.5-1.2B-Instruct",
+      "🗒️ Model Details"
+     ],
+     "quote": "| [**LFM2.5-1.2B-Instruct**](https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct) | 1.2B | General-purpose instruction-tuned model |",
+     "about": "model",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct/blob/b9d816ab510f9a28dca37cb182e9da8b0226e13c/README.md?code=true#L54-L54"
+    }
+   ],
+   "url": "https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct/resolve/b9d816ab510f9a28dca37cb182e9da8b0226e13c/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 1,
+   "first": "model.safetensors",
+   "url": "https://huggingface.co/api/models/LiquidAI/LFM2.5-1.2B-Instruct"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/LiquidAI/LFM2.5-1.2B-Instruct"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 1 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/LiquidAI/LFM2.5-1.2B-Instruct"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": [
+  {
+   "field": "training_context.data_cutoff",
+   "reason": "the words are no date that code can read",
+   "answer": {
+    "field": "training_context.data_cutoff",
+    "from": 25,
+    "to": 25,
+    "starts": "Knowledge cutoff: Mid-2024",
+    "about": "model",
+    "value": "Mid-2024"
+   }
+  }
+ ]
+}

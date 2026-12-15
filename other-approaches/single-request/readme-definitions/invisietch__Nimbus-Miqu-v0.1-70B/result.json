@@ -1,0 +1,97 @@
+{
+ "model": "invisietch/Nimbus-Miqu-v0.1-70B",
+ "repository": "invisietch/Nimbus-Miqu-v0.1-70B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "told the definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "invisietch/Nimbus-Miqu-v0.1-70B",
+   "revision": null,
+   "developed_by": "invisietch",
+   "model_type": "text-generation",
+   "license": "unknown",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "TheDrummer/Moist-Miqu-70B-v1.1",
+     "relationship": "merge"
+    },
+    {
+     "id": "elinas/chronos-70b-v2",
+     "relationship": "merge"
+    },
+    {
+     "id": "Sao10K/Euryale-1.3-L2-70B",
+     "relationship": "merge"
+    },
+    {
+     "id": "crestf411/sunfall-midnight-miqu-v0.2-v1.5-70B",
+     "relationship": "merge"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": null,
+   "num_parameters": 70000000000,
+   "context_length": 32768,
+   "precision": [
+    "FP16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": null,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 9956,
+  "completion_tokens": 3902,
+  "cost": 0.00196469616
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision",
+  "training_context.adaptations"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'",
+  "training_context.adaptations: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "training_context.adaptations"
+ ],
+ "fields_given": 29,
+ "fields_filled": 16
+}

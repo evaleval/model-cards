@@ -1,0 +1,93 @@
+{
+ "model": "occiglot/occiglot-7b-es-en-instruct",
+ "repository": "occiglot/occiglot-7b-es-en-instruct",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "told the definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "occiglot/occiglot-7b-es-en-instruct",
+   "revision": null,
+   "developed_by": "occiglot",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "occiglot/occiglot-7b-es-en",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "mistral",
+   "num_parameters": 7000000000,
+   "context_length": 8192,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en",
+    "es"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": [
+    "teknium/OpenHermes-2.5",
+    "projecte-aina/MentorES",
+    "squad_es",
+    "OpenAssistant/oasst2",
+    "CohereForAI/aya_dataset"
+   ],
+   "training_data_size": {
+    "value": 160000000,
+    "unit": "tokens"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5654,
+  "completion_tokens": 1618,
+  "cost": 0.00087160416
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 21
+}

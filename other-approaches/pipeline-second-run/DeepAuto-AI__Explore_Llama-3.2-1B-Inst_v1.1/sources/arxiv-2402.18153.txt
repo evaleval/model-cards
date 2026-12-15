@@ -1,0 +1,3631 @@
+Preprint
+
+D IFFUSION - BASED N EURAL N ETWORK W EIGHTS
+G ENERATION
+Soro Bedionita1∗ Bruno Andreis1∗ Hayeon Lee4 Wonyong Jeong3
+Frank Hutter2 Sung Ju Hwang1,3
+1
+KAIST 2 University of Freiburg 3 DeepAuto, 4 Meta AI
+
+Song Chong1
+
+arXiv:2402.18153v2 [cs.LG] 25 Oct 2024
+
+A BSTRACT
+Transfer learning has gained significant attention in recent deep learning research
+due to its ability to accelerate convergence and enhance performance on new tasks.
+However, its success is often contingent on the similarity between source and target
+data, and training on numerous datasets can be costly, leading to blind selection of
+pretrained models with limited insight into their effectiveness. To address these
+challenges, we introduce D2NWG, a diffusion-based neural network weights generation technique that efficiently produces high-performing weights for transfer
+learning, conditioned on the target dataset. Our method extends generative hyperrepresentation learning to recast the latent diffusion paradigm for neural network
+weights generation, learning the weight distributions of models pretrained on various datasets. This allows for automatic generation of weights that generalize well
+across both seen and unseen tasks, outperforming state-of-the-art meta-learning
+methods and pretrained models. Moreover, our approach is scalable to large architectures such as large language models (LLMs), overcoming the limitations of
+current parameter generation techniques that rely on task-specific model collections
+or access to original training data. By modeling the parameter distribution of LLMs,
+D2NWG enables task-specific parameter generation without requiring additional
+fine-tuning or large collections of model variants. Extensive experiments show
+that our method consistently enhances the performance of diverse base models,
+regardless of their size or complexity, positioning it as a robust solution for scalable
+transfer learning.
+
+1
+
+I NTRODUCTION
+
+In recent years, generative AI models have transformed artificial intelligence, with impactful applications in natural language processing (NLP), audio generation, image creation, and video synthesis (Gozalo-Brizuela & Garrido-Merchán, 2023). Among these, diffusion-based models have
+emerged as a leading approach for generating real-valued data through a denoising process (Ho
+et al., 2020b; Rombach et al., 2022; Peebles & Xie, 2023; Gao et al., 2023). These models have
+achieved remarkable results across diverse applications, including task-conditioned signal generation
+and image and video synthesis, showcasing their versatility and effectiveness in various domains
+(Yang et al., 2024).
+Extending Denoising Diffusion Probabilistic Models (DDPM) to neural network weight generation
+will offer a powerful solution for improving transfer learning and model adaptation. By dynamically
+generating task-specific weights, such an approach enables more efficient training, better generalization, and faster adaptation, unlocking new potential for automatic machine learning (AutoML) (Hutter
+et al., 2019; Doke & Gaikwad, 2021).
+Generative hyper-representation learning (Schürholt et al., 2022a), which generates neural network
+weights from pretrained distributions, is gaining traction. While recent methods like latent diffusionbased weight generation (Wang et al., 2024; Sch"urholt et al., 2024) show promise, they are limited to
+∗
+Equal Contribution. Correspondence to: Soro Bedionita <sorobedio@kaist.ac.kr> Bruno Andreis
+<andries@kaist.ac.kr>, Hayeon Lee <yeonhi926@gmail.com>, Wonyong Jeong <wyjeong@kaist.ac.kr>,
+Song Chong <songchong@kaist.ac.kr>, Frank Hutter <fh@cs.unifreiburg.de>, Sung Ju Hwang <sjhwang82@kaist.ac.kr>
+
+1
+
+Preprint
+
+Training Stage
+Weight Encoding
+
+Sampling Stage
+Un/seen
+Architecture
+
+Dataset Encoding
+𝝴 : Weight Encoder
+Ⲧ : Dataset / Architecture Encoder
+Ɗ : Weight Decoder
+
+Un/seen
+Dataset
+
+Ⲧ
+
+Ⲧ
+
+𝝴
+
+Ɗ
+Diffusion Process
+
+Vectorized Weights
+
+Sampled Weights
+
+Figure 1: Stage 1: VAE Encoder and Decoder training process. Stage 2: dataset encoder training
+stage . Stage 3: Dataset conditioned diffusion process.
+small architectures or arbitrary parameter subsets without clear justification. Furthermore, they focus
+solely on in-distribution sampling, overlooking the critical need for task- and dataset-conditioned
+weight generation for unseen tasks.
+To address multi-task learning, Nava et al. (2023) and Zhang et al. (2024) proposed meta-learning
+methods for weight generation in visual and few-shot tasks. However, these approaches produce
+suboptimal parameters that still require fine-tuning for both in-distribution and out-of-distribution
+tasks, limiting their efficiency and adaptability.
+Addressing these limitations could unlock more robust, scalable solutions for adaptive learning
+across diverse tasks. Additionally, most of these methods are focused on vision tasks, particularly
+image classification, overlooking their potential in large language models (LLMs). Expanding these
+approaches to LLMs could unlock significant advancements in task-specific weight generation and
+model adaptation as well as pretrained model optimal parameters space exploration.
+In this work, we introduce a generative hyper-representation approach and reffered to as D2NWG ,
+that leverages latent diffusion to harness knowledge from a vast collection of pretrained neural network
+weights across diverse datasets. Our method generates dataset- or task-conditioned parameters tailored
+to specific tasks, serving as a generative retriever for in-distribution tasks without fine-tuning and as a
+task-adaptive parameter generator for unseen tasks.
+We extend this approach to large language models (LLMs) by using diffusion-based weight generation
+to explore optimal weight spaces. This preserves the integrity of pretrained weights while generating
+task-specific parameters. We hypothesize that both original and task-specific fine-tuned weights lie
+within the same manifold, enabling our method to produce diverse, optimized weights without the
+need for fine-tuning. An overview of our method is depicted in Figure 1.
+Our contributions are as follows:
+• We introduce a novel neural network weight generation framework using latent diffusion
+models, generating task-adaptive weights conditioned on datasets or task descriptions.
+• D2NWG outperforms meta-learning approaches on unseen datasets by generating superior
+weights.
+• Our method surpasses the performance of pretrained weights and enables rapid adaptation
+for both classifier heads and full models.
+• It scales to small and large datasets, generating weights for architectures with over 400
+million parameters including GPT2-Small.
+• We demonstrate its effectiveness in improving LLM performance by generating task-specific
+weights from a single pretrained model and our sampled weights based LLAMA3-.1-8B
+2
+
+Preprint
+
+and LLAMA3-.2-1B models ranked among top 2 performing models on the open lmleaderboard1
+
+2
+
+R ELATED WORK
+
+As neural networks find broader applications, leveraging pretrained weights has become essential
+for accelerating transfer learning. In this context, generating network weights directly from model
+zoos, without relying on traditional training pipelines, offers a promising path to improve model
+efficiency. Several hypernetwork approaches for weight prediction have been proposed to address
+this challenge (Chauhan et al., 2023; Ratzlaff & Fuxin, 2020; Denil et al., 2013; Ha et al., 2016).
+Neural Network Parameters Prediction: Recently, Zhang et al. (2019) introduced Graph Hypernetwork (GHN) to generate weights using a model’s directed graph representation. This was enhanced
+by Knyazev et al. (2021) with GHN2, which focused on generating weights across architectures
+for the same datasets. Similarly, Zhmoginov et al. (2022) treated weight generation as an autoregressive process, using a transformer to generate weights layer by layer, though this approach is
+less scalable due to the need for a transformer per layer. Building on this, Knyazev et al. (2023)
+combined transformer-based techniques with GHN2 to create GHN3, improving generalization across
+architectures and datasets. However, GHN3’s deterministic sampling limits its generalization, relying
+heavily on the diversity of training architectures and the pretrained dataset..
+Meta Pretrained Weight Generators: Nava et al. (2023) proposed HyperLDM, a generative model
+for weight generation in visual question answering (VQA) tasks. This model leverages the distribution
+of weights pretrained in a meta-learning setting and uses latent diffusion for sampling. Similarly,
+Zhang et al. (2024) integrated diffusion-based meta-weight generation to enhance adaptation for fewshot learning. While generating pretrained weights through meta-training shows promising results,
+the meta-learning process can be computationally expensive. Additionally, the meta-pretrained
+weights are not optimal even for in-distribution evaluation they always require some optimization
+steps.
+AutoEncoder-based Weight Generators: Schürholt et al. (2021) proposed learning the distribution
+of weights by reconstructing them using autoencoder-style architectures. In a follow-up work,
+Schürholt et al. (2022a) introduced a method for learning the distribution of pretrained weights,
+allowing for unconditional sampling of diverse weights through kernel density estimation. A related
+approach by Peebles et al. (2022) involves conditioning weight generation on the target loss using a
+diffusion transformer framework.
+Diffusion Models: Denoising Diffusion Probabilistic Models (DDPM) (Ho et al., 2020a; Rombach
+et al., 2021; Blattmann et al., 2022; Croitoru et al., 2022) enable mapping data representations to a
+Gaussian distribution and vice versa achieving state-of-the art performance in generative modeling.
+Latent diffusion models (Dhariwal & Nichol, 2021; Nichol & Dhariwal, 2021; Ho & Salimans, 2021;
+Zhu et al., 2023; Rombach et al., 2021) allow for manipulation of the learned latent space. We utilize
+such models for our dataset-conditioned weight sampling.
+Large Language Models: Large language models (LLMs)(Minaee et al., 2024; Zhao et al., 2023)
+like GPT-4, LLaMA(Dubey et al., 2024), and Mistral have transformed natural language processing,
+demonstrating strong performance across diverse tasks such as summarization, translation, and text
+generation. While fine-tuning these models for domain-specific tasks enhances their capabilities, their
+large parameter count poses challenges for efficient optimization without degrading core functionality.
+Although weight generation offers potential for exploring optimal LLM configurations, research in
+this area remains limited.
+Applications of Generative Hyper-Representation Learning: Despite skepticism around learning
+from pretrained weight distributions, generating diverse weights for the same model is key to improving model flexibility, initialization, and transfer learning. Task-conditioned parameter generation
+builds on this by encoding weight distributions from models trained on various datasets, allowing for
+more robust and adaptive weight retrieval, which can significantly enhance performance across tasks.
+While previous works, like Tang et al. (2024) and Zhao et al. (2024), focus on task-conditioned LoRA
+1
+https://huggingface.co/spaces/open-llm-leaderboard/open_llm_
+leaderboard
+
+3
+
+Preprint
+
+weight retrieval, and Gong et al. (2024) explores LoRA weights for image generation, our approach
+extends these efforts by generating neural network weights across a wider range of applications.
+
+3
+
+A PPROACH
+
+3.1
+
+DATASET CONDITIONED N EURAL N ETWORKS G ENERATION
+
+In this work, we first focus on the following problem: Given a set of neural network models pretrained
+on a collection of M datasets {D1 , D2 , . . . , DM }, we aim to learn the distribution p(W ) of the
+pretrained weights (W ) of these models. Our goal is to enable conditional sampling of a set of
+weights p(Wnew |Dnew ) for a new dataset or tasks Dnew (x, y), such that these weights can achieve
+good performance on the new dataset either without further training or with only a few optimization
+steps compared to random initialization. The intuition is that there is a direct relationship between
+a pretrained network weights and the dataset it was trained on (see Appendix A.1 for a formal
+argument). By understanding the distribution of pretrained weights and their alignment with the
+source dataset or tasks, we can generate high-performing weights for a target dataset with minimal or
+no optimization.
+3.2
+
+W EIGHT E NCODING
+
+Dataset collection: We utilize publicly available pretrained models from model zoos and additionally
+train target architectures on selected datasets. For each model, we extract the pretrained weights,
+which are then aggregated to construct our training data. The extraction process follows one one the
+main preprocessing methods:
+Model-wise vectorization: For each model Mi , we flatten the weights of each layer into a vector
+denoted by w. These vectors are concatenated to form a single vector Wi ∈ R1×di , where di
+represents the total number of trainable parameters in the model. To ensure uniformity, all vectors are
+zero-padded to match the maximum length dmax across models.
+Layer-wise vectorization Here, instead of concatenating the weights, each layer’s flattened weight
+vector is kept separate. This allows for layer-wise sampling during inference, treating each vectorized
+layer as an independent input for later stages. Since the network layers have varying dimensions, we
+first zero-pad each flattened parameter vector w ∈ Rmn to a length that is a multiple of a chosen
+chunk size. We then split the padded vector into smaller chunks of subvectors w̄i ∈ Rl , where
+i ∈ {1, . . . , k} and l = ⌈mn/k⌉, ensuring that each chunk is of equal length. mn represents the
+length of the flattened weight vectors
+Parametrs Encoding: We then train a Variational Autoencoder (VAE) to encode these vectors. while
+minimizing the objective function defined in 1:
+L = −Eqϕ (z|w) [log pθ (w|z)] + βKL [qϕ (z|x) || p(z)]
+
+(1)
+
+where w is the vectorized weight, z is the latent representation, pθ and qϕ the reconstruction and
+approximate posterior terms respectively, and p(z) the prior distribution. For the prior, we used a
+Gaussian. β is a fixed hyper parameters that regulate the stochasticity of the VAE. Higher value increase the randomness while lower value increases the reconstruction precision with less randomness.
+Model-wise and layer-wise vectorized parameters are encoded using the same VAE structure, with the
+only difference being in the input dimensions. In chunk-wise encoding, the original flattened vector
+w is recovered by reassembling the decoded latent chunks through concatenation. The reconstructed
+chunks ŵi from each layer are concatenated to ensure ŵ = ŵ1 ⊕ ŵ2 ⊕ · · · ⊕ ŵk , where ⊕ denotes
+concatenation. And reshaping ŵ back into the original form Ŵ yields a close approximation of the
+original weight W . The quality of reconstruction is assessed by evaluating the reconstructed weights
+on a designated evaluation dataset or task.
+3.3
+
+DATASET E NCODING
+
+Image Dataset Encoding: To sample weights conditioned on a dataset, it is crucial to establish an
+efficient mapping between the latent representations of pretrained weights and the datasets used for
+pretraining. However, encoding an entire image dataset with multiple classes and millions of samples
+4
+
+Preprint
+
+is challenging. To overcome this, we employ the Set-based dataset encoding with the Set Transformer
+(Lee et al., 2019a), following the approach used in dataset-adaptive methods (Jeong et al., 2021; Lee
+et al., 2021), which has proven to be effective for dataset encoding. Figure 4 in the appendix provides
+an overview of the dataset encoder architecture.
+Set-based Dataset Encoding: Given a dataset D = {(xi , yi )}N
+i=1 , where xi and yi are input-output
+i
+pairs, we form subsets si = (xypi )K
+with
+K
+=
+|s
+|
+and
+s
+∈ RKi ×c×h×w , where c, h, and w
+i
+i
+i
+p=1
+represent the image channel, height, and width. The dataset is reorganized into a collection of subsets
+S = {si }C
+i=1 , where C is the number of distinct classes, grouping images by class. To encode
+the dataset, we define a transformation T over the subsets, mapping each set si to an embedding
+zsi ∈ R1×d . Note that we reuse the notation z from Section 3.2 for weight embeddings. These
+embeddings are aggregated into a new set s̃i ∈ RC×d , and another transformation T is applied to
+produce the final encoded dataset zD ∈ Rd . This process is summarized as the composition of Set
+Transformer blocks: zD = T ◦ T (S). In summary, we refer to this dataset encoding operation as
+T . The output of the dataset encoder is independent of the number of classes and samples per class,
+and it does not use the labels. Training the Set Transformer modules alongside the diffusion process
+can be computationally expensive. To mitigate this, we propose a CLIP-style objective that aligns
+the dataset embeddings with the corresponding encoded pretrained weights. This alignment can be
+performed once and then efficiently probed linearly during the diffusion process optimization.
+Contrastive Dataset Encoding: The dataset encoder is trained independently using a CLIP-style
+contrastive loss to align dataset embeddings with weight embeddings. This idea is similar to
+HyperCLIP (Nava et al., 2023) for class-conditioned VQA, but instead of a text encoder, we use
+a dataset encoder, and the VAE encoder from Section 3.2 is used to encode the corresponding
+weights. Specifically, we use contrastive pairs Embed((Di (xj , yj )cji , Wi )) = (zDi , zi ), where zDi is
+the dataset embedding and zi is the VAE-encoded weight embedding. The Set Transformer-based
+dataset encoder T is trained to align zDi = T (Di (xj , yj )cji ), where zDi ∈ R1×dz , with the weight
+embeddings zi using the training objective in Eq. 2.
+exp(zi .zDi /τ )
+LCLIP = −log PN
+k=0 exp(zi .zDk /τ )
+
+(2)
+
+In this step only the frozen VAE encoder is alongside the dataset encoder.
+Language Task Encoding: To enable task-description-based parameter generation for NLP tasks,
+we first encode each task description using Llama-3-8B-Instruct. The output from the last hidden
+layer is used as the task’s dataset embedding. These embeddings are then directly incorporated into
+the diffusion process during both training and inference.
+3.4
+
+DATASET-C ONDITIONED PARAMETERS G ENERATION
+
+At this stage, we have access to a pretrained VAE for encoding neural network weights and a
+pretrained Set Transformer module to encode entire datasets. The next stage involves defining a
+model to generate latent representations of weights conditioned on the dataset embeddings. We
+achieve this by using diffusion probabilistic models (DDPM) (Ho et al., 2020a; Rombach et al., 2021)
+trained on the latent representation of the pretrained weights..
+Forward Process: Given a weight embedding z, obtained from the encoder of the pretrained VAE,
+the forward diffusion process involves successive Gaussian noise perturbations of z over T time steps.
+At time step t,
+p
+p(zt |zt−1 ) = N (zt ; µt = 1 − βt zt−1 , βt I)
+(3)
+QT
+where βt ∈ (0, 1) is the noise variance and p(z1:T |z0 ) = i=1 p(zt |zt−1 ).
+Reverse Process: As in most DDPM approaches the reverse process is approximated by a neural
+network such that:
+pθ (zt−1 |zt ) = N (zt−1 ; µθ (zt , t), Σθ (zt , t)),
+(4)
+where µθ and Σθ are neural networks.
+Dataset-Conditioned Training: The diffusion model is trained on the VAE embeddings z, conditioned on the dataset embeddings concatenated with the latent representations of the weights. To
+leverage existing architectures, we designed the VAE to generate latent representations that are
+5
+
+Preprint
+
+Table 1: Few-Shot Learning. ALL implies generation of the entire parameters and CH denotes
+generation of classification head only.
+Method
+
+Adaptation
+
+Backbone
+
+iMAML (Rajeswaran et al., 2019)
+ALFA (Baik et al., 2020)
+COMLN (Deleu et al., 2022)
+MetaQDA (Zhang et al., 2021)
+MetaDiff (Zhang et al., 2024)
+D2NWG(Ours)
+
+ALL
+ALL
+CH
+CH
+CH
+CH
+
+Conv4
+Conv4
+Conv4
+Conv4
+Conv4
+Conv4
+
+ALFA (Baik et al., 2020)
+MetaOptNet (Lee et al., 2019b)
+LEO (Rusu et al., 2019)
+Classifier (Chen et al., 2021)
+MetaQDA (Zhang et al., 2021)
+MetaDiff (Zhang et al., 2024)
+D2NWG(Ours)
+
+ALL
+CH
+CH
+CH
+CH
+CH
+CH
+
+ResNet12
+ResNet12
+WRN-28-10
+ResNet12
+ResNet18
+ResNet12
+ResNet12
+
+mini-ImageNet
+5-way 1-shot
+5-way 5-shot
+49.30 ± 1.88% 59.77 ± 0.73%
+50.58 ± 0.51% 69.12 ± 0.47%
+53.01 ± 0.62% 70.54 ± 0.54%
+56.41 ± 0.80% 72.64 ± 0.62%
+55.06 ± 0.81% 73.18 ± 0.64%
+61.13 ± 8.50% 76.94 ± 6.04%
+
+tiered-ImageNet
+5-way 1-shot
+5-way 5-shot
+38.54 ± 1.37% 60.24 ± 0.76%
+53.16 ± 0.49% 70.54 ± 0.46%
+54.30 ± 0.69% 71.35 ± 0.57%
+58.11 ± 0.48% 74.28 ± 0.73%
+57.77 ± 0.90% 75.46 ± 0.69%
+65.33 ± 6.50% 80.05 ± 8.25%
+
+59.74 ± 0.49%
+62.64 ± 0.61%
+61.76 ± 0.08%
+61.22 ± 0.84%
+65.12 ± 0.66%
+64.99 ± 0.77%
+69.55± 3.77%
+
+64.62 ± 0.49%
+65.99 ± 0.72%
+66.33 ± 0.05%
+69.71 ± 0.88%
+69.97 ± 0.52%
+72.33 ± 0.92%
+81.15 ± 9.70%
+
+77.96 ± 0.41%
+78.63 ± 0.46%
+77.59 ± 0.12%
+78.72 ± 0.60%
+80.98 ± 0.75%
+81.21 ± 0.56%
+83.51 ± 6.21%
+
+82.48 ± 0.38%
+81.56 ± 0.53%
+81.44 ± 0.09%
+83.87 ± 0.64%
+85.51 ± 0.58%
+86.31 ± 0.62%
+90.04 ± 6.10%
+
+Table 2: Zero-Shot Transfer Learning. We evalutate on two backbones: Tiny Swin Transformer and ResNet18.
+Model
+
+CIFAR-10
+
+STL-10
+
+Aircraft
+
+Pets
+
+CIFAR-100
+
+Swin
+GHN2 (Knyazev et al., 2021)
+GHN3 (Knyazev et al., 2023)
+D2NWG(Ours)
+
+7.38
+48.20
+51.8
+53.12 ± 0.25
+
+8.43
+–
+–
+60.42 ± 0.14
+
+5.01
+–
+–
+24.57 ± 3.16
+
+2.63
+–
+–
+26.47 ± 1.90
+
+1.35
+12.7
+11.9
+30.44 ± 0.15
+
+ResNet18
+GHN2 (Knyazev et al., 2021)
+D2NWG
+D2NWG_CLIP(Ours)
+
+10.88
+19.52
+33.03 ± 0.04
+60.42± 0.75
+
+6.78
+13.04
+50.42 ± 0.13
+82.42 ± 0.04
+
+3.75
+–
+17.60 ± 2.13
+27.70 ±3.24
+
+2.39
+–
+17.29± 0.13
+32.17 ±6.30
+
+1.38
+–
+13.71 ± 0.63
+51.50 ±0.25
+
+compatible with standard latent diffusion models with minimal adjustments, optimizing the latent
+diffusion objective defined in Eq. 5.
+
+
+LLDM = Ez,ε∼N (0,1),ZD ,t ||ε − εψ (zt , zD , t)||22 ,
+(5)
+where εψ (zt , zD , t) is implemented as a UNet.
+Sampling: New weights are sampled conditionally through the reverse diffusion process as follows:
+βt
+1
+εψ (zt , zD , t, )) + σξ,
+zt = √ (zt − √
+at
+1 − ãt
+
+(6)
+
+where ξ ∼ N (0, I) and, σt a chosen value. After sampling a latent representation ¯(z for a given
+dataset Di ). The pretrained VAE decoder is used to transform these latents into a weight vector
+w̄ = D(z̄), which is then used to initialize the target network as shown in Figure 1.
+3.5
+
+E XPLORING THE O PTIMAL PARAMETERS S PACE OF LLM S
+
+Our goal is to enhance the performance of pre-trained LLMs on a target dataset without direct
+fine-tuning. To accomplish this, we introduce layer-conditioned D2NWG , which explores optimal
+model parameters in latent space. The idea is to sample multiple sets of weights and identify
+those that improve performance on the target dataset, starting from a single pre-trained model, with
+no additional training. One of the key challenges in generating LLM parameters is learning the
+distribution of their vast number of parameters, which is computationally expensive and impractical.
+Therefore, it is crucial to identify a subset of parameters that, when optimized, leads to significant
+task performance improvements. To tackle this, we adopt the spectrum technique (Hartford et al.,
+2024), which ranks LLM layers based on their importance, offering an efficient approach to achieving
+substantial performance gains without updating all parameters. We provide more detailed in the
+appendix in A.3 and A
+
+4
+
+E XPERIMENTS
+
+We present two sets of results: weight generation with and without finetuning. For weight generation
+without finetuning, we present results on Few-Shot Learning, Zero-Shot Learning and Model Retrieval
+in Section 4.1. In Section 4.2, we present a set of results where the generated weights are further
+finetuned. For all experiments, we utilize a single Titan RTX GPU with 24GB of memory. An
+extensive set of ablation studies on the proposed method is provided in Appendix C and E
+6
+
+Preprint
+
+4.1
+
+W EIGHT G ENERATION WITHOUT F INETUNING
+
+We present a set of results where the generated weights are evaluated directly without finetuning for
+few-shot learning, zero-shot learning and model retrieval.
+4.1.1
+
+W EIGHTS G ENERATION FOR F EW-S HOT L EARNING
+
+Task: We aim to show that learning the distributions of model pretrained independently on a large
+set of dataset can enable sampling weights that compete with meta-learning techniques in multi-task
+few-shot learning, without requiring fine-tuning.
+Dataset: We utilize the mini-ImageNet and tiered-ImageNet datasets for this task. For the architectures, we use a four-layer ConvNet and a ResNet12 backbone provided by Chen et al. (2021). We
+generate the pretrained weights by linear probing a classifier head on each of the 50,000 subsets
+for 10 epochs and evaluate the performance on 600 subsets from the unseen test split for 1-shot and
+5-shot. Analogously to few shot learning, we choose the number of images per class for conditioning
+to be the same as the support set, while the number of images per class in the query set is fixed to 15
+for all methods and 600 tasks are used for testing.
+Baselines: We benchmark against iMAML (Rajeswaran et al., 2019), ALFA (Baik et al., 2020),
+COMNL (Deleu et al., 2022), MetaQDA (Zhang et al., 2021), MetaDiff (Zhang et al., 2024),
+MetaOptNet (Lee et al., 2019b) and a classifier baseline introduced in Chen et al. (2021).
+Results: Table 1 shows that our approach consistently improves performance on all tasks while
+utilizing the same backbone as other methods. With the Conv4 backbone, we achieve approximately
+6% performance improvement in 1-shot learning and 3 to 4% on 5-shot learning on mini-ImageNet.
+On Tiered-ImageNet, we achieve more than 8% performance improvement on 1-shot and 5 to 6%
+average improvement on 5-shots. For the ResNet12 backbone we achieve 4 to 9% performance
+improvement. These results demonstrate the effectiveness of our method against the existing metalearning methods.
+We follow the standard image classification setup with and sample 50 weights for each subset,
+averaging the top 3 accuracies of all subsets as outlined in Table 1. In 1-shot learning, conditioning
+is based on a single image per class per dataset, whereas in 5-shot learning, conditioning relies on
+five images per class per dataset. Dataset-conditioned weight generation aligns with meta-learning
+by enabling rapid model adaptation to new tasks. The generated weights are tailored to specific
+dataset features, allowing the model to leverage prior knowledge and achieve improved generalization
+surpassing meta-learning approaches.
+4.1.2
+
+Z ERO -S HOT C LASSIFIER H EAD A DAPTATION
+
+Task: We evaluate the performance of the proposed method in adapting the classifier head to unseen
+datasets. In this experiment, we assess whether our method can conditionally generate the classifier
+weights, potentially eliminating or significantly speeding up the finetuning process.
+Dataset: We partitioned ImageNet-1k into 20k subsets of 50 classes each with 50 images per class
+per subset and linear probe a classifier head for 10 epochs using Tiny Swin Transformer (denoted
+Swin in Table 1), and ResNet18 all pretrained on ImageNet-1k. For dataset conditioning, we use 5
+images per class per subset. The unseen target datasets are CIFAR-10, STL-10, Aircraft, Pets, and
+CIFAR-100 . The baseline methods in these experiments are ResNet18 and Tiny Swin Transformer
+pretrained on ImageNet-1k.
+Baselines: We benchmark against the pretrained backbones, and two GHN models (Knyazev et al.,
+2021; 2023). Additonally, we provide a powerful variant of our model D2NWG_CLIP where the
+dataset encoder encodes the CLIP embedding for each sample in the datasets.
+Results: Table 2 presents the performance of the sampled weights where it can be seen that the
+proposed method achieves better performance compared to the ImageNet pretrained weights and the
+GHN family of models. Additionally, the variant of our model that utilizes the CLIP embedding for
+dataset encoding significantly improves the performance suggesting that better dataset representation
+learning can boost the performance of the generated weights.
+7
+
+Preprint
+
+4.1.3
+
+M ODEL R ETRIEVAL
+
+Table 3: Model Retrieval via Generative
+Task: We assess the Generative Augmented Retrieval ca- Augmented Weight Sampling
+pability of D2NWG , aiming to show that it can learn
+Domain
+Pretrained
+D2NWG (Ours)
+the distribution of models pretrained on diverse realLarge Animals
+71.11 ± 11.45
+70.33 ± 12.42
+world datasets. This task requires generation of dataset- Small Animals 54.04 ± 13.56 54.70 ± 13.83
+Plants
+63.69 ± 9.05
+71.37 ± 17.15
+conditioned weights that achieve performance comparable
+Diseases
+81.69 ± 19.14
+81.98 ± 19.53
+to the original pretrained models and hence provide ac- Plant
+Microscopy
+55.56 ± 26.14
+55.49 ± 26.17
+Remote Sensing
+82.20 ± 7.49
+82.68 ± 8.05
+cess to a wide range of pretrained models through efficient
+Vehicles
+57.07 ± 19.57
+58.09 ± 18.30
+sampling.
+Manufacturing
+84.34 ± 21.00
+84.32 ± 20.96
+Human Actions
+
+68.63 ± 12.45
+
+69.09 ± 12.73
+
+Dataset: We collected 30 real-world datasets(Ullah et al.,
+OCR
+63.18 ± 1.75
+65.60 ± 2.00
+2022), spanning 19 to 706 classes and organised into 10
+Average
+68.32 ± 13.84
+69.47 ± 14.79
+Runtime
+6 hours
+40 seconds
+domains with 3 datasets per domain, and fine-tuned a
+MobileNetV3 subnet2 sampled from OFA (Cai et al., 2020)
+for 100 epochs on each dataset. We then learned the distribution of the combined pretrained models
+from the last 20 epochs across all datasets.
+Baselines: For this task, we compare with the original pretrained weights which are finetuned on
+each individual dataset. For each dataset, we sample and report the average accuracy of 5 set of
+weights sampled with D2NWG .
+Results: From Table 3 we see that D2NWG conditionally generates high-performing parameters
+while enhancing the pretrained model, achieving the best average results across all datasets. This
+demonstrates the strong retrieval capability of our method, suggesting it can be used as a neural
+network weight retriever in approaches like (Zhao et al., 2024), eliminating the need for pretrained
+database. Detailed dataset information is provided in Table 11 and more experiments in the Appendix
+C.10. Additionally, it is much more efficient to generate weights with our model compared to
+pretraining as shown by the runtime in Table 3.
+4.2
+
+W EIGHT G ENERATION WITH F INE - TUNING
+
+In this section, we evaluate the quality of the Table 4: Finetuning of Generated Weights using the
+generated weights in fine-tuning scenarios to Modelzoo of Schürholt et al. (2022c).
+assess their suitability for transfer learning.
+Epoch Method
+MNIST
+SVHN
+CIFAR-10
+STL
+Task: The goal is to assess the behavior of the
+sampled weights when finetuned on the same
+dataset and compare convergence speed. This
+experiment focuses on evaluating whether the
+sampled weights can be effectively fine-tuned
+to achieved superior final performance, rather
+than simply aiming for weights producing high
+initial accuracy and may not lead to superior
+performance while fine-tuning.
+Datasets: We used the modelzoo of Schürholt
+et al. (2022c) consisting of a ConvNet trained
+on MNIST, SVHN, CIFAR-10 and STL-10.
+Our model was trained using the combined pretrained weights from epochs 21 to 25 of all models, consistent with the baseline settings.
+
+0
+0
+0
+0
+0
+
+RandomInit
+SKDE30
+SAN EKDE30
+SAN ESU B
+D2NWG
+
+∼10 /%
+68.6±6.7
+84.8±0.8
+86.7±0.8
+80.52±0.82
+
+∼10 /%
+54.5±5.9
+70.7±1.4
+72.3±1.6
+66.6±0.7
+
+∼10 /%
+n/a
+56.3±0.5
+57.9±0.2
+58.80±0.1
+
+∼10 /%
+n/a
+39.2±0.8
+43.5±1.0
+44.50±0.1
+
+1
+1
+1
+1
+1
+
+RandomInit
+SKDE30
+SAN EKDE30
+SAN ESU B
+D2NWG
+
+20.6±1.6
+83.7±1.3
+85.5±0.8
+87.5±0.6
+87.8±0.4
+
+19.4±0.6
+69.9±1.6
+71.3±1.4
+73.3±1.4
+73.6±1.3
+
+37.2±1.4
+n/a
+58.2±0.2
+59.1±0.3
+59.2±0.3
+
+21.3±1.6
+n/a
+43.5±0.7
+44.3±1.0
+44.8±0.2
+
+5
+5
+5
+5
+5
+
+RandomInit
+SKDE30
+SAN EKDE30
+SAN ESU B
+D2NWG
+
+36.7±5.2
+92.4±0.7
+87.5±0.7
+89.0±0.4
+92.5±0.9
+
+23.5±4.7
+57.3±12.4
+72.2±1.2
+73.6±1.5
+74.0±0.1
+
+48.5±1.0
+n/a
+58.8±0.4
+59.6±0.3
+60.3±0.1
+
+31.6±4.2
+n/a
+45.2±0.6
+45.3±0.9
+45.4±0.1
+
+25
+25
+25
+25
+25
+
+RandomInit
+SKDE30
+SAN EKDE30
+SAN ESU B
+D2NWG
+
+83.3±2.6
+93.0±0.7
+92.0±0.3
+92.3±0.4
+96.2±0.3
+
+66.7±8.5
+74.2±1.4
+74.7±0.8
+75.1±1.0
+75.7±0.5
+
+57.2±0.8
+n/a
+60.2±0.6
+61.2±0.1
+64.1±1.0
+
+44.0±1.0
+n/a
+48.4±0.5
+48.0±0.4
+48.7±0.5
+
+50
+
+RandomInit
+
+91.1±2.6
+
+70.7±8.8
+
+61.5±0.7
+
+47.4±0.9
+
+Baselines: We compare against the kernel density estimator approaches from Sch"urholt et al. (2024);
+Schürholt et al. (2022b), evaluated on the same datasets. Unlike these unconditional methods, we
+build a model specifically for MNIST and SVHN, and another for CIFAR-10 and STL-10. For each
+dataset, five sets of weights were sampled to initialize the models, which were fine-tuned for a number
+of epochs from 0 to 25. We also add RandomInit model trained for 50 epochs and show that our
+sampled weight finetuned for 25 epochs outperforms this model.
+2
+
+https://pytorch.org/hub/pytorch_vision_once_for_all/
+
+8
+
+Preprint
+
+0
+
+Epoch
+
+(a) Dessert Food
+Dataset
+
+80
+
+0
+
+Pretrained
+RandInit
+Ours
+10 20 30 40 50
+
+Epoch
+
+(b) Gemstones
+Dataset
+
+Accuracy
+
+Pretrained
+RandInit
+Ours
+10 20 30 40 50
+
+60
+50
+40
+30
+20
+10
+0
+
+Accuracy
+
+80
+70
+60
+50
+40
+30
+20
+10
+0
+
+Accuracy
+
+Accuracy
+
+100
+90
+80
+70
+60
+50
+40
+30
+20
+
+60
+
+Pretrained
+RandInit
+Ours
+10 20 30 40 50
+
+0
+
+40
+20
+
+Epoch
+
+0
+
+(c) Japanese
+Characters
+
+Pretrained
+RandInit
+Ours
+10 20 30 40 50
+
+Epoch
+
+(d) Colorectal
+Histology
+
+Figure 2: Average accuracy evolution of fine-tuning for 50 epochs with sampled weights for unseen datasets.
+Results: As shown in Table 4, D2NWG consistently accelerates convergence across related tasks,
+surpassing the pretrained model and outperforming both baselines Schürholt et al. (2022a); Sch"urholt
+et al. (2024). The finding implies that D2NWG accelerates convergence and improves performance
+compared to existing methods. This highlights its potential for faster and more efficient model
+initialization, making it valuable for transfer learning and real-world applications. Interestingly, on
+MNIST and SVHN, weights with higher initial performance tend to degrade during fine-tuning.
+4.3
+
+P ERFORMANCE E VALUATION ON U NSEEN DATASETS
+
+Task: The objective remains the same as in Section 4.2, but here we evaluate the proposed method
+solely on unseen datasets.
+Datasets: We assess D2NWG on a real-world dataset of 140 subsets with class counts ranging from
+2 to 20, and 10 test sets with up to 1,566 classes. We use a two-layer MLP on top of a CLIP image
+encoder and fine-tune it on training datasets to collect the pretrained zoo.(see appendix A.6). The
+image datasets contains food, dataset, drawing, x-ray and others.
+Baselines: The baseline methods are random initialization and a pretrained MLP previously trained
+on ImageNet.
+Results: Figure 2 shows performance on four unseen datasets, where D2NWG achieves 99.04%
+initial accuracy on the dessert dataset, outperforming the randomly initialized model even after 50
+epochs. D2NWG consistently accelerates convergence across all tasks, surpassing both random and
+pretrained initialization. Despite no class overlap between training and test datasets, it demonstrates
+strong transferability. Detailed results are available in Table 21 of the Appendix.
+4.4
+
+T RANSFER L EARNING : M OBILE N ET F ULL W EIGHT G ENERATION
+
+Task: We evaluate each method’s generalization on CIFAR-10, STL-10, Pets and Aircrafts, focusing
+on performance gains in domain-specific tasks. The goal is to identify the best initialization strategy
+for improving model adaptability across diverse data distributions.
+
+Datasets: In this experiment we evaluate the transferability to unseen dataset of
+D2NWG trained in Section 4.1.3 on unseen
+datasets CIFAR-10, STL-10, Aircraft100, Aircraft30, and Pets.
+
+87.47 88.25
+
+60
+
+RandInit
+D2WNG
+Pretrained
+
+80.05
+
+80
+
+Accuracy
+
+Baseline: The baseline in this experiment are
+the Pretrained model, which uses weights from a
+model pretrained on ImageNet and RandomInit,
+a randomly initialized model.
+
+61.66
+
+40
+
+33.58
+
+32.91
+18.41
+
+20
+
+23.53
+
+18.91
+
+10.00
+
+0
+
+CIFAR-10
+
+STL-10
+
+1.00 1.43 1.24
+
+AIRCRAFT-100
+
+Dataset
+
+6.04
+
+2.73
+
+AIRCRAFT-30
+
+PETS
+
+Results: We initialized the target model with 5
+sampled weights and fine-tuned it for 1 epoch Figure 3: Comparison of accuracy for Pretrained,
+on each dataset, along with 5 pretrained and ran- D2NWG , and RandInit methods across CIFAR-10, STLdomly initialized models. Results are provided 10, Aircraft100, Aircraft30, and Pets after 1 epoch of
+fine-tuning.
+in Figure 3 where we transfer across CIFAR-10,
+STL-10, Aircraft100, Aircraft30, and Pets and show that D2NWG outperforming the baselines.
+On the AIRCRAFT-100 dataset, our method achieved an accuracy of 1.43%, outperforming both
+9
+
+Preprint
+
+the randomly initialized model, which reached 1.0%, and the ImageNet-pretrained model, which
+achieved 1.24%. D2NWG demonstrates superior generalization and adaptability, making it a more
+effective initialization strategy even on specialized datasets such as Aircrafts and Pets.
+Table 5: Task Conditioned LoRA parameters Generation. Adaptations are performed on a RobertaBase model denoted Rob-B.
+Method
+
+Parameters
+
+SST-2 (Acc)
+
+MRPC (Acc.)
+
+CoLA MCC.)
+
+QNLI (Acc.)
+
+RTE (Acc.)
+
+STS-B (PCC.)
+
+Avg.
+
+Rob-B
+LoRA
+AdaLoRA
+DyLoRA
+FourierFT
+D2NWG
+
+125M
+0.9M
+0.9M
+0.9M
+0.6M
+0.6M
+
+94.8
+95.1±0.2
+94.5±0.2
+94.3± 0.5
+94.2±0.3
+94.3±0.1 +0.2
+
+90.2
+89.7±0.7
+88.7±0.5
+89.5±0.5
+90.0 ± 0.8
+90.3±0.5(↑0.3)
+
+63.6
+63.4±1.2
+62.0±0.6
+61.1±0.6
+63.8±1.6
+64.3±1.2 (↑0.5)
+
+92.8
+93.3±0.3
+93.1±0.2
+92.2±0.1
+92.2±0.1
+92.6±0.2(↑0.5)
+
+78.7
+78.4±0.8
+81.7±0.6
+78.7±0.7
+79.1±0.5
+79.6±0.4(↑0.5 )
+
+91.2
+91.5±0.2
+90.5±0.2
+91.1±0.2
+90.80 ± 0.2
+91.0±0.3(↑0.0.2)
+
+85.2
+85.2
+85.0
+84.5
+85.0
+85.3(↑0.3)
+
+4.5
+
+TASK C ONDITIONED L O RA WEIGHTS G ENERATION
+
+Task: In this section, we demonstrate that our method can be applied to LLMs by learning the
+distribution of LoRA matrices conditioned on task-specific textual descriptions.
+Datasets: We use six tasks from the GLUE benchmark and generate task descriptions using GPT-4,
+as shown in Table 13. LoRA weights were generated following the fine-tuning process of Gao et al.
+(2024). We collected LoRA and classifier head checkpoints from the last 5 epochs, combined the
+pretrained vectors, and conditionally learned their distribution.
+Baselines: We compare with base Roberta-base, LoRA (Hu et al., 2021), AdaLoRA (Zhang et al.,
+2023), DyLoRA (Valipour et al., 2022) and FourierFT (Gao et al., 2024) which are all LoRA-based
+RoBERTa-base models. We sampled and compared the average accuracy of the top 5 performing sets
+of weights per dataset.
+Results: As shown in Table 5, D2NWG effectively generates weights that match or surpass the
+performance of pretrained models. These results align with our findings from the augmented weight
+retrieval experiments. Additional details regarding the task descriptor are provided in Table 13.
+4.6
+
+E NHANCING LLM P ERFORMANCE WITH W EIGHT S AMPLING
+
+Task: We aim to demonstrate that D2NWG can enhance existing LLMs by learning the distribution
+of their pretrained weights, enabling the generation of parameters that improve performance on
+specific tasks while generalizing to unseen tasks.
+Datasets: We evaluate on several benchmarks(Beeching et al., 2023): AI2 Reasoning Challenge
+(25-shot) for grade-school science questions, HellaSwag (25-shot) for commonsense inference,
+Winogrande (5-shot) for commonsense reasoning.
+Baseline: We evaluate our method against various version of LLAMA3 and Mistral-7B.
+For each model, We extract the weights of the top 25% of layer excluding embedding and output
+layer, learn their distribution using chunk based encoding, We then steer through the optimal space to
+generate task-specific parameters as shown in Table 6.
+Results: The results in Table 6 demonstrates that our approach consistently improve the performance
+of each models demonstrating new application avenues of our proposed method.
+4.7
+
+E VALUATION ON O PEN LM B ENCHMARK
+
+We merge these models following Wortsman et al. (2022) and evaluate them on the OpenLM
+leaderboard (Fourrier et al., 2024) as shown in Table 12
+Task: We evaluate the robustnets of ours best models on the open-lm leaderboard.
+Datasets: We evaluate models on 6 key benchmarks using the Eleuther AI Language Model
+Evaluation Harness: IFEval (0-shot) for instruction adherence, BBH (Big Bench Hard, 0-shot) with
+23 challenging tasks (arithmetic, reasoning, language understanding), MATH (0-shot) focusing
+on Level 5 high-school math problems, GPQA (0-shot) with graduate-level Q&A across various
+fields, MuSR (0-shot) testing complex reasoning with long-range context, and MMLU-Pro (0-shot)
+10
+
+Preprint
+
+Table 6: Exploration of optimal weight space of some instruct LLMs using a diffusion model. These
+are the average raw obtained with the lm-harness tool without the flash-attention. ↑ indicates the
+performance gain
+Methods
+
+Winogrande (5 shot)
+
+Arc-Challenge (25 shot)
+
+Hellaswag (25 shot)
+
+LLAMA-3.1-8B-Instruct
+D2NWG
+
+67.17 ± 0.01
+67.61± 0.02(↑0.44)
+
+64.93 ±0.01
+65.74±0.01(↑0.81)
+
+78.58 ± 0.00
+78.86± 0.02(↑0.28)
+
+Mistral-7b-Instruct
+D2NWG
+
+69.93 ± 0.01
+70.80± 0.02(↑0.80)
+
+59.22 ±0.01
+59.80±0.01(↑0.58)
+
+81.97 ± 0.00
+82.04± 0.00(↑0.07)
+
+LLAMA-3.2-1B-Instruct
+D2NWG
+
+56.75± 0.01
+57.17 ± 0.01(↑0.42)
+
+40.96 ±0.01
+41.55 ± 0.01(↑0.59)
+
+61.67 ± 0.00
+61.70± 0.01(↑0.03)
+
+Table 7: Performance evaluation on unseen open llms leaderboard v2 benchmark. These results
+are produced by Huggingface after submission to open LLM leaderdoards. ↑ indicate performance
+improvement while ↓ indicate a performance decrease
+Method
+
+ifeval (0)
+
+Bbh (3)
+
+Gpqa (0)
+
+MATH-hard (4)
+
+Musr (0)
+
+MMLU-Pro (5)
+
+8.74
+8.82(↑0.08)
+
+3.36
+1.68(↓1.68)
+
+2.96
+6.04(↑3.08)
+
+2.97
+0.66(↓2.31)
+
+7.58
+9.09(↑1.51)
+
+13.76
+Meta-Llama-3.2-1B
+14.12(↑0.36) Meta-Llama-3.2-8B-Instruct
+
+Yes
+No
+
+80.17
+31.00
+5.37
+80.33 +0.16 31.10(↑0.10 ) 5.26(↓0.11)
+
+11.18
+11.56(↑0.38)
+
+11.52
+11.52
+
+32.12
+32.07(↓0.05)
+
+28.56
+Meta-Llama-3.1-8B-Instruct
+28.64 (↑0.08) SauerkrautLM-8B-Instruct
+
+Yes
+No
+
+16.92
+17.60
+17.52(↓0.08)
+
+7.77
+8.41
+9.64(↑1.23)
+
+30.90
+30.68
+31.02(↑0.34)
+
+27.93
+Meta-Llama-3.1-8B-Instruct
+27.91
+Meta-Llama-3.1-8B
+28.50(↑0.59) Meta-Llama-3.1-8B-Instruct
+
+Yes
+Yes
+No
+
+Meta-Llama-3.2-1B-Instruct
+56.78
+D2NWG
+58.44(↑1.66)
+SauerkrautLM-8B-Instruct
+D2NWG
+
+Lexi-Uncensored-V2
+77.92
+Meta-Llama-3.1-8B-Instruct
+78.56
+D2NWG
+77.85(↓0.71)
+
+29.69
+29.89
+30.39(↑0.5)
+
+4.36
+2.35
+4.47(↑2.12)
+
+Avg
+
+Base Model
+
+Fine-tuned
+
+for advanced multitask knowledge assessment. These benchmarks assess diverse reasoning and
+knowledge capabilities in 0-shot and few-shot settings.
+Baselines: We compare our method against LLMA3.1-8B-Instruct and its fine-tuned variant, with
+evaluations conducted on the leaderboard server.
+Results: As shown in Table7 , our method outperforms the base models on the leaderboard and
+is on par with models pretrained on task-specific datasets. Although the weights were not directly
+calibrated using the tasks from the leaderboard, D2NWG achieves up to a 3% improvement on some
+tasks. This confirms that it is possible to guide a model towards specialization in certain tasks by
+effectively exploring the optimal parameter space through sampling. The consistent performance
+gains across diverse benchmarks underscore D2NWG’s effectiveness in improving model robustness
+and transferability. Ours llama-3.2-1B based model3 ranked among the top llama-3.2-1B models on
+the public leaderboard.
+Quality Check: Additionally, our method improves text generation quality, as demonstrated by the
+experimental results in Table 12. We demonstrate that the generated weights are capable of generating
+text on par with the base pretrained model. The model used for quality check ranked 4th on open
+lm-leaderboard4 . Further results on LLMs are provided in Appendix D, where we also demonstrate
+that the proposed method successfully learns the full parameters of GPT-2 small while maintaining
+performance comparable to the pretrained model.
+Limitations: Our method relies on large collections of pretrained weight tensors and datasets,
+which require substantial storage and computational resources. However, such pretrained models are
+becoming more readily available due to the efforts made by open-source communities.
+
+5
+
+C ONCLUSION
+
+In this work, we recast latent diffusion for dataset-conditioned neural network weight generation,
+enabling quick adaptation to novel datasets and efficient fine-tuning and transfer learning without
+training. Through extensive experiments on diverse datasets, our method generates high-quality
+weights for novel tasks and improves generalization. We extend parameter generation to large
+language models, demonstrating the scalability and versatility of our approach. Our method effectively
+3
+4
+
+https://huggingface.co/DeepAutoAI/Explore_Llama-3.2-1B-Inst_v1.1
+https://huggingface.co/DeepAutoAI/Explore_Llama-3.1-8B-Inst
+
+11
+
+Preprint
+
+encodes architectures with up to 1 billion parameters using a single GPU with less than 80GB,
+including task- or dataset-conditioned generation.
+
+R EFERENCES
+Sungyong Baik, Myungsub Choi, Janghoon Choi, Heewon Kim, and Kyoung Mu Lee. Meta-learning
+with adaptive hyperparameters. In H. Larochelle, M. Ranzato, R. Hadsell, M.F. Balcan, and H. Lin
+(eds.), Advances in Neural Information Processing Systems, volume 33, pp. 20755–20765. Curran
+Associates, Inc., 2020.
+Edward Beeching, Clémentine Fourrier, Nathan Habib, Sheon Han, Nathan Lambert, Nazneen Rajani,
+Omar Sanseviero, Lewis Tunstall, and Thomas Wolf. Open llm leaderboard, 2023.
+Andreas Blattmann, Robin Rombach, Kaan Oktay, Jonas Müller, and Björn Ommer. Retrievalaugmented diffusion models. In S. Koyejo, S. Mohamed, A. Agarwal, D. Belgrave, K. Cho, and
+A. Oh (eds.), Advances in Neural Information Processing Systems, volume 35, pp. 15309–15324.
+Curran Associates, Inc., 2022.
+Han Cai, Chuang Gan, Tianzhe Wang, Zhekai Zhang, and Song Han. Once for all: Train one
+network and specialize it for efficient deployment. In International Conference on Learning
+Representations, 2020.
+Vinod Kumar Chauhan, Jiandong Zhou, Ping Lu, Soheila Molaei, and David A. Clifton. A brief
+review of hypernetworks in deep learning. ArXiv, abs/2306.06955, 2023. URL https://api.
+semanticscholar.org/CorpusID:259138728.
+Yinbo Chen, Zhuang Liu, Huijuan Xu, Trevor Darrell, and Xiaolong Wang. Meta-baseline: Exploring
+simple meta-learning for few-shot learning. In Proceedings of the IEEE/CVF International
+Conference on Computer Vision, pp. 9062–9071, 2021.
+Florinel-Alin Croitoru, Vlad Hondru, Radu Tudor Ionescu, and Mubarak Shah. Diffusion models in
+vision: A survey. IEEE Transactions on Pattern Analysis and Machine Intelligence, 45:10850–
+10869, 2022.
+Tristan Deleu, David Kanaa, Leo Feng, Giancarlo Kerg, Yoshua Bengio, Guillaume Lajoie, and
+Pierre-Luc Bacon. Continuous-Time Meta-Learning with Forward Mode Differentiation. In Tenth
+International Conference on Learning Representations, 2022.
+Misha Denil, Babak Shakibi, Laurent Dinh, Marc' Aurelio Ranzato, and Nando de Freitas. Predicting
+parameters in deep learning. In Advances in Neural Information Processing Systems, volume 26.
+Curran Associates, Inc., 2013.
+Prafulla Dhariwal and Alexander Quinn Nichol. Diffusion models beat GANs on image synthesis.
+In A. Beygelzimer, Y. Dauphin, P. Liang, and J. Wortman Vaughan (eds.), Advances in Neural
+Information Processing Systems, 2021.
+Ashwini Doke and Madhava Gaikwad. Survey on automated machine learning (automl) and meta
+learning. In 2021 12th International Conference on Computing Communication and Networking
+Technologies (ICCCNT), pp. 1–5, 2021. doi: 10.1109/ICCCNT51525.2021.9579526.
+Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey, Abhishek Kadian, Ahmad Al-Dahle, Aiesha
+Letman, Akhil Mathur, Alan Schelten, Amy Yang, Angela Fan, Anirudh Goyal, Anthony Hartshorn,
+Aobo Yang, Archi Mitra, Archie Sravankumar, Artem Korenev, Arthur Hinsvark, Arun Rao, Aston
+Zhang, Aurelien Rodriguez, Austen Gregerson, Ava Spataru, Baptiste Roziere, Bethany Biron, Binh
+Tang, Bobbie Chern, Charlotte Caucheteux, Chaya Nayak, Chloe Bi, Chris Marra, Chris McConnell,
+Christian Keller, Christophe Touret, Chunyang Wu, Corinne Wong, Cristian Canton Ferrer, Cyrus
+Nikolaidis, Damien Allonsius, Daniel Song, Danielle Pintz, Danny Livshits, David Esiobu, Dhruv
+Choudhary, Dhruv Mahajan, Diego Garcia-Olano, Diego Perino, Dieuwke Hupkes, Egor Lakomkin,
+Ehab AlBadawy, Elina Lobanova, Emily Dinan, Eric Michael Smith, Filip Radenovic, Frank Zhang,
+Gabriel Synnaeve, Gabrielle Lee, Georgia Lewis Anderson, Graeme Nail, Gregoire Mialon, Guan
+Pang, Guillem Cucurell, Hailey Nguyen, Hannah Korevaar, Hu Xu, Hugo Touvron, Iliyan Zarov,
+Imanol Arrieta Ibarra, Isabel Kloumann, Ishan Misra, Ivan Evtimov, Jade Copet, Jaewon Lee,
+12
+
+Preprint
+
+Jan Geffert, Jana Vranes, Jason Park, Jay Mahadeokar, Jeet Shah, Jelmer van der Linde, Jennifer
+Billock, Jenny Hong, Jenya Lee, Jeremy Fu, Jianfeng Chi, Jianyu Huang, Jiawen Liu, Jie Wang,
+Jiecao Yu, Joanna Bitton, Joe Spisak, Jongsoo Park, Joseph Rocca, Joshua Johnstun, Joshua
+Saxe, Junteng Jia, Kalyan Vasuden Alwala, Kartikeya Upasani, Kate Plawiak, Ke Li, Kenneth
+Heafield, Kevin Stone, Khalid El-Arini, Krithika Iyer, Kshitiz Malik, Kuenley Chiu, Kunal Bhalla,
+Lauren Rantala-Yeary, Laurens van der Maaten, Lawrence Chen, Liang Tan, Liz Jenkins, Louis
+Martin, Lovish Madaan, Lubo Malo, Lukas Blecher, Lukas Landzaat, Luke de Oliveira, Madeline
+Muzzi, Mahesh Pasupuleti, Mannat Singh, Manohar Paluri, Marcin Kardas, Mathew Oldham,
+Mathieu Rita, Maya Pavlova, Melanie Kambadur, Mike Lewis, Min Si, Mitesh Kumar Singh, Mona
+Hassan, Naman Goyal, Narjes Torabi, Nikolay Bashlykov, Nikolay Bogoychev, Niladri Chatterji,
+Olivier Duchenne, Onur Çelebi, Patrick Alrassy, Pengchuan Zhang, Pengwei Li, Petar Vasic,
+Peter Weng, Prajjwal Bhargava, Pratik Dubal, Praveen Krishnan, Punit Singh Koura, Puxin Xu,
+Qing He, Qingxiao Dong, Ragavan Srinivasan, Raj Ganapathy, Ramon Calderer, Ricardo Silveira
+Cabral, Robert Stojnic, Roberta Raileanu, Rohit Girdhar, Rohit Patel, Romain Sauvestre, Ronnie
+Polidoro, Roshan Sumbaly, Ross Taylor, Ruan Silva, Rui Hou, Rui Wang, Saghar Hosseini, Sahana
+Chennabasappa, Sanjay Singh, Sean Bell, Seohyun Sonia Kim, Sergey Edunov, Shaoliang Nie,
+Sharan Narang, Sharath Raparthy, Sheng Shen, Shengye Wan, Shruti Bhosale, Shun Zhang, Simon
+Vandenhende, Soumya Batra, Spencer Whitman, Sten Sootla, Stephane Collot, Suchin Gururangan,
+Sydney Borodinsky, Tamar Herman, Tara Fowler, Tarek Sheasha, Thomas Georgiou, Thomas
+Scialom, Tobias Speckbacher, Todor Mihaylov, Tong Xiao, Ujjwal Karn, Vedanuj Goswami,
+Vibhor Gupta, Vignesh Ramanathan, Viktor Kerkez, Vincent Gonguet, Virginie Do, Vish Vogeti,
+Vladan Petrovic, Weiwei Chu, Wenhan Xiong, Wenyin Fu, Whitney Meers, Xavier Martinet,
+Xiaodong Wang, Xiaoqing Ellen Tan, Xinfeng Xie, Xuchao Jia, Xuewei Wang, Yaelle Goldschlag,
+Yashesh Gaur, Yasmine Babaei, Yi Wen, Yiwen Song, Yuchen Zhang, Yue Li, Yuning Mao,
+Zacharie Delpierre Coudert, Zheng Yan, Zhengxing Chen, Zoe Papakipos, Aaditya Singh, Aaron
+Grattafiori, Abha Jain, Adam Kelsey, Adam Shajnfeld, Adithya Gangidi, Adolfo Victoria, Ahuva
+Goldstand, Ajay Menon, Ajay Sharma, Alex Boesenberg, Alex Vaughan, Alexei Baevski, Allie
+Feinstein, Amanda Kallet, Amit Sangani, Anam Yunus, Andrei Lupu, Andres Alvarado, Andrew
+Caples, Andrew Gu, Andrew Ho, Andrew Poulton, Andrew Ryan, Ankit Ramchandani, Annie
+Franco, Aparajita Saraf, Arkabandhu Chowdhury, Ashley Gabriel, Ashwin Bharambe, Assaf
+Eisenman, Azadeh Yazdan, Beau James, Ben Maurer, Benjamin Leonhardi, Bernie Huang, Beth
+Loyd, Beto De Paola, Bhargavi Paranjape, Bing Liu, Bo Wu, Boyu Ni, Braden Hancock, Bram
+Wasti, Brandon Spence, Brani Stojkovic, Brian Gamido, Britt Montalvo, Carl Parker, Carly Burton,
+Catalina Mejia, Changhan Wang, Changkyu Kim, Chao Zhou, Chester Hu, Ching-Hsiang Chu,
+Chris Cai, Chris Tindal, Christoph Feichtenhofer, Damon Civin, Dana Beaty, Daniel Kreymer,
+Daniel Li, Danny Wyatt, David Adkins, David Xu, Davide Testuggine, Delia David, Devi Parikh,
+Diana Liskovich, Didem Foss, Dingkang Wang, Duc Le, Dustin Holland, Edward Dowling, Eissa
+Jamil, Elaine Montgomery, Eleonora Presani, Emily Hahn, Emily Wood, Erik Brinkman, Esteban
+Arcaute, Evan Dunbar, Evan Smothers, Fei Sun, Felix Kreuk, Feng Tian, Firat Ozgenel, Francesco
+Caggioni, Francisco Guzmán, Frank Kanayet, Frank Seide, Gabriela Medina Florez, Gabriella
+Schwarz, Gada Badeer, Georgia Swee, Gil Halpern, Govind Thattai, Grant Herman, Grigory Sizov,
+Guangyi, Zhang, Guna Lakshminarayanan, Hamid Shojanazeri, Han Zou, Hannah Wang, Hanwen
+Zha, Haroun Habeeb, Harrison Rudolph, Helen Suk, Henry Aspegren, Hunter Goldman, Ibrahim
+Damlaj, Igor Molybog, Igor Tufanov, Irina-Elena Veliche, Itai Gat, Jake Weissman, James Geboski,
+James Kohli, Japhet Asher, Jean-Baptiste Gaya, Jeff Marcus, Jeff Tang, Jennifer Chan, Jenny
+Zhen, Jeremy Reizenstein, Jeremy Teboul, Jessica Zhong, Jian Jin, Jingyi Yang, Joe Cummings,
+Jon Carvill, Jon Shepard, Jonathan McPhie, Jonathan Torres, Josh Ginsburg, Junjie Wang, Kai
+Wu, Kam Hou U, Karan Saxena, Karthik Prasad, Kartikay Khandelwal, Katayoun Zand, Kathy
+Matosich, Kaushik Veeraraghavan, Kelly Michelena, Keqian Li, Kun Huang, Kunal Chawla, Kushal
+Lakhotia, Kyle Huang, Lailin Chen, Lakshya Garg, Lavender A, Leandro Silva, Lee Bell, Lei
+Zhang, Liangpeng Guo, Licheng Yu, Liron Moshkovich, Luca Wehrstedt, Madian Khabsa, Manav
+Avalani, Manish Bhatt, Maria Tsimpoukelli, Martynas Mankus, Matan Hasson, Matthew Lennie,
+Matthias Reso, Maxim Groshev, Maxim Naumov, Maya Lathi, Meghan Keneally, Michael L.
+Seltzer, Michal Valko, Michelle Restrepo, Mihir Patel, Mik Vyatskov, Mikayel Samvelyan, Mike
+Clark, Mike Macey, Mike Wang, Miquel Jubert Hermoso, Mo Metanat, Mohammad Rastegari,
+Munish Bansal, Nandhini Santhanam, Natascha Parks, Natasha White, Navyata Bawa, Nayan
+Singhal, Nick Egebo, Nicolas Usunier, Nikolay Pavlovich Laptev, Ning Dong, Ning Zhang,
+Norman Cheng, Oleg Chernoguz, Olivia Hart, Omkar Salpekar, Ozlem Kalinli, Parkin Kent, Parth
+Parekh, Paul Saab, Pavan Balaji, Pedro Rittner, Philip Bontrager, Pierre Roux, Piotr Dollar, Polina
+13
+
+Preprint
+
+Zvyagina, Prashant Ratanchandani, Pritish Yuvraj, Qian Liang, Rachad Alao, Rachel Rodriguez,
+Rafi Ayub, Raghotham Murthy, Raghu Nayani, Rahul Mitra, Raymond Li, Rebekkah Hogan,
+Robin Battey, Rocky Wang, Rohan Maheswari, Russ Howes, Ruty Rinott, Sai Jayesh Bondu,
+Samyak Datta, Sara Chugh, Sara Hunt, Sargun Dhillon, Sasha Sidorov, Satadru Pan, Saurabh
+Verma, Seiji Yamamoto, Sharadh Ramaswamy, Shaun Lindsay, Shaun Lindsay, Sheng Feng,
+Shenghao Lin, Shengxin Cindy Zha, Shiva Shankar, Shuqiang Zhang, Shuqiang Zhang, Sinong
+Wang, Sneha Agarwal, Soji Sajuyigbe, Soumith Chintala, Stephanie Max, Stephen Chen, Steve
+Kehoe, Steve Satterfield, Sudarshan Govindaprasad, Sumit Gupta, Sungmin Cho, Sunny Virk,
+Suraj Subramanian, Sy Choudhury, Sydney Goldman, Tal Remez, Tamar Glaser, Tamara Best,
+Thilo Kohler, Thomas Robinson, Tianhe Li, Tianjun Zhang, Tim Matthews, Timothy Chou, Tzook
+Shaked, Varun Vontimitta, Victoria Ajayi, Victoria Montanez, Vijai Mohan, Vinay Satish Kumar,
+Vishal Mangla, Vítor Albiero, Vlad Ionescu, Vlad Poenaru, Vlad Tiberiu Mihailescu, Vladimir
+Ivanov, Wei Li, Wenchen Wang, Wenwen Jiang, Wes Bouaziz, Will Constable, Xiaocheng Tang,
+Xiaofang Wang, Xiaojian Wu, Xiaolan Wang, Xide Xia, Xilun Wu, Xinbo Gao, Yanjun Chen,
+Ye Hu, Ye Jia, Ye Qi, Yenda Li, Yilin Zhang, Ying Zhang, Yossi Adi, Youngjin Nam, Yu, Wang,
+Yuchen Hao, Yundi Qian, Yuzi He, Zach Rait, Zachary DeVito, Zef Rosnbrick, Zhaoduo Wen,
+Zhenyu Yang, and Zhiwei Zhao. The llama 3 herd of models, 2024.
+Clementine Fourrier, Nathan Habib, Alina Lozovskaya, Konrad Szafer, and Thomas Wolf. Open llm
+leaderboard v2, 2024.
+Hanan Gani, Muzammal Naseer, and Mohammad Yaqub. How to train vision transformer on smallscale datasets? In 33rd British Machine Vision Conference 2022, BMVC 2022, London, UK,
+November 21-24, 2022. BMVA Press, 2022.
+Shanghua Gao, Pan Zhou, Ming-Ming Cheng, and Shuicheng Yan. Masked diffusion transformer
+is a strong image synthesizer. In 2023 IEEE/CVF International Conference on Computer Vision
+(ICCV), pp. 23107–23116, 2023. doi: 10.1109/ICCV51070.2023.02117.
+Ziqi Gao, Qichao Wang, Aochuan Chen, Zijing Liu, Bingzhe Wu, Liang Chen, and Jia Li. Parameterefficient fine-tuning with discrete fourier transform, 2024.
+Yifan Gong, Zheng Zhan, Yanyu Li, Yerlan Idelbayev, Andrey Zharkov, Kfir Aberman, Sergey
+Tulyakov, Yanzhi Wang, and Jian Ren. Efficient training with denoised neural weights, 2024. URL
+https://arxiv.org/abs/2407.11966.
+Roberto Gozalo-Brizuela and Eduardo C. Garrido-Merchán. A survey of generative ai applications,
+2023.
+David Ha, Andrew Dai, and Quoc V. Le. Hypernetworks, 2016.
+Eric Hartford, Lucas Atkins, Fernando Fernandes Neto, and David Golchinfar. Spectrum: Targeted
+training on signal to noise ratio, 2024.
+Jonathan Ho and Tim Salimans. Classifier-free diffusion guidance. In NeurIPS 2021 Workshop on
+Deep Generative Models and Downstream Applications, 2021.
+Jonathan Ho, Ajay Jain, and Pieter Abbeel. Denoising diffusion probabilistic models. In H. Larochelle,
+M. Ranzato, R. Hadsell, M.F. Balcan, and H. Lin (eds.), Advances in Neural Information Processing
+Systems, volume 33, pp. 6840–6851. Curran Associates, Inc., 2020a.
+Jonathan Ho, Ajay Jain, and Pieter Abbeel. Denoising diffusion probabilistic models. arXiv preprint
+arxiv:2006.11239, 2020b.
+Edward J Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang,
+and Weizhu Chen. Lora: Low-rank adaptation of large language models. arXiv preprint
+arXiv:2106.09685, 2021.
+Frank Hutter, Lars Kotthoff, and Joaquin Vanschoren (eds.). Automated Machine Learning - Methods,
+Systems, Challenges. Springer, 2019.
+Wonyong Jeong, Hayeon Lee, Gun Hong Park, Eunyoung Hyung, Jinheon Baek, and Sung Ju Hwang.
+Task-adaptive neural network search with meta-contrastive learning. In Neural Information
+Processing Systems, 2021.
+14
+
+Preprint
+
+Boris Knyazev, Michal Drozdzal, Graham W Taylor, and Adriana Romero-Soriano. Parameter
+prediction for unseen deep architectures. In Advances in Neural Information Processing Systems,
+2021.
+Boris Knyazev, Doha Hwang, and Simon Lacoste-Julien. Can we scale transformers to predict
+parameters of diverse imagenet models? In International Conference on Machine Learning, 2023.
+Hayeon Lee, Eunyoung Hyung, and Sung Ju Hwang. Rapid neural architecture search by learning to
+generate graphs from datasets. In International Conference on Learning Representations, 2021.
+Juho Lee, Yoonho Lee, Jungtaek Kim, Adam Kosiorek, Seungjin Choi, and Yee Whye Teh. Set transformer: A framework for attention-based permutation-invariant neural networks. In Proceedings
+of the 36th International Conference on Machine Learning, pp. 3744–3753, 2019a.
+K. Lee, S. Maji, A. Ravichandran, and S. Soatto. Meta-learning with differentiable convex optimization. In 2019 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pp.
+10649–10657, 2019b.
+Shervin Minaee, Tomas Mikolov, Narjes Nikzad, Meysam Chenaghlu, Richard Socher, Xavier
+Amatriain, and Jianfeng Gao. Large language models: A survey, 2024. URL https://arxiv.
+org/abs/2402.06196.
+Elvis Nava, Seijin Kobayashi, Yifei Yin, Robert K. Katzschmann, and Benjamin F Grewe. Metalearning via classifier(-free) diffusion guidance. Transactions on Machine Learning Research,
+2023. ISSN 2835-8856.
+Alexander Quinn Nichol and Prafulla Dhariwal. Improved denoising diffusion probabilistic models.
+In Marina Meila and Tong Zhang (eds.), Proceedings of the 38th International Conference on
+Machine Learning, volume 139 of Proceedings of Machine Learning Research, pp. 8162–8171.
+PMLR, 18–24 Jul 2021.
+William Peebles and Saining Xie. Scalable diffusion models with transformers. In 2023 IEEE/CVF
+International Conference on Computer Vision (ICCV), pp. 4172–4182, 2023. doi: 10.1109/
+ICCV51070.2023.00387.
+William Peebles, Ilija Radosavovic, Tim Brooks, Alexei A. Efros, and Jitendra Malik. Learning to
+learn with generative models of neural network checkpoints, 2022.
+Aravind Rajeswaran, Chelsea Finn, Sham M Kakade, and Sergey Levine. Meta-learning with implicit
+gradients. In H. Wallach, H. Larochelle, A. Beygelzimer, F. d'Alché-Buc, E. Fox, and R. Garnett
+(eds.), Advances in Neural Information Processing Systems, volume 32. Curran Associates, Inc.,
+2019.
+Neale Ratzlaff and Li Fuxin. Hypergan: A generative model for diverse, performant neural networks,
+2020.
+R. Rombach, A. Blattmann, D. Lorenz, P. Esser, and B. Ommer. High-resolution image synthesis
+with latent diffusion models. In 2022 IEEE/CVF Conference on Computer Vision and Pattern
+Recognition (CVPR), pp. 10674–10685, jun 2022.
+Robin Rombach, A. Blattmann, Dominik Lorenz, Patrick Esser, and Björn Ommer. High-resolution
+image synthesis with latent diffusion models. 2022 IEEE/CVF Conference on Computer Vision
+and Pattern Recognition (CVPR), pp. 10674–10685, 2021.
+Andrei A. Rusu, Dushyant Rao, Jakub Sygnowski, Oriol Vinyals, Razvan Pascanu, Simon Osindero,
+and Raia Hadsell. Meta-learning with latent embedding optimization. In International Conference
+on Learning Representations, 2019.
+Konstantin Schürholt, Boris Knyazev, Xavier Giró-i Nieto, and Damian Borth. Hyper-representations
+as generative models: Sampling unseen neural network weights. In Thirty-Sixth Conference on
+Neural Information Processing Systems (NeurIPS), September 2022a.
+15
+
+Preprint
+
+Konstantin Schürholt, Boris Knyazev, Xavier Giró i Nieto, and Damian Borth. Hyper-representations
+as generative models: Sampling unseen neural network weights. In Advances in Neural Information
+Processing Systems, 2022b.
+Konstantin Schürholt, Diyar Taskiran, Boris Knyazev, Xavier Giró-i Nieto, and Damian Borth. Model
+zoos: A dataset of diverse populations of neural network models. In Thirty-Sixth Conference on
+Neural Information Processing Systems (NeurIPS) Track on Datasets and Benchmarks, September
+2022c.
+Konstantin Sch"urholt, Michael W. Mahoney, and Damian Borth. Towards scalable and versatile
+weight space learning. In Proceedings of the 41st International Conference on Machine Learning
+(ICML). PMLR, 2024.
+Konstantin Schürholt, Dimche Kostadinov, and Damian Borth. Self-supervised representation learning
+on neural network weights for model characteristic prediction. In Advances in Neural Information
+Processing Systems (NeurIPS 2021), Sydney, Australia, 2021.
+Zihao Tang, Zheqi Lv, Shengyu Zhang, Fei Wu, and Kun Kuang. Modelgpt: Unleashing llm’s
+capabilities for tailored model generation, 2024.
+Ihsan Ullah, Dustin Carrion, Sergio Escalera, Isabelle M Guyon, Mike Huisman, Felix Mohr, Jan N
+van Rijn, Haozhe Sun, Joaquin Vanschoren, and Phan Anh Vu. Meta-album: Multi-domain
+meta-dataset for few-shot image classification. In Thirty-sixth Conference on Neural Information
+Processing Systems Datasets and Benchmarks Track, 2022.
+Mojtaba Valipour, Mehdi Rezagholizadeh, Ivan Kobyzev, and Ali Ghodsi. Dylora: Parameter
+efficient tuning of pre-trained models using dynamic search-free low-rank adaptation. arXiv
+preprint arXiv:2210.07558, 2022.
+Kai Wang, Zhaopan Xu, Yukun Zhou, Zelin Zang, Trevor Darrell, Zhuang Liu, and Yang You. Neural
+network diffusion, 2024.
+Mitchell Wortsman, Gabriel Ilharco, Samir Ya Gadre, Rebecca Roelofs, Raphael Gontijo-Lopes,
+Ari S Morcos, Hongseok Namkoong, Ali Farhadi, Yair Carmon, Simon Kornblith, and Ludwig
+Schmidt. Model soups: averaging weights of multiple fine-tuned models improves accuracy without
+increasing inference time. In Kamalika Chaudhuri, Stefanie Jegelka, Le Song, Csaba Szepesvari,
+Gang Niu, and Sivan Sabato (eds.), Proceedings of the 39th International Conference on Machine
+Learning, volume 162 of Proceedings of Machine Learning Research, pp. 23965–23998. PMLR,
+17–23 Jul 2022.
+Ling Yang, Zhilong Zhang, Yang Song, Shenda Hong, Runsheng Xu, Yue Zhao, Wentao Zhang,
+Bin Cui, and Ming-Hsuan Yang. Diffusion models: A comprehensive survey of methods and
+applications, 2024. URL https://arxiv.org/abs/2209.00796.
+Baoquan Zhang, Chuyao Luo, Demin Yu, Xutao Li, Huiwei Lin, Yunming Ye, and Bowen Zhang.
+Metadiff: Meta-learning with conditional diffusion for few-shot learning. Proceedings of the AAAI
+Conference on Artificial Intelligence, 38(15):16687–16695, Mar. 2024.
+Chris Zhang, Mengye Ren, and Raquel Urtasun. Graph hypernetworks for neural architecture search.
+In International Conference on Learning Representations, 2019.
+Qingru Zhang, Minshuo Chen, Alexander Bukharin, Nikos Karampatziakis, Pengcheng He, Yu Cheng,
+Weizhu Chen, and Tuo Zhao. Adalora: Adaptive budget allocation for parameter-efficient finetuning. arXiv preprint arXiv:2303.10512, 2023.
+Xueting Zhang, Debin Meng, Henry Gouk, and Timothy Hospedales. Shallow bayesian meta learning
+for real-world few-shot recognition. In 2021 IEEE/CVF International Conference on Computer
+Vision (ICCV), pp. 631–640, 2021. doi: 10.1109/ICCV48922.2021.00069.
+Wayne Xin Zhao, Kun Zhou, Junyi Li, Tianyi Tang, Xiaolei Wang, Yupeng Hou, Yingqian Min,
+Beichen Zhang, Junjie Zhang, Zican Dong, Yifan Du, Chen Yang, Yushuo Chen, Zhipeng Chen,
+Jinhao Jiang, Ruiyang Ren, Yifan Li, Xinyu Tang, Zikang Liu, Peiyu Liu, Jian-Yun Nie, and
+Ji-Rong Wen. A survey of large language models, 2023. URL https://arxiv.org/abs/
+2303.18223.
+16
+
+Preprint
+
+Ziyu Zhao, Leilei Gan, Guoyin Wang, Yuwei Hu, Tao Shen, Hongxia Yang, Kun Kuang, and Fei Wu.
+Retrieval-augmented mixture of lora experts for uploadable machine learning, 2024.
+Andrey Zhmoginov, Mark Sandler, and Maksym Vladymyrov. HyperTransformer: Model generation for supervised and semi-supervised few-shot learning. In Kamalika Chaudhuri, Stefanie
+Jegelka, Le Song, Csaba Szepesvari, Gang Niu, and Sivan Sabato (eds.), Proceedings of the 39th
+International Conference on Machine Learning, volume 162 of Proceedings of Machine Learning
+Research, pp. 27075–27098. PMLR, 17–23 Jul 2022.
+Yuanzhi Zhu, Zhaohai Li, Tianwei Wang, Mengchao He, and Cong Yao. Conditional text image
+generation with diffusion models. In 2023 IEEE/CVF Conference on Computer Vision and Pattern
+Recognition (CVPR), pp. 14235–14244, 2023. doi: 10.1109/CVPR52729.2023.01368.
+
+17
+
+Preprint
+
+A
+
+A PPROACH
+
+Broader Impact D2NWG addresses the resource-intensive nature of deep learning by proposing a
+method for efficient transfer learning. This has the potential to reduce the computational resources
+required for training neural networks, making it more accessible to a wider range of researchers and
+organizations.
+Limitation In this work, we focus mainly on generalization across datasets. Additionally, while the
+diffusion model achieves impressive performance on image generation, there are still some challenges
+to efficiently recast it for weights generation including memory constraint, convergence challenges
+and considerations of symmetries in the weight spaces of different neural network architectures.
+A.1
+
+R ELATIONSHIP B ETWEEN DATASETS AND T RAINED W EIGHTS
+
+Gradient descent based optimization is the commonly used technique to generate optimal neural
+network weights through training by minimizing a loss function, ie. cross-entropy for classifiation
+tasks. The weights optimized with gradient descent thus contains some information about the
+training data. Therefore, understanding the correlation between the training dataset and the optimal
+weights is important for the generation of weights. During the optimization process with gradient
+descent the weights of each layer i are updated as wi = wi−1 − η∇wi L(w1 , w2 , . . . , wn ), where
+∇wi L(w1 , w2 , . . . , wn ) is input dependent. As an example, let’s consider a two-layer feedforward
+neural network:
+x : inputs
+l1 = W1 x + b1
+h = ReLU (l1 )
+ŷ = sof tmax(l2 )
+
+h = ReLU (l1 )
+l2 = W2 h + b2
+J = CE(y, ŷ)
+
+Analyzing the weights’ update below, we can observe that the optimal weights are noisy perturbation
+of the inputs feature maps and all together they contain information about the training either related
+to the raw input or the feature map at a given stage.
+∂J
+= (y − ŷ)T
+∂l2
+∂J
+= δ1 W2 osgn(h)
+δ2 =
+∂l1
+
+δ1 =
+
+(i+1)
+
+W1
+
+(i)
+
+= W1 − η∇w1 L(w1 , w2 , b1 , b2 )
+(i)
+
+= W1 − ηδ2T x
+(i+1)
+
+W2
+
+(i)
+
+= W2 − η∇w2 L(w1 , w2 , b1 , b2 )
+(i)
+
+= W2 − ηδ1T hT
+A.2
+
+W EIGHTS V ECTORIZATION
+
+For a neural network with L layers, the process of vectorizing the weights and biases for both fully
+connected and convolutional layers is as follows:
+• For the ℓ’th fully connected layer: W (l) ∈ Rdl−1 ×dl → vec(W (l) ) ∈ Rdl−1 .dl and b(l) ∈
+Rdl , the length of the vectorized weights for this layer, including the bias if it is not null, is
+given by dl−1 dl + dl .
+• For the ℓ’th convolutional layer: W (l) ∈ Rkh .kw .cin .cout and b(l) ∈ Rcout , the length of the
+vectorized weights for this layer, including the bias if it is not null, is kh · kw · cin · cout + cout .
+We then concatenate all the flattened weight and bias vectors resulting in a vector θ: θ =
+LL
+(l)
+) ⊕ b(l) where vec denotes the vectorization operation and ⊕ denotes concatel=1 vec(W
+nation.The concatenation operation keeps the ordering of weights in the network.
+18
+
+Preprint
+
+A.3
+
+L AYER S ELECTION S TRATEGY
+
+To manage the large number of parameters in LLM architectures, where not all layers are required to
+be tuned to improve the performance, we propose focusing on the most important layers. These layers
+are identified using the Marchenko-Pastur (MP) distribution, which serves as a filter to highlight
+relevant weights while discarding those resembling random noise. The MP law provides a benchmark
+for distinguishing structured weights from noise by comparing the empirical eigenvalue spectrum of
+weight matrices to the MP distribution. D2NWG uses this spectrum method (Hartford et al., 2024)
+to learn the distribution of the most informative weights—those corresponding to eigenvalues that
+significantly exceed the MP upper bound. By focusing on these critical weights, D2NWG captures
+meaningful patterns in LLMs, leading to enhanced performance in transfer learning.
+The spectrum method, grounded in random matrix theory, applies the Marchenko-Pastur (MP)
+distribution to different types of layers, treating them as rectangular random matrices. In transformer
+networks, functionally similar layers are grouped, such as a set for all query layers in multi-head
+attention. The method begins by computing the covariance matrix of each layer’s weight matrix,
+T
+W ∈ Rm×n , as Σ = W nW , followed by eigenvalue extraction. Singular value decomposition
+(SVD), W = U SV T , is used to efficiently compute these eigenvalues from the diagonal matrix S,
+which contains the singular values. The resulting eigenvalues describe the variance captured by each
+principal component of the squared weight matrix and form what is known as the empirical spectrum.
+To analyze this spectrum, we compare it to the theoretical distribution of eigenvalues predicted by
+the Marchenko-Pastur (MP) distribution. This distribution p(λ), in equation 7, characterizes the
+eigenvalue behavior of random covariance matrices as m, n → ∞, with a fixed aspect ratio q = m
+n
+and variance σ 2 .
+1 p
+p(λ) =
+(λ+ − λ)(λ − λ− ),
+(7)
+2πσ 2 qλ
+√
+√
+where λ ∈ [λ+ , λ− ], λ+ = σ 2 (1 + q)2 , and λ− = σ 2 (1 − q)2 . From 7, the correspoding bounds
+√ √
+√
+√
+for eigen values of W are λ/ n ∈ [ε+ , ε− ], ε+ = √1n σ(1 + q), and ε− = √1n σ(1 − q).
+Interpretation: The Marchenko-Pastur (MP) distribution provides insight into the underlying
+structure of data or layer in our case:
+• Eigenvalues within MP bounds: Likely represent noise, with their corresponding principal
+components carrying little meaningful information, indicating the layer’s lower importance.
+• Eigenvalues larger than the upper MP bound λ+ : Capture more variance than noise,
+suggesting the presence of true signals or patterns in the data.
+• Eigenvalues smaller than the lower MP bound λ− : May indicate compression or degeneration in the data structure.
+Significant deviations, particularly large eigenvalues, indicate meaningful components that capture
+more variance than random noise, aiding in the identification of important features or signals. This
+insight is used to compute the signal-to-noise ratio (SNR), where eigenvalues below the upper bound
+are considered noise. The SNR is calculated as follows:
+P
+k | |σk |≥ε σk
+SN R = P
+.
+(8)
+n | |σn |<ε σn
+A.4
+
+L EARNING THE D ISTRIBUTION OF LLM W EIGHTS
+
+Our method for LLM weight generation employs a layer-wise chunking mechanism that facilitates
+both layer-wise and chunk-wise sampling. Each layer is divided into independent chunks to form the
+training data, and are then encoded with the VAE. During the diffusion process, an index is assigned
+to each chunk, and the model is trained using class-conditioned diffusion, where chunk indices serve
+as class labels. At sampling time, the chunk indices corresponding to each layer are grouped into
+clusters associated with that layer. These clusters are then used to sample new sets of chunks, which
+are concatenated to reconstruct the sampled weights for each layer.
+After selecting the top 25% of the layers, we applied chunking with a size of 2,097,152 for LLaMA
+3.2-1B and 4,194,304 for other models. We then performed sequential refinement using Algorithm
+19
+
+Preprint
+
+1. Unlike in vision tasks, LLM models are conditioned on chunk indices. Here, we refer to neural
+network operations such as dense layers and layer normalization as layers. The spectrum method
+provides an ordered set of these layers (q, k, v, o, mlp_up, mlp_down, mlp_gate). For architectures
+like Llama 3.1-8B and Mistral, we only learn the distribution of the top 8 each of these layers,
+excluding layer normalization. These layers are further divided into two groups: the top 4 and the
+second top 4, for which we build separate models to learn their distributions. As for the normalization
+layers, we learn the distribution across all of them. The maximum generated parameters is ≈ 872M.
+Algorithm 1 Sequential Weight Model Improvement
+1: Input: Initial weights Θinit = {θ̃1 , . . . , θ̃L }, Hypernetwork Hi for each layer i, Validation
+
+dataset Dval , K candidates per layer
+
+∗
+2: Output: Final weights Θ∗ = {θ1∗ , . . . , θL
+}
+∗
+3: Initialize Θ = Θinit
+4: Compute initial validation accuracy: current_accuracy = A(Θinit , Dval )
+5: for each layer i = 1 to L do
+(1)
+
+(K)
+
+6:
+Generate K candidates {θi , . . . , θi } using Hi
+7:
+for each candidate k = 1 to K do
+(k)
+8:
+Replace θ̃i with θi in Θ∗ to form Θ(k)
+9:
+Compute validation accuracy: A(Θ(k) , Dval )
+10:
+end for
+11:
+Choose θi∗ = arg maxk A(Θ(k) , Dval )
+12:
+if A(Θ(k) , Dval ) > current_accuracy then
+13:
+Update Θ∗ = Θ(k)
+14:
+Update current_accuracy = A(Θ∗ , Dval )
+15:
+else
+16:
+Retain θ̃i in Θ∗
+17:
+end if
+18: end for
+19:
+20: return Θ∗
+
+A.5
+
+D ETAILS OF M ODELZOO G ENERATION
+
+A.6
+
+M ODELZOO AND P RETRAINED DATASETS
+
+Model zoo We use the pretrained datasets from Schürholt et al. (2022c) as structured in Schürholt et al.
+(2022a). This dataset consists of 4 different datasets with 5000 pretrained weights per architectures
+and datasets. The details of the architecture used to generate the pretrained weights are available in
+Schürholt et al. (2022c).
+KaggleZoo This modelzoo is generated using the dataset provided by Jeong et al. (2021). To
+efficiently generate the pretrained weights, we first compute the features of each image then use a
+MLP with two layers with input size 512, hidden size 256 and leaky ReLU activation functions. We
+train the MLP on clip features as it allows us to quickly generate high performing weights. For each
+datasets we used the last 10 checkpoints which results in 1400 pretrained weights for training.
+ImageNet zoo To generate the pretrained modelzoo on ImageNet, we sample 1000, 5000, 10000 and
+20000 subsets with 10 classes each with 100 images per class in the training set and 50 per class in
+the test set. For the 1000 and 5000 subsets we used the same MLP architecture as the KaggleZoo. For
+the 10000 subset, we reduce the hidden dimension to 128 and, for the 20000 subset we use a single
+linear probing layer. On the other datasets linear probing shows similar generalization performance
+as the two-layer MLP. We use Adam optimizer with a learning rate of 1e − 3 and all models are
+trained for 30 epochs.
+Zoo for Few-shot learning: The few-shot learning pretrained zoo is generated by fine-tuning the
+classifier head for 10 epochs on each of the 50,000 subsets.
+20
+
+Preprint
+
+LLMs zoo: We collected the pretrained LLM model from their original HugginFace repositories
+with no further pertaining on specific tasks or datasets.
+Meta-album datasets: We split the meta-album dataset into a training set (70%) and a test set (30%).
+Next, we trained the MobileNetV3 OFA subnet with parameters d = 2, k = 3, and e = 3 for 100
+epochs. Checkpoints from the last 20 epochs were collected as training data. A detailed breakdown
+of the dataset can be found in Table 11.
+
+A.7
+
+D ETAILS OF THE P ROPOSED M ODEL
+
+We build our dataset conditioned weight generation model using latent diffusion (Rombach et al.,
+2021).
+AutoEncoder: We use the same VAE modules of latent diffusion and use the same architecture for all
+experiments except adaptation of the inputs and output dimensions. We insert a linear layer before the
+first layer of the encoder such that we can reshape its output to a representation for the convolution
+layers. Similarly, a linear layer is placed at the last layer of the decoder adapting the output to the
+vectorized weights representations. For the VAE loss function we removed the discriminator in the
+original latent diffusion VAE loss function.
+Diffusion Model: We utilize same UNet architecture Table 8: Models seting, n and c in the
+as in latent diffusion with the same training procedure. dataset configuration represent respectively
+Dataset Encoding Mechanisms We investigated three the number of samples per class n=5 for
+different mechanisms of dataset encoding. Firstly, we training and c the total number of classes
+use Set Transformer (Lee et al., 2019a) which can be per dataset. The VAE and the diffusion
+difficult to train when optimized together with the dif- models share similar configuration and arfusion using the weights encoder from the VAE and the chitectures as (Rombach et al., 2021)
+Set Transformer.
+Parameters
+Values
+In addition to the Set Transformer, we explored a twolayer MLP model as the dataset encoder. The first
+Epochs
+[50, 2000]
+layer is a dynamic linear layer with a maximum inVAE
+put feature size set to nmax · cmax , where nmax is the
+Optimizer
+Adam
+maximum number of images per class and cmax is the
+Learning Rate
+1e-3
+Latent Dimiension
+1024
+maximum number of classes among all subsets of the
+KL-Divergence Weight
+1e-6
+pretrained datasets. The shape of the image features
+Dataset Encoder
+in each dataset obtained with the CLIP image encoder
+is x ∈ Rc×n×d , where d is the feature dimension for
+Architecture
+Set Transformer
+Input Dimension
+c × n × 512(min)
+each corresponding pretrained weight vector. While
+Output Dimension
+1024 (min)
+the Set Transformer-based encoder uses these inputs
+Depth of Set Transformer
+2
+directly, the MLP encoder reshapes each input from
+Diffusion
+c×n×d
+d×(n·d)
+x ∈ R
+to x ∈ R
+and then applies the
+Optimizer
+AdamW
+dynamic linear layer. If a dataset has more classes or
+Learning Rate
+1e-4
+samples than cmax and nmax respectively, we only conScheduler
+Linear
+Time step
+1024
+sider the first cmax classes and nmax samples per class.
+Network
+Unet
+If the dataset has fewer classes or samples, we adjust
+UNet Input Size
+(c × 32 × 32)
+the dynamic linear layer dimensions accordingly. The
+output of the dynamic linear layer is z ∈ Rd×h , where
+h is an arbitrarily chosen number greater than zero. We
+then reshape z from Rd×h to R1×(h·d) (with h · d fixed) and apply the final linear layer to obtain the
+desired output. This model can be jointly optimized with the diffusion model while achieving good
+performance.
+
+Dataset Encoding with Set Transformer We use the Set Transformer for dataset encoding, pretrained
+as described in Lee et al. (2021). The approach involves using the frozen Set Transformer and adding
+a single linear layer to adapt its output to our specific problem, utilizing it as the dataset encoder. This
+method reduces the computational cost of training the Set Transformer and enables joint optimization
+of the dataset encoder and the diffusion model. The results of these data set encoding schemes are
+presented in Table 20 for the Hyperzoo dataset.
+21
+
+Preprint
+
+Algorithm 2 Datasets Encoder Training
+Input: pretrained weights x, image features y, batch_num m
+Instanciate T = Set Transformer, Load pretrained Encoder (E).
+repeat
+Initialize loss = 0.0
+for i = 1 to m − 1 do
+xi ∼ x, Di ∼ D
+zi = EncoderVAE (xi )
+zDi = T (Di )
+loss = loss + LCLIP (zi , zDi ) (Equation 2)
+end for
+Update weights of T
+until convergence
+
+Figure 4: Overview structure of the set-transformer-based dataset encoder. For each pretrained dataset
+we use n = 5 images per class and the embedding dimension d0 = 1024.
+
+B
+
+T RAINING D ETAILS
+
+In this section, we describe the training steps used to train our method.
+• Pretrained Zoo Generation: For classifier head adaptation, we first compute the features
+for all datasets. Then, we train the classifier head to generate the pretrained zoo.
+• VAE Training: We train the VAE to encode the pretrained weights following Equation 1.
+Additionally, a pretrained performance predictor can be used to predict the performance of
+the reconstructed weights and guide the VAE training as described in Equation 9.
+• Dataset Alignment: If using dataset alignment, we pretrain the Set Transformer to align the
+pretrained weights’ latent representations. This is done using the frozen encoder of the VAE
+and the dataset embeddings. The inputs to the Set Transformer are image features, with five
+image features per class.
+• Diffusion Process Training: We train the diffusion model while keeping the Set Transformer
+and the VAE models frozen. If an MLP is used for dataset encoding, we jointly optimize the
+diffusion process with the MLP dataset encoder.
+Although the dataset encoder can be optimized together with diffusion model, we train them separately
+to speed up the training process and reduce memory requirements. The VAE and the dataset encoder
+are trained using the Adam optimizer with a learning rate of 1e − 4. The diffusion model in
+each experiment is trained with a linear scheduler, a base learning rate of 1e-4, and the AdamW
+optimizer (Rombach et al., 2021). During the training process of the diffusion model, the output of
+the dataset encoder is concatenated with the latent representation of the input weights, forming the
+input to the UNet model. Additionally, we investigate joint training of the diffusion process in the
+ablation study and Appendix C.5 and A.7. Further details can be found in Table 8.
+22
+
+Preprint
+
+Algorithm 3 Predictor-Guided VAE
+Input: Pretrained weights x, accuracy y, batch_num m
+Instantiate f = Set Transformer, and load pretrained predictor g).
+repeat
+Initialize loss = 0.0
+for i = 1 to m − 1 do
+x̄ = fθ (x), ȳ = g(x̄) ŷ = g(x)
+2
+2
+L x−x̄
+σ 2 + log σ + ||ŷ − ȳ||
+θ
+
+end for
+Update weights of f
+until Convergence
+
+B.1
+
+P REDICTOR T RAINING
+
+To improve the reconstruction and sampling efficiency, we trained an accuracy predictor g from
+pretrained weights w then use the frozen predictor during the training of the VAE as a regularizer as
+shown below:
+w − fθ (w)
+min
++ log σ 2 + ||g(w) − g(fθ (w))||2 ,
+(9)
+θ,σ
+σ2
+where g(w) is the embedding of the original input and g(fθ (w)) is the predictor embedding of the
+reconstructed weights. The predictor can be either dataset-conditioned or unconditioned. In general
+we found that dataset-conditioned predictor works only well for large number of samples per dataset.
+After the AutoEncoder is trained, we train the dataset-conditioned module which requires a dataset
+encoder.
+
+C
+
+A BLATION S TUDY
+
+C.1
+
+C AN THE PROPOSED METHOD HANDLE MULTIPLE ARCHITECTURES ?
+
+This section provides a simple way to handle the case where the pretrained zoo contains multiple
+architectures per task or dataset. Since the number of architecture and dataset are predefined, it
+is possible to build a set of unique index for each combination of dataset-architecture pairs. An
+alternative will be to encode the graph representation of the architectures then used that as conditioning.
+In this ablation study we use the simple class indexing approach to demonstrate the versatility of
+our method. We use CIFAR10 and CIFAR100 as the dataset and as target architectures we utilze a
+ResNet44 trained on CIFAR-100 with 667,188 parameters and a ResNet44 trained on CIFAR-10 with
+661,338 parameters and finally, a MobileNetV2 trained on CIFAR-10 with 700,490 parameters. All
+models were zero-padded to 700,490 parameters, combined into a unified dataset, and trained without
+chunking. The results in Table 9 demonstrate that the proposed method is capable of simultaneously
+learning the distributions of diverse architectures trained on diverse datasets.
+Model
+
+ResNet44 (CIFAR-10)
+
+ResNet44 (CIFAR-100)
+
+MobileNetV2 (CIFAR-10)
+
+Pretrained
+D2NWG
+
+94.01
+94.10 ±0.09
+
+71.63
+71.64±0.02
+
+92.88
+93.11±0.20
+
+Table 9: Performance evaluation on mixed architectures.
+
+C.2
+
+T RANSFERABILITY
+
+We conducted a set of experiments using ResNet32 pretrained on CIFAR-10 and CIFAR-100, as the
+base model to explore the transferability of learned weights. Our objective is to model the distribution
+of the combined pretrained weights conditioned on their respective datasets.
+We then evaluated these conditionally sampled weights on CIFAR-10 across different architectures,
+including ResNet20, ResNet44, ResNet56, and ResNet32. Inspired by GHN3’s weight tiling approach
+23
+
+Preprint
+
+for larger networks, we adopted the following strategy: instead of tiling, we sampled multiple weights
+from the base model and concatenated them to match the dimensionality of the target architectures.
+This concatenation was carefully structured to align each layer type between the base and target
+networks. The resulting vector is then used as initialization for the unseen architectures. Figure 5
+summarizes our results where "RandInit" refers to random initialization, and "Unseen" refers to architectures where our method was applied to pretrained weights without fine-tuning. Pre-trained models
+are referenced for comparison, and all models were sourced from publicly available models. From
+Figure 5, it can be seen that our method achieved higher performance improvement at initialization
+on the unseen ResNet architectures.
+80
+
+Accuracy
+
+93.48 93.53
+
+RandInit
+D2WNG
+Pretrained
+
+60
+
+86.52
+
+83.39
+
+53.62
+
+40
+20
+10.00
+
+0
+
+ResNet20
+
+10.00
+
+10.00
+
+ResNet32
+
+ResNet44
+
+Architecture
+
+10.00
+
+ResNet56
+
+Figure 5: Performance evaluation with unseen architectures on CIFAR-10.
+C.3
+
+E FFECT OF M ODELZOO S IZE G ENERALIZATION
+
+Here we investigates the impact of increasing the number of pretrained datasets on performance
+with experiments that use model zoos of sizes 5000, 10,000, and 20,000, derived from ImageNet
+subsets. Unseen target datasets CIFAR-10 and STL-10 are used. Sampling 50 weights, the average
+performance of the top 5 performing weights is shown in Figure 6a.
+Results: On CIFAR-10 and STL-10, we obtain accuracies of 39.60 ± 1.31% and 44.66 ± 0.55%
+for 5000 subsets, 42.15 ± 2.12 and 64.83 ± 2.83% for 10000 subsets, and 52.64 ± 3.12% and,
+80.49 ± 1.77% for 20000 subsets. The maximum accuracies with random initialization are 12.11%
+and 17.12% on CIFAR-10 and STL-10 without fine-tuning. This experiment demonstrated that
+increasing the number of datasets enhances the generalizability of the proposed method.
+C.4 S AMPLING WITHOUT L ATENT R EPRESENTATION
+This section explores a model variant that directly learns the diffusion model on weights, bypassing
+the AutoEncoder stage, and compares it to the standard approach. Both variants are trained on
+1000 subsets of ImageNet, and evaluated in in-distribution sampling setting on three randomly
+selected subsets from the 1000 subsets. The results, presented in Figure 6b, indicate that learning
+the distribution of pretrained weights in the latent space is notably successful in generating highperforming weights. The failure of the DDPM process on raw pretrained weights may stem from
+their higher model capacity requirement.
+C.5
+
+CLIP- BASED DATASET E NCODING
+
+In this section, the comparison between the CLIP-based dataset encoding scheme trained at an
+intermediate stage and the Set Transformer encoder jointly trained with the diffusion process is
+explored. Experiments are conducted on 140 Kaggle datasets and their respective model zoos. The
+results depicted in Figure 7 indicate that both methods achieve similar results for small numbers of
+datasets during the in-distribution sampling. However, as the number of datasets increases, the Set
+Transformer jointly trained with the diffusion approach faces challenges in convergence and requires
+more computational resources, as demonstrated in Figure 7.
+24
+
+80
+70
+60
+50
+40
+30
+20
+10
+0
+
+50
+
+CIFAR10
+STL10
+
+VAE+DDPM
+DDPM
+Pretrained
+
+40
+Accuracy
+
+Accuracy
+
+Preprint
+
+30
+20
+10
+0
+
+5K 10K 20K
+Dataset Size
+(a)
+
+1
+2
+3
+Dataset Subsets
+(b)
+
+Figure 6: (a) Effect of the number of pretrained datasets on sampling weights performance on unseen datasets.
+(b) Performance comparison on in-distribution sampling of methods with VAE+DDPM vs DDPM
+
+100
+
+With CLIP
+Without CLIP
+Rand Init
+
+Accuracy
+
+80
+60
+40
+20
+0
+
+Dessert Alien vs Covid-19 HoneyBee
+Preditor
+Pollen
+Dataset
+
+Figure 7: Performance comparison at initialization of method with jointly trained set-transformer (Without
+CLIP) and method clip-based dataset encoder.
+
+C.6
+
+U NCONDITIONAL S AMPLING
+
+We conduct the experiment using ResNet18 pretrained on CIFA-100 and CIFAR-10. For all datasets,
+the weight vector length is 2048 and we compare with pdiff (Wang et al., 2024). While pdiff requires
+a separate model for each dataset, our method combines the pretrained weights into a single dataset
+and conditionally learns their distribution. The sample size for each dataset in our method is 200,
+with a combined total of 400 parameters. The results are provided in Table 10 for 100 sampled
+weights. Two separate models for are trained for pdiff, CIFA10-pdiff and CIFAR100-pdiff while
+our method consists of a single model trained once for both datasets. It can be seen that our method
+outperformance the baseline (Wang et al., 2024) in Table 10.
+Table 10: Unconditional Sampling Evaluation against Wang et al. (2024) on ResNet18.
+Dataset
+
+CIFAR-10
+
+CIFAR-100
+
+Method
+
+Avg
+
+Median
+
+Max
+
+#Epochs for
+VAE,DDPM
+
+Avg
+
+Median
+
+Max
+
+#Epochs for
+VAE,DDPM
+
+pdiff
+D2NWG
+
+94.46
+94.46
+
+94.46
+94.47
+
+94.52
+94.50
+
+8999,47999
+100,200
+
+76.1028
+76.1796
+
+76.13
+76.18
+
+76.21
+76.24
+
+32999,38999
+100,200
+
+25
+
+Runtime
+
+≈ 3h
+≈ 1h30
+
+Preprint
+
+C.7
+
+C OUPLING WITH AN ACCURACY P REDICTOR
+
+This section reports the extended results of Table 18 in which we compared our method in-distribution
+and out-of distribution with and without accuracy predictor.
+Results.: The full results of Table 18 are reported in Table 19. Using an accuracy predictor enable
+easily selecting highly performing when sampling in-distribution. However, in our case the accuracy
+predictor struggles to generalize well for unseen dataset as shown in Table 19
+C.8
+
+S AMPLED W EIGHTS A NALYSIS
+
+In this section, we analyze the characteristics of the sampled weights and compare them to the
+pre-trained ones based on experiments with the model zoo and a model pre-trained on a subset of
+ImageNet. The proposed method samples weights with a large variance, as shown in Figure 10,
+providing a broad range of initialization choices, from weights with low initial performance to those
+with higher initial performance.
+Table 11: Details description of meta-album datasets
+Domain
+
+Original Dataset
+
+# Classes
+
+Large Animals
+
+Animals with Attributes, Dogs,
+Birds
+Insects, Insects 2, Plankton
+Fungi, PlantNet, Flowers
+PlantDoc, Medicinal Leaf,
+Plant Village
+Subcel. Human Protein, PanNuke, Bacteria
+RSD, RSICB, RESISC
+Boats, Airplanes, Cars
+Textures ALOT, Textures
+DTD, Textures
+MPII Human Pose, Stanford
+40 Actions, 73 Sports
+Omniprint-MD-6, OmniprintMD-5-bis, Omniprint-MDmix
+
+50, 120, 315
+
+Small Animals
+Plants
+Plant Diseases
+Microscopy
+Remote Sensing
+Vehicles
+Manufacturing
+Human Actions
+OCR
+
+C.9
+
+117, 102, 102
+25, 25, 102
+27, 26, 38
+21, 19, 33
+43, 45, 45
+26, 21, 196
+250, 47, 64
+29, 40, 73
+703, 706, 706
+
+E VALUTAION ON L ARGE DATASETS
+
+We investigate how our method perform for combined large and small dataset as well for mixed
+architectures. For this experiment we collect the pretrained weights from PyTorch hub with one
+checkpoints per datasets(CIFAR-10, CIFAR-100, and ImageNet-1k). After conditionally learning
+the combined weights distribution, we sampled 10 weights for each datasets and report the average
+accuracy of the top-3 datasets in Table 14. As shown in Table 14, D2NWG consistently produced
+high performing weights for each dataset from a single pretrained checkpoint.
+C.10
+
+G ENERATING THE F ULL W EIGHTS FOR R ES N ET 18
+
+We investigate how our method performs when used to generate the full parameters for a ResNet18
+model pretrained on MNIST, CIFAR-10, and CIFAR-100. In total, we use 100 pretrained weights per
+dataset and conditionally learn their distribution. The modelzoo generation follows the same setting
+as Wang et al. (2024). Table 15 demonstrates the effectiveness of our method for generating the entire
+weights of a network.
+26
+
+Preprint
+
+Table 12: Comparison between Base Model and Improved Model Responses
+Instruction
+
+Base Model Response
+What is AI? Artificial Intelligence (AI) refers
+to the development of computer systems that
+can perform tasks that would typically require
+human intelligence, such as:
+1. Learning: AI systems can learn from
+data, experiences, and environments
+to improve their performance.
+2. Reasoning: AI systems can reason
+and make decisions based on the data
+they have learned.
+3. Problem-solving: AI systems can
+solve complex problems and adapt to
+new situations.
+4. Perception: AI systems can perceive
+and understand the world around them
+through sensors, cameras, and other
+devices.
+
+Prompt: {"role": "system", "content": "You are an AI chatbot"},
+{"role": "user", "content": "Explain
+what AI is and its importance"},
+
+AI systems use various techniques, such as machine learning, deep learning, natural language
+processing, and computer vision, to achieve
+these capabilities.
+Types of AI:
+1. Narrow or Weak AI: Designed to
+perform a specific task, such as facial
+recognition or language translation.
+2. General or Strong AI: Designed to
+perform any intellectual task that a human can, such as reasoning, problemsolving, and learning.
+Significantly
+3. Superintelligence:
+more intelligent than the best human minds, potentially leading to
+exponential growth in technological
+advancements.
+Importance of AI:
+
+prompt; {"role": "system", "content": "You work at a coffee shop"},
+{"role": "user", "content": "what
+title do you give to someone who
+serves the coffee to customers"},
+
+C.11
+
+Improved Model Response
+What is Artificial Intelligence (AI)? Artificial Intelligence (AI) is a branch of computer
+science that focuses on creating intelligent machines that can think, learn, and behave like
+humans. AI involves the development of algorithms, statistical models, and computer programs that enable machines to perform tasks
+that typically require human intelligence, such
+as:
+1. Reasoning and problem-solving: AI
+systems can analyze data, identify patterns, and make decisions based on
+that data.
+2. Learning: AI systems can learn from
+experience, adapt to new situations,
+and improve their performance over
+time.
+3. Perception: AI systems can interpret and understand data from sensors,
+such as images, speech, and text.
+4. Natural Language Processing
+(NLP): AI systems can understand
+and generate human language, enabling them to communicate with
+humans.
+Importance of AI AI has become increasingly
+important in various aspects of our lives, including:
+1. Automation: AI can automate repetitive and mundane tasks, freeing up human time for more creative and strategic work.
+2. Improving decision-making: AI can
+analyze large datasets, identify patterns, and provide insights that inform
+business decisions.
+
+1. Automation: AI can automate repetitive and mundane tasks, freeing up
+human resources for more strategic
+work.
+
+3. Enhancing customer experience: AIpowered chatbots and virtual assistants can provide 24/7 support and personalized services.
+
+At our coffee shop, we call the person who
+serves the coffee to customers a ’Barista’. However, some of our team members are also
+referred to as ’Cafe Attendants’ or ’Coffee
+Servers’, depending on their specific role and
+responsibilities. But generally, the title ’Barista’
+is the most commonly used and well-known
+term in the industry.
+
+In a coffee shop, the person who serves the
+coffee to customers is typically referred to as
+a: Barista: This is the most common title, and
+it refers to a skilled person who prepares and
+serves coffee drinks, as well as other beverages
+and food items. Coffee Server: This title is
+also used to describe someone who serves coffee and other beverages to customers. Coffee
+Barista or Coffee Specialist: These titles are often used in specialty coffee shops or high-end
+establishments to emphasize the barista’s expertise and knowledge of coffee. In our coffee
+shop, I’m a barista, and I’m happy to serve you
+your favorite coffee drink.
+
+G ENERATING W EIGHTS FOR M OBILE N ET V3
+
+So far, our focus has been on model zoos populated by relatively simple classifier heads. In this section,
+we evaluate our method using MobileNetV3, a subnetwork sampled from OFA (Cai et al., 2020),
+consisting of 2.8 million parameters fine-tuned on CIFAR-10, STL-10, SVHN and MNIST for 15
+epochs. We collect the last 10 checkpoints per dataset and utilize our method to learn the distribution
+of pretrained weights. Furthermore, we combine the pretrained weights of MNIST and CIFAR-10,
+learn their distribution, and then evaluate our method on SVHN and STL-10. Subsequently, we
+reverse this process by combining the pretrained weights of SVHN and STL-10, and evaluate our
+method on MNIST and CIFAR-10.
+27
+
+Preprint
+
+Table 13: Glue benchmark tasks descriptor used in the experiment on glue datasets.
+Task Name
+
+Description
+
+SSTB
+
+Predict the similarity score between two sentences. Rate their similarity on a scale from
+0 to 5, where 0 indicates no meaning overlap,
+1 indicates very little overlap, and 5 indicates
+complete overlap in meaning.
+
+MRCP
+
+Determine the semantic equivalence of two
+given sentences (Sentence 1 and Sentence 2).
+If the sentences are semantically equivalent, return 1. If they are not, return 0.
+
+SST2
+
+Determine the sentiment of a given sentence.
+Respond with 0 if the sentiment is negative and
+1 if the sentiment is positive.
+
+COLA
+
+Evaluate whether the given sentence is both
+syntactically and semantically correct. If it is,
+respond with "1"; otherwise, respond with "0".
+
+QNLI
+
+Evaluate whether the given response properly
+answers the provided question. If the response
+answers the question correctly, return 0; otherwise, return 1.
+
+RTE
+
+Determine if a given hypothesis is true (entailment), false (contradiction), or undetermined
+(neutral) based on a provided premise.
+Table 14: Evaluation on Large Datasets
+
+Datasets
+
+CIFAR10
+(ShuffleNet)
+
+CIFAR100
+(ShuffleNet)
+
+ImageNet-1k
+(SqueezeNet)
+
+Methods
+
+Top1
+
+Top5
+
+ToP1
+
+Top5
+
+Top1
+
+Pretrained
+
+92.98
+
+99.73
+
+72.39
+
+91.46
+
+58.178
+
+Ours(sampling)
+
+93.14 ± 0.25
+
+99.76± 0.22
+
+72.60 ± 0.15
+
+91.29 ± 0.13
+
+58.257 ± 1.022
+
+Top5
+80.624
+81.01± 1.251
+
+As shown in Table 22 our method enhances the performance of the pretrained model. Furthermore,
+we note that learning the full model weights does not compromise performance. Although learning
+the distribution of the classifier head is computationally efficient, it can result in lower performance.
+C.12
+
+G ENERATING W EIGHTS FOR V ISION T RANSFORMERS
+
+Our method shows the ability to learn the distribution of all parameters within a vision transformer,
+including convolutional and linear layers. We present in-distribution evaluation results in plot Figure 9,
+highlighting the learning of combined weight distributions conditioned on individual datasets. The
+model zoo for ViTs is collected based on models proposed by Gani et al. (2022).
+
+D
+
+A PPLICATION TO L ARGE L ANGUAGE M ODEL (LLM) O UTPUT L AYER
+G ENERATION
+
+Phi-3-MINI-4K-Instruct:We conduct experiments on the Microsoft Phi-3-MINI-4K-Instruct model
+to demonstrate the scalability of our method for generating output layers in large language models
+(LLMs). The model’s 98.5 million-parameter output layer was split into 96 chunks, each of size
+1,026,048, and used as training data for a Variational Autoencoder (VAE) with an embedding size
+of 1,024. Lacking access to original training data, we used a class-conditional diffusion process,
+28
+
+Preprint
+
+Table 15: Zero-Shot Transfer Learning This Table represent results of zero-shot evaluation against
+the pretrained model on Resnet18 full model architecture.
+CIFAR-10
+
+CIFAR-100
+
+99.61
+99.62 ± 0.07
+
+94.56
+94.57 ± 0.00
+
+75.86
+75.83 ± 0.02
+
+Pretrained
+
+75
+70
+65
+60
+55
+50
+45
+
+KDE30
+
+Accuracy
+
+Accuracy
+
+95
+90
+85
+80
+75
+70
+65
+
+0
+
+5
+
+10
+
+15
+
+Epoch
+
+(a) MNIST
+
+20
+
+25
+
+Ours
+
+50
+
+40
+
+45
+
+35
+
+Accuracy
+
+Pretrained
+D2NWG(ours)
+
+MNIST
+
+Accuracy
+
+Model
+
+40
+
+30
+
+35
+
+25
+
+30
+
+20
+
+25
+0
+
+5
+
+10
+
+15
+
+Epoch
+
+20
+
+25
+
+20 0
+
+(b) SVHN
+
+15
+5
+
+10
+
+15
+
+Epoch
+
+20
+
+(c) CIFAR-10
+
+25
+
+0
+
+5
+
+10
+
+15
+
+Epoch
+
+20
+
+25
+
+(d) STL-10
+
+Figure 8: Convergence Plots on Finetuning Generated Weigths: Weights generated by the
+competing methods are finetuned for 25 epochs on the training set. We utilize the modelzoos of
+Schürholt et al. (2022c).
+with chunk embeddings as conditioning data. Post-training, conditioned chunks were sampled and
+concatenated to reconstruct the original output vector. We evaluate our method using the Open-LLM
+LeadearBoard-1. As shown in Table 16, our approach effectively scales to the LLMs head generation
+demonstrating adaptability across diverse domains with minimal adjustments to conditioning data.
+Table 16: Generating weights for the Microsoft Phi-3 language model output head.
+Methods
+
+ARC Challenge (25-shots)
+
+ARC Easy (25-shots)
+
+HellaSwag (10-shots)
+
+Winogrande (5-shots)
+
+Pretrained
+D2NWG
+
+87.16 ± 0.00
+87.36 ± 0.01
+
+63.23 ± 0.01
+63.74 ± 0.01
+
+73.65 ± 0.01
+73.65 ± 0.00
+
+76.64 ± 0.01
+76.72 ± 0.01
+
+GPT2: In this experiment, we show that our method can learn the distribution of any layer in an LLM
+by modeling the full distribution of GPT-2 small (164M parameters). We use a chunk size of 1,523,712
+and, unlike Llama architectures, concatenated all vectorized layer weights before chunking them
+uniformly. Table 17 highlights the method’s effectiveness on the Open LM-Leaderboard benchmark.
+While it did not outperform the base model overall, it significantly improved performance on certain
+tasks and maintained average accuracy comparable to the pretrained model.
+D.1
+
+FAST C ONVERGENCE P ERFORMANCE E VALUATION
+
+In this section we report supplementary results for experiment on tiny model zoo dataset. The
+pretrained weights used here are from epochs 21 to 25 for each dataset where 70% of the resulting
+modelzoo is used for training and 15% for validation and testing respectively. The number of
+pretrained weights in the modelzoos are 3500 for MNIST, CIFAR-10, and STL-10, and 2864 for
+SVHN. The flattened network weights’ length is 2864 for CIFAR-10 and STL-10 and, 2464 for
+MNIST and SVHN. We pad all the weights with zero to 2864.
+D.2
+
+S AMPLING W EIGHTS FOR U NSEEN DATASETS
+
+Task: We evaluate the transferability of the models on unseen datasets. We create disjoint modelzoos
+by combining MNIST and CIFAR-10 into a single modelzoo and combining the SVHN and STL-10
+modelzoos. When we train on the MNIST plus CIFAR-10 modelzoos, we test on the SVHN and
+STL-10 modelzoos and vice-versa.
+Results: As shown in Table 18, D2NWG is able to sample weights with higher accuracy on
+unseen datasets as well as for in distribution. Through these experiments our method does not only
+outperform the baseline it also demonstrates promising results for dataset-conditioned sampling for
+unseen datasets.
+29
+
+Preprint
+
+Table 17: Performance evaluation on unseen open llms leaderboard v2 benchmark base on full gpt2164M small. These results are produced by Huggingface after submission to open LLM leaderdoards.
+↑ indicate performance improvement while ↓ indicate a performance decrease
+Method
+openai-community-gpt2
+D2NWG
+
+ifeval (0)
+
+Bbh (3)
+
+Gpqa (0)
+
+MATH-hard (4)
+
+Musr (0)
+
+MMLU-Pro (5)
+
+Avg
+
+Base Model
+
+Fine-tuned
+
+17.8
+
+2.83
+
+1.12
+
+0.3
+
+13.91
+
+1.84
+
+6.3
+
+na
+
+Yes
+
+0.38(↑0.08)
+
+12.68(↓1.23)
+
+1.68(↓0.16)
+
+19.16(↑1.36) 2.85(↑0.02) 1.01(↓0.11)
+
+6.29(↓0.01) openai-community-gpt2
+
+No
+
+Table 18: No Fine-tuning Initialization on Unseen Datasets We transfer from one dataset, or
+combinations of datasets, to unseen datasets at test time.
+
+Source
+MNIST
+SVHN
+CIFAR-10
+STL-10
+
+Target
+
+Accuracy
+
+Methods
+
+SVHN
+MNIST
+STL-10
+CIFAR-10
+
+13.25
+29.30
+15.20
+15.40
+
+SKDE30
+
+Sampling from Combined Weights Distribution
+MNIST+CIFAR-10
+MNist+CIFAR-10
+SVHN + STL-10
+SVHN + STL-10
+
+E
+
+SVHN
+STL-10
+MNIST
+CIFAR-10
+
+18.80
+16.21
+36.64
+18.00
+
+Ours
+
+M ISCELLANEA
+
+In Table 23 we present the parameter count for the model used to learn the distribution of the
+25% of llama-3.2-1B transformer blocks. In Table 24 we showcase the set of experiments and
+the corresponding number of parameters generated by D2NWG . Although D2NWG is capable of
+generating up to 1 billion parameters, all our experiments were limited to a maximum of 872 million,
+achieved using the Llama 3.1-8B model with 4 transformer layers, excluding layer normalization, for
+which we constructed a separate model. This parameter count makes D2NWG the only method, to
+the best of our knowledge, capable of generating nearly a billion parameters, significantly enabling
+large architecture weights generation including GPT-2 and most existing image classification models
+in terms of parameter scale. For non-LLM models, we utilize joint distribution learning, enabling task
+or dataset-conditioned sampling. For example, CIFAR-10 and ImageNet are considered two separate
+datasets, while SST-2 and CoLA in the GLUE benchmark are treated as two distinct tasks, regardless
+of differences in the number of classes or subtasks within each dataset or task. Table 24 highlights
+that the proposed method supports text and image conditioning, as well as layer- or chunk-wise
+conditional sampling. D2NWG is one of the first weight generation methods to produce over 800
+million parameters in a single instance without tiling. Additionally, it is among the first to effectively
+explore weight generation across various domains, learning the distribution of combined models
+pretrained on diverse tasks or datasets.
+
+MNIST
+
+SVHN
+
+CIFAR-10
+
+STL-10
+
+Pretrained
+Linear_prob
+
+99.42 ± 0.05
+96.88 ± 0.45
+
+94.62 ± 0.18
+57.23 ± 0.28
+
+93.51 ± 0.16
+82.85 ± 0.25
+
+94.01 ± 0.10
+95.63 ± 1.23
+
+D2NWG(ful)
+D2NWG(rob)
+
+99.55 ± 0.02
+97.56 ± 0.26
+
+95.13 ± 0.10
+57.41 ± 0.17
+
+94.23 ± 0.27
+83.64 ± 0.47
+
+94.02 ± 0.10
+95.74 ± 0.74
+
+13.34
+66.82 ± 0.65
+42.86 ± 0.62
+
+8.90
+35.20 ± 0.65
+20.974 ± 0.78
+
+13.34
+36.70 ± 0.18
+26.56 ± 1.22
+
+8.90
+51.50 ± 0.37
+47.33 ± 0.32
+
+Cross datasets transfer learning
+OFA (Pretrained)Cai et al. (2020)
+D2NWG(full)
+D2NWG(prob)
+
+Table 22: MobileNet Weight Generation.
+30
+
+100 97.7 97.8 93.7 93.7
+83.6 83.6
+
+80
+Accuracy
+
+Model
+
+Pretrained
+D2NWG
+
+72.3 72.8
+
+60
+
+53.4 53.5
+
+40
+20
+0
+
+SVHN
+
+CIFAR10
+
+CIFAR100
+
+CINI100 TinyImageNet
+
+Figure 9: Experiment with ViT
+
+Preprint
+
+Table 19: Performance evaluation at initialization without fine-tuning. For the baseline we use
+weights of SVHN for MNIST and vice versa similarly for CIFAR-10 and STL-10
+
+Datasets
+
+MNIST
+
+SVHN
+
+CIFAR10
+
+STL10
+
+Random
+Pretrained models
+Skde30 Schürholt et al. (2022a)
+
+10.23±0.56
+82.82± 1.38
+69.73± 5.12
+
+12.21±3.76
+67.57± 0.59
+50.25± 6.12
+
+9.98±1.47
+44.68± 3.15
+26.06± 3.01
+
+9.56±1.02
+35.99± 1.15
+17.20± 3.43
+
+seen (D2NWG)
+seen(D2NWG)(with Pred)
+
+83.92±1.92
+84.85±0.83
+
+61.81 ± 3.13
+66.03 ± 1.36
+
+43.08±0.55
+43.89±0.15
+
+31.45±0.35
+34.29±0.13
+
+Skde30 Schürholt et al. (2022a)(cross)
+not seen(D2NWG)
+not seen(D2NWG)(with Pred)
+
+29.30± 3.46
+36.64±4.69
+30.15±5.09
+
+13.25± 1.12
+18.80±0.58
+15.76±1.43
+
+15.40± 0.51
+18.00±0.22
+17.10±1.12
+
+15.20±1.24
+16.21±0.52
+15.37±0.52
+
+Table 20: In-distribution performance comparison of different image dataset encoding schemes on
+model zoo dataset
+Datasets
+
+MNIST
+
+SVHN
+
+CIFAR10
+
+STL10
+
+Pretrained models
+Skde30 Schürholt et al. (2022a)
+
+82.82± 1.38
+69.73± 5.12
+
+67.57± 0.59
+50.25± 6.12
+
+44.68± 3.15
+26.06± 3.01
+
+35.99± 1.15
+17.20± 3.43
+
+MLP_Encoder
+Set_transf(pret)
+seen (D2NWG)
+seen(D2NWG)(with Pred)
+
+67.04±17.73
+78.21±1.76
+83.92±1.92
+84.85±0.83
+
+35.65 ± 13.03
+60.90 ± 1.08
+61.81 ± 3.13
+66.03 ± 1.36
+
+17.41±3.02
+28.68±1.84
+43.08±0.55
+43.89±0.15
+
+20.36±7.38
+34.75±00.38
+31.45±0.35
+34.29±0.13
+
+TSNE plot of the sampled and pretrained weights
+
+30
+
+Pretrained
+Ours
+
+20
+10
+0
+10
+20
+30
+30
+
+20
+
+10
+
+0
+
+10
+
+20
+
+(a) TSNE
+Density comparison
+
+0.8
+
+Pretrained
+Ours
+
+0.7
+0.6
+
+Density
+
+0.5
+0.4
+0.3
+0.2
+0.1
+0.0
+
+3
+
+2
+
+1
+
+0
+
+1
+
+2
+
+3
+
+4
+
+Accuracy
+
+(b) Density
+0.875
+0.850
+0.825
+0.800
+0.775
+0.750
+0.725
+0.700
+
+Accuracy of Pretrained vs Ours
+
+Prerained
+
+Methods
+
+Ours
+
+(c) Accuracy
+
+Figure 10: Analysis of relationship between the pretrained weights and the sampled weights for
+MNIST dataset
+
+31
+
+Preprint
+
+Table 21: Performance of the datasets conditional sampling on 10 unseen real-world datasets. We
+report the averaged accuracy on ten unseen test datasets over 3 different runs fine-tuned for 50 epochs.
+pret(imnet): pretrained on imagenet1k
+Datasets
+Gemstones
+Dog Breeds
+Dessert
+Colorectal Histology
+Drawing
+Alien vs Predator
+COVID-19
+honey-bee-pollen
+Speed Limit Signs
+Japanese Characters
+
+Random init.
+
+No-fine-tuning
+pret(imnet)
+D2NWG(ours)
+
+Random init.
+
+1.13 ± 0.52
+0.55 ± 0.22
+21.03 ± 2.44
+11.77 ±2.88
+10.86 ± 1.22
+51.48 ±2.09
+20.13 ±18.66
+49.54 ±1.30
+30.55 ±2.27
+0.03±0.00
+
+0.62 ± 0.00
+0.69 ± 0.00
+12.50 ± 0.00
+11.00 ± 0.00
+11.00 ± 0.00
+28.88 ± 0.00
+46.53 ± 0.00
+50.00 ± 0.00
+25.00 ± 0.00
+0.08 ± 0.00
+
+70.59± 0.91
+80.78± 0.28
+95.83±0.34
+90.34 ± 0.33
+90.20 ± 0.16
+98.52± 0.52
+93.86±0.16
+93.05 ± 0.00
+83.33± 0.00
+53.17 ± 0.15
+
+1.86 ± 0.25
+1.87 ± 0.39
+99.40 ±0.02
+18.12 ± 0.25
+11.87 ±0.93
+78.15 ±0.52
+47.22 ±0.00
+56.94 ±4.53
+31.48 ±10.23
+0.50±0.22
+
+50 epochs Fine-Tuning
+pret(imnet)
+D2NWG(ours)
+67.49± 0.43
+78.13± 0.49
+94.64± 0.00
+89.75± 0.19
+90.00± 0.16
+98.89± 1.42
+93.40± 0.49
+88.89± 0.00
+86.11± 0.00
+62.33 ± 0.16
+
+76.06 ± 0.88
+80.88 ± 0.88
+99.40 ± 0.02
+93.65 ± 0.10
+89.00 ± 0.16
+97.77 ± 0.00
+94.56 ± 0.71
+93.55 ± 4.53
+90.74 ± 1.31
+62.16 ±0.47 0.45
+
+# of classes
+87
+133
+5
+8
+10
+2
+3
+2
+4
+1566
+
+Table 23: Model components and their configuration modes for llma3.2.1B
+ID
+
+Name
+
+Type
+
+Params
+
+Mode
+
+0
+1
+2
+3
+
+Model
+Model Ema
+First stage Model
+Cond Stage Model
+
+DiffusionWrapper
+LitEma
+VAENoDiscModel
+IdentityCondStage
+
+102 M
+0
+553 M
+0
+
+Train
+Train
+Eval
+Eval
+
+Table 24: Summary of Experiments for Figures and Tables presented. Min #cls and Max #cls
+correspond to the minimum and maximum number of classes respectively.
+Object
+
+# Datasets
+
+Min #cls
+
+Max #cls
+
+#Params
+
+Trainset Size
+
+Conditioning
+
+Table 1
+Table 2
+Table 3
+Table 4
+Table 5
+Table 6
+Table 7
+Table 9
+Table 10
+Table 14
+Table 15
+Table 15
+Table 16
+Table 17
+Figure 2
+Figure 5
+Figure 6a
+Figure 7
+Figure 9
+
+10
+5
+30
+4
+6
+NA
+NA
+2
+2
+3
+3
+4
+NA
+NA
+10
+2
+2
+2
+5
+
+1
+10
+19
+10
+2
+NA
+NA
+10
+10
+10
+10
+10
+NA
+NA
+2
+10
+10
+10
+10
+
+5
+100
+706
+10
+3
+NA
+NA
+100
+100
+1000
+100
+10
+NA
+NA
+1566
+100
+10
+10
+200
+
+2565/8005
+128100
+3M
+10853
+0.6M
+872M
+872M
+0.7M
+2048
+1.4M
+11M
+2.8M
+96M
+164M
+136468
+0.47M
+5310
+5310
+2.8M
+
+50k
+20k
+30
+4
+6
+NA
+NA
+2
+2
+3
+2
+4
+NA
+NA
+140
+2
+2
+2
+5
+
+Dataset
+Dataset
+Dataset
+Dataset
+Text Description
+Chunk Indices
+Chunk Indices
+Dataset
+Dataset
+Dataset
+Dataset
+Dataset
+Chunk Indices
+Chunk Indices
+Dataset
+Dataset
+Dataset
+Dataset
+Dataset
+
+32
+
+

@@ -1,0 +1,90 @@
+{
+ "model": "TIGER-Lab/MAmmoTH2-8B-Plus",
+ "repository": "TIGER-Lab/MAmmoTH2-8B-Plus",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "told the definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "TIGER-Lab/MAmmoTH2-8B-Plus",
+   "revision": null,
+   "developed_by": "tiger-lab",
+   "model_type": "text-generation",
+   "license": "mit",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "meta-llama/Meta-Llama-3-8B",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 8000000000,
+   "context_length": null,
+   "precision": null,
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "TIGER-Lab/WebInstructSub"
+   ],
+   "training_data_size": {
+    "value": 10000000,
+    "unit": "examples"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/pdf/2405.03548"
+   ],
+   "code_repository": [
+    "https://github.com/TIGER-AI-Lab/MAmmoTH2"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 3259,
+  "completion_tokens": 6803,
+  "cost": 0.00216128416
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 23
+}

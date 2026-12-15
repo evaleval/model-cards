@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "ibm-research/merlinite-7b",
+  "revision": "233d12759d5bb9344231dafdb51310ec19d79c0e",
+  "developed_by": "ibm",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-03-02"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "mistralai/Mistral-7B-v0.1",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 7241797632,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:54:24Z",
+  "registry_revision": "f84e8aec"
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "model": "rombodawg/rombos_Replete-Coder-Llama3-8B",
+ "repository": "rombodawg/rombos_Replete-Coder-Llama3-8B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "rombodawg/rombos_Replete-Coder-Llama3-8B",
+   "revision": null,
+   "developed_by": "rombodawg",
+   "model_type": "text-generation",
+   "license": "llama-3",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": null,
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": "llama",
+   "num_parameters": 8000000000,
+   "context_length": 8192,
+   "precision": null,
+   "languages": null,
+   "library": "transformers",
+   "custom_code": null,
+   "conversational": null,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": [
+    "Replete-AI/code_bagel_hermes-2.5",
+    "Replete-AI/code_bagel",
+    "Replete-AI/OpenHermes-2.5-Uncensored",
+    "teknium/OpenHermes-2.5",
+    "layoric/tiny-codes-alpaca",
+    "glaiveai/glaive-code-assistant-v3",
+    "ajibawa-2023/Code-290k-ShareGPT",
+    "TIGER-Lab/MathInstruct",
+    "chargoddard/commitpack-ft-instruct-rated",
+    "iamturun/code_instructions_120k_alpaca",
+    "ise-uiuc/Magicoder-Evol-Instruct-110K",
+    "cognitivecomputations/dolphin-coder",
+    "nickrosh/Evol-Instruct-Code-80k-v1",
+    "coseal/CodeUltraFeedback_binarized",
+    "glaiveai/glaive-function-calling-v2",
+    "CyberNative/Code_Vulnerability_Security_DPO",
+    "jondurbin/airoboros-2.2",
+    "camel-ai",
+    "lmsys/lmsys-chat-1m",
+    "CollectiveCognition/chats-data-2023-09-22",
+    "CoT-Alpaca-GPT4",
+    "WizardLM/WizardLM_evol_instruct_70k",
+    "WizardLM/WizardLM_evol_instruct_V2_196k",
+    "teknium/GPT4-LLM-Cleaned",
+    "GPTeacher",
+    "OpenGPT",
+    "meta-math/MetaMathQA",
+    "Open-Orca/SlimOrca",
+    "garage-bAInd/Open-Platypus",
+    "anon8231489123/ShareGPT_Vicuna_unfiltered",
+    "Unnatural-Instructions-GPT4"
+   ],
+   "training_data_size": {
+    "value": 1000000000,
+    "unit": "tokens"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": [
+    "https://github.com/unslothai/unsloth"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 3329,
+  "completion_tokens": 3851,
+  "cost": 0.00136109456
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 17
+}

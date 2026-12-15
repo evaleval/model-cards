@@ -1,0 +1,82 @@
+{
+ "model": "tencent/Hy4-flash",
+ "repository": "tencent/Hy4-flash",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "told the definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "tencent/Hy4-flash",
+   "revision": null,
+   "developed_by": "tencent",
+   "model_type": "image-text-to-text",
+   "license": "tencent-hy-license",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": "hunyuan",
+   "num_parameters": 220000000000,
+   "context_length": 1048576,
+   "precision": null,
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text",
+    "image"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "distilled"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": null
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": [
+    "https://github.com/Tencent-Hunyuan/Hy4-flash"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 7806,
+  "completion_tokens": 3957,
+  "cost": 0.00177016616
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision",
+  "lineage.base_models"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'",
+  "lineage.base_models: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models"
+ ],
+ "fields_given": 29,
+ "fields_filled": 19
+}

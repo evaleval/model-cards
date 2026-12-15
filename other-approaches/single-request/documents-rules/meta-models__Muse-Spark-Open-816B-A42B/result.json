@@ -1,0 +1,94 @@
+{
+ "model": "meta-models/Muse-Spark-Open-816B-A42B",
+ "repository": "meta-models/Muse-Spark-Open-816B-A42B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "meta-models/Muse-Spark-Open-816B-A42B",
+   "revision": "a604fa753b672b5dca3304d8648cf756120e29db",
+   "developed_by": "meta-models",
+   "model_type": "image-text-to-text",
+   "license": "muse-model-license",
+   "release_date": "2026-09-15"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": "muse_spark",
+   "num_parameters": 822036529664,
+   "context_length": null,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text",
+    "image",
+    "audio",
+    "video"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "manual"
+  },
+  "links": {
+   "tech_report": [
+    "https://research.meta.ai/static/muse-spark-open-evaluation-methodology"
+   ],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 17174,
+  "completion_tokens": 1415,
+  "cost": 0.00190437912
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 25
+}

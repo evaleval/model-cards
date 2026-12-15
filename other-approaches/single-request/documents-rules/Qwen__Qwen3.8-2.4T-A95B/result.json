@@ -1,0 +1,93 @@
+{
+ "model": "Qwen/Qwen3.8-2.4T-A95B",
+ "repository": "Qwen/Qwen3.8-2.4T-A95B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "Qwen/Qwen3.8-2.4T-A95B",
+   "revision": "4f885e51d6bbfee5866446d56d3f96f336c39723",
+   "developed_by": "qwen",
+   "model_type": "text-generation",
+   "license": "qwen3.8-max",
+   "release_date": "2026-08-08"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": "qwen3_5_moe_text",
+   "num_parameters": 2446182725504,
+   "context_length": 262144,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://qwen.ai/blog?id=qwen3.8"
+   ],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 22781,
+  "completion_tokens": 1554,
+  "cost": 0.00249473112
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "specifications.languages",
+  "training_context.adaptations",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "specifications.languages: [] should be non-empty",
+  "training_context.adaptations: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "specifications.languages",
+  "training_context.adaptations",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 27
+}

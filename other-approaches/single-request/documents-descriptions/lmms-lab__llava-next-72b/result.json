@@ -1,0 +1,92 @@
+{
+ "model": "lmms-lab/llava-next-72b",
+ "repository": "lmms-lab/llava-next-72b",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "lmms-lab/llava-next-72b",
+   "revision": "412be716ff513f84dedc8bff8047cbb6a47fa194",
+   "developed_by": "lmms-lab",
+   "model_type": "text-generation",
+   "license": "tongyi-qianwen",
+   "release_date": "2024-04-20"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "Qwen/Qwen1.5-72B-Chat",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llava",
+   "num_parameters": 72666949632,
+   "context_length": 32768,
+   "precision": [
+    "BF16"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text",
+    "image"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": [
+    "https://github.com/LLaVA-VL/LLaVA-NeXT"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 4407,
+  "completion_tokens": 2513,
+  "cost": 0.00106119888
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors",
+  "links.tech_report",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty",
+  "links.tech_report: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "links.tech_report",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 24
+}

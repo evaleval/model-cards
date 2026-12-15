@@ -1,0 +1,83 @@
+{
+ "model": "deepseek-ai/DeepSeek-V3.2",
+ "repository": "deepseek-ai/DeepSeek-V3.2",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "deepseek-ai/DeepSeek-V3.2",
+   "revision": null,
+   "developed_by": "deepseek-ai",
+   "model_type": "text-generation",
+   "license": "mit",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "deepseek-ai/DeepSeek-V3.2-Exp-Base",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": null,
+   "num_parameters": null,
+   "context_length": null,
+   "precision": null,
+   "languages": null,
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": null
+  },
+  "links": {
+   "tech_report": [
+    "https://huggingface.co/deepseek-ai/DeepSeek-V3.2/blob/main/assets/paper.pdf"
+   ],
+   "code_repository": [
+    "https://github.com/deepseek-ai/DeepSeek-V3.2-Exp"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 3165,
+  "completion_tokens": 2115,
+  "cost": 0.00083463856
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 16
+}

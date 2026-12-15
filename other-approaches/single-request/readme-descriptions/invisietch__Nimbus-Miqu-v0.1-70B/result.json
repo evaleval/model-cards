@@ -1,0 +1,93 @@
+{
+ "model": "invisietch/Nimbus-Miqu-v0.1-70B",
+ "repository": "invisietch/Nimbus-Miqu-v0.1-70B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "invisietch/Nimbus-Miqu-v0.1-70B",
+   "revision": null,
+   "developed_by": "invisietch",
+   "model_type": "text-generation",
+   "license": "unknown",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "TheDrummer/Moist-Miqu-70B-v1.1",
+     "relationship": "merge"
+    },
+    {
+     "id": "elinas/chronos-70b-v2",
+     "relationship": "merge"
+    },
+    {
+     "id": "Sao10K/Euryale-1.3-L2-70B",
+     "relationship": "merge"
+    },
+    {
+     "id": "crestf411/sunfall-midnight-miqu-v0.2-v1.5-70B",
+     "relationship": "merge"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": null,
+   "num_parameters": 70000000000,
+   "context_length": 32768,
+   "precision": [
+    "FP16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": null,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": null
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 9367,
+  "completion_tokens": 1800,
+  "cost": 0.00134982456
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 15
+}

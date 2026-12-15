@@ -1,0 +1,95 @@
+{
+ "model": "mkurman/phi4-MedIT-10B-o1",
+ "repository": "mkurman/phi4-MedIT-10B-o1",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "mkurman/phi4-MedIT-10B-o1",
+   "revision": "686fbdce8bd838ae1dda161f4f2bfe2733708a7a",
+   "developed_by": "mkurman",
+   "model_type": "text-generation",
+   "license": "mit",
+   "release_date": "2025-01-17"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "microsoft/phi-4",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 10255488000,
+   "context_length": 16384,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": [
+    "https://github.com/MedITSolutionsKurman/llama-pruning",
+    "https://github.com/mkurman/ReasonFlow",
+    "https://github.com/mkurman/mcts-pytorch"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5365,
+  "completion_tokens": 4988,
+  "cost": 0.00188273288
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors",
+  "links.tech_report",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty",
+  "links.tech_report: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "links.tech_report",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 26
+}

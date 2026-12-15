@@ -1,0 +1,89 @@
+{
+ "model": "invisietch/Nimbus-Miqu-v0.1-70B",
+ "repository": "invisietch/Nimbus-Miqu-v0.1-70B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "invisietch/Nimbus-Miqu-v0.1-70B",
+   "revision": "a79e755abcfeabf91a7ab898b4ca5660094e42ec",
+   "developed_by": "invisietch",
+   "model_type": "text-generation",
+   "license": "unknown",
+   "release_date": "2024-06-30"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "TheDrummer/Moist-Miqu-70B-v1.1",
+     "relationship": "merge"
+    },
+    {
+     "id": "elinas/chronos-70b-v2",
+     "relationship": "merge"
+    },
+    {
+     "id": "Sao10K/Euryale-1.3-L2-70B",
+     "relationship": "merge"
+    },
+    {
+     "id": "crestf411/sunfall-midnight-miqu-v0.2-v1.5-70B",
+     "relationship": "merge"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 68976648192,
+   "context_length": 32764,
+   "precision": [
+    "F16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": null
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 10758,
+  "completion_tokens": 2923,
+  "cost": 0.00180413688
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 22
+}

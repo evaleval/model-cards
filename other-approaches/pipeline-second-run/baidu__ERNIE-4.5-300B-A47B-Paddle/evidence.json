@@ -1,0 +1,321 @@
+{
+ "model_id": "baidu/ERNIE-4.5-300B-A47B-Paddle",
+ "requested_as": "baidu/ERNIE-4.5-300B-A47B-Paddle",
+ "revision": "c96334ddf7c1dae19e50cf5f972d8820531f7e59",
+ "run": {
+  "id": "2026-12-15T01-09-22Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "3f1d18a7",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 68,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 4113,
+    "completion_tokens": 1446,
+    "cost": 0.00049967064,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/baidu/ERNIE-4.5-300B-A47B-Paddle",
+   "fetched_at": "2026-12-15T00:52:01Z",
+   "status": "fetched",
+   "sha256": "811e8a020291aee5ff88b13cc5fc2abae60dc8974ce0fc02c06202cf7eb4d0b4",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/baidu/ERNIE-4.5-300B-A47B-Paddle/resolve/c96334ddf7c1dae19e50cf5f972d8820531f7e59/config.json",
+   "fetched_at": "2026-12-15T00:52:01Z",
+   "status": "fetched",
+   "sha256": "381b9fdbd99f0c3a1e4c5b8c3ced85ab70fe1834d67b63a4d7bebe4cef9199a3",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/baidu/ERNIE-4.5-300B-A47B-Paddle/resolve/c96334ddf7c1dae19e50cf5f972d8820531f7e59/README.md",
+   "fetched_at": "2026-12-15T00:52:02Z",
+   "status": "fetched, read",
+   "sha256": "61021f1c9c85ff2c530692b89b9386586a0b784ff08942efcd381d533c918766",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T01:09:23Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/baidu/ERNIE-4.5-300B-A47B-Paddle"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/baidu/ERNIE-4.5-300B-A47B-Paddle"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/baidu/ERNIE-4.5-300B-A47B-Paddle"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/baidu/ERNIE-4.5-300B-A47B-Paddle"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "expert counts of the configuration",
+   "expert_keys": {
+    "moe_num_experts": 64
+   },
+   "url": "https://huggingface.co/baidu/ERNIE-4.5-300B-A47B-Paddle/resolve/c96334ddf7c1dae19e50cf5f972d8820531f7e59/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/baidu/ERNIE-4.5-300B-A47B-Paddle"
+  },
+  "specifications.num_parameters": {
+   "filled_by": null,
+   "reason": "an integer data type holds 100% of the stored elements, so the weights are packed and the total (300474051776) is no parameter count"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/baidu/ERNIE-4.5-300B-A47B-Paddle/resolve/c96334ddf7c1dae19e50cf5f972d8820531f7e59/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": null,
+   "reason": "an integer data type holds 100% of the stored elements, so the weights are packed and the stored data types (U16, F32) are not the precision of the weights"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 53,
+     "to": 55,
+     "line_from": 187,
+     "line_to": 215,
+     "section": [
+      "ERNIE-4.5-300B-A47B",
+      "Best Practices",
+      "Prompts for Web Search"
+     ],
+     "quote": "For Chinese question, we use the prompt:\n\n```python\nernie_search_zh_prompt = \\\n'''下面你会收到当前时间、多个不同来源的参考文章和一段对话。你的任务是阅读多个参考文章，并根据参考文章中的信息回答对话中的问题。\n以下是当前时间和参考文章：\n---------\n#当前时间\n{date}\n\n#参考文章\n{references}\n\n---------\n请注意：\n1. 回答必须结合问题需求和当前时间，对参考文章的可用性进行判断，避免在回答中使用错误或过时的信息。\n2. 当参考文章中的信息无法准确地回答问题时，你需要在回答中提供获取相应信息的建议，或承认无法提供相应信息。\n3. 你需要优先根据百科、官网、权威机构、专业网站等高权威性来源的信息来回答问题。\n4. 回复需要综合参考文章中的相关数字、案例、法律条文、公式等信息，使你的答案更专业。\n5. 当问题属于创作类任务时，需注意以下维度：\n   - 态度鲜明：观点、立场清晰明确，避免模棱两可，语言果断直接\n   - 文采飞扬：用词精准生动，善用修辞手法，增强感染力\n   - 有理有据：逻辑严密递进，结合权威数据/事实支撑论点\n---------\n下面请结合以上信息，回答问题，补全对话\n{question}'''\n```\n\nFor English question, we use the prompt:",
+     "about": "model",
+     "value": [
+      "zh",
+      "en"
+     ],
+     "url": "https://huggingface.co/baidu/ERNIE-4.5-300B-A47B-Paddle/blob/c96334ddf7c1dae19e50cf5f972d8820531f7e59/README.md?code=true#L187-L215"
+    }
+   ],
+   "metadata_codes": [
+    "en",
+    "zh"
+   ],
+   "url": "https://huggingface.co/api/models/baidu/ERNIE-4.5-300B-A47B-Paddle"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/baidu/ERNIE-4.5-300B-A47B-Paddle"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/baidu/ERNIE-4.5-300B-A47B-Paddle"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/baidu/ERNIE-4.5-300B-A47B-Paddle"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/baidu/ERNIE-4.5-300B-A47B-Paddle"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/baidu/ERNIE-4.5-300B-A47B-Paddle"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/baidu/ERNIE-4.5-300B-A47B-Paddle"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/baidu/ERNIE-4.5-300B-A47B-Paddle"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 21,
+     "to": 21,
+     "line_from": 52,
+     "line_to": 52,
+     "section": [
+      "ERNIE-4.5-300B-A47B",
+      "ERNIE 4.5 Highlights"
+     ],
+     "quote": "Each model employed a combination of *Supervised Fine-tuning (SFT)*, *Direct Preference Optimization (DPO)* or a modified reinforcement learning method named *Unified Preference Optimization (UPO)* for post-training.",
+     "about": "family",
+     "value": [
+      "instruction-tuned",
+      "aligned"
+     ],
+     "url": "https://huggingface.co/baidu/ERNIE-4.5-300B-A47B-Paddle/blob/c96334ddf7c1dae19e50cf5f972d8820531f7e59/README.md?code=true#L52-L52"
+    }
+   ],
+   "url": "https://huggingface.co/baidu/ERNIE-4.5-300B-A47B-Paddle/resolve/c96334ddf7c1dae19e50cf5f972d8820531f7e59/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 125,
+   "first": "model-00001-of-00123.safetensors",
+   "url": "https://huggingface.co/api/models/baidu/ERNIE-4.5-300B-A47B-Paddle"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/baidu/ERNIE-4.5-300B-A47B-Paddle"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model. 1 answer of the reading model failed a check (see refused)"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/baidu/ERNIE-4.5-300B-A47B-Paddle"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": [
+  {
+   "field": "links.code_repository",
+   "reason": "not a repository under a GitHub account with the developers' name",
+   "answer": {
+    "field": "links.code_repository",
+    "value": "https://github.com/PaddlePaddle/ERNIE",
+    "about": "family",
+    "passages": [
+     {
+      "from": 28,
+      "to": 28,
+      "line_from": 73,
+      "line_to": 73,
+      "section": [
+       "ERNIE-4.5-300B-A47B",
+       "Quickstart",
+       "Model Finetuning with ERNIEKit"
+      ],
+      "quote": "[ERNIEKit](https://github.com/PaddlePaddle/ERNIE) is a training toolkit based on PaddlePaddle, specifically designed for the ERNIE series of open-source large models."
+     }
+    ]
+   }
+  }
+ ]
+}

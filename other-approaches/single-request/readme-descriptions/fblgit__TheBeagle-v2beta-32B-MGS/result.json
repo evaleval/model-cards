@@ -1,0 +1,85 @@
+{
+ "model": "fblgit/TheBeagle-v2beta-32B-MGS",
+ "repository": "fblgit/TheBeagle-v2beta-32B-MGS",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "fblgit/TheBeagle-v2beta-32B-MGS",
+   "revision": null,
+   "developed_by": "fblgit",
+   "model_type": "text-generation",
+   "license": "qwen",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "Qwen/Qwen2.5-32B-Instruct",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": "qwen2",
+   "num_parameters": 32000000000,
+   "context_length": null,
+   "precision": null,
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": null,
+   "conversational": null,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": [
+    "Magpie-Align/Magpie-Pro-300K-Filtered"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": null
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": [
+    "https://github.com/OpenAccess-AI-Collective/axolotl"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 3983,
+  "completion_tokens": 1873,
+  "cost": 0.00084365456
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 15
+}

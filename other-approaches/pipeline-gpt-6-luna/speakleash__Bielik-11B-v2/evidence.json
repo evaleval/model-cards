@@ -1,0 +1,346 @@
+{
+ "model_id": "speakleash/Bielik-11B-v2",
+ "requested_as": "speakleash/Bielik-11B-v2",
+ "revision": "dfcec89c468c384d1eb55c95b281cdc56f6bc2e8",
+ "run": {
+  "id": "2026-12-15T01-09-26Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "dc60b108",
+    "model": "openai/gpt-6-luna",
+    "provider": "openai",
+    "reasoning": "low",
+    "passages": 104,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 4671,
+    "completion_tokens": 488,
+    "cost": 0.0008278,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/speakleash/Bielik-11B-v2",
+   "fetched_at": "2026-12-15T01:01:32Z",
+   "status": "fetched",
+   "sha256": "e417ab8743cbe3a0d4ec6f2f547271f4cafa3dc43121576431a46074e391c841",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/speakleash/Bielik-11B-v2/resolve/dfcec89c468c384d1eb55c95b281cdc56f6bc2e8/config.json",
+   "fetched_at": "2026-12-15T01:01:32Z",
+   "status": "fetched",
+   "sha256": "cc126dad773035656d19851772cee82c40a3e155376f59e686839ff0a8675032",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/speakleash/Bielik-11B-v2/resolve/dfcec89c468c384d1eb55c95b281cdc56f6bc2e8/README.md",
+   "fetched_at": "2026-12-15T01:01:32Z",
+   "status": "fetched, read",
+   "sha256": "56f1a61d10b544a0f886981f62a624e041c67fe4c3392a3b0728ac40276c6c1c",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2410.18565.txt",
+   "url": "https://arxiv.org/abs/2410.18565",
+   "status": "does not name the model",
+   "sha256_of_pdf": "e29ec79f797f65a4164c585db30ca6859c74ae8d3512c3d77661ebc59ac8edab",
+   "fetched_at": "2026-12-15T01:01:51Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T01:09:26Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/speakleash/Bielik-11B-v2"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/speakleash/Bielik-11B-v2"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/speakleash/Bielik-11B-v2"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/speakleash/Bielik-11B-v2"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/speakleash/Bielik-11B-v2/resolve/dfcec89c468c384d1eb55c95b281cdc56f6bc2e8/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/speakleash/Bielik-11B-v2"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/speakleash/Bielik-11B-v2"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/speakleash/Bielik-11B-v2/resolve/dfcec89c468c384d1eb55c95b281cdc56f6bc2e8/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/speakleash/Bielik-11B-v2"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 7,
+     "to": 7,
+     "line_from": 22,
+     "line_to": 23,
+     "section": [
+      "Bielik-11B-v2"
+     ],
+     "quote": "As a result, the model exhibits an exceptional ability to understand and process the Polish language, \nproviding accurate responses and performing a variety of linguistic tasks with high precision.",
+     "about": "model",
+     "value": [
+      "pl"
+     ],
+     "url": "https://huggingface.co/speakleash/Bielik-11B-v2/blob/dfcec89c468c384d1eb55c95b281cdc56f6bc2e8/README.md?code=true#L22-L23"
+    },
+    {
+     "from": 83,
+     "to": 83,
+     "line_from": 144,
+     "line_to": 144,
+     "section": [
+      "Bielik-11B-v2",
+      "Evaluation",
+      "Open LLM Leaderboard"
+     ],
+     "quote": "Although Bielik-11B-v2 was primarily trained on Polish data, it has retained and even improved its ability to understand and operate in English, as evidenced by its strong performance across these English-language benchmarks.",
+     "about": "model",
+     "value": [
+      "en"
+     ],
+     "url": "https://huggingface.co/speakleash/Bielik-11B-v2/blob/dfcec89c468c384d1eb55c95b281cdc56f6bc2e8/README.md?code=true#L144-L144"
+    }
+   ],
+   "metadata_codes": [
+    "pl"
+   ],
+   "url": "https://huggingface.co/api/models/speakleash/Bielik-11B-v2"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/speakleash/Bielik-11B-v2"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/speakleash/Bielik-11B-v2"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/speakleash/Bielik-11B-v2"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/speakleash/Bielik-11B-v2"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/speakleash/Bielik-11B-v2"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states several values for this model, and no rule picks one ({\"unit\": \"tokens\", \"value\": 200000000000}, {\"unit\": \"tokens\", \"value\": 400000000000})",
+   "passages": [
+    {
+     "from": 3,
+     "to": 3,
+     "line_from": 18,
+     "line_to": 18,
+     "section": [
+      "Bielik-11B-v2"
+     ],
+     "quote": "It is initialized from its predecessor, Mistral-7B-v0.2, and trained on 400 billion tokens.",
+     "words": "400 billion",
+     "about": "model",
+     "value": {
+      "value": 400000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/speakleash/Bielik-11B-v2/blob/dfcec89c468c384d1eb55c95b281cdc56f6bc2e8/README.md?code=true#L18-L18"
+    },
+    {
+     "from": 17,
+     "to": 17,
+     "line_from": 40,
+     "line_to": 40,
+     "section": [
+      "Bielik-11B-v2",
+      "Model"
+     ],
+     "quote": "We used 200 billion tokens (over 700 GB of plain text) for two epochs of training.",
+     "words": "200 billion",
+     "about": "model",
+     "value": {
+      "value": 200000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/speakleash/Bielik-11B-v2/blob/dfcec89c468c384d1eb55c95b281cdc56f6bc2e8/README.md?code=true#L40-L40"
+    }
+   ]
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 8,
+     "to": 8,
+     "line_from": 25,
+     "line_to": 25,
+     "section": [
+      "Bielik-11B-v2"
+     ],
+     "quote": "⚠️ This is a base model intended for further fine-tuning across most use cases.",
+     "about": "model",
+     "value": [
+      "pretrained-only"
+     ],
+     "url": "https://huggingface.co/speakleash/Bielik-11B-v2/blob/dfcec89c468c384d1eb55c95b281cdc56f6bc2e8/README.md?code=true#L25-L25"
+    }
+   ],
+   "url": "https://huggingface.co/speakleash/Bielik-11B-v2/resolve/dfcec89c468c384d1eb55c95b281cdc56f6bc2e8/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 5,
+   "first": "model-00001-of-00005.safetensors",
+   "url": "https://huggingface.co/api/models/speakleash/Bielik-11B-v2"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/speakleash/Bielik-11B-v2"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 1 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/speakleash/Bielik-11B-v2"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

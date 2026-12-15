@@ -1,0 +1,88 @@
+{
+ "model": "allenai/Llama-3.1-Tulu-3-8B-SFT",
+ "repository": "allenai/Llama-3.1-Tulu-3-8B-SFT",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "allenai/Llama-3.1-Tulu-3-8B-SFT",
+   "revision": null,
+   "developed_by": "allenai",
+   "model_type": "text-generation",
+   "license": "llama3.1",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "meta-llama/Llama-3.1-8B",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": "llama",
+   "num_parameters": 8000000000,
+   "context_length": null,
+   "precision": null,
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "allenai/tulu-3-sft-mixture"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2411.15124"
+   ],
+   "code_repository": [
+    "https://github.com/allenai/open-instruct",
+    "https://github.com/allenai/olmes"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5624,
+  "completion_tokens": 2923,
+  "cost": 0.00131317256
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 21
+}

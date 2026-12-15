@@ -1,0 +1,95 @@
+{
+ "model": "HuggingFaceTB/SmolLM-135M-Instruct",
+ "repository": "HuggingFaceTB/SmolLM-135M-Instruct",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "HuggingFaceTB/SmolLM-135M-Instruct",
+   "revision": null,
+   "developed_by": "huggingfacetb",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "HuggingFaceTB/SmolLM-135M",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": null,
+   "num_parameters": 135000000,
+   "context_length": null,
+   "precision": null,
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": [
+    "Magpie-Align/Magpie-Pro-300K-Filtered",
+    "bigcode/self-oss-instruct-sc2-exec-filter-50k",
+    "teknium/OpenHermes-2.5",
+    "HuggingFaceTB/everyday-conversations-llama3.1-2k"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": [
+    "https://github.com/huggingface/alignment-handbook"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 2835,
+  "completion_tokens": 3965,
+  "cost": 0.00134619856
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision",
+  "lineage.successors",
+  "links.tech_report"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'",
+  "lineage.successors: [] should be non-empty",
+  "links.tech_report: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "links.tech_report"
+ ],
+ "fields_given": 29,
+ "fields_filled": 19
+}

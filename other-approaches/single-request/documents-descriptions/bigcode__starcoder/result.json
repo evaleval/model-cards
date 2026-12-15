@@ -1,0 +1,83 @@
+{
+ "model": "bigcode/starcoder",
+ "repository": "bigcode/starcoder",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "bigcode/starcoder",
+   "revision": "827cd7721231872c152e3faef5cae1b22964ed58",
+   "developed_by": "bigcode",
+   "model_type": "text-generation",
+   "license": "bigcode-openrail-m",
+   "release_date": "2023-04-24"
+  },
+  "lineage": {
+   "base_models": null,
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "gpt_bigcode",
+   "num_parameters": 15819446272,
+   "context_length": 8192,
+   "precision": [
+    "F32"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "bigcode/the-stack-dedup"
+   ],
+   "training_data_size": {
+    "value": 1000000000000,
+    "unit": "tokens"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "pretrained-only"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "auto"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2305.06161"
+   ],
+   "code_repository": [
+    "https://github.com/bigcode-project/Megatron-LM"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5535,
+  "completion_tokens": 3153,
+  "cost": 0.00135990288
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 26
+}

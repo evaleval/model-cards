@@ -1,0 +1,85 @@
+{
+ "model": "trillionlabs/Tri-21B-Think-Preview",
+ "repository": "trillionlabs/Tri-21B-Think-Preview",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "trillionlabs/Tri-21B-Think-Preview",
+   "revision": null,
+   "developed_by": "trillionlabs",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "trillionlabs/Tri-21B",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": [
+    "trillionlabs/Tri-21B-Think"
+   ]
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": null,
+   "num_parameters": 20730000000,
+   "context_length": 32768,
+   "precision": null,
+   "languages": [
+    "en",
+    "ko",
+    "ja"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": "2025-02",
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": null
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 2642,
+  "completion_tokens": 2104,
+  "cost": 0.00078015056
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 20
+}

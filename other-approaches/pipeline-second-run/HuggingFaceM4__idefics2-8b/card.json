@@ -1,0 +1,81 @@
+{
+ "identity": {
+  "model_id": "HuggingFaceM4/idefics2-8b",
+  "revision": "2c42686c57fe21cf0348c9ce1077d094b72e7698",
+  "developed_by": "HuggingFaceM4",
+  "model_type": "image-text-to-text",
+  "license": "apache-2.0",
+  "release_date": "2024-04-09"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "idefics2",
+  "num_parameters": 8402768112,
+  "context_length": 32768,
+  "precision": [
+   "F32"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text",
+   "image"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": [
+   "HuggingFaceM4/OBELICS",
+   "laion/laion-coco",
+   "wikipedia",
+   "facebook/pmd",
+   "pixparse/idl-wds",
+   "pixparse/pdfa-eng-wds",
+   "wendlerc/RenderedText",
+   "HuggingFaceM4/the_cauldron",
+   "teknium/OpenHermes-2.5",
+   "GAIR/lima",
+   "databricks/databricks-dolly-15k",
+   "meta-math/MetaMathQA",
+   "TIGER-Lab/MathInstruct",
+   "microsoft/orca-math-word-problems-200k",
+   "camel-ai/math",
+   "AtlasUnified/atlas-math-sets",
+   "tiedong/goat",
+   "Lin-Chen/ShareGPT4V",
+   "jxu124/llava_conversation_58k"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2405.02246"
+  ],
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:54:23Z",
+  "registry_revision": "f84e8aec"
+ }
+}

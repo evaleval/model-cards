@@ -1,0 +1,77 @@
+{
+ "model": "aws-prototyping/MegaBeam-Mistral-7B-300k",
+ "repository": "asp-prototyping/MegaBeam-Mistral-7B-300k",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "asp-prototyping/MegaBeam-Mistral-7B-300k",
+   "revision": "42572e5c9a0747b19af5c5c9962d122622f32295",
+   "developed_by": "asp-prototyping",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2024-05-13"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "mistralai/Mistral-7B-Instruct-v0.2",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "mistral",
+   "num_parameters": 7241732096,
+   "context_length": 288800,
+   "precision": [
+    "BF16"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6015,
+  "completion_tokens": 1327,
+  "cost": 0.00087009888
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 22
+}

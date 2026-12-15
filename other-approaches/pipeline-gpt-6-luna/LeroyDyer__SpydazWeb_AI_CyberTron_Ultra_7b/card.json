@@ -1,0 +1,76 @@
+{
+ "identity": {
+  "model_id": "LeroyDyer/SpydazWeb_AI_CyberTron_Ultra_7b",
+  "revision": "4f4f2b59a5bffbbe0e8b4d7dfa9502fd620a98f6",
+  "developed_by": "LeroyDyer",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-04-14"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "LeroyDyer/SpydazWeb_AI_CyberTron_Ultra_7b",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 7241732096,
+  "context_length": 32768,
+  "precision": [
+   "F16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "gretelai/synthetic_text_to_sql",
+   "HuggingFaceTB/cosmopedia",
+   "teknium/OpenHermes-2.5",
+   "Open-Orca/SlimOrca",
+   "Open-Orca/OpenOrca",
+   "cognitivecomputations/dolphin-coder",
+   "databricks/databricks-dolly-15k",
+   "yahma/alpaca-cleaned",
+   "uonlp/CulturaX",
+   "mwitiderrick/SwahiliPlatypus",
+   "swahili",
+   "Rogendo/English-Swahili-Sentence-Pairs",
+   "ise-uiuc/Magicoder-Evol-Instruct-110K",
+   "meta-math/MetaMathQA"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:55:04Z",
+  "registry_revision": "f84e8aec"
+ }
+}

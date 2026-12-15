@@ -1,0 +1,97 @@
+{
+ "model": "MarinaraSpaghetti/NemoMix-Unleashed-12B",
+ "repository": "MarinaraSpaghetti/NemoMix-Unleashed-12B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "MarinaraSpaghetti/NemoMix-Unleashed-12B",
+   "revision": "74fe434e22b840be8e258f0a810e826026ef5f12",
+   "developed_by": "marinaraspaghetti",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2024-08-21"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "mistralai/Mistral-Nemo-Base-2407",
+     "relationship": "merge"
+    },
+    {
+     "id": "Intervitens/mini-magnum-12b-v1.1",
+     "relationship": "merge"
+    },
+    {
+     "id": "nbeerbower/mistral-nemo-bophades-12B",
+     "relationship": "merge"
+    },
+    {
+     "id": "Sao10K/MN-12B-Lyra-v1",
+     "relationship": "merge"
+    },
+    {
+     "id": "nbeerbower/mistral-nemo-gutenberg-12B",
+     "relationship": "merge"
+    },
+    {
+     "id": "mistralai/Mistral-Nemo-Instruct-2407",
+     "relationship": "merge"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "mistral",
+   "num_parameters": 12247782400,
+   "context_length": 1024000,
+   "precision": [
+    "BF16"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": null
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": [
+    "https://github.com/cg123/mergekit"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 3436,
+  "completion_tokens": 2945,
+  "cost": 0.00109304888
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 22
+}

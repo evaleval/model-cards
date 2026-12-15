@@ -1,0 +1,79 @@
+{
+ "identity": {
+  "model_id": "ghost-x/ghost-8b-beta-1608",
+  "revision": "6d1b3853aab774af5a4db21ff9d5764918fb48f5",
+  "developed_by": "ghost-x",
+  "model_type": "text-generation",
+  "license": "ghost-open-llms",
+  "release_date": "2024-08-18"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "ghost-x/ghost-8b-beta",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 8030261248,
+  "context_length": 8192,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "vi",
+   "ko",
+   "es",
+   "pt",
+   "zh",
+   "fr",
+   "it",
+   "de",
+   "ja",
+   "ru",
+   "pl",
+   "nl",
+   "hi",
+   "tr",
+   "id",
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned",
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:53:48Z",
+  "registry_revision": "f84e8aec"
+ }
+}

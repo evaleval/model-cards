@@ -1,0 +1,107 @@
+{
+ "model": "redrix/AngelSlayer-12B-Unslop-Mell-RPMax-DARKNESS",
+ "repository": "redrix/AngelSlayer-12B-Unslop-Mell-RPMax-DARKNESS",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "redrix/AngelSlayer-12B-Unslop-Mell-RPMax-DARKNESS",
+   "revision": "dafee3acf3948b35505cab405e732dc460b5df48",
+   "developed_by": "redrix",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2024-12-05"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "ArliAI/Mistral-Nemo-12B-ArliAI-RPMax-v1.2",
+     "relationship": "merge"
+    },
+    {
+     "id": "DavidAU/MN-GRAND-Gutenberg-Lyra4-Lyra-12B-DARKNESS",
+     "relationship": "merge"
+    },
+    {
+     "id": "TheDrummer/UnslopNemo-12B-v4.1",
+     "relationship": "merge"
+    },
+    {
+     "id": "inflatebot/MN-12B-Mag-Mell-R1",
+     "relationship": "merge"
+    }
+   ],
+   "successors": [
+    "redrix/AngelSlayer-12B-Unslop-Mell-RPMax-DARKNESS-v2"
+   ]
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "mistral",
+   "num_parameters": 12247802880,
+   "context_length": 1024000,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5276,
+  "completion_tokens": 1690,
+  "cost": 0.0008313928
+ },
+ "schema_valid": false,
+ "invalid": [
+  "links.code_repository",
+  "links.tech_report",
+  "specifications.languages",
+  "training_context.adaptations",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "links.code_repository: [] should be non-empty",
+  "links.tech_report: [] should be non-empty",
+  "specifications.languages: [] should be non-empty",
+  "training_context.adaptations: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "links.code_repository",
+  "links.tech_report",
+  "specifications.languages",
+  "training_context.adaptations",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 27
+}

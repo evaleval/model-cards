@@ -1,0 +1,81 @@
+{
+ "model": "nvidia/Cosmos-Reason2-8B",
+ "repository": "nvidia/Cosmos-Reason2-8B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "nvidia/Cosmos-Reason2-8B",
+   "revision": "a9fae2cf89dc64db96b12860417f0eb403013bb9",
+   "developed_by": "nvidia",
+   "model_type": "image-text-to-text",
+   "license": "nvidia-open-model-license",
+   "release_date": "2025-12-19"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "Qwen/Qwen3-VL-8B-Instruct",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "qwen3_vl",
+   "num_parameters": 8767123696,
+   "context_length": 262144,
+   "precision": [
+    "BF16"
+   ],
+   "languages": null,
+   "library": "cosmos",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "auto"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": [
+    "https://github.com/nvidia-cosmos/cosmos-reason2"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 13630,
+  "completion_tokens": 5524,
+  "cost": 0.00285028688
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 23
+}

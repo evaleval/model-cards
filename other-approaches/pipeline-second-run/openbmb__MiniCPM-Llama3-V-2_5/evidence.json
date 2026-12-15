@@ -1,0 +1,321 @@
+{
+ "model_id": "openbmb/MiniCPM-Llama3-V-2_5",
+ "requested_as": "openbmb/MiniCPM-Llama3-V-2_5",
+ "revision": "fd7f352fac0e06d0d818b23f98e3ec8c64267a57",
+ "run": {
+  "id": "2026-12-15T01-09-20Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "766e6af2",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 84,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 4405,
+    "completion_tokens": 1168,
+    "cost": 0.0004100516,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-Llama3-V-2_5",
+   "fetched_at": "2026-12-15T01:04:23Z",
+   "status": "fetched",
+   "sha256": "502a959293998beef0fd61835fbec38a18219631a3c9b4ccc9e3aba626d34ff4",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/openbmb/MiniCPM-Llama3-V-2_5/resolve/fd7f352fac0e06d0d818b23f98e3ec8c64267a57/config.json",
+   "fetched_at": "2026-12-15T01:04:23Z",
+   "status": "fetched",
+   "sha256": "f1504a766a8fa69553d5d19e8ebd1d3c3c855221c776f3b3fb869ce403c157ed",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/openbmb/MiniCPM-Llama3-V-2_5/resolve/fd7f352fac0e06d0d818b23f98e3ec8c64267a57/README.md",
+   "fetched_at": "2026-12-15T01:04:24Z",
+   "status": "fetched, read",
+   "sha256": "4b48d1cf09d85cb50c34bc7bf4cb13a295a3327960ab7a94b3fad5b303e491f2",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T01:09:20Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-Llama3-V-2_5"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-Llama3-V-2_5"
+  },
+  "identity.license": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no license"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-Llama3-V-2_5"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/openbmb/MiniCPM-Llama3-V-2_5/resolve/fd7f352fac0e06d0d818b23f98e3ec8c64267a57/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-Llama3-V-2_5"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-Llama3-V-2_5"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/openbmb/MiniCPM-Llama3-V-2_5/resolve/fd7f352fac0e06d0d818b23f98e3ec8c64267a57/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-Llama3-V-2_5"
+  },
+  "specifications.languages": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 40,
+     "to": 40,
+     "line_from": 50,
+     "line_to": 50,
+     "section": [
+      "A GPT-4V Level Multimodal LLM on Your Phone",
+      "Model Summary"
+     ],
+     "quote": "Thanks to the strong multilingual capabilities of Llama 3 and the cross-lingual generalization technique from [VisCPM](https://github.com/OpenBMB/VisCPM), MiniCPM-Llama3-V 2.5 extends its bilingual (Chinese-English) multimodal capabilities to **over 30 languages including German, French, Spanish, Italian, Korean, Japanese etc.** [All Supported Languages](./assets/minicpm-llama-v-2-5_languages.md).",
+     "about": "model",
+     "value": [
+      "zh",
+      "en",
+      "de",
+      "fr",
+      "es",
+      "it",
+      "ko",
+      "ja"
+     ],
+     "url": "https://huggingface.co/openbmb/MiniCPM-Llama3-V-2_5/blob/fd7f352fac0e06d0d818b23f98e3ec8c64267a57/README.md?code=true#L50-L50"
+    }
+   ],
+   "metadata_values_that_are_no_code": [
+    "multilingual"
+   ],
+   "url": "https://huggingface.co/openbmb/MiniCPM-Llama3-V-2_5/resolve/fd7f352fac0e06d0d818b23f98e3ec8c64267a57/README.md"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-Llama3-V-2_5"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-Llama3-V-2_5"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-Llama3-V-2_5"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "image": [
+     "task image-text-to-text",
+     "config.json"
+    ],
+    "text": [
+     "task image-text-to-text",
+     "tag feature-extraction"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-Llama3-V-2_5"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-Llama3-V-2_5"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-Llama3-V-2_5"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-Llama3-V-2_5"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-Llama3-V-2_5"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 36,
+     "to": 36,
+     "line_from": 47,
+     "line_to": 47,
+     "section": [
+      "A GPT-4V Level Multimodal LLM on Your Phone",
+      "Model Summary"
+     ],
+     "quote": "Leveraging the latest [RLAIF-V](https://github.com/RLHF-V/RLAIF-V/) method (the newest technology in the [RLHF-V](https://github.com/RLHF-V) [CVPR'24] series), MiniCPM-Llama3-V 2.5 exhibits more trustworthy behavior.",
+     "about": "model",
+     "value": [
+      "aligned"
+     ],
+     "url": "https://huggingface.co/openbmb/MiniCPM-Llama3-V-2_5/blob/fd7f352fac0e06d0d818b23f98e3ec8c64267a57/README.md?code=true#L47-L47"
+    }
+   ],
+   "url": "https://huggingface.co/openbmb/MiniCPM-Llama3-V-2_5/resolve/fd7f352fac0e06d0d818b23f98e3ec8c64267a57/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 7,
+   "first": "model-00001-of-00007.safetensors",
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-Llama3-V-2_5"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-Llama3-V-2_5"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 2,
+     "to": 2,
+     "line_from": 18,
+     "line_to": 18,
+     "section": [
+      "A GPT-4V Level Multimodal LLM on Your Phone"
+     ],
+     "quote": "[GitHub](https://github.com/OpenBMB/MiniCPM-V) | [Demo](https://huggingface.co/spaces/openbmb/MiniCPM-Llama3-V-2_5) | <a href=\"https://github.com/OpenBMB/MiniCPM-V/blob/main/docs/wechat.md\" target=\"_blank\"> WeChat</a>",
+     "about": "model",
+     "value": "https://github.com/OpenBMB/MiniCPM-V",
+     "url": "https://huggingface.co/openbmb/MiniCPM-Llama3-V-2_5/blob/fd7f352fac0e06d0d818b23f98e3ec8c64267a57/README.md?code=true#L18-L18"
+    }
+   ],
+   "url": "https://huggingface.co/openbmb/MiniCPM-Llama3-V-2_5/resolve/fd7f352fac0e06d0d818b23f98e3ec8c64267a57/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-Llama3-V-2_5"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

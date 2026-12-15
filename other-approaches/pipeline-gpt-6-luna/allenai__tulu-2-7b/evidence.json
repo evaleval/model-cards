@@ -1,0 +1,318 @@
+{
+ "model_id": "allenai/tulu-2-7b",
+ "requested_as": "allenai/tulu-2-7b",
+ "revision": "3c6e328ae91fabdd0daf09de16887de9615c1f66",
+ "run": {
+  "id": "2026-12-15T01-09-27Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "62e0ede7",
+    "model": "openai/gpt-6-luna",
+    "provider": "openai",
+    "reasoning": "low",
+    "passages": 43,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 2259,
+    "completion_tokens": 450,
+    "cost": 0.0005073,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/allenai/tulu-2-7b",
+   "fetched_at": "2026-12-15T00:51:38Z",
+   "status": "fetched",
+   "sha256": "31c87b422bfe37f8b6726ea35c57d66fc928e6a47bf7def0803ce77f2821b5de",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/allenai/tulu-2-7b/resolve/3c6e328ae91fabdd0daf09de16887de9615c1f66/config.json",
+   "fetched_at": "2026-12-15T00:51:38Z",
+   "status": "fetched",
+   "sha256": "28bedc3414de3e9397974288250222a9d17db359e3c86094d7547c7d6bb5f1cb",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/allenai/tulu-2-7b/resolve/3c6e328ae91fabdd0daf09de16887de9615c1f66/README.md",
+   "fetched_at": "2026-12-15T00:51:39Z",
+   "status": "fetched, read",
+   "sha256": "9b6614df739e4d0bb4ced15aaed597619e65e38d5a0b8992720babd4571be5f4",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2311.10702.txt",
+   "url": "https://arxiv.org/abs/2311.10702",
+   "status": "does not name the model",
+   "sha256_of_pdf": "dc6537af83f5729bccaa81af8d78cc15ee029d95dfcdd607622cf40f5a5cfd7c",
+   "fetched_at": "2026-12-15T00:51:47Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T01:09:28Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/allenai/tulu-2-7b"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/allenai/tulu-2-7b"
+  },
+  "identity.license": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no license"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/allenai/tulu-2-7b"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "url": "https://huggingface.co/api/models/allenai/tulu-2-7b"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/allenai/tulu-2-7b/resolve/3c6e328ae91fabdd0daf09de16887de9615c1f66/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/allenai/tulu-2-7b"
+  },
+  "specifications.num_parameters": {
+   "filled_by": null,
+   "reason": "the Hub record has no counts of the stored tensors"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/allenai/tulu-2-7b/resolve/3c6e328ae91fabdd0daf09de16887de9615c1f66/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": null,
+   "reason": "the Hub record has no counts of the stored tensors"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 7,
+     "to": 7,
+     "line_from": 27,
+     "line_to": 27,
+     "section": [
+      "Model Card for Tulu 2 7B",
+      "Model description"
+     ],
+     "quote": "- **Language(s) (NLP):** Primarily English",
+     "about": "model",
+     "value": [
+      "en"
+     ],
+     "url": "https://huggingface.co/allenai/tulu-2-7b/blob/3c6e328ae91fabdd0daf09de16887de9615c1f66/README.md?code=true#L27-L27"
+    }
+   ],
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/allenai/tulu-2-7b"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/allenai/tulu-2-7b"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/allenai/tulu-2-7b"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/allenai/tulu-2-7b"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/allenai/tulu-2-7b"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/allenai/tulu-2-7b"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/allenai/tulu-2-7b"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/allenai/tulu-2-7b"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/allenai/tulu-2-7b"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 6,
+     "to": 6,
+     "line_from": 26,
+     "line_to": 26,
+     "section": [
+      "Model Card for Tulu 2 7B",
+      "Model description"
+     ],
+     "quote": "- **Model type:** A model belonging to a suite of instruction and RLHF tuned chat models on a mix of publicly available, synthetic and human-created datasets.",
+     "about": "model",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/allenai/tulu-2-7b/blob/3c6e328ae91fabdd0daf09de16887de9615c1f66/README.md?code=true#L26-L26"
+    }
+   ],
+   "url": "https://huggingface.co/allenai/tulu-2-7b/resolve/3c6e328ae91fabdd0daf09de16887de9615c1f66/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 2,
+   "first": "pytorch_model-00001-of-00002.bin",
+   "url": "https://huggingface.co/api/models/allenai/tulu-2-7b"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/allenai/tulu-2-7b"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 1 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 11,
+     "to": 11,
+     "line_from": 33,
+     "line_to": 33,
+     "section": [
+      "Model Card for Tulu 2 7B",
+      "Model description",
+      "Model Sources"
+     ],
+     "quote": "- **Repository:** https://github.com/allenai/open-instruct",
+     "about": "model",
+     "value": "https://github.com/allenai/open-instruct",
+     "url": "https://huggingface.co/allenai/tulu-2-7b/blob/3c6e328ae91fabdd0daf09de16887de9615c1f66/README.md?code=true#L33-L33"
+    }
+   ],
+   "url": "https://huggingface.co/allenai/tulu-2-7b/resolve/3c6e328ae91fabdd0daf09de16887de9615c1f66/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/allenai/tulu-2-7b"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

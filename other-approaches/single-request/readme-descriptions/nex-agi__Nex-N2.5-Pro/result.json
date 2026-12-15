@@ -1,0 +1,84 @@
+{
+ "model": "nex-agi/Nex-N2.5-Pro",
+ "repository": "nex-agi/Nex-N2.5-Pro",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "nex-agi/Nex-N2.5-Pro",
+   "revision": null,
+   "developed_by": "nex-agi",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "nex-agi/Nex-N2",
+     "relationship": null
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": null,
+   "num_parameters": null,
+   "context_length": null,
+   "precision": null,
+   "languages": null,
+   "library": "transformers",
+   "custom_code": null,
+   "conversational": true,
+   "input_modalities": [
+    "text",
+    "image"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": null
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": null
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": [
+    "https://github.com/nex-agi/Nex-N2.5"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6758,
+  "completion_tokens": 2072,
+  "cost": 0.00117411056
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision",
+  "lineage.base_models"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'",
+  "lineage.base_models.0.relationship: None is not one of ['finetune', 'adapter', 'quantized', 'merge']"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models"
+ ],
+ "fields_given": 29,
+ "fields_filled": 13
+}

@@ -1,0 +1,362 @@
+{
+ "model_id": "HelpingAI/HelpingAI2.5-10B",
+ "requested_as": "HelpingAI/HelpingAI2.5-10B",
+ "revision": "3c1aa0b0be0c33267388078ee4d27d93966def28",
+ "run": {
+  "id": "2026-12-15T01-09-22Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "b4bf3040",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 88,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 2929,
+    "completion_tokens": 1255,
+    "cost": 0.00043699376,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/HelpingAI/HelpingAI2.5-10B",
+   "fetched_at": "2026-12-15T00:55:09Z",
+   "status": "fetched",
+   "sha256": "e56f9c82b343f3394dd7c47ae3dc51bd5cd98f02e2a76d579d9a13353543b9a5",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/HelpingAI/HelpingAI2.5-10B/resolve/3c1aa0b0be0c33267388078ee4d27d93966def28/config.json",
+   "fetched_at": "2026-12-15T00:55:10Z",
+   "status": "fetched",
+   "sha256": "35ba4da627cdfbd9e21333f7bb8f290651d75c020e04e44c1bb1b84e0e33a295",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/HelpingAI/HelpingAI2.5-10B/resolve/3c1aa0b0be0c33267388078ee4d27d93966def28/README.md",
+   "fetched_at": "2026-12-15T00:55:10Z",
+   "status": "fetched, read",
+   "sha256": "8f25f27c498806932cb0bd91209c24baddd40e42dcde24191b68a52a3eab74ca",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T01:09:23Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/HelpingAI/HelpingAI2.5-10B"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/HelpingAI/HelpingAI2.5-10B"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license_name",
+   "declared_as": "other",
+   "url": "https://huggingface.co/api/models/HelpingAI/HelpingAI2.5-10B"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/HelpingAI/HelpingAI2.5-10B"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/HelpingAI/HelpingAI2.5-10B/resolve/3c1aa0b0be0c33267388078ee4d27d93966def28/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/HelpingAI/HelpingAI2.5-10B"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/HelpingAI/HelpingAI2.5-10B"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/HelpingAI/HelpingAI2.5-10B/resolve/3c1aa0b0be0c33267388078ee4d27d93966def28/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/HelpingAI/HelpingAI2.5-10B"
+  },
+  "specifications.languages": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/HelpingAI/HelpingAI2.5-10B"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/HelpingAI/HelpingAI2.5-10B"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/HelpingAI/HelpingAI2.5-10B"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/HelpingAI/HelpingAI2.5-10B"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/HelpingAI/HelpingAI2.5-10B"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/HelpingAI/HelpingAI2.5-10B"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/HelpingAI/HelpingAI2.5-10B"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": true,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/HelpingAI/HelpingAI2.5-10B"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states several values for this model, and no rule picks one ({\"unit\": \"examples\", \"value\": 100000}, {\"unit\": \"examples\", \"value\": 12500000}, {\"unit\": \"examples\", \"value\": 2000000}, {\"unit\": \"examples\", \"value\": 750000})",
+   "passages": [
+    {
+     "from": 35,
+     "to": 35,
+     "line_from": 134,
+     "line_to": 134,
+     "section": [
+      "🤖 HelpingAI2.5-10B",
+      "🎯 Training Details",
+      "Dataset Composition"
+     ],
+     "quote": "| Emotional Dialogues | 12.5M | Core conversation training |",
+     "words": "12.5M",
+     "about": "model",
+     "value": {
+      "value": 12500000,
+      "unit": "examples"
+     },
+     "url": "https://huggingface.co/HelpingAI/HelpingAI2.5-10B/blob/3c1aa0b0be0c33267388078ee4d27d93966def28/README.md?code=true#L134-L134"
+    },
+    {
+     "from": 36,
+     "to": 36,
+     "line_from": 135,
+     "line_to": 135,
+     "section": [
+      "🤖 HelpingAI2.5-10B",
+      "🎯 Training Details",
+      "Dataset Composition"
+     ],
+     "quote": "| Therapeutic Exchanges | 2M | Mental health support |",
+     "words": "2M",
+     "about": "model",
+     "value": {
+      "value": 2000000,
+      "unit": "examples"
+     },
+     "url": "https://huggingface.co/HelpingAI/HelpingAI2.5-10B/blob/3c1aa0b0be0c33267388078ee4d27d93966def28/README.md?code=true#L135-L135"
+    },
+    {
+     "from": 37,
+     "to": 37,
+     "line_from": 136,
+     "line_to": 136,
+     "section": [
+      "🤖 HelpingAI2.5-10B",
+      "🎯 Training Details",
+      "Dataset Composition"
+     ],
+     "quote": "| Cultural Conversations | 100K | Cultural awareness |",
+     "words": "100K",
+     "about": "model",
+     "value": {
+      "value": 100000,
+      "unit": "examples"
+     },
+     "url": "https://huggingface.co/HelpingAI/HelpingAI2.5-10B/blob/3c1aa0b0be0c33267388078ee4d27d93966def28/README.md?code=true#L136-L136"
+    },
+    {
+     "from": 38,
+     "to": 38,
+     "line_from": 137,
+     "line_to": 137,
+     "section": [
+      "🤖 HelpingAI2.5-10B",
+      "🎯 Training Details",
+      "Dataset Composition"
+     ],
+     "quote": "| Crisis Response | 750K | Emergency support handling |",
+     "words": "750K",
+     "about": "model",
+     "value": {
+      "value": 750000,
+      "unit": "examples"
+     },
+     "url": "https://huggingface.co/HelpingAI/HelpingAI2.5-10B/blob/3c1aa0b0be0c33267388078ee4d27d93966def28/README.md?code=true#L137-L137"
+    }
+   ]
+  },
+  "training_context.data_cutoff": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "line": "cutting knowledge date: december 2023",
+   "compared_with": [],
+   "note": "the README states no cutoff for this model",
+   "url": "https://huggingface.co/api/models/HelpingAI/HelpingAI2.5-10B"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 25,
+     "to": 27,
+     "line_from": 121,
+     "line_to": 123,
+     "section": [
+      "🤖 HelpingAI2.5-10B",
+      "🎯 Training Details",
+      "Methodology"
+     ],
+     "quote": "- Supervised Fine-tuning on emotional dialogue\n   - Reinforcement Learning with HelpingAI2.0-7B model\n   - Constitutional AI training for ethical guidelines",
+     "about": "model",
+     "value": [
+      "instruction-tuned",
+      "aligned"
+     ],
+     "url": "https://huggingface.co/HelpingAI/HelpingAI2.5-10B/blob/3c1aa0b0be0c33267388078ee4d27d93966def28/README.md?code=true#L121-L123"
+    }
+   ],
+   "url": "https://huggingface.co/HelpingAI/HelpingAI2.5-10B/resolve/3c1aa0b0be0c33267388078ee4d27d93966def28/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 5,
+   "first": "model-00001-of-00005.safetensors",
+   "url": "https://huggingface.co/api/models/HelpingAI/HelpingAI2.5-10B"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/HelpingAI/HelpingAI2.5-10B"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/HelpingAI/HelpingAI2.5-10B"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

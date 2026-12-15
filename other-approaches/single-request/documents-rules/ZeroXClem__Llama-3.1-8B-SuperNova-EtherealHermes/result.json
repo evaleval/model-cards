@@ -1,0 +1,111 @@
+{
+ "model": "ZeroXClem/Llama-3.1-8B-SuperNova-EtherealHermes",
+ "repository": "ZeroXClem/Llama-3.1-8B-SuperNova-EtherealHermes",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "ZeroXClem/Llama-3.1-8B-SuperNova-EtherealHermes",
+   "revision": "638aa1bfedf17e8ae3ea6cc70a75b832cd8d296f",
+   "developed_by": "zeroxclem",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2025-03-10"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "ZeroXClem/L3SAO-Mix-SuperHermes-NovaPurosani-8B",
+     "relationship": "merge"
+    },
+    {
+     "id": "ZeroXClem/Llama-3.1-8B-SuperTulu-LexiNova",
+     "relationship": "merge"
+    },
+    {
+     "id": "ZeroXClem/Llama3.1-Hermes3-SuperNova-8B-L3.1-Purosani-2-8B",
+     "relationship": "merge"
+    },
+    {
+     "id": "djuna/L3.1-Purosani-2-8B",
+     "relationship": "merge"
+    },
+    {
+     "id": "invisietch/L3.1-EtherealRainbow-v1.0-rc1-8B",
+     "relationship": "merge"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 8030261248,
+   "context_length": 131072,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6992,
+  "completion_tokens": 1882,
+  "cost": 0.0010560088
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report",
+  "training_context.adaptations",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "links.tech_report: [] should be non-empty",
+  "training_context.adaptations: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report",
+  "training_context.adaptations",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 27
+}

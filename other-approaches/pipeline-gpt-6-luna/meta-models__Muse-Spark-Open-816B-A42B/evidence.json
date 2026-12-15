@@ -1,0 +1,286 @@
+{
+ "model_id": "meta-models/Muse-Spark-Open-816B-A42B",
+ "requested_as": "meta-models/Muse-Spark-Open-816B-A42B",
+ "revision": "a604fa753b672b5dca3304d8648cf756120e29db",
+ "run": {
+  "id": "2026-12-15T01-09-29Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "6108f639",
+    "model": "openai/gpt-6-luna",
+    "provider": "openai",
+    "reasoning": "low",
+    "passages": 137,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 6769,
+    "completion_tokens": 169,
+    "cost": 0.00093055,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/meta-models/Muse-Spark-Open-816B-A42B",
+   "fetched_at": "2026-12-15T00:56:56Z",
+   "status": "fetched",
+   "sha256": "1aeaeb2e409d1335336add68e80137c31b895edbbc84b82c34ffbc11cd96d09d",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B/resolve/a604fa753b672b5dca3304d8648cf756120e29db/config.json",
+   "fetched_at": "2026-12-15T00:56:56Z",
+   "status": "needs a login (HTTP 401)",
+   "in_sources": false
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B/resolve/a604fa753b672b5dca3304d8648cf756120e29db/README.md",
+   "fetched_at": "2026-12-15T00:56:56Z",
+   "status": "fetched, read",
+   "sha256": "f885ad11e611e04d2d59dbcbaecfe77bacd7603e6af9c0e8c6a4649ebe115fca",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T01:09:30Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/meta-models/Muse-Spark-Open-816B-A42B"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/meta-models/Muse-Spark-Open-816B-A42B"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license_name",
+   "declared_as": "other",
+   "url": "https://huggingface.co/api/models/meta-models/Muse-Spark-Open-816B-A42B"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/meta-models/Muse-Spark-Open-816B-A42B"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": null,
+   "reason": "config.json needs a login (HTTP 401), so it cannot be said whether the model has experts"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/meta-models/Muse-Spark-Open-816B-A42B"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/meta-models/Muse-Spark-Open-816B-A42B"
+  },
+  "specifications.context_length": {
+   "filled_by": null,
+   "reason": "config.json needs a login (HTTP 401)"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/meta-models/Muse-Spark-Open-816B-A42B"
+  },
+  "specifications.languages": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/meta-models/Muse-Spark-Open-816B-A42B"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/meta-models/Muse-Spark-Open-816B-A42B"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/meta-models/Muse-Spark-Open-816B-A42B"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/meta-models/Muse-Spark-Open-816B-A42B"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "image": [
+     "task image-text-to-text",
+     "chat template"
+    ],
+    "text": [
+     "task image-text-to-text"
+    ],
+    "video": [
+     "chat template"
+    ],
+    "audio": [
+     "chat template"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/meta-models/Muse-Spark-Open-816B-A42B"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/meta-models/Muse-Spark-Open-816B-A42B"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [
+    "reasoning",
+    "reasoning_effort"
+   ],
+   "marks": [
+    "reasoning_content"
+   ],
+   "url": "https://huggingface.co/api/models/meta-models/Muse-Spark-Open-816B-A42B"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": true,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/meta-models/Muse-Spark-Open-816B-A42B"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 5,
+     "to": 5,
+     "line_from": 117,
+     "line_to": 117,
+     "section": [
+      "Muse Spark Open Model Card"
+     ],
+     "quote": "This open weights version has additional safety post-training to make it more robust against misuse as a standalone model without system guardrails.",
+     "about": "model",
+     "value": [
+      "aligned"
+     ],
+     "url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B/blob/a604fa753b672b5dca3304d8648cf756120e29db/README.md?code=true#L117-L117"
+    }
+   ],
+   "url": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B/resolve/a604fa753b672b5dca3304d8648cf756120e29db/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 65,
+   "first": "model-00001-of-00065.safetensors",
+   "url": "https://huggingface.co/api/models/meta-models/Muse-Spark-Open-816B-A42B"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/meta-models/Muse-Spark-Open-816B-A42B"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/meta-models/Muse-Spark-Open-816B-A42B"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

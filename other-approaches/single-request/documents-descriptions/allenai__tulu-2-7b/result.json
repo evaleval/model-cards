@@ -1,0 +1,91 @@
+{
+ "model": "allenai/tulu-2-7b",
+ "repository": "allenai/tulu-2-7b",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "allenai/tulu-2-7b",
+   "revision": "3c6e328ae91fabdd0daf09de16887de9615c1f66",
+   "developed_by": "allenai",
+   "model_type": "text-generation",
+   "license": "ai2-impact-low-risk",
+   "release_date": "2023-11-13"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "meta-llama/Llama-2-7b-hf",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 7000000000,
+   "context_length": 8192,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "allenai/tulu-v2-sft-mixture"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2311.10702"
+   ],
+   "code_repository": [
+    "https://github.com/allenai/open-instruct"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 4077,
+  "completion_tokens": 1803,
+  "cost": 0.00082011888
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors"
+ ],
+ "fields_given": 29,
+ "fields_filled": 27
+}

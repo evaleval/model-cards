@@ -1,0 +1,84 @@
+{
+ "model": "speakleash/Bielik-11B-v2",
+ "repository": "speakleash/Bielik-11B-v2",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "speakleash/Bielik-11B-v2",
+   "revision": "dfcec89c468c384d1eb55c95b281cdc56f6bc2e8",
+   "developed_by": "speakleash",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2024-08-26"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "mistralai/Mistral-7B-v0.2",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "mistral",
+   "num_parameters": 11168796672,
+   "context_length": 32768,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "pl"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": {
+    "value": 400000000000,
+    "unit": "tokens"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "pretrained-only"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2410.18565"
+   ],
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5784,
+  "completion_tokens": 2156,
+  "cost": 0.00109118688
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 25
+}

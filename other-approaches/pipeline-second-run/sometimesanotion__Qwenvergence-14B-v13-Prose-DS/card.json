@@ -1,0 +1,69 @@
+{
+ "identity": {
+  "model_id": "sometimesanotion/Qwenvergence-14B-v13-Prose-DS",
+  "revision": "9b8a4effb4fb3d559b728d4c1ccf8db74e6aa545",
+  "developed_by": "sometimesanotion",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2025-02-01"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "arcee-ai/Virtuoso-Small-v2",
+    "relationship": "merge"
+   },
+   {
+    "id": "jpacifico/Chocolatine-2-14B-Instruct-v2.0b3",
+    "relationship": "merge"
+   },
+   {
+    "id": "sthenno/tempesthenno-ppo-ckpt40",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 14765947904,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:59:52Z",
+  "registry_revision": "f84e8aec"
+ }
+}

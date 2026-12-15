@@ -1,0 +1,105 @@
+{
+ "model": "FuseAI/FuseChat-Llama-3.1-8B-Instruct",
+ "repository": "FuseAI/FuseChat-Llama-3.1-8B-Instruct",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "FuseAI/FuseChat-Llama-3.1-8B-Instruct",
+   "revision": "e154183fd92dcb7f269760ba4f39f59ad6ee7b47",
+   "developed_by": "fuseai",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2024-11-20"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "FuseAI/FuseChat-Llama-3.1-8B-SFT",
+     "relationship": "finetune"
+    },
+    {
+     "id": "meta-llama/Llama-3.1-8B-Instruct",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 8030261248,
+   "context_length": 131072,
+   "precision": [
+    "BF16"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "FuseAI/FuseChat-3.0-DPO-Data",
+    "openbmb/UltraFeedback",
+    "Magpie-Align/Magpie-Pro-DPO-100K-v0.1",
+    "nvidia/HelpSteer2",
+    "nvidia/OpenMathInstruct-2",
+    "greengerong/leetcode",
+    "bigcode/self-oss-instruct-sc2-exec-filter-50k",
+    "llamafactory/alpaca_gpt4_zh",
+    "Magpie-Align/Magpie-Qwen2-Pro-200K-Chinese"
+   ],
+   "training_data_size": {
+    "value": 158667,
+    "unit": "examples"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2503.04222"
+   ],
+   "code_repository": [
+    "https://github.com/SLIT-AI/FuseChat-3.0"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 9911,
+  "completion_tokens": 5656,
+  "cost": 0.00252463288
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors"
+ ],
+ "fields_given": 29,
+ "fields_filled": 27
+}

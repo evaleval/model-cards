@@ -1,0 +1,90 @@
+{
+ "model": "agentica-org/DeepSWE-Preview",
+ "repository": "agentica-org/DeepSWE-Preview",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "told the definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "agentica-org/DeepSWE-Preview",
+   "revision": null,
+   "developed_by": "agentica-org",
+   "model_type": "text-generation",
+   "license": "mit",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "Qwen/Qwen3-32B",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": "qwen3",
+   "num_parameters": 32000000000,
+   "context_length": 65536,
+   "precision": null,
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": [
+    "R2E-Gym/R2E-Gym-Subset"
+   ],
+   "training_data_size": {
+    "value": 4500,
+    "unit": "examples"
+   },
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": null
+  },
+  "links": {
+   "tech_report": [
+    "https://pretty-radio-b75.notion.site/DeepSWE-Training-a-Fully-Open-sourced-State-of-the-Art[%E2%80%A6]-by-Scaling-RL-22281902c1468193aabbe9a8c59bbe33"
+   ],
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 11182,
+  "completion_tokens": 3333,
+  "cost": 0.00191755816
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision",
+  "training_context.adaptations"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'",
+  "training_context.adaptations: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "training_context.adaptations"
+ ],
+ "fields_given": 29,
+ "fields_filled": 21
+}

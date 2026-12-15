@@ -1,0 +1,65 @@
+{
+ "identity": {
+  "model_id": "deepseek-ai/DeepSeek-V3",
+  "revision": "e815299b0bcbac849fa540c768ef21845365c9eb",
+  "developed_by": "deepseek",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2024-12-25"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "mixture-of-experts",
+  "architecture_family": "deepseek_v3",
+  "num_parameters": 684489845504,
+  "context_length": 163840,
+  "precision": [
+   "F8_E4M3"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": true,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": {
+   "value": 14800000000000,
+   "unit": "tokens"
+  },
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned",
+   "aligned",
+   "distilled"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2412.19437"
+  ],
+  "code_repository": [
+   "https://github.com/deepseek-ai/DeepSeek-V3"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:54:27Z",
+  "registry_revision": "f84e8aec"
+ }
+}

@@ -1,0 +1,362 @@
+{
+ "model_id": "allenai/OLMo-7B-Instruct",
+ "requested_as": "allenai/OLMo-7B-Instruct",
+ "revision": "5e3ff29c568c175562a78d726c1bd027a0bc6166",
+ "run": {
+  "id": "2026-12-15T01-09-26Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "924ec46a",
+    "model": "openai/gpt-6-luna",
+    "provider": "openai",
+    "reasoning": "low",
+    "passages": 93,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 4353,
+    "completion_tokens": 751,
+    "cost": 0.00091955,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/allenai/OLMo-7B-Instruct",
+   "fetched_at": "2026-12-15T00:51:51Z",
+   "status": "fetched",
+   "sha256": "0e1eba8a6d3f8c3b95b19891c0ecb02aff8c29035a946a733ba714a98bdae7ae",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/allenai/OLMo-7B-Instruct/resolve/5e3ff29c568c175562a78d726c1bd027a0bc6166/config.json",
+   "fetched_at": "2026-12-15T00:51:51Z",
+   "status": "fetched",
+   "sha256": "0e505896e9d4dc0508f629f4172b1a5cf9e787129e809a24c258ca2dfb9154bf",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/allenai/OLMo-7B-Instruct/resolve/5e3ff29c568c175562a78d726c1bd027a0bc6166/README.md",
+   "fetched_at": "2026-12-15T00:51:51Z",
+   "status": "fetched, read",
+   "sha256": "784b3c2c07d314c94d87694a4fe751ebe3e90b0183b8d4878363e0312f06ffcc",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2402.00838.txt",
+   "url": "https://arxiv.org/abs/2402.00838",
+   "status": "does not name the model",
+   "sha256_of_pdf": "121e82248da601e8e4d4da5fa9b4486660ecf0f5a0fae5292b7af3c656c2385d",
+   "fetched_at": "2026-12-15T00:51:38Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T01:09:26Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/allenai/OLMo-7B-Instruct"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/allenai/OLMo-7B-Instruct"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/allenai/OLMo-7B-Instruct"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/allenai/OLMo-7B-Instruct"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/allenai/OLMo-7B-Instruct/resolve/5e3ff29c568c175562a78d726c1bd027a0bc6166/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/allenai/OLMo-7B-Instruct"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/allenai/OLMo-7B-Instruct"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_sequence_length",
+   "url": "https://huggingface.co/allenai/OLMo-7B-Instruct/resolve/5e3ff29c568c175562a78d726c1bd027a0bc6166/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/allenai/OLMo-7B-Instruct"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 27,
+     "to": 27,
+     "line_from": 58,
+     "line_to": 58,
+     "section": [
+      "Model Card for OLMo 7B Instruct",
+      "Model Details",
+      "Model Description"
+     ],
+     "quote": "- **Language(s) (NLP):** English",
+     "about": "model",
+     "value": [
+      "en"
+     ],
+     "url": "https://huggingface.co/allenai/OLMo-7B-Instruct/blob/5e3ff29c568c175562a78d726c1bd027a0bc6166/README.md?code=true#L58-L58"
+    }
+   ],
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/allenai/OLMo-7B-Instruct"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/allenai/OLMo-7B-Instruct"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/allenai/OLMo-7B-Instruct"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/allenai/OLMo-7B-Instruct"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/allenai/OLMo-7B-Instruct"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/allenai/OLMo-7B-Instruct"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/allenai/OLMo-7B-Instruct"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/allenai/OLMo-7B-Instruct"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/allenai/OLMo-7B-Instruct"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model. What it states about a base model does not count",
+   "about_a_base_model": [
+    {
+     "from": 21,
+     "to": 21,
+     "line_from": 47,
+     "line_to": 47,
+     "section": [
+      "Model Card for OLMo 7B Instruct",
+      "Model Details"
+     ],
+     "quote": "| [OLMo 7B](https://huggingface.co/allenai/OLMo-7B) | 2.5 Trillion   | 32     | 4096        | 32              |  2048  |",
+     "words": "2.5 Trillion",
+     "about": "base",
+     "value": {
+      "value": 2500000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/allenai/OLMo-7B-Instruct/blob/5e3ff29c568c175562a78d726c1bd027a0bc6166/README.md?code=true#L47-L47"
+    }
+   ]
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model. 1 answer of the reading model failed a check (see refused). The README speaks of a cutoff, so the chat template does not count",
+   "chat_template": {
+    "value": null,
+    "filled_by": null,
+    "reason": "the chat template names no cutoff"
+   }
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 17,
+     "to": 17,
+     "line_from": 40,
+     "line_to": 40,
+     "section": [
+      "Model Card for OLMo 7B Instruct",
+      "Model Details"
+     ],
+     "quote": "| [OLMo 7B Instruct](https://huggingface.co/allenai/OLMo-7B-Instruct) | SFT + DPO   | [Tulu 2 SFT Mix](https://huggingface.co/datasets/allenai/tulu-v2-sft-mixture) + [Ultrafeedback Cleaned](https://huggingface.co/datasets/allenai/ultrafeedback_binarized_cleaned)     | 2048 |",
+     "about": "model",
+     "value": [
+      "instruction-tuned",
+      "aligned"
+     ],
+     "url": "https://huggingface.co/allenai/OLMo-7B-Instruct/blob/5e3ff29c568c175562a78d726c1bd027a0bc6166/README.md?code=true#L40-L40"
+    }
+   ],
+   "url": "https://huggingface.co/allenai/OLMo-7B-Instruct/resolve/5e3ff29c568c175562a78d726c1bd027a0bc6166/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 4,
+   "first": "model-00001-of-00002.safetensors",
+   "url": "https://huggingface.co/api/models/allenai/OLMo-7B-Instruct"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/allenai/OLMo-7B-Instruct"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 1 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 35,
+     "to": 35,
+     "line_from": 70,
+     "line_to": 70,
+     "section": [
+      "Model Card for OLMo 7B Instruct",
+      "Model Details",
+      "Model Sources"
+     ],
+     "quote": "- Core repo (training, inference, fine-tuning etc.): https://github.com/allenai/OLMo",
+     "about": "model",
+     "value": "https://github.com/allenai/OLMo",
+     "url": "https://huggingface.co/allenai/OLMo-7B-Instruct/blob/5e3ff29c568c175562a78d726c1bd027a0bc6166/README.md?code=true#L70-L70"
+    }
+   ],
+   "url": "https://huggingface.co/allenai/OLMo-7B-Instruct/resolve/5e3ff29c568c175562a78d726c1bd027a0bc6166/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/allenai/OLMo-7B-Instruct"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": [
+  {
+   "field": "training_context.data_cutoff",
+   "reason": "the words are no date that code can read",
+   "answer": {
+    "field": "training_context.data_cutoff",
+    "from": 31,
+    "to": 31,
+    "starts": "- **Date cutoff:** Feb./March 2023",
+    "about": "model",
+    "value": "Feb./March 2023"
+   }
+  }
+ ]
+}

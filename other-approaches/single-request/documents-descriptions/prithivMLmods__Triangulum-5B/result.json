@@ -1,0 +1,87 @@
+{
+ "model": "prithivMLmods/Triangulum-5B",
+ "repository": "prithivMLmods/Triangulum-5B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "prithivMLmods/Triangulum-5B",
+   "revision": "55e161fc171b17b3e6c15aef9d5318a51bdb48fb",
+   "developed_by": "prithivmlmods",
+   "model_type": "text-generation",
+   "license": "creativeml-openrail-m",
+   "release_date": "2024-12-31"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "prithivMLmods/Triangulum-5B-it",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 5412917248,
+   "context_length": 8192,
+   "precision": [
+    "F16"
+   ],
+   "languages": [
+    "en",
+    "de",
+    "fr",
+    "it",
+    "pt",
+    "hi",
+    "es",
+    "th"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 4938,
+  "completion_tokens": 2308,
+  "cost": 0.00105296688
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 22
+}

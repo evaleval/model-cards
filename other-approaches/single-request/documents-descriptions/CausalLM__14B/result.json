@@ -1,0 +1,99 @@
+{
+ "model": "CausalLM/14B",
+ "repository": "CausalLM/14B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "CausalLM/14B",
+   "revision": "cc054cf5953252d0709cb3267d1a85246e489e95",
+   "developed_by": "causallm",
+   "model_type": "text-generation",
+   "license": "wtfpl",
+   "release_date": "2023-10-22"
+  },
+  "lineage": {
+   "base_models": null,
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 14170000000,
+   "context_length": 8192,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en",
+    "zh"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "JosephusCheung/GuanacoDataset",
+    "Open-Orca/OpenOrca",
+    "stingning/ultrachat",
+    "meta-math/MetaMathQA",
+    "liuhaotian/LLaVA-Instruct-150K",
+    "jondurbin/airoboros-3.1",
+    "WizardLM/WizardLM_evol_instruct_V2_196k",
+    "RyokoAI/ShareGPT52K",
+    "RyokoAI/Fandom23K",
+    "milashkaarshif/MoeGirlPedia_wikitext_raw_archive",
+    "wikipedia",
+    "wiki_lingua",
+    "fnlp/moss-003-sft-data",
+    "garage-bAInd/Open-Platypus",
+    "LDJnr/Puffin",
+    "openbmb/llava_zh",
+    "BAAI/COIG",
+    "TigerResearch/tigerbot-zhihu-zh-10k",
+    "liwu/MNBVC",
+    "teknium/openhermes"
+   ],
+   "training_data_size": {
+    "value": 1300000000,
+    "unit": "tokens"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6394,
+  "completion_tokens": 6280,
+  "cost": 0.00236342288
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 24
+}

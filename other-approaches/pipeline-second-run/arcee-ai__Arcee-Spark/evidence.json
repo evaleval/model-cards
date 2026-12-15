@@ -1,0 +1,297 @@
+{
+ "model_id": "arcee-ai/Arcee-Spark",
+ "requested_as": "arcee-ai/Arcee-Spark",
+ "revision": "69bafc5fc790f3d663094fdc9220a4b7ca0ba654",
+ "run": {
+  "id": "2026-12-15T01-09-16Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "9b037d78",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 127,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 4352,
+    "completion_tokens": 670,
+    "cost": 0.00027061328,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/arcee-ai/Arcee-Spark",
+   "fetched_at": "2026-12-15T00:52:05Z",
+   "status": "fetched",
+   "sha256": "2e22d1ef9ac5707dbe1d99880609ce4a6b5ececcd270fc526df76ef0b2457e9a",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/arcee-ai/Arcee-Spark/resolve/69bafc5fc790f3d663094fdc9220a4b7ca0ba654/config.json",
+   "fetched_at": "2026-12-15T00:52:05Z",
+   "status": "fetched",
+   "sha256": "f9aa0b6d46fac68cc0f5d9719da983956e476053d92c2d9476c7ac68f91a5a11",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/arcee-ai/Arcee-Spark/resolve/69bafc5fc790f3d663094fdc9220a4b7ca0ba654/README.md",
+   "fetched_at": "2026-12-15T00:52:05Z",
+   "status": "fetched, read",
+   "sha256": "84ae19a069f0060eea832e9d99b95246f7abeea565aa640acf2cf52461d19c0e",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T01:09:17Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/arcee-ai/Arcee-Spark"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/arcee-ai/Arcee-Spark"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/arcee-ai/Arcee-Spark"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/arcee-ai/Arcee-Spark"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/arcee-ai/Arcee-Spark/resolve/69bafc5fc790f3d663094fdc9220a4b7ca0ba654/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/arcee-ai/Arcee-Spark"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/arcee-ai/Arcee-Spark"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/arcee-ai/Arcee-Spark/resolve/69bafc5fc790f3d663094fdc9220a4b7ca0ba654/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/arcee-ai/Arcee-Spark"
+  },
+  "specifications.languages": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "metadata_codes": [
+    "en",
+    "de",
+    "ar"
+   ],
+   "url": "https://huggingface.co/api/models/arcee-ai/Arcee-Spark"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/arcee-ai/Arcee-Spark"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/arcee-ai/Arcee-Spark"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/arcee-ai/Arcee-Spark"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/arcee-ai/Arcee-Spark"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/arcee-ai/Arcee-Spark"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/arcee-ai/Arcee-Spark"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/arcee-ai/Arcee-Spark"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 5,
+     "to": 5,
+     "line_from": 112,
+     "line_to": 112,
+     "section": [
+      "Arcee Spark"
+     ],
+     "quote": "Fine-tuned on 1.8 million samples",
+     "words": "1.8 million",
+     "about": "model",
+     "value": {
+      "value": 1800000,
+      "unit": "examples"
+     },
+     "url": "https://huggingface.co/arcee-ai/Arcee-Spark/blob/69bafc5fc790f3d663094fdc9220a4b7ca0ba654/README.md?code=true#L112-L112"
+    }
+   ],
+   "url": "https://huggingface.co/arcee-ai/Arcee-Spark/resolve/69bafc5fc790f3d663094fdc9220a4b7ca0ba654/README.md"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 9,
+     "to": 9,
+     "line_from": 114,
+     "line_to": 114,
+     "section": [
+      "Arcee Spark"
+     ],
+     "quote": "Further refined using Direct Preference Optimization (DPO)",
+     "about": "model",
+     "value": [
+      "aligned"
+     ],
+     "url": "https://huggingface.co/arcee-ai/Arcee-Spark/blob/69bafc5fc790f3d663094fdc9220a4b7ca0ba654/README.md?code=true#L114-L114"
+    }
+   ],
+   "url": "https://huggingface.co/arcee-ai/Arcee-Spark/resolve/69bafc5fc790f3d663094fdc9220a4b7ca0ba654/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 4,
+   "first": "model-00001-of-00004.safetensors",
+   "url": "https://huggingface.co/api/models/arcee-ai/Arcee-Spark"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/arcee-ai/Arcee-Spark"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/arcee-ai/Arcee-Spark"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

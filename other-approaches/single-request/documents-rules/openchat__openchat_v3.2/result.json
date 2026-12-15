@@ -1,0 +1,92 @@
+{
+ "model": "openchat/openchat_v3.2",
+ "repository": "openchat/openchat_v3.2",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "openchat/openchat_v3.2",
+   "revision": "acc7ce92558681e749678648189812f15c1465fe",
+   "developed_by": "openchat",
+   "model_type": "text-generation",
+   "license": "llama2",
+   "release_date": "2023-07-30"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": null,
+   "context_length": 4096,
+   "precision": null,
+   "languages": [],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": {
+    "value": 80000,
+    "unit": "examples"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2309.11235"
+   ],
+   "code_repository": [
+    "https://github.com/imoneoi/openchat"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5376,
+  "completion_tokens": 2019,
+  "cost": 0.00092575112
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "lineage.successors",
+  "specifications.languages",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty",
+  "specifications.languages: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors",
+  "specifications.languages",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 24
+}

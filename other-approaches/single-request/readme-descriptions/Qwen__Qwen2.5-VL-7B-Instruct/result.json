@@ -1,0 +1,82 @@
+{
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "repository": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+   "revision": null,
+   "developed_by": "qwen",
+   "model_type": "image-text-to-text",
+   "license": "apache-2.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": null,
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": "qwen2.5-vl",
+   "num_parameters": 7000000000,
+   "context_length": 32768,
+   "precision": null,
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://qwenlm.github.io/blog/qwen2.5-vl/"
+   ],
+   "code_repository": [
+    "https://github.com/QwenLM/Qwen2.5-VL"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6442,
+  "completion_tokens": 2421,
+  "cost": 0.00124574856
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 20
+}

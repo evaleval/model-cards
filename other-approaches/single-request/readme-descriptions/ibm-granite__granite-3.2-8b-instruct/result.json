@@ -1,0 +1,94 @@
+{
+ "model": "ibm-granite/granite-3.2-8b-instruct",
+ "repository": "ibm-granite/granite-3.2-8b-instruct",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "ibm-granite/granite-3.2-8b-instruct",
+   "revision": null,
+   "developed_by": "ibm",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2025-02-26"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "ibm-granite/granite-3.1-8b-instruct",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": [
+    "ibm-granite/granite-3.3-8b-instruct"
+   ]
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": null,
+   "num_parameters": 8000000000,
+   "context_length": null,
+   "precision": null,
+   "languages": [
+    "en",
+    "de",
+    "es",
+    "fr",
+    "ja",
+    "pt",
+    "ar",
+    "cs",
+    "it",
+    "ko",
+    "nl",
+    "zh"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": null
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6990,
+  "completion_tokens": 1414,
+  "cost": 0.00100339456
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 18
+}

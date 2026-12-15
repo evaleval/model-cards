@@ -1,0 +1,94 @@
+{
+ "model": "TIGER-Lab/MAmmoTH2-8B-Plus",
+ "repository": "TIGER-Lab/MAmmoTH2-8B-Plus",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "TIGER-Lab/MAmmoTH2-8B-Plus",
+   "revision": null,
+   "developed_by": "tiger-lab",
+   "model_type": "text-generation",
+   "license": "mit",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "Llama-3",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 8000000000,
+   "context_length": null,
+   "precision": null,
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "TIGER-Lab/WebInstructSub"
+   ],
+   "training_data_size": {
+    "value": 10000000,
+    "unit": "examples"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/pdf/2405.03548"
+   ],
+   "code_repository": [
+    "https://github.com/TIGER-AI-Lab/MAmmoTH2"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 2670,
+  "completion_tokens": 2442,
+  "cost": 0.00088226656
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision",
+  "lineage.successors"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'",
+  "lineage.successors: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors"
+ ],
+ "fields_given": 29,
+ "fields_filled": 24
+}

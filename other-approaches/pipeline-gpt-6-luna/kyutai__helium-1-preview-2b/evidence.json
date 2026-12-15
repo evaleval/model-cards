@@ -1,0 +1,298 @@
+{
+ "model_id": "kyutai/helium-1-preview-2b",
+ "requested_as": "kyutai/helium-1-preview-2b",
+ "revision": "645c94758493d06ba1b4706c5674d6510e3a84cb",
+ "run": {
+  "id": "2026-12-15T01-09-26Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "7b81fec9",
+    "model": "openai/gpt-6-luna",
+    "provider": "openai",
+    "reasoning": "low",
+    "passages": 98,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 5453,
+    "completion_tokens": 217,
+    "cost": 0.00079005,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/kyutai/helium-1-preview-2b",
+   "fetched_at": "2026-12-15T00:56:06Z",
+   "status": "fetched",
+   "sha256": "7c1d0ffa6260b20bf952da097c14d6106d9141190607ec78f37f0aed2ef64231",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/kyutai/helium-1-preview-2b/resolve/645c94758493d06ba1b4706c5674d6510e3a84cb/config.json",
+   "fetched_at": "2026-12-15T00:56:06Z",
+   "status": "fetched",
+   "sha256": "270af30ce02514087e1a4b4ae4d1e1d8af6a803e0b9464bb6feee9a486316c04",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/kyutai/helium-1-preview-2b/resolve/645c94758493d06ba1b4706c5674d6510e3a84cb/README.md",
+   "fetched_at": "2026-12-15T00:56:06Z",
+   "status": "fetched, read",
+   "sha256": "bc9bc4499b2d7bacf3cbe9a9ca78af0154ae58049fd96efbda4409adef9cd369",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T01:09:26Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/kyutai/helium-1-preview-2b"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/kyutai/helium-1-preview-2b"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/kyutai/helium-1-preview-2b"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/kyutai/helium-1-preview-2b"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/kyutai/helium-1-preview-2b/resolve/645c94758493d06ba1b4706c5674d6510e3a84cb/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/kyutai/helium-1-preview-2b"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/kyutai/helium-1-preview-2b"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/kyutai/helium-1-preview-2b/resolve/645c94758493d06ba1b4706c5674d6510e3a84cb/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/kyutai/helium-1-preview-2b"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 5,
+     "to": 5,
+     "line_from": 27,
+     "line_to": 27,
+     "section": [
+      "helium-1-preview-2b",
+      "Model Details",
+      "Model Description"
+     ],
+     "quote": "It supports the following languages: English, French, German, Italian, Portuguese, Spanish.",
+     "about": "model",
+     "value": [
+      "en",
+      "fr",
+      "de",
+      "it",
+      "pt",
+      "es"
+     ],
+     "url": "https://huggingface.co/kyutai/helium-1-preview-2b/blob/645c94758493d06ba1b4706c5674d6510e3a84cb/README.md?code=true#L27-L27"
+    }
+   ],
+   "metadata_codes": [
+    "en",
+    "fr",
+    "de",
+    "it",
+    "pt",
+    "es"
+   ],
+   "url": "https://huggingface.co/api/models/kyutai/helium-1-preview-2b"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/kyutai/helium-1-preview-2b"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/kyutai/helium-1-preview-2b"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/kyutai/helium-1-preview-2b"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/kyutai/helium-1-preview-2b"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/kyutai/helium-1-preview-2b"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 6,
+     "to": 6,
+     "line_from": 29,
+     "line_to": 29,
+     "section": [
+      "helium-1-preview-2b",
+      "Model Details",
+      "Model Description"
+     ],
+     "quote": "⚠️ Helium-1 Preview is a base model, which was not fine-tuned to follow instructions or human preferences.",
+     "about": "model",
+     "value": [
+      "pretrained-only"
+     ],
+     "url": "https://huggingface.co/kyutai/helium-1-preview-2b/blob/645c94758493d06ba1b4706c5674d6510e3a84cb/README.md?code=true#L29-L29"
+    }
+   ],
+   "url": "https://huggingface.co/kyutai/helium-1-preview-2b/resolve/645c94758493d06ba1b4706c5674d6510e3a84cb/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 1,
+   "first": "model.safetensors",
+   "url": "https://huggingface.co/api/models/kyutai/helium-1-preview-2b"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/kyutai/helium-1-preview-2b"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/kyutai/helium-1-preview-2b"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

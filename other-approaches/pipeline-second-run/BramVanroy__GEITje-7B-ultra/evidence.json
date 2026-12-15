@@ -1,0 +1,329 @@
+{
+ "model_id": "BramVanroy/GEITje-7B-ultra",
+ "requested_as": "BramVanroy/GEITje-7B-ultra",
+ "revision": "01761f1d62ee5fc2181405e5dd877f4298f72683",
+ "run": {
+  "id": "2026-12-15T01-09-23Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "5d2ca398",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 79,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 4122,
+    "completion_tokens": 2844,
+    "cost": 0.00091156464,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/BramVanroy/GEITje-7B-ultra",
+   "fetched_at": "2026-12-15T00:53:58Z",
+   "status": "fetched",
+   "sha256": "7031cc1e9cf53c3ffbeb3c4f5bbf79611597e8e6e849c2ef6762f744a738ce36",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/BramVanroy/GEITje-7B-ultra/resolve/01761f1d62ee5fc2181405e5dd877f4298f72683/config.json",
+   "fetched_at": "2026-12-15T00:53:58Z",
+   "status": "fetched",
+   "sha256": "95718e6fff19ed94923b57007437d3f3596f26b0059968d5cf3503588c7bbafd",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/BramVanroy/GEITje-7B-ultra/resolve/01761f1d62ee5fc2181405e5dd877f4298f72683/README.md",
+   "fetched_at": "2026-12-15T00:53:58Z",
+   "status": "fetched, read",
+   "sha256": "095f7eba19d8a63847e3c4fc74900780715465fb90f11bba52c99416ec5e0667",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2412.04092.txt",
+   "url": "https://arxiv.org/abs/2412.04092",
+   "status": "names the model",
+   "sha256_of_pdf": "9e7feb112d9195b9b85777aa123f89d1eafcc5eafb184a1251adc8a6658a001b",
+   "fetched_at": "2026-12-15T00:54:06Z",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T01:09:24Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/BramVanroy/GEITje-7B-ultra"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/BramVanroy/GEITje-7B-ultra"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/BramVanroy/GEITje-7B-ultra"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/BramVanroy/GEITje-7B-ultra"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "url": "https://huggingface.co/api/models/BramVanroy/GEITje-7B-ultra"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/BramVanroy/GEITje-7B-ultra/resolve/01761f1d62ee5fc2181405e5dd877f4298f72683/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/BramVanroy/GEITje-7B-ultra"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/BramVanroy/GEITje-7B-ultra"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/BramVanroy/GEITje-7B-ultra/resolve/01761f1d62ee5fc2181405e5dd877f4298f72683/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/BramVanroy/GEITje-7B-ultra"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 1,
+     "to": 1,
+     "line_from": 25,
+     "line_to": 28,
+     "section": [],
+     "quote": "<div style=\"margin:auto; text-align:center\">\n<h1 style=\"margin-bottom: 0\">GEITje 7B ultra</h1>\n<em>A conversational model for Dutch, aligned through AI feedback.</em>\n</div>",
+     "about": "model",
+     "value": [
+      "nl"
+     ],
+     "url": "https://huggingface.co/BramVanroy/GEITje-7B-ultra/blob/01761f1d62ee5fc2181405e5dd877f4298f72683/README.md?code=true#L25-L28"
+    }
+   ],
+   "metadata_codes": [
+    "nl"
+   ],
+   "url": "https://huggingface.co/api/models/BramVanroy/GEITje-7B-ultra"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/BramVanroy/GEITje-7B-ultra"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/BramVanroy/GEITje-7B-ultra"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/BramVanroy/GEITje-7B-ultra"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/BramVanroy/GEITje-7B-ultra"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/BramVanroy/GEITje-7B-ultra"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/BramVanroy/GEITje-7B-ultra"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/BramVanroy/GEITje-7B-ultra"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/BramVanroy/GEITje-7B-ultra"
+  },
+  "training_context.training_data_size": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 2,
+     "to": 2,
+     "line_from": 30,
+     "line_to": 30,
+     "section": [],
+     "quote": "This model is a fine-tuned version of [BramVanroy/GEITje-7B-ultra-sft](https://huggingface.co/BramVanroy/GEITje-7B-ultra-sft) on a synthetic DPO dataset of around 56M tokens that was generated with gpt-4-turbo and [Rijgersberg/GEITje-7B-chat](https://huggingface.co/Rijgersberg/GEITje-7B-chat) for Dutch.",
+     "words": "56M",
+     "bound": "around",
+     "about": "model",
+     "value": {
+      "value": 56000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/BramVanroy/GEITje-7B-ultra/blob/01761f1d62ee5fc2181405e5dd877f4298f72683/README.md?code=true#L30-L30"
+    }
+   ],
+   "url": "https://huggingface.co/BramVanroy/GEITje-7B-ultra/resolve/01761f1d62ee5fc2181405e5dd877f4298f72683/README.md"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 9,
+     "to": 9,
+     "line_from": 53,
+     "line_to": 53,
+     "section": [
+      "Model description"
+     ],
+     "quote": "This is a Dutch instruction/chat model ultimately based on Mistral and aligned with AI feedback via DPO.",
+     "about": "model",
+     "value": [
+      "instruction-tuned",
+      "aligned"
+     ],
+     "url": "https://huggingface.co/BramVanroy/GEITje-7B-ultra/blob/01761f1d62ee5fc2181405e5dd877f4298f72683/README.md?code=true#L53-L53"
+    }
+   ],
+   "url": "https://huggingface.co/BramVanroy/GEITje-7B-ultra/resolve/01761f1d62ee5fc2181405e5dd877f4298f72683/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 3,
+   "first": "model-00001-of-00003.safetensors",
+   "url": "https://huggingface.co/api/models/BramVanroy/GEITje-7B-ultra"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/BramVanroy/GEITje-7B-ultra"
+  },
+  "links.tech_report": {
+   "filled_by": "checked",
+   "papers": [
+    {
+     "arxiv_id": "2412.04092",
+     "url": "https://arxiv.org/abs/2412.04092",
+     "named_as": "GEITje 7B Ultra",
+     "search": "exact name of the repository"
+    }
+   ]
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/BramVanroy/GEITje-7B-ultra"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

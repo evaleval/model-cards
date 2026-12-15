@@ -1,0 +1,95 @@
+{
+ "model": "llm-blender/PairRM-hf",
+ "repository": "llm-blender/PairRM-hf",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "llm-blender/PairRM-hf",
+   "revision": "f9000bd5dc59f3cd5cd23a4b7bfa63b95f0b14e4",
+   "developed_by": "llm-blender",
+   "model_type": "text-generation",
+   "license": "mit",
+   "release_date": "2024-01-05"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "deberta-v2",
+   "num_parameters": 436014081,
+   "context_length": 512,
+   "precision": [
+    "F32"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": [
+    "openai/summarize_from_feedback",
+    "openai/webgpt_comparisons",
+    "Dahoas/instruct-synthetic-prompt-responses",
+    "Anthropic/hh-rlhf",
+    "lmsys/chatbot_arena_conversations",
+    "openbmb/UltraFeedback"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2306.02561"
+   ],
+   "code_repository": [
+    "https://github.com/yuchenlin/LLM-Blender"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 9039,
+  "completion_tokens": 2545,
+  "cost": 0.00143936912
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "lineage.successors",
+  "training_context.adaptations"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty",
+  "training_context.adaptations: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors",
+  "training_context.adaptations"
+ ],
+ "fields_given": 29,
+ "fields_filled": 25
+}

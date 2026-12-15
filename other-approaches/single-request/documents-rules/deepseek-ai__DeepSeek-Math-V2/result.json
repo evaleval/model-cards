@@ -1,0 +1,78 @@
+{
+ "model": "deepseek-ai/DeepSeek-Math-V2",
+ "repository": "deepseek-ai/DeepSeek-Math-V2",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "deepseek-ai/DeepSeek-Math-V2",
+   "revision": "6ea7c60b42df79beac8cfa51ccb7e19b9e7b6e95",
+   "developed_by": "deepseek-ai",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2025-11-27"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "deepseek-ai/DeepSeek-Math-V2",
+     "relationship": "quantized"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": "deepseek_v32",
+   "num_parameters": 685355329792,
+   "context_length": 163840,
+   "precision": [
+    "F8_E4M3",
+    "BF16"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": null
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": [
+    "https://github.com/deepseek-ai/DeepSeek-V3.2-Exp"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 8808,
+  "completion_tokens": 1595,
+  "cost": 0.00113743112
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 22
+}

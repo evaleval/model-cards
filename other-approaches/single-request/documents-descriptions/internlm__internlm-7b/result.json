@@ -1,0 +1,80 @@
+{
+ "model": "internlm/internlm-7b",
+ "repository": "internlm/internlm-7b",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "internlm/internlm-7b",
+   "revision": "96e127d08d851a88cac736a9b091dd953ae1b873",
+   "developed_by": "internlm",
+   "model_type": "text-generation",
+   "license": null,
+   "release_date": "2023-07-06"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "internlm",
+   "num_parameters": 7000000000,
+   "context_length": 2048,
+   "precision": [
+    "FP16"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "pretrained-only"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": [
+    "https://github.com/InternLM/InternLM"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5249,
+  "completion_tokens": 3226,
+  "cost": 0.00135333688
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models"
+ ],
+ "fields_given": 29,
+ "fields_filled": 22
+}

@@ -1,0 +1,110 @@
+{
+ "model": "sometimesanotion/Lamarck-14B-v0.3",
+ "repository": "sometimesanotion/Lamarck-14B-v0.3",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "sometimesanotion/Lamarck-14B-v0.3",
+   "revision": "aecbb61b586564b64f0901aaec7c7b6330202ef7",
+   "developed_by": "sometimesanotion",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2024-12-06"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "CultriX/Qwen2.5-14B-Wernicke",
+     "relationship": "merge"
+    },
+    {
+     "id": "CultriX/SeQwence-14B-EvolMerge",
+     "relationship": "merge"
+    },
+    {
+     "id": "arcee-ai/Virtuoso-Small",
+     "relationship": "merge"
+    },
+    {
+     "id": "sthenno-com/miscii-14b-1028",
+     "relationship": "merge"
+    },
+    {
+     "id": "underwoods/medius-erebus-magnum-14b",
+     "relationship": "merge"
+    }
+   ],
+   "successors": [
+    "sometimesanotion/Lamarck-14B-v0.6"
+   ]
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "qwen2",
+   "num_parameters": 14765947904,
+   "context_length": 131072,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6775,
+  "completion_tokens": 1966,
+  "cost": 0.0010594388
+ },
+ "schema_valid": false,
+ "invalid": [
+  "links.code_repository",
+  "links.tech_report",
+  "training_context.adaptations",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "links.code_repository: [] should be non-empty",
+  "links.tech_report: [] should be non-empty",
+  "training_context.adaptations: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "links.code_repository",
+  "links.tech_report",
+  "training_context.adaptations",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 27
+}

@@ -1,0 +1,77 @@
+{
+ "model": "MiniMaxAI/MiniMax-Text-01",
+ "repository": "MiniMaxAI/MiniMax-Text-01",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "MiniMaxAI/MiniMax-Text-01",
+   "revision": "a7351bf2bee0e1253919d349f1ad304e6dac13e9",
+   "developed_by": "minimaxai",
+   "model_type": "text-generation",
+   "license": "model-agreement",
+   "release_date": "2025-01-12"
+  },
+  "lineage": {
+   "base_models": null,
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": "minimax_text_01",
+   "num_parameters": 456089655296,
+   "context_length": 10240000,
+   "precision": [
+    "BF16",
+    "F32"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "pretrained-only"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2501.08313"
+   ],
+   "code_repository": [
+    "https://github.com/MiniMax-AI/MiniMax-01"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 22163,
+  "completion_tokens": 1983,
+  "cost": 0.00264546688
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 22
+}

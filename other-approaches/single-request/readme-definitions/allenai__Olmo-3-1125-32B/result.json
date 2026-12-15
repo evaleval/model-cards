@@ -1,0 +1,92 @@
+{
+ "model": "allenai/Olmo-3-1125-32B",
+ "repository": "allenai/Olmo-3-1125-32B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "told the definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "allenai/Olmo-3-1125-32B",
+   "revision": null,
+   "developed_by": "allenai",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "olmo",
+   "num_parameters": 32000000000,
+   "context_length": 65536,
+   "precision": null,
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "allenai/dolma3_mix-5.5T-1125",
+    "allenai/dolma3_dolmino_mix-100B-1125",
+    "allenai/dolma3_longmino_mix-100B-1125"
+   ],
+   "training_data_size": null,
+   "data_cutoff": "2024-12",
+   "adaptations": [
+    "pretrained-only"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://allenai.org/papers/olmo3"
+   ],
+   "code_repository": [
+    "https://github.com/allenai/OLMo-core",
+    "https://github.com/allenai/open-instruct"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 7873,
+  "completion_tokens": 3322,
+  "cost": 0.00159004216
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision",
+  "lineage.base_models",
+  "lineage.successors"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'",
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors"
+ ],
+ "fields_given": 29,
+ "fields_filled": 25
+}

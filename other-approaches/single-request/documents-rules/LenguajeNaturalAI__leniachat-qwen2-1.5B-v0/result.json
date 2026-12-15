@@ -1,0 +1,94 @@
+{
+ "model": "LenguajeNaturalAI/leniachat-qwen2-1.5B-v0",
+ "repository": "LenguajeNaturalAI/leniachat-qwen2-1.5B-v0",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "LenguajeNaturalAI/leniachat-qwen2-1.5B-v0",
+   "revision": "031a2efebb3cc1150e46f42ba0bea9fa7b855436",
+   "developed_by": "lenguajenaturalai",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2024-06-16"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "Qwen/Qwen2-1.5B",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "qwen2",
+   "num_parameters": 1543268864,
+   "context_length": 32768,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "es"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5259,
+  "completion_tokens": 2312,
+  "cost": 0.00100042712
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "links.tech_report: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 27
+}

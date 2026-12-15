@@ -1,0 +1,66 @@
+{
+ "identity": {
+  "model_id": "instruction-pretrain/InstructLM-500M",
+  "revision": "2158022d3e7be0c4f9668f0a45f8002c434d5432",
+  "developed_by": "instruction-pretrain",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-06-18"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 567854592,
+  "context_length": 2048,
+  "precision": [
+   "F32"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": [
+   "tiiuae/falcon-refinedweb",
+   "instruction-pretrain/ft-instruction-synthesizer-collection",
+   "instruction-pretrain/general-instruction-augmented-corpora"
+  ],
+  "training_data_size": {
+   "value": 100000000000,
+   "unit": "tokens"
+  },
+  "data_cutoff": null,
+  "adaptations": [
+   "pretrained-only",
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:55:19Z",
+  "registry_revision": "f84e8aec"
+ }
+}

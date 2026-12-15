@@ -1,0 +1,87 @@
+{
+ "model": "nex-agi/Nex-N2.5-Pro",
+ "repository": "nex-agi/Nex-N2.5-Pro",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "nex-agi/Nex-N2.5-Pro",
+   "revision": "99842a1e9a40904a671c3cbabbf0530e2a88d002",
+   "developed_by": "nex-agi",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2026-09-08"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": "qwen3_5_moe",
+   "num_parameters": 396802360816,
+   "context_length": 262144,
+   "precision": [
+    "F8_E4M3",
+    "BF16"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": [
+    "https://github.com/nex-agi/Nex-N2.5"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 31319,
+  "completion_tokens": 1431,
+  "cost": 0.00329529312
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "lineage.successors",
+  "training_context.adaptations"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty",
+  "training_context.adaptations: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors",
+  "training_context.adaptations"
+ ],
+ "fields_given": 29,
+ "fields_filled": 24
+}

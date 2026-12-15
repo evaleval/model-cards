@@ -1,0 +1,90 @@
+{
+ "model": "HuggingFaceH4/zephyr-orpo-141b-A35b-v0.1",
+ "repository": "HuggingFaceH4/zephyr-orpo-141b-A35b-v0.1",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "HuggingFaceH4/zephyr-orpo-141b-A35b-v0.1",
+   "revision": null,
+   "developed_by": "huggingfaceh4",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "mistral-community/Mixtral-8x22B-v0.1",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": "mixtral",
+   "num_parameters": 141000000000,
+   "context_length": null,
+   "precision": null,
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "argilla/distilabel-capybara-dpo-7k-binarized"
+   ],
+   "training_data_size": {
+    "value": 7000,
+    "unit": "examples"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://huggingface.co/papers/2403.07691"
+   ],
+   "code_repository": [
+    "https://github.com/huggingface/alignment-handbook"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 3125,
+  "completion_tokens": 2280,
+  "cost": 0.00087922856
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 23
+}

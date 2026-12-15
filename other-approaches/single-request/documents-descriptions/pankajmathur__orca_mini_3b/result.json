@@ -1,0 +1,98 @@
+{
+ "model": "pankajmathur/orca_mini_3b",
+ "repository": "pankajmathur/orca_mini_3b",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "pankajmathur/orca_mini_3b",
+   "revision": "9060c148c2d4aefd6a5de32b98ee688b436c88de",
+   "developed_by": "pankajmathur",
+   "model_type": "text-generation",
+   "license": "cc-by-nc-sa-4.0",
+   "release_date": "2023-06-22"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "openlm-research/open_llama_3b",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 3426474900,
+   "context_length": 2048,
+   "precision": [
+    "F32"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "psmathur/alpaca_orca",
+    "psmathur/dolly-v2_orca",
+    "psmathur/WizardLM_Orca"
+   ],
+   "training_data_size": {
+    "value": 137000,
+    "unit": "examples"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "distilled"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": [
+    "https://github.com/pankajarm/wizardlm_alpaca_dolly_orca_open_llama_3b"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5813,
+  "completion_tokens": 2776,
+  "cost": 0.00127630888
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors",
+  "links.tech_report"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty",
+  "links.tech_report: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "links.tech_report"
+ ],
+ "fields_given": 29,
+ "fields_filled": 28
+}

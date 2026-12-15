@@ -1,0 +1,76 @@
+{
+ "model": "MiniMaxAI/MiniMax-M2.7",
+ "repository": "MiniMaxAI/MiniMax-M2.7",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "MiniMaxAI/MiniMax-M2.7",
+   "revision": "0a6536713b0b03f3be97494e5cf8d22f668a3164",
+   "developed_by": "minimaxai",
+   "model_type": "text-generation",
+   "license": "other",
+   "release_date": "2026-04-09"
+  },
+  "lineage": {
+   "base_models": null,
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": "minimax_m2",
+   "num_parameters": 228689764864,
+   "context_length": 204800,
+   "precision": [
+    "BF16",
+    "F8_E4M3",
+    "F32"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": null
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://www.minimax.io/news/minimax-m27-en"
+   ],
+   "code_repository": [
+    "https://github.com/MiniMax-AI/MiniMax-M2.7"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 13927,
+  "completion_tokens": 1040,
+  "cost": 0.00156109688
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 22
+}

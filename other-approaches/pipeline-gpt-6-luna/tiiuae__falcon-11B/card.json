@@ -1,0 +1,77 @@
+{
+ "identity": {
+  "model_id": "tiiuae/falcon-11B",
+  "revision": "a4ab868d7e8d53844009657bf7e755933ccccf8f",
+  "developed_by": "tiiuae",
+  "model_type": "text-generation",
+  "license": "unknown",
+  "release_date": "2024-05-09"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": [
+   "tiiuae/Falcon3-7B-Base"
+  ]
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "falcon",
+  "num_parameters": 11102822400,
+  "context_length": 8192,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en",
+   "de",
+   "es",
+   "fr",
+   "it",
+   "nl",
+   "pl",
+   "pt",
+   "ro",
+   "cs",
+   "sv"
+  ],
+  "library": "transformers",
+  "custom_code": true,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "tiiuae/falcon-refinedweb"
+  ],
+  "training_data_size": {
+   "value": 5000000000000,
+   "unit": "tokens"
+  },
+  "data_cutoff": null,
+  "adaptations": [
+   "pretrained-only"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2407.14885"
+  ],
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T01:01:29Z",
+  "registry_revision": "f84e8aec"
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "model": "davidkim205/Rhea-72b-v0.5",
+ "repository": "davidkim205/Rhea-72b-v0.5",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "davidkim205/Rhea-72b-v0.5",
+   "revision": "bc3806efb23d2713e6630a748d9747fd76b27169",
+   "developed_by": "davidkim205",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2024-03-22"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "abacusai/Smaug-72B-v0.1",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 72288575488,
+   "context_length": 32768,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "datasets_enconv_4m",
+    "datasets_encomp_151k"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": [
+    "https://github.com/davidkim205/nox"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 4612,
+  "completion_tokens": 2281,
+  "cost": 0.00101308088
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 25
+}

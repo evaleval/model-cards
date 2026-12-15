@@ -1,0 +1,89 @@
+{
+ "model": "CohereLabs/command-a-vision-07-2025",
+ "repository": "CohereLabs/command-a-vision-07-2025",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "CohereLabs/command-a-vision-07-2025",
+   "revision": null,
+   "developed_by": "coherelabs",
+   "model_type": "image-text-to-text",
+   "license": "cc-by-nc-4.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "CohereLabs/c4ai-command-a-03-2025",
+     "relationship": "finetune"
+    },
+    {
+     "id": "google/siglip2-so400m-patch16-512",
+     "relationship": "adapter"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": "command-a",
+   "num_parameters": 112000000000,
+   "context_length": 32768,
+   "precision": null,
+   "languages": [
+    "en",
+    "fr",
+    "de",
+    "es",
+    "it",
+    "pt"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text",
+    "image"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": null
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "manual"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 2917,
+  "completion_tokens": 2623,
+  "cost": 0.00095968656
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 18
+}

@@ -1,0 +1,96 @@
+{
+ "model": "deepseek-ai/DeepSeek-V3.2-Exp",
+ "repository": "deepseek-ai/DeepSeek-V3.2-Exp",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "deepseek-ai/DeepSeek-V3.2-Exp",
+   "revision": "194c67e12b1b0d6df0ef373ddcf215bc84027409",
+   "developed_by": "deepseek-ai",
+   "model_type": "text-generation",
+   "license": "mit",
+   "release_date": "2025-09-29"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "deepseek-ai/DeepSeek-V3.2-Exp-Base",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": "deepseek_v32",
+   "num_parameters": 685355329792,
+   "context_length": 163840,
+   "precision": [
+    "F8_E4M3"
+   ],
+   "languages": [],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 9506,
+  "completion_tokens": 1284,
+  "cost": 0.00111440112
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report",
+  "specifications.languages",
+  "training_context.adaptations",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "links.tech_report: [] should be non-empty",
+  "specifications.languages: [] should be non-empty",
+  "training_context.adaptations: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report",
+  "specifications.languages",
+  "training_context.adaptations",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 27
+}

@@ -1,0 +1,113 @@
+{
+ "model": "ZeroXClem/Qwen2.5-7B-HomerAnvita-NerdMix",
+ "repository": "ZeroXClem/Qwen2.5-7B-HomerAnvita-NerdMix",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "ZeroXClem/Qwen2.5-7B-HomerAnvita-NerdMix",
+   "revision": "7aba582c0f6101f1a54956d326724d4c9d77b325",
+   "developed_by": "zeroxclem",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2024-11-21"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "bunnycore/Qandora-2.5-7B-Creative",
+     "relationship": "merge"
+    },
+    {
+     "id": "allknowingroger/HomerSlerp1-7B",
+     "relationship": "merge"
+    },
+    {
+     "id": "sethuiyer/Qwen2.5-7B-Anvita",
+     "relationship": "merge"
+    },
+    {
+     "id": "fblgit/cybertron-v4-qw7B-MGS",
+     "relationship": "merge"
+    },
+    {
+     "id": "jeffmeloy/Qwen2.5-7B-nerd-uncensored-v1.0",
+     "relationship": "merge"
+    },
+    {
+     "id": "newsbang/Homer-v0.5-Qwen2.5-7B",
+     "relationship": "merge"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "qwen2",
+   "num_parameters": 7615616512,
+   "context_length": 32768,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": [
+    "https://github.com/cg123/mergekit"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 7158,
+  "completion_tokens": 2072,
+  "cost": 0.00120114288
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors",
+  "links.tech_report",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty",
+  "links.tech_report: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "links.tech_report",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 27
+}

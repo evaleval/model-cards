@@ -1,0 +1,65 @@
+{
+ "identity": {
+  "model_id": "Qwen/QVQ-72B-Preview",
+  "revision": "24425f65e80be6804b75ae0a3dc1e5570e660a25",
+  "developed_by": "alibaba",
+  "model_type": "image-text-to-text",
+  "license": "qwen",
+  "release_date": "2024-12-24"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Qwen/Qwen2-VL-72B",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2_vl",
+  "num_parameters": 73405560320,
+  "context_length": 128000,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text",
+   "image",
+   "video"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:59:34Z",
+  "registry_revision": "f84e8aec"
+ }
+}

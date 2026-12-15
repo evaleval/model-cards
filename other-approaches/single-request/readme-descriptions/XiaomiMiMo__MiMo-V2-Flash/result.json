@@ -1,0 +1,93 @@
+{
+ "model": "XiaomiMiMo/MiMo-V2-Flash",
+ "repository": "XiaomiMiMo/MiMo-V2-Flash",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "XiaomiMiMo/MiMo-V2-Flash",
+   "revision": null,
+   "developed_by": "xiaomi",
+   "model_type": "text-generation",
+   "license": "mit",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "XiaomiMiMo/MiMo-V2-Flash-Base",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": null,
+   "num_parameters": 309000000000,
+   "context_length": 262144,
+   "precision": [
+    "FP8"
+   ],
+   "languages": [
+    "en",
+    "zh"
+   ],
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": {
+    "value": 27000000000000,
+    "unit": "tokens"
+   },
+   "data_cutoff": "2024-12",
+   "adaptations": [
+    "instruction-tuned",
+    "distilled"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://github.com/XiaomiMiMo/MiMo-V2-Flash/blob/main/paper.pdf",
+    "https://github.com/XiaomiMiMo/MiMo-V2-Flash/paper.pdf"
+   ],
+   "code_repository": [
+    "https://github.com/XiaomiMiMo/MiMo-V2-Flash"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 7019,
+  "completion_tokens": 2755,
+  "cost": 0.00140049056
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 24
+}

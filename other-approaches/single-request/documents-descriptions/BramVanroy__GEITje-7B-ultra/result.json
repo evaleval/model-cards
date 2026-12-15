@@ -1,0 +1,89 @@
+{
+ "model": "BramVanroy/GEITje-7B-ultra",
+ "repository": "BramVanroy/GEITje-7B-ultra",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "BramVanroy/GEITje-7B-ultra",
+   "revision": "01761f1d62ee5fc2181405e5dd877f4298f72683",
+   "developed_by": "bramvanroy",
+   "model_type": "text-generation",
+   "license": "cc-by-nc-4.0",
+   "release_date": "2024-01-27"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "BramVanroy/GEITje-7B-ultra-sft",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "mistral",
+   "num_parameters": 7241732096,
+   "context_length": 32768,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "nl"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "BramVanroy/ultra_feedback_dutch"
+   ],
+   "training_data_size": {
+    "value": 56137090,
+    "unit": "tokens"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2412.04092"
+   ],
+   "code_repository": [
+    "https://github.com/huggingface/alignment-handbook/"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5437,
+  "completion_tokens": 4169,
+  "cost": 0.00164900288
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 27
+}

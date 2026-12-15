@@ -1,0 +1,91 @@
+{
+ "model": "OpenGVLab/InternVL2-26B",
+ "repository": "OpenGVLab/InternVL2-26B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "told the definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "OpenGVLab/InternVL2-26B",
+   "revision": null,
+   "developed_by": "opengvlab",
+   "model_type": "image-text-to-text",
+   "license": "mit",
+   "release_date": "2024-07-02"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "OpenGVLab/InternViT-6B-448px-V1-5",
+     "relationship": "merge"
+    },
+    {
+     "id": "internlm/internlm2-chat-20b",
+     "relationship": "merge"
+    }
+   ],
+   "successors": [
+    "OpenGVLab/InternVL2_5-26B"
+   ]
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "internvl",
+   "num_parameters": 25500000000,
+   "context_length": 8192,
+   "precision": [
+    "BF16"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": true,
+   "input_modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": [
+    "https://github.com/OpenGVLab/InternVL"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 11400,
+  "completion_tokens": 4630,
+  "cost": 0.00232024016
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 23
+}

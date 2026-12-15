@@ -1,0 +1,89 @@
+{
+ "model": "stabilityai/stablelm-3b-4e1t",
+ "repository": "stabilityai/stablelm-3b-4e1t",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "stabilityai/stablelm-3b-4e1t",
+   "revision": null,
+   "developed_by": "stabilityai",
+   "model_type": "text-generation",
+   "license": "cc-by-sa-4.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": null,
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 2795443200,
+   "context_length": 4096,
+   "precision": null,
+   "languages": [
+    "en"
+   ],
+   "library": "gpt-neox",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "tiiuae/falcon-refinedweb",
+    "togethercomputer/RedPajama-Data-1T",
+    "CarperAI/pilev2-dev",
+    "bigcode/starcoderdata",
+    "allenai/peS2o"
+   ],
+   "training_data_size": {
+    "value": 1000000000000,
+    "unit": "tokens"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "pretrained-only"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://stability.wandb.io/stability-llm/stable-lm/reports/StableLM-3B-4E1T--VmlldzoyMjU4?accessToken=u3zujipenkx5g7rtcj9qojjgxpconyjktjkli2po09nffrffdhhchq045vp0wyfo"
+   ],
+   "code_repository": [
+    "https://github.com/Stability-AI/StableLM/blob/main/configs/stablelm-3b-4e1t.yml"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 4117,
+  "completion_tokens": 3370,
+  "cost": 0.00129690456
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 23
+}

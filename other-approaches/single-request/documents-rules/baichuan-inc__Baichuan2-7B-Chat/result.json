@@ -1,0 +1,90 @@
+{
+ "model": "baichuan-inc/Baichuan2-7B-Chat",
+ "repository": "baichuan-inc/Baichuan2-7B-Chat",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "baichuan-inc/Baichuan2-7B-Chat",
+   "revision": "ea66ced17780ca3db39bc9f8aa601d8463db3da5",
+   "developed_by": "baichuan-inc",
+   "model_type": "text-generation",
+   "license": "baichuan2-community-license",
+   "release_date": "2023-08-29"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "baichuan",
+   "num_parameters": null,
+   "context_length": 4096,
+   "precision": null,
+   "languages": [
+    "en",
+    "zh"
+   ],
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": [
+    "https://github.com/baichuan-inc/Baichuan2"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 8383,
+  "completion_tokens": 1536,
+  "cost": 0.00107843512
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.tech_report",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty",
+  "links.tech_report: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.tech_report",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 23
+}

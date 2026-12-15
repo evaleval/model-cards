@@ -1,0 +1,86 @@
+{
+ "model": "Aleph-Alpha/Kolibri-1",
+ "repository": "Aleph-Alpha/Bienenelfe-1",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "told the definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "Aleph-Alpha/Bienenelfe-1",
+   "revision": "6f2108b924ac96a8e77e2536c4ef79dde0946b12",
+   "developed_by": "aleph-alpha",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2026-10-03"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "Aleph-Alpha/Bienenelfe-1-BF16",
+     "relationship": "quantized"
+    }
+   ],
+   "successors": [
+    "Aleph-Alpha/Bienenelfe-1.1"
+   ]
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": null,
+   "num_parameters": 78103074560,
+   "context_length": 1048576,
+   "precision": [
+    "FP8",
+    "BF16"
+   ],
+   "languages": [
+    "de",
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": "2026-06",
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/pdf/2610.31945"
+   ],
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 94254,
+  "completion_tokens": 2981,
+  "cost": 0.00995512616
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 25
+}

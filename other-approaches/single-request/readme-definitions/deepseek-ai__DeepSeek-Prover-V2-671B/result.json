@@ -1,0 +1,90 @@
+{
+ "model": "deepseek-ai/DeepSeek-Prover-V2-671B",
+ "repository": "deepseek-ai/DeepSeek-Prover-V2-671B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "told the definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "deepseek-ai/DeepSeek-Prover-V2-671B",
+   "revision": null,
+   "developed_by": "deepseek-ai",
+   "model_type": "text-generation",
+   "license": "model-license",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "deepseek-ai/DeepSeek-V3-Base",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": "deepseek_v3",
+   "num_parameters": 671000000000,
+   "context_length": null,
+   "precision": null,
+   "languages": null,
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 4397,
+  "completion_tokens": 4845,
+  "cost": 0.00169715616
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision",
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report",
+  "training_context.adaptations"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'",
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "links.tech_report: [] should be non-empty",
+  "training_context.adaptations: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report",
+  "training_context.adaptations"
+ ],
+ "fields_given": 29,
+ "fields_filled": 19
+}

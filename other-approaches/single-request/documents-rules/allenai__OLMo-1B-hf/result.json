@@ -1,0 +1,92 @@
+{
+ "model": "allenai/OLMo-1B-hf",
+ "repository": "allenai/OLMo-1B-hf",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "allenai/OLMo-1B-hf",
+   "revision": "aee7752d9c08ee4775e9b0091426d8410e8f6a89",
+   "developed_by": "allenai",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2024-04-12"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "olmo",
+   "num_parameters": 1176764416,
+   "context_length": 2048,
+   "precision": [
+    "F32"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": [
+    "allenai/dolma"
+   ],
+   "training_data_size": {
+    "value": 3000000000000,
+    "unit": "tokens"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "pretrained-only"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2402.00838"
+   ],
+   "code_repository": [
+    "https://github.com/allenai/OLMo"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 7408,
+  "completion_tokens": 6502,
+  "cost": 0.00244288912
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "lineage.successors"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors"
+ ],
+ "fields_given": 29,
+ "fields_filled": 26
+}

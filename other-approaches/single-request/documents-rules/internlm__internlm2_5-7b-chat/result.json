@@ -1,0 +1,91 @@
+{
+ "model": "internlm/internlm2_5-7b-chat",
+ "repository": "internlm/internlm2_5-7b-chat",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "internlm/internlm2_5-7b-chat",
+   "revision": "eb72b541689b0432dade0435feb339b89fdd39ff",
+   "developed_by": "internlm",
+   "model_type": "text-generation",
+   "license": null,
+   "release_date": "2024-06-27"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "internlm2",
+   "num_parameters": 7737708544,
+   "context_length": 32768,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [],
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2403.17297"
+   ],
+   "code_repository": [
+    "https://github.com/InternLM/InternLM"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 8562,
+  "completion_tokens": 2614,
+  "cost": 0.00141290912
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "lineage.successors",
+  "specifications.languages",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty",
+  "specifications.languages: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors",
+  "specifications.languages",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 26
+}

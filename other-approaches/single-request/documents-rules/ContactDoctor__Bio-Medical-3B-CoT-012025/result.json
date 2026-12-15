@@ -1,0 +1,96 @@
+{
+ "model": "ContactDoctor/Bio-Medical-3B-CoT-012025",
+ "repository": "ContactDoctor/Bio-Medical-3B-CoT-012025",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "ContactDoctor/Bio-Medical-3B-CoT-012025",
+   "revision": "37e0ac4b64a82964af3b33324629324cbcbf7cda",
+   "developed_by": "contactdoctor",
+   "model_type": "text-generation",
+   "license": "bio-medical-3b-cot-012025-non-commercial-use-only",
+   "release_date": "2025-01-06"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": "qwen2",
+   "num_parameters": 3085387776,
+   "context_length": null,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "collaiborateorg/BioMedData"
+   ],
+   "training_data_size": {
+    "value": 600000,
+    "unit": "examples"
+   },
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "auto"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 4468,
+  "completion_tokens": 3592,
+  "cost": 0.00129922912
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report",
+  "specifications.languages",
+  "training_context.adaptations"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "links.tech_report: [] should be non-empty",
+  "specifications.languages: [] should be non-empty",
+  "training_context.adaptations: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report",
+  "specifications.languages",
+  "training_context.adaptations"
+ ],
+ "fields_given": 29,
+ "fields_filled": 26
+}

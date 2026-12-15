@@ -1,0 +1,97 @@
+{
+ "model": "OpenLLM-France/Lucie-7B-Instruct-human-data",
+ "repository": "OpenLLM-France/Lucie-7B-Instruct-human-data",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "OpenLLM-France/Lucie-7B-Instruct-human-data",
+   "revision": null,
+   "developed_by": "openllm-france",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "OpenLLM-France/Lucie-7B",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": null,
+   "num_parameters": 7000000000,
+   "context_length": 32768,
+   "precision": null,
+   "languages": [
+    "fr",
+    "en",
+    "de",
+    "it",
+    "es"
+   ],
+   "library": null,
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "CohereForAI/aya_dataset",
+    "argilla/databricks-dolly-15k-curated-multilingual",
+    "Gael540/dataSet_ens_sup_fr-v1",
+    "ai2-adapt-dev/flan_v2_converted",
+    "OpenAssistant/oasst1",
+    "OpenLLM-France/Croissant-Aligned-Instruct",
+    "allenai/tulu-3-hard-coded-10x"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2503.12294"
+   ],
+   "code_repository": [
+    "https://github.com/OpenLLM-France/Lucie-Training"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 3937,
+  "completion_tokens": 2311,
+  "cost": 0.00096791856
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 20
+}

@@ -1,0 +1,119 @@
+{
+ "model": "rombodawg/rombos_Replete-Coder-Llama3-8B",
+ "repository": "rombodawg/rombos_Replete-Coder-Llama3-8B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "told the definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "rombodawg/rombos_Replete-Coder-Llama3-8B",
+   "revision": null,
+   "developed_by": "rombodawg",
+   "model_type": "text-generation",
+   "license": "llama-3",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": "llama",
+   "num_parameters": 8000000000,
+   "context_length": 8192,
+   "precision": null,
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": [
+    "Replete-AI/code_bagel_hermes-2.5",
+    "Replete-AI/code_bagel",
+    "Replete-AI/OpenHermes-2.5-Uncensored",
+    "teknium/OpenHermes-2.5",
+    "layoric/tiny-codes-alpaca",
+    "glaiveai/glaive-code-assistant-v3",
+    "ajibawa-2023/Code-290k-ShareGPT",
+    "TIGER-Lab/MathInstruct",
+    "chargoddard/commitpack-ft-instruct-rated",
+    "iamturun/code_instructions_120k_alpaca",
+    "ise-uiuc/Magicoder-Evol-Instruct-110K",
+    "cognitivecomputations/dolphin-coder",
+    "nickrosh/Evol-Instruct-Code-80k-v1",
+    "coseal/CodeUltraFeedback_binarized",
+    "glaiveai/glaive-function-calling-v2",
+    "CyberNative/Code_Vulnerability_Security_DPO",
+    "jondurbin/airoboros-2.2",
+    "camel-ai",
+    "lmsys/lmsys-chat-1m",
+    "CollectiveCognition/chats-data-2023-09-22",
+    "CoT-Alpaca-GPT4",
+    "WizardLM/WizardLM_evol_instruct_70k",
+    "WizardLM/WizardLM_evol_instruct_V2_196k",
+    "teknium/GPT4-LLM-Cleaned",
+    "GPTeacher",
+    "OpenGPT",
+    "meta-math/MetaMathQA",
+    "Open-Orca/SlimOrca",
+    "garage-bAInd/Open-Platypus",
+    "anon8231489123/ShareGPT_Vicuna_unfiltered",
+    "Unnatural-Instructions-GPT4"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 3918,
+  "completion_tokens": 5255,
+  "cost": 0.00177075416
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision",
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'",
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "links.tech_report: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report"
+ ],
+ "fields_given": 29,
+ "fields_filled": 22
+}

@@ -1,0 +1,125 @@
+{
+ "model": "sometimesanotion/Qwenvergence-14B-v13-Prose-DS",
+ "repository": "sometimesanotion/Qwenvergence-14B-v13-Prose-DS",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "sometimesanotion/Qwenvergence-14B-v13-Prose-DS",
+   "revision": "9b8a4effb4fb3d559b728d4c1ccf8db74e6aa545",
+   "developed_by": "sometimesanotion",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2025-02-01"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "sthenno/tempesthenno-ppo-ckpt40",
+     "relationship": "merge"
+    },
+    {
+     "id": "sometimesanotion/LoRA-32-Chocolatine-2-14B-Instruct-v2.0b3",
+     "relationship": "merge"
+    },
+    {
+     "id": "underwoods/medius-erebus-magnum-14b",
+     "relationship": "merge"
+    },
+    {
+     "id": "sometimesanotion/LoRA-64-Chocolatine-2-14B-Instruct-v2.0b3",
+     "relationship": "merge"
+    },
+    {
+     "id": "EVA-UNIT-01/EVA-Qwen2.5-14B-v0.2",
+     "relationship": "merge"
+    },
+    {
+     "id": "CultriX/Qwen2.5-14B-Hyperionv4",
+     "relationship": "merge"
+    },
+    {
+     "id": "oxyapi/oxy-1-small",
+     "relationship": "merge"
+    },
+    {
+     "id": "sometimesanotion/LoRA-128-Chocolatine-2-14B-Instruct-v2.0b3",
+     "relationship": "merge"
+    },
+    {
+     "id": "arcee-ai/Virtuoso-Small-v2",
+     "relationship": "merge"
+    },
+    {
+     "id": "jpacifico/Chocolatine-2-14B-Instruct-v2.0b3",
+     "relationship": "merge"
+    },
+    {
+     "id": "allura-org/TQ2.5-14B-Sugarquill-v1",
+     "relationship": "merge"
+    },
+    {
+     "id": "sometimesanotion/Qwenvergence-14B-v3-Prose",
+     "relationship": "merge"
+    },
+    {
+     "id": "sometimesanotion/Base-Chocolatine-2-14B-Instruct-v2.0b3",
+     "relationship": "merge"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "qwen2",
+   "num_parameters": 14765947904,
+   "context_length": 131072,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": null
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6019,
+  "completion_tokens": 6820,
+  "cost": 0.00248543288
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 21
+}

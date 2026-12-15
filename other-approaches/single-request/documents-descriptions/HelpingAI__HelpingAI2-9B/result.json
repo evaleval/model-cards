@@ -1,0 +1,82 @@
+{
+ "model": "HelpingAI/HelpingAI2-9B",
+ "repository": "HelpingAI/HelpingAI2-9B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "HelpingAI/HelpingAI2-9B",
+   "revision": "8255be08451acc104f373cd4dd8e041dbb356340",
+   "developed_by": "helpingai",
+   "model_type": "text-generation",
+   "license": "helpingai",
+   "release_date": "2024-08-16"
+  },
+  "lineage": {
+   "base_models": null,
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 8902709248,
+   "context_length": 131072,
+   "precision": [
+    "F16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": [
+    "OEvortex/SentimentSynth",
+    "JeanKaddour/minipile",
+    "OEvortex/vortex-mini",
+    "OEvortex/EmotionalIntelligence-75K",
+    "Abhaykoul/EMOTIONS",
+    "Abhaykoul/human-emotion"
+   ],
+   "training_data_size": null,
+   "data_cutoff": "2023-12",
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 8196,
+  "completion_tokens": 3761,
+  "cost": 0.00179943288
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 24
+}

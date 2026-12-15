@@ -1,0 +1,169 @@
+{
+ "model": "maldv/badger-lambda-llama-3-8b",
+ "repository": "maldv/badger-lambda-llama-3-8b",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "maldv/badger-lambda-llama-3-8b",
+   "revision": "2739791529b54b5f36571e8ae0574acb6517d791",
+   "developed_by": "maldv",
+   "model_type": "text-generation",
+   "license": "cc-by-nc-4.0",
+   "release_date": "2024-06-10"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "Einstein-v6.1-Llama3-8B",
+     "relationship": "merge"
+    },
+    {
+     "id": "openchat-3.6-8b-20240522",
+     "relationship": "merge"
+    },
+    {
+     "id": "hyperdrive-l3-8b-s3",
+     "relationship": "merge"
+    },
+    {
+     "id": "L3-TheSpice-8b-v0.8.3",
+     "relationship": "merge"
+    },
+    {
+     "id": "LLaMA3-iterative-DPO-final",
+     "relationship": "merge"
+    },
+    {
+     "id": "JSL-MedLlama-3-8B-v9",
+     "relationship": "merge"
+    },
+    {
+     "id": "Jamet-8B-L3-MK.V-Blackroot",
+     "relationship": "merge"
+    },
+    {
+     "id": "French-Alpaca-Llama3-8B-Instruct-v1.0",
+     "relationship": "merge"
+    },
+    {
+     "id": "LLaMAntino-3-ANITA-8B-Inst-DPO-ITA",
+     "relationship": "merge"
+    },
+    {
+     "id": "Llama-3-8B-Instruct-Gradient-4194k",
+     "relationship": "merge"
+    },
+    {
+     "id": "Roleplay-Llama-3-8B",
+     "relationship": "merge"
+    },
+    {
+     "id": "L3-8B-Stheno-v3.2",
+     "relationship": "merge"
+    },
+    {
+     "id": "llama-3-wissenschaft-8B-v2",
+     "relationship": "merge"
+    },
+    {
+     "id": "opus-v1.2-llama-3-8b-instruct-run3.5-epoch2.5",
+     "relationship": "merge"
+    },
+    {
+     "id": "Configurable-Llama-3-8B-v0.3",
+     "relationship": "merge"
+    },
+    {
+     "id": "Llama-3-8B-Instruct-EPO-checkpoint5376",
+     "relationship": "merge"
+    },
+    {
+     "id": "Llama-3-SauerkrautLM-8b-Instruct",
+     "relationship": "merge"
+    },
+    {
+     "id": "spelljammer",
+     "relationship": "merge"
+    },
+    {
+     "id": "meta-llama-3-8b-instruct-hf-ortho-baukit-34fail-3000total-bf16",
+     "relationship": "merge"
+    },
+    {
+     "id": "Meta-Llama-3-8B-Instruct-abliterated-v3",
+     "relationship": "merge"
+    },
+    {
+     "id": "meta-llama/Meta-Llama-3-8B-Instruct",
+     "relationship": "merge"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 8030261248,
+   "context_length": 8192,
+   "precision": [
+    "BF16"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 4642,
+  "completion_tokens": 2530,
+  "cost": 0.00108922688
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "links.tech_report: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report"
+ ],
+ "fields_given": 29,
+ "fields_filled": 23
+}

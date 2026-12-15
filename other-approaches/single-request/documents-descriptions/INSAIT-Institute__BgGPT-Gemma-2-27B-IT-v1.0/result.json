@@ -1,0 +1,87 @@
+{
+ "model": "INSAIT-Institute/BgGPT-Gemma-2-27B-IT-v1.0",
+ "repository": "INSAIT-Institute/BgGPT-Gemma-2-27B-IT-v1.0",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "INSAIT-Institute/BgGPT-Gemma-2-27B-IT-v1.0",
+   "revision": "2ce5574f5d0daf61b39cffd80023dd73782b87e3",
+   "developed_by": "insait-institute",
+   "model_type": "text-generation",
+   "license": "gemma",
+   "release_date": "2024-11-15"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "google/gemma-2-27b-it",
+     "relationship": "finetune"
+    },
+    {
+     "id": "google/gemma-2-27b",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "gemma2",
+   "num_parameters": 27227128320,
+   "context_length": 8192,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "bg",
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": {
+    "value": 100000000000,
+    "unit": "tokens"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5004,
+  "completion_tokens": 1802,
+  "cost": 0.00091067088
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 24
+}

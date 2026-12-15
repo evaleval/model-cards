@@ -1,0 +1,98 @@
+{
+ "model": "OpenLLM-France/Lucie-7B",
+ "repository": "OpenLLM-France/Lucie-7B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "told the definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "OpenLLM-France/Lucie-7B",
+   "revision": null,
+   "developed_by": "openllm-france",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 6706958336,
+   "context_length": 32000,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "fr",
+    "en",
+    "it",
+    "de",
+    "es"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "OpenLLM-France/Lucie-Training-Dataset"
+   ],
+   "training_data_size": {
+    "value": 3131736326144,
+    "unit": "tokens"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "pretrained-only"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2503.12294"
+   ],
+   "code_repository": [
+    "https://github.com/OpenLLM-France/Lucie-Training"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6338,
+  "completion_tokens": 2542,
+  "cost": 0.00121029216
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision",
+  "lineage.base_models",
+  "lineage.successors"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'",
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors"
+ ],
+ "fields_given": 29,
+ "fields_filled": 26
+}

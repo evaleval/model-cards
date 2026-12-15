@@ -1,0 +1,92 @@
+{
+ "model": "moonshotai/Kimi-K3.1-Pro",
+ "repository": "moonshotai/Kimi-K3.1-Pro",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "moonshotai/Kimi-K3.1-Pro",
+   "revision": null,
+   "developed_by": "moonshotai",
+   "model_type": "image-text-to-text",
+   "license": "kimi-k3.1-pro",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "moonshotai/Kimi-K3",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": null,
+   "num_parameters": 2800000000000,
+   "context_length": 1048576,
+   "precision": [
+    "MXFP4"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": null,
+   "conversational": true,
+   "input_modalities": [
+    "text",
+    "image"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": null
+  },
+  "links": {
+   "tech_report": [
+    "https://www.kimi.ai/blog/kimi-k3-1-pro"
+   ],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 14581,
+  "completion_tokens": 2806,
+  "cost": 0.00215656056
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision",
+  "lineage.successors",
+  "links.code_repository"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'",
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "links.code_repository"
+ ],
+ "fields_given": 29,
+ "fields_filled": 20
+}

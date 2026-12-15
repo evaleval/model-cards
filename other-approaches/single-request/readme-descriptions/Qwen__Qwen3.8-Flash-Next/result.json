@@ -1,0 +1,78 @@
+{
+ "model": "Qwen/Qwen3.8-Flash-Next",
+ "repository": "Qwen/Qwen3.8-Flash-Next",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "Qwen/Qwen3.8-Flash-Next",
+   "revision": null,
+   "developed_by": "qwen",
+   "model_type": "image-text-to-text",
+   "license": "qwen-community-1.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": null,
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": "qwen3.8",
+   "num_parameters": 180000000000,
+   "context_length": 262144,
+   "precision": null,
+   "languages": null,
+   "library": "transformers",
+   "custom_code": null,
+   "conversational": true,
+   "input_modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": null
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": null
+  },
+  "links": {
+   "tech_report": [
+    "https://github.com/QwenLM/Qwen3.8-Flash-Next/blob/main/tech_report.pdf"
+   ],
+   "code_repository": [
+    "https://github.com/QwenLM/Qwen3.8-Flash-Next"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 22536,
+  "completion_tokens": 2434,
+  "cost": 0.00282678256
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 17
+}

@@ -1,0 +1,91 @@
+{
+ "model": "google/codegemma-7b",
+ "repository": "google/codegemma-7b",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "google/codegemma-7b",
+   "revision": "2ec970089fe8f083d10d1ce6bac30538ac4badaa",
+   "developed_by": "google",
+   "model_type": "text-generation",
+   "license": "gemma",
+   "release_date": "2024-03-21"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "google/gemma-7b",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "gemma",
+   "num_parameters": 8537680896,
+   "context_length": null,
+   "precision": [
+    "BF16"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": {
+    "value": 500000000000,
+    "unit": "tokens"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "pretrained-only"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "manual"
+  },
+  "links": {
+   "tech_report": [
+    "https://goo.gle/codegemma"
+   ],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5018,
+  "completion_tokens": 2028,
+  "cost": 0.00097848688
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors",
+  "links.code_repository"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "links.code_repository"
+ ],
+ "fields_given": 29,
+ "fields_filled": 25
+}

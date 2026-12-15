@@ -1,0 +1,92 @@
+{
+ "model": "allenai/OLMo-7B-Instruct",
+ "repository": "allenai/OLMo-7B-Instruct",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "allenai/OLMo-7B-Instruct",
+   "revision": null,
+   "developed_by": "allenai",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "allenai/OLMo-7B",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "olmo",
+   "num_parameters": 7000000000,
+   "context_length": 2048,
+   "precision": null,
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": [
+    "allenai/dolma",
+    "allenai/tulu-v2-sft-mixture",
+    "allenai/ultrafeedback_binarized_cleaned"
+   ],
+   "training_data_size": null,
+   "data_cutoff": "2023",
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2402.00838"
+   ],
+   "code_repository": [
+    "https://github.com/allenai/OLMo",
+    "https://github.com/allenai/OLMo-Eval",
+    "https://github.com/allenai/open-instruct"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 4496,
+  "completion_tokens": 4421,
+  "cost": 0.00164304056
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 22
+}

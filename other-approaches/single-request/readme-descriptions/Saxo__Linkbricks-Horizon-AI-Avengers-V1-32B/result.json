@@ -1,0 +1,110 @@
+{
+ "model": "Saxo/Linkbricks-Horizon-AI-Avengers-V1-32B",
+ "repository": "Saxo/Linkbricks-Horizon-AI-Avengers-V1-32B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "Saxo/Linkbricks-Horizon-AI-Avengers-V1-32B",
+   "revision": null,
+   "developed_by": "linkbricks-horizon-ai",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "Qwen/Qwen2.5-32B-Instruct",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": "qwen2",
+   "num_parameters": 32000000000,
+   "context_length": null,
+   "precision": null,
+   "languages": [
+    "ko",
+    "en",
+    "ja",
+    "zh"
+   ],
+   "library": "transformers",
+   "custom_code": null,
+   "conversational": null,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": [
+    "Saxo/ko_cn_translation_tech_social_science_linkbricks_single_dataset",
+    "Saxo/ko_jp_translation_tech_social_science_linkbricks_single_dataset",
+    "Saxo/en_ko_translation_tech_science_linkbricks_single_dataset_with_prompt_text_huggingface",
+    "Saxo/en_ko_translation_social_science_linkbricks_single_dataset_with_prompt_text_huggingface",
+    "Saxo/ko_aspect_sentiment_sns_mall_sentiment_linkbricks_single_dataset_with_prompt_text_huggingface",
+    "Saxo/ko_summarization_linkbricks_single_dataset_with_prompt_text_huggingface",
+    "Saxo/OpenOrca_cleaned_kor_linkbricks_single_dataset_with_prompt_text_huggingface",
+    "Saxo/ko_government_qa_total_linkbricks_single_dataset_with_prompt_text_huggingface_sampled",
+    "Saxo/ko-news-corpus-1",
+    "Saxo/ko-news-corpus-2",
+    "Saxo/ko-news-corpus-3",
+    "Saxo/ko-news-corpus-4",
+    "Saxo/ko-news-corpus-5",
+    "Saxo/ko-news-corpus-6",
+    "Saxo/ko-news-corpus-7",
+    "Saxo/ko-news-corpus-8",
+    "Saxo/ko-news-corpus-9",
+    "maywell/ko_Ultrafeedback_binarized",
+    "youjunhyeok/ko-orca-pair-and-ultrafeedback-dpo",
+    "lilacai/glaive-function-calling-v2-sharegpt",
+    "kuotient/gsm8k-ko"
+   ],
+   "training_data_size": {
+    "value": 80000000,
+    "unit": "examples"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": null
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 2601,
+  "completion_tokens": 4754,
+  "cost": 0.00155523256
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 16
+}

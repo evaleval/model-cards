@@ -1,0 +1,82 @@
+{
+ "model": "Qwen/Qwen3.5-9B",
+ "repository": "Qwen/Qwen3.5-9B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "Qwen/Qwen3.5-9B",
+   "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+   "developed_by": "qwen",
+   "model_type": "image-text-to-text",
+   "license": "apache-2.0",
+   "release_date": "2026-02-27"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "Qwen/Qwen3.5-9B-Base",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "qwen3_5",
+   "num_parameters": 9653104368,
+   "context_length": 262144,
+   "precision": [
+    "BF16",
+    "F32"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://qwen.ai/blog?id=qwen3.5"
+   ],
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 36004,
+  "completion_tokens": 2205,
+  "cost": 0.00406715288
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 23
+}

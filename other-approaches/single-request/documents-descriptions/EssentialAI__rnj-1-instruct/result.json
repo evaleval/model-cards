@@ -1,0 +1,82 @@
+{
+ "model": "EssentialAI/rnj-1-instruct",
+ "repository": "EssentialAI/rnj-1-instruct",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "EssentialAI/rnj-1-instruct",
+   "revision": "5ef96d7a82b2bff8009192979432c9bc64e870cd",
+   "developed_by": "essentialai",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2025-12-08"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "EssentialAI/rnj-1",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "gemma3",
+   "num_parameters": 8310501376,
+   "context_length": 32768,
+   "precision": [
+    "F32"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": {
+    "value": 8400000000000,
+    "unit": "tokens"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://www.essential.ai/research/rnj-1"
+   ],
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 10348,
+  "completion_tokens": 2245,
+  "cost": 0.00156462488
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 24
+}

@@ -1,0 +1,62 @@
+{
+ "identity": {
+  "model_id": "arcee-ai/Virtuoso-Small-v2",
+  "revision": "b1e0c424683cae4032aed31f43aa0cbda5255efb",
+  "developed_by": "arcee-ai",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2025-01-30"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Qwen/Qwen2.5-14B",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 14765947904,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": "2024-06",
+  "adaptations": [
+   "aligned",
+   "distilled"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:51:48Z",
+  "registry_revision": "f84e8aec"
+ }
+}

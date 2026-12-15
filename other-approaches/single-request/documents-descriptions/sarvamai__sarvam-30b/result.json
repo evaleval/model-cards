@@ -1,0 +1,96 @@
+{
+ "model": "sarvamai/sarvam-30b",
+ "repository": "sarvamai/sarvam-30b",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "sarvamai/sarvam-30b",
+   "revision": "2784c524a2f2a08f597adc5530d13ec66079e347",
+   "developed_by": "sarvamai",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2026-03-03"
+  },
+  "lineage": {
+   "base_models": null,
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": "sarvam_moe",
+   "num_parameters": 32152650368,
+   "context_length": 131072,
+   "precision": [
+    "F32"
+   ],
+   "languages": [
+    "en",
+    "hi",
+    "bn",
+    "ta",
+    "te",
+    "mr",
+    "gu",
+    "kn",
+    "ml",
+    "pa",
+    "or",
+    "as",
+    "ur",
+    "sa",
+    "ne",
+    "sd",
+    "kok",
+    "mai",
+    "doi",
+    "mni",
+    "sat",
+    "ks",
+    "bo"
+   ],
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": null
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://www.sarvam.ai/blogs/sarvam-30b-105b"
+   ],
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 7474,
+  "completion_tokens": 2263,
+  "cost": 0.00128826488
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 22
+}

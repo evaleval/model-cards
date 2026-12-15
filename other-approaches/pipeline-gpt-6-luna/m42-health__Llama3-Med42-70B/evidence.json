@@ -1,0 +1,324 @@
+{
+ "model_id": "m42-health/Llama3-Med42-70B",
+ "requested_as": "m42-health/Llama3-Med42-70B",
+ "revision": "867064e18aad7bf3f4795f20dcb25a1108952543",
+ "run": {
+  "id": "2026-12-15T01-09-27Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "7bb9b89a",
+    "model": "openai/gpt-6-luna",
+    "provider": "openai",
+    "reasoning": "low",
+    "passages": 99,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 3857,
+    "completion_tokens": 463,
+    "cost": 0.00071355,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/m42-health/Llama3-Med42-70B",
+   "fetched_at": "2026-12-15T00:56:30Z",
+   "status": "fetched",
+   "sha256": "f9c729bda2fa0aa657b45641ca181d97351d598b28d42403ddbcffdf5c55b3d9",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/m42-health/Llama3-Med42-70B/resolve/867064e18aad7bf3f4795f20dcb25a1108952543/config.json",
+   "fetched_at": "2026-12-15T00:56:30Z",
+   "status": "fetched",
+   "sha256": "13f8d51e5672df7c60609a31e5e8e66585a59f3a3ce4ff5e70abcba8e89a2ecc",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/m42-health/Llama3-Med42-70B/resolve/867064e18aad7bf3f4795f20dcb25a1108952543/README.md",
+   "fetched_at": "2026-12-15T00:56:30Z",
+   "status": "fetched, read",
+   "sha256": "c98d20ce9e4d700abfe87dd4acd886aabf3fb01dd9ef76f1366844f2b13f48ba",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2408.06142.txt",
+   "url": "https://arxiv.org/abs/2408.06142",
+   "status": "does not name the model",
+   "sha256_of_pdf": "737faf48c418b67310e7c51580fb27977882701349aa8d391a170571e8056ef8",
+   "fetched_at": "2026-12-15T00:56:38Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T01:09:28Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/m42-health/Llama3-Med42-70B"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/m42-health/Llama3-Med42-70B"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/m42-health/Llama3-Med42-70B"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/m42-health/Llama3-Med42-70B"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/m42-health/Llama3-Med42-70B/resolve/867064e18aad7bf3f4795f20dcb25a1108952543/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/m42-health/Llama3-Med42-70B"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/m42-health/Llama3-Med42-70B"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/m42-health/Llama3-Med42-70B/resolve/867064e18aad7bf3f4795f20dcb25a1108952543/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/m42-health/Llama3-Med42-70B"
+  },
+  "specifications.languages": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/m42-health/Llama3-Med42-70B"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/m42-health/Llama3-Med42-70B"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/m42-health/Llama3-Med42-70B"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/m42-health/Llama3-Med42-70B"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/m42-health/Llama3-Med42-70B"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/m42-health/Llama3-Med42-70B"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/m42-health/Llama3-Med42-70B"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/m42-health/Llama3-Med42-70B"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 27,
+     "to": 27,
+     "line_from": 47,
+     "line_to": 47,
+     "section": [
+      "Med42-v2 - A Suite of Clinically-aligned Large Language Models",
+      "Model Details"
+     ],
+     "quote": "Beginning with Llama3 models, Med42-v2 were instruction-tuned using a dataset of ~1B tokens compiled from different open-access and high-quality sources, including medical flashcards, exam questions, and open-domain dialogues.",
+     "words": "~1B",
+     "bound": "~",
+     "about": "model",
+     "value": {
+      "value": 1000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/m42-health/Llama3-Med42-70B/blob/867064e18aad7bf3f4795f20dcb25a1108952543/README.md?code=true#L47-L47"
+    }
+   ],
+   "url": "https://huggingface.co/m42-health/Llama3-Med42-70B/resolve/867064e18aad7bf3f4795f20dcb25a1108952543/README.md"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 2,
+     "to": 2,
+     "line_from": 15,
+     "line_to": 15,
+     "section": [
+      "Med42-v2 - A Suite of Clinically-aligned Large Language Models"
+     ],
+     "quote": "Med42-v2 is a suite of open-access clinical large language models (LLM) instruct and preference-tuned by M42 to expand access to medical knowledge.",
+     "about": "model",
+     "value": [
+      "instruction-tuned",
+      "aligned"
+     ],
+     "url": "https://huggingface.co/m42-health/Llama3-Med42-70B/blob/867064e18aad7bf3f4795f20dcb25a1108952543/README.md?code=true#L15-L15"
+    }
+   ],
+   "url": "https://huggingface.co/m42-health/Llama3-Med42-70B/resolve/867064e18aad7bf3f4795f20dcb25a1108952543/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 30,
+   "first": "model-00001-of-00030.safetensors",
+   "url": "https://huggingface.co/api/models/m42-health/Llama3-Med42-70B"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/m42-health/Llama3-Med42-70B"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 1 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 88,
+     "to": 88,
+     "line_from": 185,
+     "line_to": 185,
+     "section": [
+      "Med42-v2 - A Suite of Clinically-aligned Large Language Models",
+      "Evaluation Results",
+      "MCQA Evaluation"
+     ],
+     "quote": "Further details can be found at [https://github.com/m42health/med42](https://github.com/m42health/med42)*.",
+     "about": "model",
+     "value": "https://github.com/m42health/med42",
+     "url": "https://huggingface.co/m42-health/Llama3-Med42-70B/blob/867064e18aad7bf3f4795f20dcb25a1108952543/README.md?code=true#L185-L185"
+    }
+   ],
+   "url": "https://huggingface.co/m42-health/Llama3-Med42-70B/resolve/867064e18aad7bf3f4795f20dcb25a1108952543/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/m42-health/Llama3-Med42-70B"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

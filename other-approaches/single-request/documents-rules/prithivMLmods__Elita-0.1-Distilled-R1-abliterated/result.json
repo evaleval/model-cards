@@ -1,0 +1,83 @@
+{
+ "model": "prithivMLmods/Elita-0.1-Distilled-R1-abliterated",
+ "repository": "prithivMLmods/Elita-0.1-Distilled-R1-abliterated",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "prithivMLmods/Elita-0.1-Distilled-R1-abliterated",
+   "revision": "253ce07bed5dcd928325172cd5c0cb4f7e98e8e6",
+   "developed_by": "prithivmlmods",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2025-02-09"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "qwen2",
+   "num_parameters": 7615616512,
+   "context_length": 131072,
+   "precision": [
+    "F16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5129,
+  "completion_tokens": 3609,
+  "cost": 0.00136900512
+ },
+ "schema_valid": false,
+ "invalid": [
+  "training_context.adaptations"
+ ],
+ "errors": [
+  "training_context.adaptations: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "training_context.adaptations"
+ ],
+ "fields_given": 29,
+ "fields_filled": 23
+}

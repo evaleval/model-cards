@@ -1,0 +1,73 @@
+{
+ "identity": {
+  "model_id": "pints-ai/1.5-Pints-2K-v0.1",
+  "revision": "ce4509d860928126f53956ea89da321c30f96a79",
+  "developed_by": "pints-ai",
+  "model_type": "text-generation",
+  "license": "mit",
+  "release_date": "2024-08-07"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 1565886464,
+  "context_length": 2048,
+  "precision": [
+   "F16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": null,
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "pints-ai/Expository-Prose-V1",
+   "HuggingFaceH4/ultrachat_200k",
+   "Open-Orca/SlimOrca-Dedup",
+   "meta-math/MetaMathQA",
+   "HuggingFaceH4/deita-10k-v0-sft",
+   "WizardLM/WizardLM_evol_instruct_V2_196k",
+   "togethercomputer/llama-instruct",
+   "LDJnr/Capybara",
+   "HuggingFaceH4/ultrafeedback_binarized"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned",
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2408.03506"
+  ],
+  "code_repository": [
+   "https://github.com/Pints-AI/1.5-Pints"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:59:00Z",
+  "registry_revision": "f84e8aec"
+ }
+}

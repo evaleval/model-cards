@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "llm-blender/PairRM-hf",
+  "revision": "f9000bd5dc59f3cd5cd23a4b7bfa63b95f0b14e4",
+  "developed_by": "llm-blender",
+  "model_type": "text-generation",
+  "license": "mit",
+  "release_date": "2024-01-05"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "deberta-v2",
+  "num_parameters": 436014081,
+  "context_length": 512,
+  "precision": [
+   "F32"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": [
+   "openai/summarize_from_feedback",
+   "openai/webgpt_comparisons",
+   "Dahoas/instruct-synthetic-prompt-responses",
+   "Anthropic/hh-rlhf",
+   "lmsys/chatbot_arena_conversations",
+   "openbmb/UltraFeedback"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:57:01Z",
+  "registry_revision": "f84e8aec"
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "model": "togethercomputer/GPT-JT-6B-v1",
+ "repository": "togethercomputer/GPT-JT-6B-v1",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "togethercomputer/GPT-JT-6B-v1",
+   "revision": "f34aa35f906895602c1f86f5685e598afdea8051",
+   "developed_by": "togethercomputer",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2022-11-24"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "gptj",
+   "num_parameters": null,
+   "context_length": 2048,
+   "precision": null,
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": [
+    "natural_instructions",
+    "the_pile",
+    "cot",
+    "Muennighoff/P3"
+   ],
+   "training_data_size": {
+    "value": 3530000000,
+    "unit": "tokens"
+   },
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5538,
+  "completion_tokens": 2862,
+  "cost": 0.00118946912
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report",
+  "training_context.adaptations"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "links.tech_report: [] should be non-empty",
+  "training_context.adaptations: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report",
+  "training_context.adaptations"
+ ],
+ "fields_given": 29,
+ "fields_filled": 24
+}

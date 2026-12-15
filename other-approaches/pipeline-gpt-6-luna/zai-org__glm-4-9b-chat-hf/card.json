@@ -1,0 +1,70 @@
+{
+ "identity": {
+  "model_id": "zai-org/glm-4-9b-chat-hf",
+  "revision": "8599336fc6c125203efb2360bfaf4c80eef1d1bf",
+  "developed_by": "zai",
+  "model_type": "text-generation",
+  "license": "glm-4",
+  "release_date": "2024-10-23"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "zai-org/glm-4-9b-chat",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": [
+   "THUDM/glm-4-9b-chat-hf"
+  ]
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "glm",
+  "num_parameters": 9399951360,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en",
+   "zh",
+   "ja",
+   "ko",
+   "de"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned",
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T01:01:15Z",
+  "registry_revision": "f84e8aec"
+ }
+}

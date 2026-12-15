@@ -1,0 +1,102 @@
+{
+ "model": "EVA-UNIT-01/EVA-LLaMA-3.33-70B-v0.1",
+ "repository": "EVA-UNIT-01/EVA-LLaMA-3.33-70B-v0.1",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "told the definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "EVA-UNIT-01/EVA-LLaMA-3.33-70B-v0.1",
+   "revision": null,
+   "developed_by": "eva-unit-01",
+   "model_type": "text-generation",
+   "license": "eva-llama3.3",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "meta-llama/Llama-3.1-70B",
+     "relationship": "merge"
+    },
+    {
+     "id": "EVA-UNIT-01/LLaMA-EVA-3.33-70B-v0.0",
+     "relationship": "merge"
+    },
+    {
+     "id": "EVA-UNIT-01/EVA-LLaMA-3.33-70B-v0.0",
+     "relationship": "merge"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": "llama",
+   "num_parameters": 70000000000,
+   "context_length": null,
+   "precision": [
+    "BF16"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": [
+    "anthracite-org/kalo-opus-instruct-22k-no-refusal",
+    "Nopm/Opus_WritingStruct",
+    "Gryphe/Sonnet3.5-SlimOrcaDedupCleaned",
+    "Gryphe/Sonnet3.5-Charcard-Roleplay",
+    "Gryphe/ChatGPT-4o-Writing-Prompts",
+    "Epiculous/Synthstruct-Gens-v1.1-Filtered-n-Cleaned",
+    "Epiculous/SynthRP-Gens-v1.1-Filtered-n-Cleaned",
+    "nothingiisreal/Reddit-Dirty-And-WritingPrompts",
+    "allura-org/Celeste-1.x-data-mixture",
+    "cognitivecomputations/dolphin-2.9.3"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": null
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 3365,
+  "completion_tokens": 4831,
+  "cost": 0.00159190416
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision",
+  "training_context.adaptations"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'",
+  "training_context.adaptations: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "training_context.adaptations"
+ ],
+ "fields_given": 29,
+ "fields_filled": 16
+}

@@ -1,0 +1,85 @@
+{
+ "model": "VAGOsolutions/SauerkrautLM-Phi-3-medium",
+ "repository": "VAGOsolutions/SauerkrautLM-Phi-3-medium",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "VAGOsolutions/SauerkrautLM-Phi-3-medium",
+   "revision": "14c8e34288d9ea6386826c17388d5ce200b88080",
+   "developed_by": "vagosolutions",
+   "model_type": "text-generation",
+   "license": "mit",
+   "release_date": "2024-06-09"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "unsloth/Phi-3-medium-4k-instruct",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "mistral",
+   "num_parameters": 13960238080,
+   "context_length": 4096,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "de",
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": {
+    "value": 70000,
+    "unit": "examples"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": [
+    "https://github.com/cognitivecomputations/spectrum"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 3511,
+  "completion_tokens": 2122,
+  "cost": 0.00085843688
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 23
+}

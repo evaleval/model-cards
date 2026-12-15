@@ -1,0 +1,94 @@
+{
+ "model": "SultanR/SmolTulu-1.7b-Instruct",
+ "repository": "SultanR/SmolTulu-1.7b-Instruct",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "SultanR/SmolTulu-1.7b-Instruct",
+   "revision": "038ba8a7e8a2bff3c6ae2b352fafbc698d539f93",
+   "developed_by": "sultanr",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2024-12-01"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "HuggingFaceTB/SmolLM2-1.7B",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 1711376384,
+   "context_length": 8192,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "allenai/tulu-3-sft-mixture",
+    "allenai/llama-3.1-tulu-3-8b-preference-mixture"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2412.08347"
+   ],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 4985,
+  "completion_tokens": 1473,
+  "cost": 0.00081208288
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors",
+  "links.code_repository"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "links.code_repository"
+ ],
+ "fields_given": 29,
+ "fields_filled": 27
+}

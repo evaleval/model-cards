@@ -1,0 +1,96 @@
+{
+ "model": "LGAI-EXAONE/EXAONE-Deep-32B",
+ "repository": "LGAI-EXAONE/EXAONE-Deep-32B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "told the definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "LGAI-EXAONE/EXAONE-Deep-32B",
+   "revision": null,
+   "developed_by": "lgai-exaone",
+   "model_type": "text-generation",
+   "license": "exaone-ai-model-license-agreement-1.1-nc",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "LGAI-EXAONE/EXAONE-3.5-32B-Instruct",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "exaone",
+   "num_parameters": 30950000000,
+   "context_length": 32768,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en",
+    "ko"
+   ],
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2503.12524"
+   ],
+   "code_repository": [
+    "https://github.com/LG-AI-EXAONE/EXAONE-Deep"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5212,
+  "completion_tokens": 3916,
+  "cost": 0.00150390016
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision",
+  "lineage.successors",
+  "training_context.adaptations",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'",
+  "lineage.successors: [] should be non-empty",
+  "training_context.adaptations: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "training_context.adaptations",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 25
+}

@@ -1,0 +1,347 @@
+{
+ "model_id": "internlm/internlm2-math-20b",
+ "requested_as": "internlm/internlm2-math-20b",
+ "revision": "e0d5d9e2a02fffd222e757a5fc70a55ad241ad4f",
+ "run": {
+  "id": "2026-12-15T01-09-26Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "c43d94dc",
+    "model": "openai/gpt-6-luna",
+    "provider": "openai",
+    "reasoning": "low",
+    "passages": 118,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 4465,
+    "completion_tokens": 608,
+    "cost": 0.00086205,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/internlm/internlm2-math-20b",
+   "fetched_at": "2026-12-15T00:54:41Z",
+   "status": "fetched",
+   "sha256": "98378637d1325c20b1fd93835c932f5c7a4662d6c6c0a505b1fa499c5427623e",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/internlm/internlm2-math-20b/resolve/e0d5d9e2a02fffd222e757a5fc70a55ad241ad4f/config.json",
+   "fetched_at": "2026-12-15T00:54:41Z",
+   "status": "fetched",
+   "sha256": "c6dd338ae30212102baf9ca80466183f09842abfbfb71980ce2409c6d21bfde4",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/internlm/internlm2-math-20b/resolve/e0d5d9e2a02fffd222e757a5fc70a55ad241ad4f/README.md",
+   "fetched_at": "2026-12-15T00:54:41Z",
+   "status": "fetched, read",
+   "sha256": "937db85bd0854fde9930cb4dc0a41936ca3743ce58e67d7fa54ca5dbf331089a",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T01:09:26Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/internlm/internlm2-math-20b"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/internlm/internlm2-math-20b"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/internlm/internlm2-math-20b"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/internlm/internlm2-math-20b"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/internlm/internlm2-math-20b/resolve/e0d5d9e2a02fffd222e757a5fc70a55ad241ad4f/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/internlm/internlm2-math-20b"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/internlm/internlm2-math-20b"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/internlm/internlm2-math-20b/resolve/e0d5d9e2a02fffd222e757a5fc70a55ad241ad4f/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/internlm/internlm2-math-20b"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 11,
+     "to": 11,
+     "line_from": 39,
+     "line_to": 39,
+     "section": [
+      "Introduction"
+     ],
+     "quote": "- **7B and 20B Chinese and English Math LMs with better than ChatGPT performances.**",
+     "about": "family",
+     "value": [
+      "zh",
+      "en"
+     ],
+     "url": "https://huggingface.co/internlm/internlm2-math-20b/blob/e0d5d9e2a02fffd222e757a5fc70a55ad241ad4f/README.md?code=true#L39-L39"
+    }
+   ],
+   "metadata_codes": [
+    "en",
+    "zh"
+   ],
+   "url": "https://huggingface.co/api/models/internlm/internlm2-math-20b"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/internlm/internlm2-math-20b"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/internlm/internlm2-math-20b"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/internlm/internlm2-math-20b"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/internlm/internlm2-math-20b"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/internlm/internlm2-math-20b"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/internlm/internlm2-math-20b"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/internlm/internlm2-math-20b"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 12,
+     "to": 12,
+     "line_from": 39,
+     "line_to": 39,
+     "section": [
+      "Introduction"
+     ],
+     "quote": "InternLM2-Math are continued pretrained from InternLM2-Base with ~100B high quality math-related tokens and SFT with ~2M bilingual math supervised data.",
+     "words": "~100B",
+     "bound": "~",
+     "about": "family",
+     "value": {
+      "value": 100000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/internlm/internlm2-math-20b/blob/e0d5d9e2a02fffd222e757a5fc70a55ad241ad4f/README.md?code=true#L39-L39"
+    }
+   ],
+   "url": "https://huggingface.co/internlm/internlm2-math-20b/resolve/e0d5d9e2a02fffd222e757a5fc70a55ad241ad4f/README.md"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 25,
+     "to": 25,
+     "line_from": 47,
+     "line_to": 47,
+     "section": [
+      "Models"
+     ],
+     "quote": "**InternLM2-Math-7B** and **InternLM2-Math-20B** are SFT checkpoints.",
+     "about": "model",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/internlm/internlm2-math-20b/blob/e0d5d9e2a02fffd222e757a5fc70a55ad241ad4f/README.md?code=true#L47-L47"
+    }
+   ],
+   "url": "https://huggingface.co/internlm/internlm2-math-20b/resolve/e0d5d9e2a02fffd222e757a5fc70a55ad241ad4f/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 21,
+   "first": "model-00001-of-00021.safetensors",
+   "url": "https://huggingface.co/api/models/internlm/internlm2-math-20b"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/internlm/internlm2-math-20b"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 5,
+     "to": 5,
+     "line_from": 30,
+     "line_to": 31,
+     "section": [
+      "InternLM-Math"
+     ],
+     "quote": "[💻 Github](https://github.com/InternLM/InternLM-Math) [🤗 Demo](https://huggingface.co/spaces/internlm/internlm2-math-7b) [🤗 Checkpoints](https://huggingface.co/internlm/internlm2-math-7b) [![OpenXLab](https://cdn-static.openxlab.org.cn/header/openxlab_models.svg)](https://openxlab.org.cn/models/detail/OpenLMLab/InternLM2-Math-7B) [<img src=\"https://raw.githubusercontent.com/InternLM/InternLM-Math/main/assets/modelscope_logo.png\" width=\"20px\" /> ModelScope](https://modelscope.cn/models/Shanghai_AI_Laboratory/internlm2-math-7b/summary)\n</div>",
+     "about": "family",
+     "value": "https://github.com/InternLM/InternLM-Math",
+     "url": "https://huggingface.co/internlm/internlm2-math-20b/blob/e0d5d9e2a02fffd222e757a5fc70a55ad241ad4f/README.md?code=true#L30-L31"
+    }
+   ],
+   "url": "https://huggingface.co/internlm/internlm2-math-20b/resolve/e0d5d9e2a02fffd222e757a5fc70a55ad241ad4f/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/internlm/internlm2-math-20b"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": [
+  {
+   "field": "training_context.training_data_size",
+   "reason": "no word for the unit examples stands in the passage",
+   "answer": {
+    "field": "training_context.training_data_size",
+    "from": 12,
+    "to": 12,
+    "starts": "InternLM2-Math are continued pretrained",
+    "about": "family",
+    "value": {
+     "amount": "~2M",
+     "unit": "examples"
+    }
+   }
+  }
+ ]
+}

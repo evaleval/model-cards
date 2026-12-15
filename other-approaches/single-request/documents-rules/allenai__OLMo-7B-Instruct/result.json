@@ -1,0 +1,93 @@
+{
+ "model": "allenai/OLMo-7B-Instruct",
+ "repository": "allenai/OLMo-7B-Instruct",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "allenai/OLMo-7B-Instruct",
+   "revision": "5e3ff29c568c175562a78d726c1bd027a0bc6166",
+   "developed_by": "allenai",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2024-02-23"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "hf_olmo",
+   "num_parameters": 6888095744,
+   "context_length": 2048,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "allenai/dolma",
+    "allenai/tulu-v2-sft-mixture",
+    "allenai/ultrafeedback_binarized_cleaned"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2402.00838"
+   ],
+   "code_repository": [
+    "https://github.com/allenai/OLMo",
+    "https://github.com/allenai/open-instruct"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6803,
+  "completion_tokens": 2496,
+  "cost": 0.00120583512
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "lineage.successors"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors"
+ ],
+ "fields_given": 29,
+ "fields_filled": 27
+}

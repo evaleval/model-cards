@@ -1,0 +1,112 @@
+{
+ "model": "ycros/BagelMIsteryTour-v2-8x7B",
+ "repository": "ycros/BagelMIsteryTour-v2-8x7B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "ycros/BagelMIsteryTour-v2-8x7B",
+   "revision": "98a8b319707be3dab1659594da69a37ed8f8c148",
+   "developed_by": "ycros",
+   "model_type": "text-generation",
+   "license": "cc-by-nc-4.0",
+   "release_date": "2024-01-19"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "DS-Archive/limarp-zloss-mixtral-8x7b-qlora",
+     "relationship": "merge"
+    },
+    {
+     "id": "Sao10K/Sensualize-Mixtral-bf16",
+     "relationship": "merge"
+    },
+    {
+     "id": "jondurbin/bagel-dpo-8x7b-v0.2",
+     "relationship": "merge"
+    },
+    {
+     "id": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+     "relationship": "merge"
+    },
+    {
+     "id": "mistralai/Mixtral-8x7B-v0.1",
+     "relationship": "merge"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": "mixtral",
+   "num_parameters": 46702792704,
+   "context_length": 32768,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 4943,
+  "completion_tokens": 2176,
+  "cost": 0.0009416428
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report",
+  "specifications.languages",
+  "training_context.adaptations",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "links.tech_report: [] should be non-empty",
+  "specifications.languages: [] should be non-empty",
+  "training_context.adaptations: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report",
+  "specifications.languages",
+  "training_context.adaptations",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 25
+}

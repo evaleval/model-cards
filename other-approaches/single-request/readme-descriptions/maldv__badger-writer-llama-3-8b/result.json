@@ -1,0 +1,85 @@
+{
+ "model": "maldv/badger-writer-llama-3-8b",
+ "repository": "maldv/badger-writer-llama-3-8b",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "maldv/badger-writer-llama-3-8b",
+   "revision": null,
+   "developed_by": "maldv",
+   "model_type": "text-generation",
+   "license": "cc-by-nc-4.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "maldv/badger-lambda-llama-3-8b",
+     "relationship": "merge"
+    },
+    {
+     "id": "maldv/llama-3-fantasy-writer-8b",
+     "relationship": "merge"
+    },
+    {
+     "id": "dreamgen-preview/opus-v1.2-llama-3-8b-instruct-run3.5-epoch2.5",
+     "relationship": "merge"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 8000000000,
+   "context_length": 24000,
+   "precision": null,
+   "languages": null,
+   "library": "transformers",
+   "custom_code": null,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": null
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": null
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 3374,
+  "completion_tokens": 1550,
+  "cost": 0.00068901056
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 14
+}

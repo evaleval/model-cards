@@ -1,0 +1,85 @@
+{
+ "model": "microsoft/Orca-2-7b",
+ "repository": "microsoft/Orca-2-7b",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "microsoft/Orca-2-7b",
+   "revision": null,
+   "developed_by": "microsoft",
+   "model_type": "text-generation",
+   "license": "microsoft-research-license",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": null,
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": "llama",
+   "num_parameters": 7000000000,
+   "context_length": 4096,
+   "precision": null,
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/pdf/2311.11045.pdf"
+   ],
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 3979,
+  "completion_tokens": 3626,
+  "cost": 0.00135864456
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision",
+  "lineage.base_models"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'",
+  "lineage.base_models.0.id: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models"
+ ],
+ "fields_given": 29,
+ "fields_filled": 19
+}

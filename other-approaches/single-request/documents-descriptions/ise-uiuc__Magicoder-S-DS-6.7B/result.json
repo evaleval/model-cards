@@ -1,0 +1,84 @@
+{
+ "model": "ise-uiuc/Magicoder-S-DS-6.7B",
+ "repository": "ise-uiuc/Magicoder-S-DS-6.7B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "ise-uiuc/Magicoder-S-DS-6.7B",
+   "revision": "b3ed7cb1578a3643ceaf2ebf996a3d8e85f75d8f",
+   "developed_by": "ise-uiuc",
+   "model_type": "text-generation",
+   "license": "deepseek",
+   "release_date": "2023-12-03"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "deepseek-ai/deepseek-coder-6.7b-base",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 6740512768,
+   "context_length": 16384,
+   "precision": [
+    "F32"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": [
+    "ise-uiuc/Magicoder-OSS-Instruct-75K",
+    "ise-uiuc/Magicoder-Evol-Instruct-110K"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2312.02120"
+   ],
+   "code_repository": [
+    "https://github.com/ise-uiuc/magicoder"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 3734,
+  "completion_tokens": 1760,
+  "cost": 0.00077386288
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 23
+}

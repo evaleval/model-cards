@@ -1,0 +1,97 @@
+{
+ "model": "ZeroXClem/Llama-3.1-8B-SuperNova-EtherealHermes",
+ "repository": "ZeroXClem/Llama-3.1-8B-SuperNova-EtherealHermes",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "ZeroXClem/Llama-3.1-8B-SuperNova-EtherealHermes",
+   "revision": null,
+   "developed_by": "zeroxclem",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "invisietch/L3.1-EtherealRainbow-v1.0-rc1-8B",
+     "relationship": "merge"
+    },
+    {
+     "id": "ZeroXClem/L3SAO-Mix-SuperHermes-NovaPurosani-8B",
+     "relationship": "merge"
+    },
+    {
+     "id": "ZeroXClem/Llama3.1-Hermes3-SuperNova-8B-L3.1-Purosani-2-8B",
+     "relationship": "merge"
+    },
+    {
+     "id": "djuna/L3.1-Purosani-2-8B",
+     "relationship": "merge"
+    },
+    {
+     "id": "ZeroXClem/Llama-3.1-8B-SuperTulu-LexiNova",
+     "relationship": "merge"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": "llama",
+   "num_parameters": 8000000000,
+   "context_length": null,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": null
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 4096,
+  "completion_tokens": 3400,
+  "cost": 0.00130366656
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 18
+}

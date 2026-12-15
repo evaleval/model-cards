@@ -1,0 +1,302 @@
+{
+ "model_id": "openbmb/MiniCPM-V-2_6",
+ "requested_as": "openbmb/MiniCPM-V-2_6",
+ "revision": "6c04d9e3022bcff6e6738dfb1fc19a5cfd2a855f",
+ "run": {
+  "id": "2026-12-15T01-09-27Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "6d2d4ade",
+    "model": "openai/gpt-6-luna",
+    "provider": "openai",
+    "reasoning": "low",
+    "passages": 87,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 4785,
+    "completion_tokens": 474,
+    "cost": 0.00083505,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-V-2_6",
+   "fetched_at": "2026-12-15T00:58:39Z",
+   "status": "fetched",
+   "sha256": "e22d0a0fdc751564fab7de5f8e8634720e22a28931571e2407458026ddb0f2ee",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/openbmb/MiniCPM-V-2_6/resolve/6c04d9e3022bcff6e6738dfb1fc19a5cfd2a855f/config.json",
+   "fetched_at": "2026-12-15T00:58:39Z",
+   "status": "needs a login (HTTP 401)",
+   "in_sources": false
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/openbmb/MiniCPM-V-2_6/resolve/6c04d9e3022bcff6e6738dfb1fc19a5cfd2a855f/README.md",
+   "fetched_at": "2026-12-15T00:58:39Z",
+   "status": "fetched, read",
+   "sha256": "27afa05956fb7a11f66e9fe24329c3d350f22b3fd657e2c685eca8c024328fcf",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2408.01800.txt",
+   "url": "https://arxiv.org/abs/2408.01800",
+   "status": "does not name the model",
+   "sha256_of_pdf": "5e12b613e832101c217d4990828b8cc584175026eac30d35f799afef79da4e1f",
+   "fetched_at": "2026-12-15T00:58:48Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T01:09:28Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-V-2_6"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-V-2_6"
+  },
+  "identity.license": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no license"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-V-2_6"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": null,
+   "reason": "config.json needs a login (HTTP 401), so it cannot be said whether the model has experts"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-V-2_6"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-V-2_6"
+  },
+  "specifications.context_length": {
+   "filled_by": null,
+   "reason": "config.json needs a login (HTTP 401)"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-V-2_6"
+  },
+  "specifications.languages": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 23,
+     "to": 23,
+     "line_from": 40,
+     "line_to": 40,
+     "section": [
+      "A GPT-4V Level MLLM for Single Image, Multi Image and Video on Your Phone",
+      "MiniCPM-V 2.6"
+     ],
+     "quote": "Based on the the latest [RLAIF-V](https://github.com/RLHF-V/RLAIF-V/) and [VisCPM](https://github.com/OpenBMB/VisCPM) techniques, it features **trustworthy behaviors**, with significantly lower hallucination rates than GPT-4o and GPT-4V on Object HalBench, and supports **multilingual capabilities** on English, Chinese, German, French, Italian, Korean, etc.",
+     "about": "model",
+     "value": [
+      "en",
+      "zh",
+      "de",
+      "fr",
+      "it",
+      "ko"
+     ],
+     "url": "https://huggingface.co/openbmb/MiniCPM-V-2_6/blob/6c04d9e3022bcff6e6738dfb1fc19a5cfd2a855f/README.md?code=true#L40-L40"
+    }
+   ],
+   "metadata_values_that_are_no_code": [
+    "multilingual"
+   ],
+   "url": "https://huggingface.co/openbmb/MiniCPM-V-2_6/resolve/6c04d9e3022bcff6e6738dfb1fc19a5cfd2a855f/README.md"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-V-2_6"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-V-2_6"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-V-2_6"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "image": [
+     "task image-text-to-text"
+    ],
+    "text": [
+     "task image-text-to-text",
+     "tag feature-extraction"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-V-2_6"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-V-2_6"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-V-2_6"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-V-2_6"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-V-2_6"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 4,
+   "first": "model-00001-of-00004.safetensors",
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-V-2_6"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-V-2_6"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 1 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 2,
+     "to": 2,
+     "line_from": 19,
+     "line_to": 19,
+     "section": [
+      "A GPT-4V Level MLLM for Single Image, Multi Image and Video on Your Phone"
+     ],
+     "quote": "[GitHub](https://github.com/OpenBMB/MiniCPM-V) | [Demo](http://120.92.209.146:8887/)</a>",
+     "about": "model",
+     "value": "https://github.com/OpenBMB/MiniCPM-V",
+     "url": "https://huggingface.co/openbmb/MiniCPM-V-2_6/blob/6c04d9e3022bcff6e6738dfb1fc19a5cfd2a855f/README.md?code=true#L19-L19"
+    }
+   ],
+   "url": "https://huggingface.co/openbmb/MiniCPM-V-2_6/resolve/6c04d9e3022bcff6e6738dfb1fc19a5cfd2a855f/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/openbmb/MiniCPM-V-2_6"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

@@ -1,0 +1,328 @@
+{
+ "model_id": "nvidia/Nemotron-3-Content-Safety",
+ "requested_as": "nvidia/Nemotron-3-Content-Safety",
+ "revision": "b47f6f6c18dc7d11a786abbbca2510cba58ede20",
+ "run": {
+  "id": "2026-12-15T01-09-27Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "678c0e86",
+    "model": "openai/gpt-6-luna",
+    "provider": "openai",
+    "reasoning": "low",
+    "passages": 168,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 5994,
+    "completion_tokens": 398,
+    "cost": 0.000948175,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/nvidia/Nemotron-3-Content-Safety",
+   "fetched_at": "2026-12-15T01:04:12Z",
+   "status": "fetched",
+   "sha256": "77c6cecb5e0068e9f58e04e42965044aa07a4d518e529dd3a795d78b0ed2ef99",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/nvidia/Nemotron-3-Content-Safety/resolve/b47f6f6c18dc7d11a786abbbca2510cba58ede20/config.json",
+   "fetched_at": "2026-12-15T01:04:12Z",
+   "status": "fetched",
+   "sha256": "0e99733a7ea77b2477492986380e249f8329991a71761f6420d7c48c371530df",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/nvidia/Nemotron-3-Content-Safety/resolve/b47f6f6c18dc7d11a786abbbca2510cba58ede20/README.md",
+   "fetched_at": "2026-12-15T01:04:12Z",
+   "status": "fetched, read",
+   "sha256": "559967dc72348c714c3177ea3f803d47dfff7571d0bd9cf939ff2f2ea0bdef54",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T01:09:28Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/nvidia/Nemotron-3-Content-Safety"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/nvidia/Nemotron-3-Content-Safety"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license_name",
+   "declared_as": "other",
+   "url": "https://huggingface.co/api/models/nvidia/Nemotron-3-Content-Safety"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/nvidia/Nemotron-3-Content-Safety"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "url": "https://huggingface.co/api/models/nvidia/Nemotron-3-Content-Safety"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/nvidia/Nemotron-3-Content-Safety/resolve/b47f6f6c18dc7d11a786abbbca2510cba58ede20/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/nvidia/Nemotron-3-Content-Safety"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/nvidia/Nemotron-3-Content-Safety"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "text_config.max_position_embeddings",
+   "url": "https://huggingface.co/nvidia/Nemotron-3-Content-Safety/resolve/b47f6f6c18dc7d11a786abbbca2510cba58ede20/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/nvidia/Nemotron-3-Content-Safety"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 11,
+     "to": 11,
+     "line_from": 35,
+     "line_to": 35,
+     "section": [
+      "Nemotron 3 Content Safety Model",
+      "Model Overview"
+     ],
+     "quote": "The model supports 12 languages - English, Arabic, German, Spanish, French, Hindi, Japanese, Thai, Dutch, Italian, Korean and Chinese.",
+     "about": "model",
+     "value": [
+      "en",
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "ja",
+      "th",
+      "nl",
+      "it",
+      "ko",
+      "zh"
+     ],
+     "url": "https://huggingface.co/nvidia/Nemotron-3-Content-Safety/blob/b47f6f6c18dc7d11a786abbbca2510cba58ede20/README.md?code=true#L35-L35"
+    }
+   ],
+   "metadata_codes": [
+    "en",
+    "ar",
+    "de",
+    "es",
+    "fr",
+    "hi",
+    "ja",
+    "th",
+    "nl",
+    "it",
+    "ko",
+    "zh"
+   ],
+   "url": "https://huggingface.co/api/models/nvidia/Nemotron-3-Content-Safety"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/nvidia/Nemotron-3-Content-Safety"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/nvidia/Nemotron-3-Content-Safety"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/nvidia/Nemotron-3-Content-Safety"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "image": [
+     "task image-text-to-text",
+     "config.json",
+     "chat template"
+    ],
+    "text": [
+     "task image-text-to-text"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/nvidia/Nemotron-3-Content-Safety"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/nvidia/Nemotron-3-Content-Safety"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/nvidia/Nemotron-3-Content-Safety"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/nvidia/Nemotron-3-Content-Safety"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 109,
+     "to": 109,
+     "line_from": 364,
+     "line_to": 364,
+     "section": [
+      "Nemotron 3 Content Safety Model",
+      "Training, Testing, and Evaluation Datasets",
+      "Training Datasets:"
+     ],
+     "quote": "- Size: About 86k samples",
+     "words": "86k",
+     "bound": "about",
+     "about": "model",
+     "value": {
+      "value": 86000,
+      "unit": "examples"
+     },
+     "url": "https://huggingface.co/nvidia/Nemotron-3-Content-Safety/blob/b47f6f6c18dc7d11a786abbbca2510cba58ede20/README.md?code=true#L364-L364"
+    }
+   ],
+   "url": "https://huggingface.co/nvidia/Nemotron-3-Content-Safety/resolve/b47f6f6c18dc7d11a786abbbca2510cba58ede20/README.md"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 5,
+   "first": "model-00001-of-00005.safetensors",
+   "url": "https://huggingface.co/api/models/nvidia/Nemotron-3-Content-Safety"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/nvidia/Nemotron-3-Content-Safety"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/nvidia/Nemotron-3-Content-Safety"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

@@ -1,0 +1,86 @@
+{
+ "model": "HelpingAI/Dhanishtha",
+ "repository": "HelpingAI/Dhanishtha",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "HelpingAI/Dhanishtha",
+   "revision": "2137043797c28713fc0f28933c800496782122d6",
+   "developed_by": "helpingai",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2025-02-19"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+     "relationship": "quantized"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "qwen2",
+   "num_parameters": 1777088000,
+   "context_length": 131072,
+   "precision": [
+    "F16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": [
+    "Abhaykoul/Dhanishtha-R1",
+    "open-thoughts/OpenThoughts-114k"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5428,
+  "completion_tokens": 4671,
+  "cost": 0.00171053512
+ },
+ "schema_valid": false,
+ "invalid": [
+  "training_context.adaptations"
+ ],
+ "errors": [
+  "training_context.adaptations: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "training_context.adaptations"
+ ],
+ "fields_given": 29,
+ "fields_filled": 24
+}

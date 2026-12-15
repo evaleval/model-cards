@@ -1,0 +1,82 @@
+{
+ "model": "XiaomiMiMo/MiMo-V2-Flash",
+ "repository": "XiaomiMiMo/MiMo-V2-Flash",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "XiaomiMiMo/MiMo-V2-Flash",
+   "revision": "7bcd25152243a37043045e8196144c8b65e11494",
+   "developed_by": "xiaomimimo",
+   "model_type": "text-generation",
+   "license": "mit",
+   "release_date": "2025-12-16"
+  },
+  "lineage": {
+   "base_models": null,
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": "mimo_v2_flash",
+   "num_parameters": 309766601088,
+   "context_length": 262144,
+   "precision": [
+    "BF16",
+    "F8_E4M3",
+    "F32"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": {
+    "value": 27000000000000,
+    "unit": "tokens"
+   },
+   "data_cutoff": "2024-12",
+   "adaptations": [
+    "instruction-tuned",
+    "distilled"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://github.com/XiaomiMiMo/MiMo-V2-Flash/blob/main/paper.pdf"
+   ],
+   "code_repository": [
+    "https://github.com/XiaomiMiMo/MiMo-V2-Flash"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 14024,
+  "completion_tokens": 1221,
+  "cost": 0.00162381688
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 25
+}

@@ -1,0 +1,102 @@
+{
+ "model": "meta-llama/Llama-Guard-4-12B",
+ "repository": "meta-llama/Llama-Guard-4-12B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "meta-llama/Llama-Guard-4-12B",
+   "revision": null,
+   "developed_by": "meta",
+   "model_type": "image-text-to-text",
+   "license": "llama4",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": null,
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 12000000000,
+   "context_length": null,
+   "precision": null,
+   "languages": [
+    "en",
+    "fr",
+    "de",
+    "hi",
+    "it",
+    "pt",
+    "es",
+    "th"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text",
+    "image"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "manual"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": [
+    "https://github.com/meta-llama/PurpleLlama"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6871,
+  "completion_tokens": 3792,
+  "cost": 0.00169086456
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision",
+  "lineage.base_models",
+  "lineage.successors",
+  "links.tech_report"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'",
+  "lineage.base_models.0.id: None is not of type 'string'",
+  "lineage.successors: [] should be non-empty",
+  "links.tech_report: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.tech_report"
+ ],
+ "fields_given": 29,
+ "fields_filled": 22
+}

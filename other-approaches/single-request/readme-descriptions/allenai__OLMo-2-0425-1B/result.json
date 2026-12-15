@@ -1,0 +1,88 @@
+{
+ "model": "allenai/OLMo-2-0425-1B",
+ "repository": "allenai/OLMo-2-0425-1B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "allenai/OLMo-2-0425-1B",
+   "revision": null,
+   "developed_by": "allenai",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": null,
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "olmo",
+   "num_parameters": 1000000000,
+   "context_length": 4096,
+   "precision": null,
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "allenai/olmo-mix-1124",
+    "allenai/dolmino-mix-1124"
+   ],
+   "training_data_size": {
+    "value": 4000000000000,
+    "unit": "tokens"
+   },
+   "data_cutoff": "2023-12",
+   "adaptations": [
+    "pretrained-only"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2501.00656"
+   ],
+   "code_repository": [
+    "https://github.com/allenai/OLMo",
+    "https://github.com/allenai/OLMo-Eval",
+    "https://github.com/allenai/open-instruct"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5232,
+  "completion_tokens": 2051,
+  "cost": 0.00101838856
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 24
+}

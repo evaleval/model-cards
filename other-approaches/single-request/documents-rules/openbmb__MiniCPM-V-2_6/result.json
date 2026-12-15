@@ -1,0 +1,97 @@
+{
+ "model": "openbmb/MiniCPM-V-2_6",
+ "repository": "openbmb/MiniCPM-V-2_6",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "openbmb/MiniCPM-V-2_6",
+   "revision": "6c04d9e3022bcff6e6738dfb1fc19a5cfd2a855f",
+   "developed_by": "openbmb",
+   "model_type": "image-text-to-text",
+   "license": null,
+   "release_date": "2024-08-04"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": "minicpmv",
+   "num_parameters": 8099175152,
+   "context_length": null,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en",
+    "zh",
+    "de",
+    "fr",
+    "it",
+    "ko"
+   ],
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": true,
+   "input_modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "openbmb/RLAIF-V-Dataset"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "auto"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2408.01800"
+   ],
+   "code_repository": [
+    "https://github.com/OpenBMB/MiniCPM-V"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 7882,
+  "completion_tokens": 6139,
+  "cost": 0.00238261912
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "lineage.successors"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors"
+ ],
+ "fields_given": 29,
+ "fields_filled": 24
+}

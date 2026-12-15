@@ -1,0 +1,82 @@
+{
+ "model": "PaddlePaddle/PaddleOCR-VL-1.5",
+ "repository": "PaddlePaddle/PaddleOCR-VL-1.5",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "PaddlePaddle/PaddleOCR-VL-1.5",
+   "revision": null,
+   "developed_by": "paddlepaddle",
+   "model_type": "image-text-to-text",
+   "license": "apache-2.0",
+   "release_date": "2026-01-29"
+  },
+  "lineage": {
+   "base_models": null,
+   "successors": [
+    "PaddlePaddle/PaddleOCR-VL-1.6"
+   ]
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": null,
+   "num_parameters": 900000000,
+   "context_length": null,
+   "precision": null,
+   "languages": [
+    "en",
+    "zh"
+   ],
+   "library": "PaddleOCR",
+   "custom_code": null,
+   "conversational": true,
+   "input_modalities": [
+    "image",
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": null
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": null
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2601.21957"
+   ],
+   "code_repository": [
+    "https://github.com/PaddlePaddle/PaddleOCR"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 10861,
+  "completion_tokens": 1612,
+  "cost": 0.00144096456
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 15
+}

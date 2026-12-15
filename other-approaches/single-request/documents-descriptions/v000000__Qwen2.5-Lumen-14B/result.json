@@ -1,0 +1,124 @@
+{
+ "model": "v000000/Qwen2.5-Lumen-14B",
+ "repository": "v000000/Qwen2.5-Lumen-14B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "v000000/Qwen2.5-Lumen-14B",
+   "revision": "a02b06be37b8eab9436a7653b4df9baf1660e417",
+   "developed_by": "v000000",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2024-09-20"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "Qwen/Qwen2.5-14B-Instruct",
+     "relationship": "finetune"
+    },
+    {
+     "id": "v000000/Qwen2.5-14B-Gutenberg-1e-Delta",
+     "relationship": "merge"
+    },
+    {
+     "id": "v000000/Qwen2.5-14B-Gutenberg-0.6e-Sequential",
+     "relationship": "merge"
+    },
+    {
+     "id": "v000000/Qwen2.5-14B-Gutenberg-0.25e-Early",
+     "relationship": "merge"
+    },
+    {
+     "id": "v000000/Qwen2.5-14B-Gutenberg-2e-Sequential",
+     "relationship": "merge"
+    },
+    {
+     "id": "v000000/Qwen2.5-14B-Gutenberg-0.37e-Early",
+     "relationship": "merge"
+    },
+    {
+     "id": "v000000/Qwen2.5-14B-Gutenberg-2e-Zeta",
+     "relationship": "merge"
+    },
+    {
+     "id": "v000000/Qwen2.5-14B-Gutenberg-1e-Theta",
+     "relationship": "merge"
+    },
+    {
+     "id": "v000000/Qwen2.5-14B-Gutenberg-UltraLambda-Slerpeno",
+     "relationship": "merge"
+    },
+    {
+     "id": "v000000/Qwen2.5-14B-Gutenberg-Instruct-Slerpeno",
+     "relationship": "merge"
+    },
+    {
+     "id": "tanliboy/lambda-qwen2.5-14b-dpo-test",
+     "relationship": "merge"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "qwen2",
+   "num_parameters": 14770033664,
+   "context_length": 32768,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": [
+    "jondurbin/gutenberg-dpo-v0.1",
+    "Qwen/Qwen2.5-14B-Instruct",
+    "HuggingFaceH4/ultrafeedback_binarized"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 8997,
+  "completion_tokens": 7447,
+  "cost": 0.00296161488
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 24
+}

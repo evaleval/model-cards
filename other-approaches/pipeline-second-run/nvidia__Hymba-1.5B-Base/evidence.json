@@ -1,0 +1,317 @@
+{
+ "model_id": "nvidia/Hymba-1.5B-Base",
+ "requested_as": "nvidia/Hymba-1.5B-Base",
+ "revision": "c085c63815412892a7af9d0b53fad3421b2abdf8",
+ "run": {
+  "id": "2026-12-15T01-09-18Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "3d716ee6",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 68,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 3412,
+    "completion_tokens": 478,
+    "cost": 0.00020721904,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/nvidia/Hymba-1.5B-Base",
+   "fetched_at": "2026-12-15T00:59:09Z",
+   "status": "fetched",
+   "sha256": "8faf3308c22e416f8ea92f23a84d2fb23af10dd1ee7aa415df8efd53ee116246",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/nvidia/Hymba-1.5B-Base/resolve/c085c63815412892a7af9d0b53fad3421b2abdf8/config.json",
+   "fetched_at": "2026-12-15T00:59:10Z",
+   "status": "fetched",
+   "sha256": "5cf3090f104443f7a276453c02d4095539d2e8854bed084a1d8062949f0b0c54",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/nvidia/Hymba-1.5B-Base/resolve/c085c63815412892a7af9d0b53fad3421b2abdf8/README.md",
+   "fetched_at": "2026-12-15T00:59:10Z",
+   "status": "fetched, read",
+   "sha256": "5cf38ff2fdec59fddff330e252230e58224c7784422608065cb2b73a65babef7",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2411.13676.txt",
+   "url": "https://arxiv.org/abs/2411.13676",
+   "status": "names the model",
+   "sha256_of_pdf": "56889c27374e502c0a02ae421237411ceb51fbd6b8e9aac52614577240308c0d",
+   "fetched_at": "2026-12-15T00:59:17Z",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2402.09353.txt",
+   "url": "https://arxiv.org/abs/2402.09353",
+   "status": "does not name the model",
+   "sha256_of_pdf": "f048986e4d0b1c5b0a3f6c3c709ab245a5bcb993aa92704d6170304b413f08a4",
+   "fetched_at": "2026-12-15T00:59:21Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T01:09:19Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/nvidia/Hymba-1.5B-Base"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/nvidia/Hymba-1.5B-Base"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license_name",
+   "declared_as": "other",
+   "url": "https://huggingface.co/api/models/nvidia/Hymba-1.5B-Base"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/nvidia/Hymba-1.5B-Base"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/nvidia/Hymba-1.5B-Base/resolve/c085c63815412892a7af9d0b53fad3421b2abdf8/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/nvidia/Hymba-1.5B-Base"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/nvidia/Hymba-1.5B-Base"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/nvidia/Hymba-1.5B-Base/resolve/c085c63815412892a7af9d0b53fad3421b2abdf8/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/nvidia/Hymba-1.5B-Base"
+  },
+  "specifications.languages": {
+   "filled_by": null,
+   "reason": "neither the metadata nor the text of the README names a language for this model"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/nvidia/Hymba-1.5B-Base"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/nvidia/Hymba-1.5B-Base"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/nvidia/Hymba-1.5B-Base"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/nvidia/Hymba-1.5B-Base"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/nvidia/Hymba-1.5B-Base"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/nvidia/Hymba-1.5B-Base"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": true,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/nvidia/Hymba-1.5B-Base"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 4,
+     "to": 4,
+     "line_from": 19,
+     "line_to": 19,
+     "section": [
+      "Hymba-1.5B-Base",
+      "Model Overview"
+     ],
+     "quote": "Hymba-1.5B-Base is a base text-to-text model that can be adopted for a variety of natural language generation tasks.",
+     "about": "model",
+     "value": [
+      "pretrained-only"
+     ],
+     "url": "https://huggingface.co/nvidia/Hymba-1.5B-Base/blob/c085c63815412892a7af9d0b53fad3421b2abdf8/README.md?code=true#L19-L19"
+    }
+   ],
+   "url": "https://huggingface.co/nvidia/Hymba-1.5B-Base/resolve/c085c63815412892a7af9d0b53fad3421b2abdf8/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 1,
+   "first": "model.safetensors",
+   "url": "https://huggingface.co/api/models/nvidia/Hymba-1.5B-Base"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/nvidia/Hymba-1.5B-Base"
+  },
+  "links.tech_report": {
+   "filled_by": "checked",
+   "papers": [
+    {
+     "arxiv_id": "2411.13676",
+     "url": "https://arxiv.org/abs/2411.13676",
+     "named_as": "Hymba-1.5B-Base",
+     "search": "exact name of the repository"
+    }
+   ]
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model. 1 answer of the reading model failed a check (see refused)"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/nvidia/Hymba-1.5B-Base"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": [
+  {
+   "field": "links.code_repository",
+   "reason": "not a repository under a GitHub account with the developers' name",
+   "answer": {
+    "field": "links.code_repository",
+    "value": "https://github.com/NVlabs/hymba",
+    "about": "model",
+    "passages": [
+     {
+      "from": 2,
+      "to": 2,
+      "line_from": 12,
+      "line_to": 14,
+      "section": [
+       "Hymba-1.5B-Base"
+      ],
+      "quote": "<p align=\"center\">\n 💾 <a href=\"https://github.com/NVlabs/hymba\">Github</a>&nbsp&nbsp | &nbsp&nbsp 📄 <a href=\"https://arxiv.org/abs/2411.13676\">Paper</a> | &nbsp&nbsp 📜 <a href=\"https://developer.nvidia.com/blog/hymba-hybrid-head-architecture-boosts-small-language-model-performance/\">Blog</a> &nbsp\n</p>"
+     }
+    ]
+   }
+  }
+ ]
+}

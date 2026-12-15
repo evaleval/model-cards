@@ -1,0 +1,91 @@
+{
+ "model": "sometimesanotion/Qwenvergence-14B-v13-Prose-DS",
+ "repository": "sometimesanotion/Qwenvergence-14B-v13-Prose-DS",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "sometimesanotion/Qwenvergence-14B-v13-Prose-DS",
+   "revision": "9b8a4effb4fb3d559b728d4c1ccf8db74e6aa545",
+   "developed_by": "sometimesanotion",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2025-02-01"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "arcee-ai/Virtuoso-Small-v2",
+     "relationship": "merge"
+    },
+    {
+     "id": "jpacifico/Chocolatine-2-14B-Instruct-v2.0b3",
+     "relationship": "merge"
+    },
+    {
+     "id": "sthenno/tempesthenno-ppo-ckpt40",
+     "relationship": "merge"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "qwen2",
+   "num_parameters": 14765947904,
+   "context_length": 131072,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6980,
+  "completion_tokens": 3145,
+  "cost": 0.00141398712
+ },
+ "schema_valid": false,
+ "invalid": [
+  "training_context.adaptations"
+ ],
+ "errors": [
+  "training_context.adaptations: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "training_context.adaptations"
+ ],
+ "fields_given": 29,
+ "fields_filled": 23
+}

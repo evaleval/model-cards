@@ -1,0 +1,88 @@
+{
+ "model": "WizardLMTeam/WizardLM-70B-V1.0",
+ "repository": "WizardLMTeam/WizardLM-70B-V1.0",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "WizardLMTeam/WizardLM-70B-V1.0",
+   "revision": "54aaecaff7d0790eb9f0ecea1cc267a94cc66949",
+   "developed_by": "wizardlmteam",
+   "model_type": "text-generation",
+   "license": "llama2",
+   "release_date": "2023-08-09"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "meta-llama/Llama-2-70b-chat-hf",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 70000000000,
+   "context_length": 4096,
+   "precision": [
+    "FP16"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": [
+    "https://github.com/nlpxucan/WizardLM"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6274,
+  "completion_tokens": 3442,
+  "cost": 0.00151729088
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors",
+  "links.tech_report"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty",
+  "links.tech_report: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "links.tech_report"
+ ],
+ "fields_given": 29,
+ "fields_filled": 23
+}

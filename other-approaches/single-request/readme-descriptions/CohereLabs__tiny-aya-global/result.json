@@ -1,0 +1,150 @@
+{
+ "model": "CohereLabs/tiny-aya-global",
+ "repository": "CohereLabs/tiny-aya-global",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "CohereLabs/tiny-aya-global",
+   "revision": null,
+   "developed_by": "cohere",
+   "model_type": "text-generation",
+   "license": "cc-by-nc-4.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "CohereLabs/tiny-aya-base",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "transformer",
+   "num_parameters": 3350000000,
+   "context_length": 8192,
+   "precision": null,
+   "languages": [
+    "en",
+    "nl",
+    "fr",
+    "it",
+    "pt",
+    "ro",
+    "es",
+    "cs",
+    "pl",
+    "uk",
+    "ru",
+    "el",
+    "de",
+    "da",
+    "sv",
+    "no",
+    "ca",
+    "gl",
+    "cy",
+    "ga",
+    "eu",
+    "hr",
+    "lv",
+    "lt",
+    "sk",
+    "sl",
+    "et",
+    "fi",
+    "hu",
+    "sr",
+    "bg",
+    "ar",
+    "fa",
+    "ur",
+    "tr",
+    "mt",
+    "he",
+    "hi",
+    "mr",
+    "bn",
+    "gu",
+    "pa",
+    "ta",
+    "te",
+    "ne",
+    "tl",
+    "ms",
+    "id",
+    "vi",
+    "jv",
+    "km",
+    "th",
+    "lo",
+    "zh",
+    "my",
+    "ja",
+    "ko",
+    "am",
+    "ha",
+    "ig",
+    "mg",
+    "sn",
+    "sw",
+    "wo",
+    "xh",
+    "yo",
+    "zu"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "manual"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2603.11510"
+   ],
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 3531,
+  "completion_tokens": 1946,
+  "cost": 0.00082082056
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 20
+}

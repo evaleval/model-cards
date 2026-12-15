@@ -1,0 +1,83 @@
+{
+ "model": "Nexusflow/NexusRaven-V2-13B",
+ "repository": "Nexusflow/NexusRaven-V2-13B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "told the definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "Nexusflow/NexusRaven-V2-13B",
+   "revision": null,
+   "developed_by": "nexusflow",
+   "model_type": "text-generation",
+   "license": "nexusflow-community-license",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "codellama/CodeLlama-13b-Instruct-hf",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": null,
+   "num_parameters": 13000000000,
+   "context_length": null,
+   "precision": null,
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": [
+    "https://github.com/nexusflowai/NexusRaven-V2"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 4330,
+  "completion_tokens": 3441,
+  "cost": 0.00127781416
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision",
+  "training_context.adaptations"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'",
+  "training_context.adaptations: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "training_context.adaptations"
+ ],
+ "fields_given": 29,
+ "fields_filled": 17
+}

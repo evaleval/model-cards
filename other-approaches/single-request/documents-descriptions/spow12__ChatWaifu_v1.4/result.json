@@ -1,0 +1,120 @@
+{
+ "model": "spow12/ChatWaifu_v1.4",
+ "repository": "spow12/ChatWaifu_v1.4",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "spow12/ChatWaifu_v1.4",
+   "revision": "5e2a89a0c014994dc29e0afbc63c29a1ec2f60ce",
+   "developed_by": "spow12",
+   "model_type": "text-generation",
+   "license": "cc-by-nc-4.0",
+   "release_date": "2024-09-10"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "spow12/ChatWaifu_modify_data",
+     "relationship": "merge"
+    },
+    {
+     "id": "anthracite-org/magnum-v2-12b",
+     "relationship": "merge"
+    },
+    {
+     "id": "Sao10K/MN-12B-Lyra-v4",
+     "relationship": "merge"
+    },
+    {
+     "id": "Gryphe/Pantheon-RP-1.6-12b-Nemo",
+     "relationship": "merge"
+    },
+    {
+     "id": "mistralai/Mistral-Nemo-Instruct-2407",
+     "relationship": "merge"
+    },
+    {
+     "id": "NeverSleep/Lumimaid-v0.2-12B",
+     "relationship": "merge"
+    },
+    {
+     "id": "Epiculous/Violet_Twilight-v0.1",
+     "relationship": "merge"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "mistral",
+   "num_parameters": 12247782400,
+   "context_length": 1024000,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en",
+    "fr",
+    "de",
+    "es",
+    "it",
+    "pt",
+    "ru",
+    "zh",
+    "ja"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": [
+    "https://github.com/yw0nam/WaifuAssistant",
+    "https://github.com/arcee-ai/mergekit/tree/main/mergekit"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6345,
+  "completion_tokens": 4713,
+  "cost": 0.00189792288
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors"
+ ],
+ "fields_given": 29,
+ "fields_filled": 25
+}

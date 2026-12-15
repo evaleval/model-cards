@@ -1,0 +1,81 @@
+{
+ "model": "abacusai/Smaug-72B-v0.1",
+ "repository": "abacusai/Smaug-72B-v0.1",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "abacusai/Smaug-72B-v0.1",
+   "revision": null,
+   "developed_by": "abacusai",
+   "model_type": "text-generation",
+   "license": "tongyi-qianwen-license-agreement",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "moreh/MoMo-72B-lora-1.8.7-DPO",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": "qwen",
+   "num_parameters": 72000000000,
+   "context_length": null,
+   "precision": null,
+   "languages": null,
+   "library": null,
+   "custom_code": null,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": null
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2402.13228"
+   ],
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 3458,
+  "completion_tokens": 2370,
+  "cost": 0.00093832256
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 13
+}

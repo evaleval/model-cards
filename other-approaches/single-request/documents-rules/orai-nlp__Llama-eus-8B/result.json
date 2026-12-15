@@ -1,0 +1,88 @@
+{
+ "model": "orai-nlp/Llama-eus-8B",
+ "repository": "orai-nlp/Llama-eus-8B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "orai-nlp/Llama-eus-8B",
+   "revision": "406ceacbfaad54276dec6721f886a14d55191420",
+   "developed_by": "orai-nlp",
+   "model_type": "text-generation",
+   "license": null,
+   "release_date": "2024-09-04"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "meta-llama/Llama-3.1-8B",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 8030261248,
+   "context_length": 131072,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "eu",
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": [
+    "orai-nlp/ZelaiHandi",
+    "HuggingFaceFW/fineweb"
+   ],
+   "training_data_size": {
+    "value": 7200000000,
+    "unit": "tokens"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "pretrained-only"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://aclanthology.org/2025.naacl-long.629/"
+   ],
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 9360,
+  "completion_tokens": 4576,
+  "cost": 0.00206794112
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 23
+}

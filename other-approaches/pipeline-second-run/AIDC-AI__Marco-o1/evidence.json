@@ -1,0 +1,304 @@
+{
+ "model_id": "AIDC-AI/Marco-o1",
+ "requested_as": "AIDC-AI/Marco-o1",
+ "revision": "5e4deeeb286b7a2e35a6d16989e64df860f7f4e5",
+ "run": {
+  "id": "2026-12-15T01-09-17Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "1f2a7686",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 56,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 2730,
+    "completion_tokens": 2016,
+    "cost": 0.00065339344,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/AIDC-AI/Marco-o1",
+   "fetched_at": "2026-12-15T00:51:27Z",
+   "status": "fetched",
+   "sha256": "f7f27b2cf1e99faa71afed744594b2e609ef654d6ed3d9c85424e60d26d2a24f",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/ATH-MaaS/Marco-o1/resolve/5e4deeeb286b7a2e35a6d16989e64df860f7f4e5/config.json",
+   "fetched_at": "2026-12-15T00:51:28Z",
+   "status": "fetched",
+   "sha256": "16a59873c826b60b112ca356bc6e6103ab6a9c44ea607c3e81c785d1a5012e9d",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/ATH-MaaS/Marco-o1/resolve/5e4deeeb286b7a2e35a6d16989e64df860f7f4e5/README.md",
+   "fetched_at": "2026-12-15T00:51:28Z",
+   "status": "fetched, read",
+   "sha256": "74767add4a052b743983dd1f909af1a72b168b4511c1b4abcc04199cdf3f3f93",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2411.14405.txt",
+   "url": "https://arxiv.org/abs/2411.14405",
+   "status": "names the model",
+   "sha256_of_pdf": "3dc7b1a5b0b97fe074421f1ae0a561263d6c9d32ca9a4a69859690543b6f3f53",
+   "fetched_at": "2026-12-15T00:51:38Z",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T01:09:18Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "note": "Hugging Face answers under the name ATH-MaaS/Marco-o1",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/AIDC-AI/Marco-o1"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/AIDC-AI/Marco-o1"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/AIDC-AI/Marco-o1"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/AIDC-AI/Marco-o1"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/ATH-MaaS/Marco-o1/resolve/5e4deeeb286b7a2e35a6d16989e64df860f7f4e5/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/AIDC-AI/Marco-o1"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/AIDC-AI/Marco-o1"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/ATH-MaaS/Marco-o1/resolve/5e4deeeb286b7a2e35a6d16989e64df860f7f4e5/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/AIDC-AI/Marco-o1"
+  },
+  "specifications.languages": {
+   "filled_by": null,
+   "reason": "neither the metadata nor the text of the README names a language for this model"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/AIDC-AI/Marco-o1"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/AIDC-AI/Marco-o1"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/AIDC-AI/Marco-o1"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/AIDC-AI/Marco-o1"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/AIDC-AI/Marco-o1"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/AIDC-AI/Marco-o1"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/AIDC-AI/Marco-o1"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 24,
+     "to": 24,
+     "line_from": 51,
+     "line_to": 51,
+     "section": [
+      "🍓 Marco-o1: Towards Open Reasoning Models for Open-Ended Solutions",
+      "🚀 Highlights"
+     ],
+     "quote": "As shown in Figure 2, by fine-tuning Qwen2-7B-Instruct with a combination of the filtered Open-O1 CoT dataset, Marco-o1 CoT dataset, and Marco-o1 Instruction dataset, Marco-o1 improved its handling of complex tasks.",
+     "about": "model",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/ATH-MaaS/Marco-o1/blob/5e4deeeb286b7a2e35a6d16989e64df860f7f4e5/README.md?code=true#L51-L51"
+    }
+   ],
+   "url": "https://huggingface.co/ATH-MaaS/Marco-o1/resolve/5e4deeeb286b7a2e35a6d16989e64df860f7f4e5/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 4,
+   "first": "model-00001-of-00004.safetensors",
+   "url": "https://huggingface.co/api/models/AIDC-AI/Marco-o1"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/AIDC-AI/Marco-o1"
+  },
+  "links.tech_report": {
+   "filled_by": "checked",
+   "papers": [
+    {
+     "arxiv_id": "2411.14405",
+     "url": "https://arxiv.org/abs/2411.14405",
+     "named_as": "Marco-o1",
+     "search": "exact name of the repository"
+    }
+   ]
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 32,
+     "to": 32,
+     "line_from": 72,
+     "line_to": 72,
+     "section": [
+      "🍓 Marco-o1: Towards Open Reasoning Models for Open-Ended Solutions",
+      "🚀 Highlights"
+     ],
+     "quote": "For more information,please visit our [**Github**](https://github.com/AIDC-AI/Marco-o1).",
+     "about": "model",
+     "value": "https://github.com/AIDC-AI/Marco-o1",
+     "url": "https://huggingface.co/ATH-MaaS/Marco-o1/blob/5e4deeeb286b7a2e35a6d16989e64df860f7f4e5/README.md?code=true#L72-L72"
+    }
+   ],
+   "url": "https://huggingface.co/ATH-MaaS/Marco-o1/resolve/5e4deeeb286b7a2e35a6d16989e64df860f7f4e5/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/AIDC-AI/Marco-o1"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

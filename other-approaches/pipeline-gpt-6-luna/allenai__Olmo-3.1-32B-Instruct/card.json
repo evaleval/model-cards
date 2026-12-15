@@ -1,0 +1,71 @@
+{
+ "identity": {
+  "model_id": "allenai/Olmo-3.1-32B-Instruct",
+  "revision": "ac0587e4a7744a551c059d8cd17ba220bc940dae",
+  "developed_by": "allenai",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2025-12-10"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "allenai/Olmo-3.1-32B-Instruct-DPO",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "olmo3",
+  "num_parameters": 32233522176,
+  "context_length": 65536,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": [
+   "allenai/Dolci-Instruct-RL"
+  ],
+  "training_data_size": null,
+  "data_cutoff": "2024-12",
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2512.13961"
+  ],
+  "code_repository": [
+   "https://github.com/allenai/open-instruct",
+   "https://github.com/allenai/OLMo-core",
+   "https://github.com/allenai/OLMo-Eval"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:53:09Z",
+  "registry_revision": "f84e8aec"
+ }
+}

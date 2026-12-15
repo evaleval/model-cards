@@ -1,0 +1,79 @@
+{
+ "model": "tencent/Hy4",
+ "repository": "tencent/Hy4",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "tencent/Hy4",
+   "revision": "d5189e504c89ca3bcf58a2d1b58e5a9f2ecdbe3d",
+   "developed_by": "tencent",
+   "model_type": "image-text-to-text",
+   "license": "tencent-hy-license",
+   "release_date": "2026-10-29"
+  },
+  "lineage": {
+   "base_models": null,
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": "hy_v4_vl",
+   "num_parameters": 774434002142,
+   "context_length": 1048576,
+   "precision": [
+    "BF16",
+    "F32"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://hy.tencent.ai/Hy4_system_card.pdf"
+   ],
+   "code_repository": [
+    "https://github.com/Tencent-Hunyuan/Hy4"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 21505,
+  "completion_tokens": 1397,
+  "cost": 0.00240869888
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 23
+}

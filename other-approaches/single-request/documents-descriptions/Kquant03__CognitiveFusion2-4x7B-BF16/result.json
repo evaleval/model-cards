@@ -1,0 +1,85 @@
+{
+ "model": "Kquant03/CognitiveFusion2-4x7B-BF16",
+ "repository": "Kquant03/CognitiveFusion2-4x7B-BF16",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "Kquant03/CognitiveFusion2-4x7B-BF16",
+   "revision": "db45b86c462bb93db7ba4f2c3fe3517582c859a1",
+   "developed_by": "kquant03",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2024-04-06"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "automerger/YamshadowExperiment28-7B",
+     "relationship": "merge"
+    },
+    {
+     "id": "liminerity/M7-7b",
+     "relationship": "merge"
+    },
+    {
+     "id": "nlpguy/T3QM7",
+     "relationship": "merge"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": "mixtral",
+   "num_parameters": 24153690112,
+   "context_length": 32768,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": null
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 3678,
+  "completion_tokens": 1765,
+  "cost": 0.00076984488
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 22
+}

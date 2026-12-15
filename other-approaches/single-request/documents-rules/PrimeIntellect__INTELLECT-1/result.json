@@ -1,0 +1,97 @@
+{
+ "model": "PrimeIntellect/INTELLECT-1",
+ "repository": "PrimeIntellect/INTELLECT-1",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "PrimeIntellect/INTELLECT-1",
+   "revision": "3b8d48b5ce11ee9526495f1db9eb1644518bfce0",
+   "developed_by": "primeintellect",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2024-11-28"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 10211381248,
+   "context_length": 8192,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": null,
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": [
+    "PrimeIntellect/fineweb-edu",
+    "PrimeIntellect/fineweb",
+    "PrimeIntellect/StackV1-popular",
+    "mlfoundations/dclm-baseline-1.0-parquet",
+    "open-web-math/open-web-math"
+   ],
+   "training_data_size": {
+    "value": 1000000000000,
+    "unit": "tokens"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "pretrained-only"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": [
+    "https://github.com/PrimeIntellect-ai/prime"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 4984,
+  "completion_tokens": 2085,
+  "cost": 0.00090673912
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.tech_report"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty",
+  "links.tech_report: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.tech_report"
+ ],
+ "fields_given": 29,
+ "fields_filled": 25
+}

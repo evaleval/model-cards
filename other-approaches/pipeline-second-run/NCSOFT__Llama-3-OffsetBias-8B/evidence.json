@@ -1,0 +1,326 @@
+{
+ "model_id": "NCSOFT/Llama-3-OffsetBias-8B",
+ "requested_as": "NCSOFT/Llama-3-OffsetBias-8B",
+ "revision": "062c8cf14b8f86aa896de5e04503e532ccc0cd63",
+ "run": {
+  "id": "2026-12-15T01-09-25Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "1f8ac467",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 52,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 2710,
+    "completion_tokens": 427,
+    "cost": 0.00019643512,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/NCSOFT/Llama-3-OffsetBias-8B",
+   "fetched_at": "2026-12-15T00:56:37Z",
+   "status": "fetched",
+   "sha256": "7653c7699fe7f7e256630ea35e0c6ad69af127de04e9fd3f4883b69e9afd914f",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/NCSOFT/Llama-3-OffsetBias-8B/resolve/062c8cf14b8f86aa896de5e04503e532ccc0cd63/config.json",
+   "fetched_at": "2026-12-15T00:56:37Z",
+   "status": "fetched",
+   "sha256": "190219e389d3e97220e671027fd6ecc75d00629c24d93b13804bfcdcee294981",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/NCSOFT/Llama-3-OffsetBias-8B/resolve/062c8cf14b8f86aa896de5e04503e532ccc0cd63/README.md",
+   "fetched_at": "2026-12-15T00:56:38Z",
+   "status": "fetched, read",
+   "sha256": "57ebb960b285fef35552fe8582307b687ff84ba055b88404c78716f818d3c7f3",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2407.06551.txt",
+   "url": "https://arxiv.org/abs/2407.06551",
+   "status": "does not name the model",
+   "sha256_of_pdf": "ca2d90d3ed44b10540701e778485a352ec567098ffb5182914013a3bbd7c26fe",
+   "fetched_at": "2026-12-15T00:56:49Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T01:09:25Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/NCSOFT/Llama-3-OffsetBias-8B"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/NCSOFT/Llama-3-OffsetBias-8B"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/NCSOFT/Llama-3-OffsetBias-8B"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/NCSOFT/Llama-3-OffsetBias-8B"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "url": "https://huggingface.co/api/models/NCSOFT/Llama-3-OffsetBias-8B"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/NCSOFT/Llama-3-OffsetBias-8B/resolve/062c8cf14b8f86aa896de5e04503e532ccc0cd63/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/NCSOFT/Llama-3-OffsetBias-8B"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/NCSOFT/Llama-3-OffsetBias-8B"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/NCSOFT/Llama-3-OffsetBias-8B/resolve/062c8cf14b8f86aa896de5e04503e532ccc0cd63/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/NCSOFT/Llama-3-OffsetBias-8B"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 13,
+     "to": 13,
+     "line_from": 27,
+     "line_to": 27,
+     "section": [
+      "Model Card for Llama-3-OffsetBias-8B",
+      "Model Details",
+      "Model Description"
+     ],
+     "quote": "- **Language(s) (NLP):** English",
+     "about": "model",
+     "value": [
+      "en"
+     ],
+     "url": "https://huggingface.co/NCSOFT/Llama-3-OffsetBias-8B/blob/062c8cf14b8f86aa896de5e04503e532ccc0cd63/README.md?code=true#L27-L27"
+    }
+   ],
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/NCSOFT/Llama-3-OffsetBias-8B"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/NCSOFT/Llama-3-OffsetBias-8B"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/NCSOFT/Llama-3-OffsetBias-8B"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/NCSOFT/Llama-3-OffsetBias-8B"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/NCSOFT/Llama-3-OffsetBias-8B"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/NCSOFT/Llama-3-OffsetBias-8B"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/NCSOFT/Llama-3-OffsetBias-8B"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/NCSOFT/Llama-3-OffsetBias-8B"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/NCSOFT/Llama-3-OffsetBias-8B"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 8,
+     "to": 9,
+     "line_from": 24,
+     "line_to": 24,
+     "section": [
+      "Model Card for Llama-3-OffsetBias-8B",
+      "Model Details",
+      "Model Description"
+     ],
+     "quote": "It is fine-tuned on datasets including *openbmb/UltraFeedback*, *nvidia/HelpSteer*, *Anthropic/hh-rlhf*, *PKU-Alignment/PKU-SafeRLHF* and *NCSOFT/offsetbias*. The training is done with instruction-tuning methodology, where the target task is pairwise preference evaluation, where *Instruction*, *Output (a)*, *Output (b)* are given, and a better output to the instruction needs to be found.",
+     "about": "model",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/NCSOFT/Llama-3-OffsetBias-8B/blob/062c8cf14b8f86aa896de5e04503e532ccc0cd63/README.md?code=true#L24-L24"
+    }
+   ],
+   "url": "https://huggingface.co/NCSOFT/Llama-3-OffsetBias-8B/resolve/062c8cf14b8f86aa896de5e04503e532ccc0cd63/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 4,
+   "first": "model-00001-of-00004.safetensors",
+   "url": "https://huggingface.co/api/models/NCSOFT/Llama-3-OffsetBias-8B"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/NCSOFT/Llama-3-OffsetBias-8B"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 1 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 17,
+     "to": 17,
+     "line_from": 33,
+     "line_to": 33,
+     "section": [
+      "Model Card for Llama-3-OffsetBias-8B",
+      "Model Details",
+      "Model Sources"
+     ],
+     "quote": "- 💻 **Repository:** [https://github.com/ncsoft/offsetbias](https://github.com/ncsoft/offsetbias)",
+     "about": "model",
+     "value": "https://github.com/ncsoft/offsetbias",
+     "url": "https://huggingface.co/NCSOFT/Llama-3-OffsetBias-8B/blob/062c8cf14b8f86aa896de5e04503e532ccc0cd63/README.md?code=true#L33-L33"
+    }
+   ],
+   "url": "https://huggingface.co/NCSOFT/Llama-3-OffsetBias-8B/resolve/062c8cf14b8f86aa896de5e04503e532ccc0cd63/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/NCSOFT/Llama-3-OffsetBias-8B"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

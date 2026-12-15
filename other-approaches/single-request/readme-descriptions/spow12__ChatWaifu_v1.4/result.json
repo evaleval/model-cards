@@ -1,0 +1,115 @@
+{
+ "model": "spow12/ChatWaifu_v1.4",
+ "repository": "spow12/ChatWaifu_v1.4",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "spow12/ChatWaifu_v1.4",
+   "revision": null,
+   "developed_by": "spow12",
+   "model_type": "text-generation",
+   "license": "cc-by-nc-4.0",
+   "release_date": "2024-09-10"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "spow12/ChatWaifu_modify_data",
+     "relationship": "merge"
+    },
+    {
+     "id": "anthracite-org/magnum-v2-12b",
+     "relationship": "merge"
+    },
+    {
+     "id": "Sao10K/MN-12B-Lyra-v4",
+     "relationship": "merge"
+    },
+    {
+     "id": "Gryphe/Pantheon-RP-1.6-12b-Nemo",
+     "relationship": "merge"
+    },
+    {
+     "id": "mistralai/Mistral-Nemo-Instruct-2407",
+     "relationship": "merge"
+    },
+    {
+     "id": "NeverSleep/Lumimaid-v0.2-12B",
+     "relationship": "merge"
+    },
+    {
+     "id": "Epiculous/Violet_Twilight-v0.1",
+     "relationship": "merge"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": null,
+   "num_parameters": null,
+   "context_length": 128000,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en",
+    "fr",
+    "de",
+    "es",
+    "it",
+    "pt",
+    "ru",
+    "zh",
+    "ja"
+   ],
+   "library": "transformers",
+   "custom_code": null,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": null
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": null
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": [
+    "https://github.com/yw0nam/WaifuAssistant"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 3807,
+  "completion_tokens": 3785,
+  "cost": 0.00138853456
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 15
+}

@@ -1,0 +1,87 @@
+{
+ "model": "nex-agi/Nex-N2.6",
+ "repository": "nex-agi/Nex-N2.6",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "nex-agi/Nex-N2.6",
+   "revision": "987472298e7867721576ac49a253a6f5b526013e",
+   "developed_by": "nex-agi",
+   "model_type": "image-text-to-text",
+   "license": "apache-2.0",
+   "release_date": "2026-11-10"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "zai-org/GLM-5.3-Flash-BF16",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": "glm5_next",
+   "num_parameters": 321323031390,
+   "context_length": 1048576,
+   "precision": [
+    "F8_E4M3",
+    "BF16",
+    "F32"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": null
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": [
+    "https://github.com/sii-nex/Nex-N2.6"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 56614,
+  "completion_tokens": 2671,
+  "cost": 0.00622393688
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors"
+ ],
+ "fields_given": 29,
+ "fields_filled": 23
+}

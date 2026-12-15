@@ -1,0 +1,101 @@
+{
+ "model": "pints-ai/1.5-Pints-2K-v0.1",
+ "repository": "pints-ai/1.5-Pints-2K-v0.1",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "pints-ai/1.5-Pints-2K-v0.1",
+   "revision": "ce4509d860928126f53956ea89da321c30f96a79",
+   "developed_by": "pints-ai",
+   "model_type": "text-generation",
+   "license": "mit",
+   "release_date": "2024-08-07"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 1565886464,
+   "context_length": 2048,
+   "precision": [
+    "F16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "pints-ai/Expository-Prose-V1",
+    "HuggingFaceH4/ultrachat_200k",
+    "Open-Orca/SlimOrca-Dedup",
+    "meta-math/MetaMathQA",
+    "HuggingFaceH4/deita-10k-v0-sft",
+    "WizardLM/WizardLM_evol_instruct_V2_196k",
+    "togethercomputer/llama-instruct",
+    "LDJnr/Capybara",
+    "HuggingFaceH4/ultrafeedback_binarized"
+   ],
+   "training_data_size": {
+    "value": 57000000000,
+    "unit": "tokens"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2408.03506"
+   ],
+   "code_repository": [
+    "https://github.com/Pints-AI/1.5-Pints"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6003,
+  "completion_tokens": 2847,
+  "cost": 0.00131580288
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "lineage.successors"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors"
+ ],
+ "fields_given": 29,
+ "fields_filled": 28
+}

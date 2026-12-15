@@ -1,0 +1,83 @@
+{
+ "model": "openchat/openchat-3.6-8b-20240522",
+ "repository": "openchat/openchat-3.6-8b-20240522",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "openchat/openchat-3.6-8b-20240522",
+   "revision": null,
+   "developed_by": "openchat",
+   "model_type": "text-generation",
+   "license": "llama3",
+   "release_date": "2024-05-22"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "meta-llama/Meta-Llama-3-8B",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": "llama",
+   "num_parameters": 8000000000,
+   "context_length": 8192,
+   "precision": null,
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/pdf/2309.11235.pdf"
+   ],
+   "code_repository": [
+    "https://github.com/imoneoi/openchat"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 3859,
+  "completion_tokens": 2381,
+  "cost": 0.00098085456
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 19
+}

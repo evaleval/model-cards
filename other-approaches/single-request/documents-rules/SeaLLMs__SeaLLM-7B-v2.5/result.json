@@ -1,0 +1,100 @@
+{
+ "model": "SeaLLMs/SeaLLM-7B-v2.5",
+ "repository": "SeaLLMs/SeaLLM-7B-v2.5",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "SeaLLMs/SeaLLM-7B-v2.5",
+   "revision": "a961daf713dcb31e3253ebe40d43ea5fb7a84099",
+   "developed_by": "seallms",
+   "model_type": "text-generation",
+   "license": "seallms",
+   "release_date": "2024-04-03"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "gemma",
+   "num_parameters": 8537680896,
+   "context_length": 8192,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en",
+    "zh",
+    "vi",
+    "id",
+    "th",
+    "ms",
+    "km",
+    "lo",
+    "my",
+    "tl"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/pdf/2312.00738.pdf"
+   ],
+   "code_repository": [
+    "https://github.com/DAMO-NLP-SG/SeaLLMs"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 8518,
+  "completion_tokens": 2238,
+  "cost": 0.00129805312
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "lineage.successors",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 27
+}

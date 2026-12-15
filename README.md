@@ -31,6 +31,10 @@ Each card is a folder under `cards/`, named `<organization>__<model>` after the 
 
 Next to the cards, `index.csv` lists every card with its developer, the kind of organization, the task, the license and the release date. It also gives the number of filled fields, the number of words in the README, the downloads and the number of models with the same README text. Its column `seen_before_the_freeze` says whether the README of a model was seen while the pipeline was developed (`development`) or not (`unseen`). The file `failed.json` names the two selected models that have no card, with the reason, and `paper_texts.csv` lists the papers on the cards with their license. A third selected model, openbmb/MiniCPM-SALA, has a card that is not published here, because its README holds a link that a secret scanner flags.
 
+## Other approaches
+
+The folder [`other-approaches/`](other-approaches/) holds cards that other approaches produced, so that they can be compared with the cards of the pipeline. Six sets come from our own comparison runs on the 442 models that `index.csv` marks as `unseen`. They are a second run of the pipeline, a run with another reading model, and four sets in which a single request to a language model fills the whole card.
+
 ## Schema
 
 | File | Content |

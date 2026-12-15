@@ -1,0 +1,93 @@
+{
+ "model": "HuggingFaceM4/idefics-9b-instruct",
+ "repository": "HuggingFaceM4/idefics-9b-instruct",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "HuggingFaceM4/idefics-9b-instruct",
+   "revision": "7065afb8a5bb03015700b315f6751dc3dd4e16eb",
+   "developed_by": "huggingface",
+   "model_type": "image-text-to-text",
+   "license": "other",
+   "release_date": "2023-07-24"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "HuggingFaceM4/idefics-9b",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "idefics",
+   "num_parameters": 8929690641,
+   "context_length": 2048,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text",
+    "image"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "HuggingFaceM4/OBELICS",
+    "wikipedia",
+    "facebook/pmd",
+    "laion/laion2B-en",
+    "MMInstruction/M3IT",
+    "VictorSanh/LrvInstruction",
+    "liuhaotian/LLaVA-Instruct-150K",
+    "SALT-NLP/LLaVAR",
+    "BAAI/SVIT",
+    "stingning/ultrachat"
+   ],
+   "training_data_size": null,
+   "data_cutoff": "2023-02",
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": [
+    "https://github.com/huggingface/m4/"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 14869,
+  "completion_tokens": 4986,
+  "cost": 0.00281353688
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 26
+}

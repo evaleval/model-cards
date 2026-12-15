@@ -1,0 +1,62 @@
+{
+ "identity": {
+  "model_id": "allenai/Olmo-3-1125-32B",
+  "revision": "c2b61dae89a1ad10e4ad5653d0e46b590902607b",
+  "developed_by": "allenai",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2025-11-04"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "olmo3",
+  "num_parameters": 32233522176,
+  "context_length": 65536,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": [
+   "allenai/dolma3_mix-5.5T-1125"
+  ],
+  "training_data_size": null,
+  "data_cutoff": "2024-12",
+  "adaptations": [
+   "pretrained-only"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": [
+   "https://github.com/allenai/OLMo-core"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:51:52Z",
+  "registry_revision": "f84e8aec"
+ }
+}

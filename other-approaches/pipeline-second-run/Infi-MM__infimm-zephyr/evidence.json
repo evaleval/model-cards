@@ -1,0 +1,385 @@
+{
+ "model_id": "Infi-MM/infimm-zephyr",
+ "requested_as": "Infi-MM/infimm-zephyr",
+ "revision": "cd5b78b385fff46ae0361679b62c8288ebebaf02",
+ "run": {
+  "id": "2026-12-15T01-09-18Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "258b3737",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 142,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 5388,
+    "completion_tokens": 5397,
+    "cost": 0.00166453784,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/Infi-MM/infimm-zephyr",
+   "fetched_at": "2026-12-15T00:55:08Z",
+   "status": "fetched",
+   "sha256": "44a120e6ee37a22cce0befa0d4d2f02e1b8fea160ef02854ac87bd1dbaaadee2",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/Infi-MM/infimm-zephyr/resolve/cd5b78b385fff46ae0361679b62c8288ebebaf02/config.json",
+   "fetched_at": "2026-12-15T00:55:09Z",
+   "status": "fetched",
+   "sha256": "7605a077a7a4829761a317a7f22af2acfe3003878e9b0e255363de9b7d4c5ac9",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/Infi-MM/infimm-zephyr/resolve/cd5b78b385fff46ae0361679b62c8288ebebaf02/README.md",
+   "fetched_at": "2026-12-15T00:55:09Z",
+   "status": "fetched, read",
+   "sha256": "ccac0eae76f705835229f3e64132158f2242102c87c39201de21ba4c5dd5673f",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T01:09:19Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/Infi-MM/infimm-zephyr"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/Infi-MM/infimm-zephyr"
+  },
+  "identity.license": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no license"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/Infi-MM/infimm-zephyr"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/Infi-MM/infimm-zephyr/resolve/cd5b78b385fff46ae0361679b62c8288ebebaf02/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/Infi-MM/infimm-zephyr"
+  },
+  "specifications.num_parameters": {
+   "filled_by": null,
+   "reason": "the Hub record has no counts of the stored tensors"
+  },
+  "specifications.context_length": {
+   "filled_by": null,
+   "reason": "config.json has no context key"
+  },
+  "specifications.precision": {
+   "filled_by": null,
+   "reason": "the Hub record has no counts of the stored tensors"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 16,
+     "to": 16,
+     "line_from": 40,
+     "line_to": 40,
+     "section": [
+      "InfiMM",
+      "Model Details"
+     ],
+     "quote": "- **Language(s) (NLP):** en",
+     "about": "model",
+     "value": [
+      "en"
+     ],
+     "url": "https://huggingface.co/Infi-MM/infimm-zephyr/blob/cd5b78b385fff46ae0361679b62c8288ebebaf02/README.md?code=true#L40-L40"
+    }
+   ],
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/Infi-MM/infimm-zephyr"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/Infi-MM/infimm-zephyr"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/Infi-MM/infimm-zephyr"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/Infi-MM/infimm-zephyr"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/Infi-MM/infimm-zephyr"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/Infi-MM/infimm-zephyr"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/Infi-MM/infimm-zephyr"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/Infi-MM/infimm-zephyr"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/Infi-MM/infimm-zephyr"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states several values for this model, and no rule picks one ({\"unit\": \"examples\", \"value\": 101000000}, {\"unit\": \"examples\", \"value\": 115000000}, {\"unit\": \"examples\", \"value\": 140000000}, {\"unit\": \"examples\", \"value\": 238000000}, {\"unit\": \"examples\", \"value\": 53000000})",
+   "passages": [
+    {
+     "from": 49,
+     "to": 49,
+     "line_from": 120,
+     "line_to": 120,
+     "section": [
+      "InfiMM",
+      "Training Details",
+      "Pretraining (PT)"
+     ],
+     "quote": "| [OBELICS](https://huggingface.co/datasets/HuggingFaceM4/OBELICS) | Unstructured Multimodal Web Documents | -                          | -                          | 101M              | 1      |",
+     "words": "101M",
+     "about": "family",
+     "value": {
+      "value": 101000000,
+      "unit": "examples"
+     },
+     "url": "https://huggingface.co/Infi-MM/infimm-zephyr/blob/cd5b78b385fff46ae0361679b62c8288ebebaf02/README.md?code=true#L120-L120"
+    },
+    {
+     "from": 50,
+     "to": 50,
+     "line_from": 121,
+     "line_to": 121,
+     "section": [
+      "InfiMM",
+      "Training Details",
+      "Pretraining (PT)"
+     ],
+     "quote": "| [MMC4](https://github.com/allenai/mmc4)                          | Unstructured Multimodal Web Documents | -                          | -                          | 53M               | 1      |",
+     "words": "53M",
+     "about": "family",
+     "value": {
+      "value": 53000000,
+      "unit": "examples"
+     },
+     "url": "https://huggingface.co/Infi-MM/infimm-zephyr/blob/cd5b78b385fff46ae0361679b62c8288ebebaf02/README.md?code=true#L121-L121"
+    },
+    {
+     "from": 51,
+     "to": 51,
+     "line_from": 122,
+     "line_to": 122,
+     "section": [
+      "InfiMM",
+      "Training Details",
+      "Pretraining (PT)"
+     ],
+     "quote": "| [LAION](https://huggingface.co/datasets/laion/laion2B-en)        | Image-Text Pairs                      | -                          | 115M                       | 115M              | 1      |",
+     "words": "115M",
+     "about": "family",
+     "value": {
+      "value": 115000000,
+      "unit": "examples"
+     },
+     "url": "https://huggingface.co/Infi-MM/infimm-zephyr/blob/cd5b78b385fff46ae0361679b62c8288ebebaf02/README.md?code=true#L122-L122"
+    },
+    {
+     "from": 52,
+     "to": 52,
+     "line_from": 123,
+     "line_to": 123,
+     "section": [
+      "InfiMM",
+      "Training Details",
+      "Pretraining (PT)"
+     ],
+     "quote": "| [COYO](https://github.com/kakaobrain/coyo-dataset)               | Image-Text Pairs                      | -                          | 238M                       | 238M              | 1      |",
+     "words": "238M",
+     "about": "family",
+     "value": {
+      "value": 238000000,
+      "unit": "examples"
+     },
+     "url": "https://huggingface.co/Infi-MM/infimm-zephyr/blob/cd5b78b385fff46ae0361679b62c8288ebebaf02/README.md?code=true#L123-L123"
+    },
+    {
+     "from": 53,
+     "to": 53,
+     "line_from": 124,
+     "line_to": 124,
+     "section": [
+      "InfiMM",
+      "Training Details",
+      "Pretraining (PT)"
+     ],
+     "quote": "| [LAION-COCO](https://laion.ai/blog/laion-coco/)                  | Image-Text Pairs                      | -                          | 140M                       | 140M              | 1      |",
+     "words": "140M",
+     "about": "family",
+     "value": {
+      "value": 140000000,
+      "unit": "examples"
+     },
+     "url": "https://huggingface.co/Infi-MM/infimm-zephyr/blob/cd5b78b385fff46ae0361679b62c8288ebebaf02/README.md?code=true#L124-L124"
+    }
+   ]
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 33,
+     "to": 33,
+     "line_from": 69,
+     "line_to": 69,
+     "section": [
+      "InfiMM",
+      "Quickstart"
+     ],
+     "quote": "Use the code below to get started with the base model:",
+     "about": "model",
+     "value": [
+      "pretrained-only"
+     ],
+     "url": "https://huggingface.co/Infi-MM/infimm-zephyr/blob/cd5b78b385fff46ae0361679b62c8288ebebaf02/README.md?code=true#L69-L69"
+    }
+   ],
+   "url": "https://huggingface.co/Infi-MM/infimm-zephyr/resolve/cd5b78b385fff46ae0361679b62c8288ebebaf02/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 1,
+   "first": "pytorch_model.bin",
+   "url": "https://huggingface.co/api/models/Infi-MM/infimm-zephyr"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/Infi-MM/infimm-zephyr"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/Infi-MM/infimm-zephyr"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

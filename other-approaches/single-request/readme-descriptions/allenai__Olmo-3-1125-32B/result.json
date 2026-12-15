@@ -1,0 +1,89 @@
+{
+ "model": "allenai/Olmo-3-1125-32B",
+ "repository": "allenai/Olmo-3-1125-32B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "allenai/Olmo-3-1125-32B",
+   "revision": null,
+   "developed_by": "allenai",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": null,
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "olmo",
+   "num_parameters": 32000000000,
+   "context_length": 65536,
+   "precision": null,
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "allenai/dolma3_mix-5.5T-1125",
+    "allenai/dolma3_dolmino_mix-100B-1125",
+    "allenai/dolma3_longmino_mix-100B-1125"
+   ],
+   "training_data_size": {
+    "value": 5500000000000,
+    "unit": "tokens"
+   },
+   "data_cutoff": "2024-12",
+   "adaptations": [
+    "pretrained-only"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://allenai.org/papers/olmo3"
+   ],
+   "code_repository": [
+    "https://github.com/allenai/OLMo-core",
+    "https://github.com/allenai/OLMo-Eval",
+    "https://github.com/allenai/open-instruct"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 7284,
+  "completion_tokens": 1482,
+  "cost": 0.00105219856
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 24
+}

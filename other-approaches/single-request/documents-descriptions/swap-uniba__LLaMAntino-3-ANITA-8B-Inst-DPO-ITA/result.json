@@ -1,0 +1,91 @@
+{
+ "model": "swap-uniba/LLaMAntino-3-ANITA-8B-Inst-DPO-ITA",
+ "repository": "swap-uniba/LLaMAntino-3-ANITA-8B-Inst-DPO-ITA",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "swap-uniba/LLaMAntino-3-ANITA-8B-Inst-DPO-ITA",
+   "revision": "5f5c90b197446b7ca4dfbfa099fcf3566edf2e5c",
+   "developed_by": "swap-uniba",
+   "model_type": "text-generation",
+   "license": "llama3",
+   "release_date": "2024-04-29"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "meta-llama/Meta-Llama-3-8B-Instruct",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": [
+    "m-polignano/ANITA-NEXT-24B-Magistral-2506-VISION-ITA"
+   ]
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 8030261248,
+   "context_length": 8192,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en",
+    "it"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "gsarti/clean_mc4_it",
+    "Chat-Error/wizard_alpaca_dolly_orca",
+    "mlabonne/orpo-dpo-mix-40k"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2405.07101"
+   ],
+   "code_repository": [
+    "https://github.com/marcopoli/LLaMAntino-3-ANITA"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6703,
+  "completion_tokens": 2139,
+  "cost": 0.00117625088
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 27
+}

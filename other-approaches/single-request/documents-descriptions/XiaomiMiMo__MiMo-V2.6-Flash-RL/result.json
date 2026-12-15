@@ -1,0 +1,84 @@
+{
+ "model": "XiaomiMiMo/MiMo-V2.6-Flash-RL",
+ "repository": "XiaomiMiMo/MiMo-V2.6-Flash-RL",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "XiaomiMiMo/MiMo-V2.6-Flash-RL",
+   "revision": "9ab15d2b55a7c40b0886b26ca22ef3b52f1d9f92",
+   "developed_by": "xiaomimimo",
+   "model_type": "text-generation",
+   "license": "mit",
+   "release_date": "2026-09-21"
+  },
+  "lineage": {
+   "base_models": null,
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": "mimo_v2",
+   "num_parameters": 310756322688,
+   "context_length": 1048576,
+   "precision": [
+    "BF16",
+    "F8_E4M3"
+   ],
+   "languages": [
+    "en",
+    "zh"
+   ],
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": true,
+   "input_modalities": [
+    "text",
+    "image",
+    "audio",
+    "video"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/blob/main/MiMo_V2_6_technical_report.pdf"
+   ],
+   "code_repository": [
+    "https://github.com/XiaomiMiMo/MiMo"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 12677,
+  "completion_tokens": 1502,
+  "cost": 0.00157442488
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 24
+}

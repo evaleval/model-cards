@@ -1,0 +1,92 @@
+{
+ "model": "allenai/OLMo-7B-Instruct",
+ "repository": "allenai/OLMo-7B-Instruct",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "allenai/OLMo-7B-Instruct",
+   "revision": "5e3ff29c568c175562a78d726c1bd027a0bc6166",
+   "developed_by": "allenai",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2024-02-23"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "allenai/OLMo-7B",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": [
+    "allenai/OLMo-7B-Instruct-hf"
+   ]
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "olmo",
+   "num_parameters": 6888095744,
+   "context_length": 2048,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "allenai/dolma",
+    "allenai/tulu-v2-sft-mixture",
+    "allenai/ultrafeedback_binarized_cleaned"
+   ],
+   "training_data_size": null,
+   "data_cutoff": "2023-02",
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2402.00838"
+   ],
+   "code_repository": [
+    "https://github.com/allenai/OLMo",
+    "https://github.com/allenai/OLMo-Eval",
+    "https://github.com/allenai/open-instruct"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5898,
+  "completion_tokens": 3663,
+  "cost": 0.00154541688
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 28
+}

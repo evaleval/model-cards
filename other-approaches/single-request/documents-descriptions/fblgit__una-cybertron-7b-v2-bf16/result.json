@@ -1,0 +1,82 @@
+{
+ "model": "fblgit/una-cybertron-7b-v2-bf16",
+ "repository": "fblgit/una-cybertron-7b-v2-bf16",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "fblgit/una-cybertron-7b-v2-bf16",
+   "revision": "7ab101a153740aec39e95ec02831c56f4eab7910",
+   "developed_by": "juanako",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2023-12-02"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "fblgit/juanako-7b-UNA",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "mistral",
+   "num_parameters": 7241732096,
+   "context_length": 32768,
+   "precision": [
+    "BF16"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": [
+    "fblgit/tree-of-knowledge",
+    "Open-Orca/SlimOrca-Dedup",
+    "allenai/ultrafeedback_binarized_cleaned"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 4705,
+  "completion_tokens": 3670,
+  "cost": 0.00143056088
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 21
+}

@@ -1,0 +1,90 @@
+{
+ "model": "IntervitensInc/internlm2_5-20b-llamafied",
+ "repository": "IntervitensInc/internlm2_5-20b-llamafied",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "IntervitensInc/internlm2_5-20b-llamafied",
+   "revision": null,
+   "developed_by": "intervitensinc",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "internlm/internlm2_5-20b",
+     "relationship": null
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "internlm2",
+   "num_parameters": 20000000000,
+   "context_length": 1000000,
+   "precision": null,
+   "languages": null,
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": null,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "pretrained-only"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2403.17297"
+   ],
+   "code_repository": [
+    "https://github.com/InternLM/InternLM"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 4391,
+  "completion_tokens": 4376,
+  "cost": 0.00161952056
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision",
+  "lineage.base_models",
+  "lineage.successors"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'",
+  "lineage.base_models.0.relationship: None is not one of ['finetune', 'adapter', 'quantized', 'merge']",
+  "lineage.successors: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors"
+ ],
+ "fields_given": 29,
+ "fields_filled": 19
+}

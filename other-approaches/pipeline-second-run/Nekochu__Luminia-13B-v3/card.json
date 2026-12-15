@@ -1,0 +1,74 @@
+{
+ "identity": {
+  "model_id": "Nekochu/Luminia-13B-v3",
+  "revision": "602563f3af32b3c6be067ad522e6f3eaff4f8627",
+  "developed_by": "Nekochu",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-03-18"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "meta-llama/Llama-2-13b-chat-hf",
+    "relationship": "adapter"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 13015864320,
+  "context_length": 4096,
+  "precision": [
+   "F16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "peft",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "Nekochu/discord-unstable-diffusion-SD-prompts",
+   "glaiveai/glaive-function-calling-v2",
+   "TIGER-Lab/MathInstruct",
+   "Open-Orca/SlimOrca",
+   "GAIR/lima",
+   "sahil2801/CodeAlpaca-20k",
+   "garage-bAInd/Open-Platypus"
+  ],
+  "training_data_size": {
+   "value": 100000,
+   "unit": "examples"
+  },
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:57:10Z",
+  "registry_revision": "f84e8aec"
+ }
+}

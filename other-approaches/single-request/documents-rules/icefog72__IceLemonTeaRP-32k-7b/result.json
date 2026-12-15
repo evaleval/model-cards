@@ -1,0 +1,97 @@
+{
+ "model": "icefog72/IceLemonTeaRP-32k-7b",
+ "repository": "icefog72/IceLemonTeaRP-32k-7b",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "icefog72/IceLemonTeaRP-32k-7b",
+   "revision": "f99de98afc94f15e12c96fdd4170493f0ee15170",
+   "developed_by": "icefog72",
+   "model_type": "text-generation",
+   "license": "cc-by-nc-4.0",
+   "release_date": "2024-04-03"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "ChaoticNeutrals/Kunocchini-7b-128k-test",
+     "relationship": "merge"
+    },
+    {
+     "id": "LeroyDyer/LCARS_TOP_SCORE",
+     "relationship": "merge"
+    },
+    {
+     "id": "Undi95/BigL-7B",
+     "relationship": "merge"
+    },
+    {
+     "id": "grimjim/kukulemon-32K-7B",
+     "relationship": "merge"
+    },
+    {
+     "id": "icefog72/Kunokukulemonchini-32k-7b",
+     "relationship": "merge"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "mistral",
+   "num_parameters": 7241732096,
+   "context_length": 32768,
+   "precision": [
+    "F16"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 7176,
+  "completion_tokens": 1124,
+  "cost": 0.0008511888
+ },
+ "schema_valid": false,
+ "invalid": [
+  "training_context.adaptations"
+ ],
+ "errors": [
+  "training_context.adaptations: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "training_context.adaptations"
+ ],
+ "fields_given": 29,
+ "fields_filled": 20
+}

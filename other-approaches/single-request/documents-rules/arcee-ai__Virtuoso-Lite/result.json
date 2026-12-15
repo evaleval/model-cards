@@ -1,0 +1,99 @@
+{
+ "model": "arcee-ai/Virtuoso-Lite",
+ "repository": "arcee-ai/Virtuoso-Lite",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "arcee-ai/Virtuoso-Lite",
+   "revision": "d0d005aa0414553058e6902ca66cf4ac5ac3b0d0",
+   "developed_by": "arcee-ai",
+   "model_type": "text-generation",
+   "license": "falcon-llm-license",
+   "release_date": "2025-01-28"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "tiiuae/Falcon3-10B-Base",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 10305653760,
+   "context_length": 32768,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": {
+    "value": 1100000000,
+    "unit": "tokens"
+   },
+   "data_cutoff": "2024-06",
+   "adaptations": [
+    "distilled",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 4810,
+  "completion_tokens": 3117,
+  "cost": 0.0012052628
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report",
+  "specifications.languages",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "links.tech_report: [] should be non-empty",
+  "specifications.languages: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report",
+  "specifications.languages",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 29
+}

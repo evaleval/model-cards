@@ -1,0 +1,97 @@
+{
+ "model": "FuseAI/FuseChat-Llama-3.1-8B-Instruct",
+ "repository": "FuseAI/FuseChat-Llama-3.1-8B-Instruct",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "FuseAI/FuseChat-Llama-3.1-8B-Instruct",
+   "revision": null,
+   "developed_by": "fuseai",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "meta-llama/Llama-3.1-8B-Instruct",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": "llama",
+   "num_parameters": 8000000000,
+   "context_length": null,
+   "precision": null,
+   "languages": null,
+   "library": "transformers",
+   "custom_code": null,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": [
+    "FuseAI/FuseChat-3.0-DPO-Data",
+    "openbmb/UltraFeedback",
+    "Magpie-Align/Magpie-Pro-DPO-100K-v0.1",
+    "nvidia/HelpSteer2",
+    "nvidia/OpenMathInstruct-2",
+    "greengerong/leetcode",
+    "bigcode/self-oss-instruct-sc2-exec-filter-50k",
+    "llamafactory/alpaca_gpt4_zh",
+    "Magpie-Align/Magpie-Qwen2-Pro-200K-Chinese"
+   ],
+   "training_data_size": {
+    "value": 158667,
+    "unit": "examples"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": null
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2503.04222"
+   ],
+   "code_repository": [
+    "https://github.com/SLIT-AI/FuseChat-3.0"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 8654,
+  "completion_tokens": 2653,
+  "cost": 0.00153073256
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 17
+}

@@ -1,0 +1,74 @@
+{
+ "identity": {
+  "model_id": "EVA-UNIT-01/EVA-LLaMA-3.33-70B-v0.1",
+  "revision": "7cd63fd3a5519383bfa57bf1f9f2cb008f366f90",
+  "developed_by": "EVA-UNIT-01",
+  "model_type": "text-generation",
+  "license": "eva-llama3.3",
+  "release_date": "2024-12-16"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "EVA-UNIT-01/EVA-LLaMA-3.33-70B-v0.0",
+    "relationship": "merge"
+   },
+   {
+    "id": "meta-llama/Llama-3.1-70B",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 70553706496,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "anthracite-org/kalo-opus-instruct-22k-no-refusal",
+   "Nopm/Opus_WritingStruct",
+   "Gryphe/Sonnet3.5-SlimOrcaDedupCleaned",
+   "Gryphe/Sonnet3.5-Charcard-Roleplay",
+   "Gryphe/ChatGPT-4o-Writing-Prompts",
+   "Epiculous/Synthstruct-Gens-v1.1-Filtered-n-Cleaned",
+   "Epiculous/SynthRP-Gens-v1.1-Filtered-n-Cleaned",
+   "nothingiisreal/Reddit-Dirty-And-WritingPrompts",
+   "allura-org/Celeste-1.x-data-mixture",
+   "cognitivecomputations/dolphin-2.9.3"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:55:10Z",
+  "registry_revision": "f84e8aec"
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "model": "NousResearch/Hermes-2-Pro-Llama-3-8B",
+ "repository": "NousResearch/Hermes-2-Pro-Llama-3-8B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "NousResearch/Hermes-2-Pro-Llama-3-8B",
+   "revision": "f798274b30e7d2d4797c369edcc0cc7473b6e6f2",
+   "developed_by": "nousresearch",
+   "model_type": "text-generation",
+   "license": "llama3",
+   "release_date": "2024-04-30"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "NousResearch/Meta-Llama-3-8B",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 8030523392,
+   "context_length": 8192,
+   "precision": [
+    "F16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": [
+    "teknium/OpenHermes-2.5"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": [
+    "https://github.com/NousResearch/Hermes-Function-Calling"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 9793,
+  "completion_tokens": 3471,
+  "cost": 0.0017976728
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors",
+  "links.tech_report",
+  "training_context.adaptations"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty",
+  "links.tech_report: [] should be non-empty",
+  "training_context.adaptations: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "links.tech_report",
+  "training_context.adaptations"
+ ],
+ "fields_given": 29,
+ "fields_filled": 27
+}

@@ -1,0 +1,100 @@
+{
+ "model": "OpenLLM-France/Lucie-7B-Instruct-v1.1",
+ "repository": "OpenLLM-France/Lucie-7B-Instruct-v1.1",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "OpenLLM-France/Lucie-7B-Instruct-v1.1",
+   "revision": "5242dfecd662b2637176df3caad15a9d0fec6c0f",
+   "developed_by": "openllm-france",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2025-02-13"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "OpenLLM-France/Lucie-7B",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 6706960384,
+   "context_length": 32000,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "fr",
+    "en"
+   ],
+   "library": null,
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "cmh/alpaca_data_cleaned_fr_52k",
+    "OpenLLM-France/Croissant-Aligned-Instruct",
+    "Gael540/dataSet_ens_sup_fr-v1",
+    "ai2-adapt-dev/flan_v2_converted",
+    "teknium/OpenHermes-2.5",
+    "allenai/tulu-3-sft-personas-math",
+    "allenai/tulu-3-sft-personas-math-grade",
+    "allenai/WildChat-1M"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2503.12294"
+   ],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6481,
+  "completion_tokens": 2581,
+  "cost": 0.00119926912
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors",
+  "links.code_repository"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "links.code_repository"
+ ],
+ "fields_given": 29,
+ "fields_filled": 26
+}

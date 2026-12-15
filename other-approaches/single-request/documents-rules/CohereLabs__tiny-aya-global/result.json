@@ -1,0 +1,160 @@
+{
+ "model": "CohereLabs/tiny-aya-global",
+ "repository": "CohereLabs/tiny-aya-global",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "CohereLabs/tiny-aya-global",
+   "revision": "4694bd755a1e47bc65376ea9bc8d822d6911f4c1",
+   "developed_by": "coherelabs",
+   "model_type": "text-generation",
+   "license": "cc-by-nc-4.0",
+   "release_date": "2026-02-13"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "CohereLabs/tiny-aya-base",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": "cohere2",
+   "num_parameters": 3349227520,
+   "context_length": null,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en",
+    "nl",
+    "fr",
+    "it",
+    "pt",
+    "ro",
+    "es",
+    "cs",
+    "pl",
+    "uk",
+    "ru",
+    "el",
+    "de",
+    "da",
+    "sv",
+    "no",
+    "ca",
+    "gl",
+    "cy",
+    "ga",
+    "eu",
+    "hr",
+    "lv",
+    "lt",
+    "sk",
+    "sl",
+    "et",
+    "fi",
+    "hu",
+    "sr",
+    "bg",
+    "ar",
+    "fa",
+    "ur",
+    "tr",
+    "mt",
+    "he",
+    "hi",
+    "mr",
+    "bn",
+    "gu",
+    "pa",
+    "ta",
+    "te",
+    "ne",
+    "tl",
+    "ms",
+    "id",
+    "vi",
+    "jv",
+    "km",
+    "th",
+    "lo",
+    "zh",
+    "my",
+    "ja",
+    "ko",
+    "am",
+    "ha",
+    "ig",
+    "mg",
+    "sn",
+    "sw",
+    "wo",
+    "xh",
+    "yo",
+    "zu"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "auto"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2603.11510"
+   ],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6653,
+  "completion_tokens": 2924,
+  "cost": 0.00131696712
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors",
+  "links.code_repository",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "links.code_repository",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 25
+}

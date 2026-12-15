@@ -1,0 +1,93 @@
+{
+ "model": "tiiuae/falcon-mamba-7b",
+ "repository": "tiiuae/falcon-mamba-7b",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "told the definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "tiiuae/falcon-mamba-7b",
+   "revision": null,
+   "developed_by": "tiiuae",
+   "model_type": "text-generation",
+   "license": "falcon-mamba-7b-license",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": [
+    "tiiuae/Falcon3-Mamba-7B-Base"
+   ]
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "mamba",
+   "num_parameters": 7000000000,
+   "context_length": 8192,
+   "precision": null,
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "tiiuae/falcon-refinedweb",
+    "HuggingFaceFW/fineweb-edu"
+   ],
+   "training_data_size": {
+    "value": 5500000000000,
+    "unit": "tokens"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "pretrained-only"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2410.05355"
+   ],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6962,
+  "completion_tokens": 2348,
+  "cost": 0.00121440816
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision",
+  "lineage.base_models",
+  "links.code_repository"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'",
+  "lineage.base_models: [] should be non-empty",
+  "links.code_repository: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "links.code_repository"
+ ],
+ "fields_given": 29,
+ "fields_filled": 25
+}

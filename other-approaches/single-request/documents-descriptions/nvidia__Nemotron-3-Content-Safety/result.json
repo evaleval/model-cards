@@ -1,0 +1,94 @@
+{
+ "model": "nvidia/Nemotron-3-Content-Safety",
+ "repository": "nvidia/Nemotron-3-Content-Safety",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "nvidia/Nemotron-3-Content-Safety",
+   "revision": "b47f6f6c18dc7d11a786abbbca2510cba58ede20",
+   "developed_by": "nvidia",
+   "model_type": "image-text-to-text",
+   "license": "nvidia-nemotron-open-model-license",
+   "release_date": "2026-03-16"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "google/gemma-3-4b-it",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "gemma3",
+   "num_parameters": 4300079472,
+   "context_length": 131072,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en",
+    "ar",
+    "de",
+    "es",
+    "fr",
+    "hi",
+    "ja",
+    "th",
+    "nl",
+    "it",
+    "ko",
+    "zh"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text",
+    "image"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": {
+    "value": 86000,
+    "unit": "examples"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 8665,
+  "completion_tokens": 2232,
+  "cost": 0.00139586888
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 24
+}

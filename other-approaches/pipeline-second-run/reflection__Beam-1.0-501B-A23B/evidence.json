@@ -1,0 +1,320 @@
+{
+ "model_id": "reflection/Beam-1.0-501B-A23B",
+ "requested_as": "reflection/Beam-1.0-501B-A23B",
+ "revision": "26ffcbfd40e0167180348f80658bc36f33fe9b10",
+ "run": {
+  "id": "2026-12-15T01-09-23Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "71c2eaf0",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 137,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 5641,
+    "completion_tokens": 668,
+    "cost": 0.00027467048,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/reflection/Beam-1.0-501B-A23B",
+   "fetched_at": "2026-12-15T01:00:12Z",
+   "status": "fetched",
+   "sha256": "b348d4f8b42a6230a8ca37e0258c1b580b1aef8062d77bc15afcf724f02b8237",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B/resolve/26ffcbfd40e0167180348f80658bc36f33fe9b10/config.json",
+   "fetched_at": "2026-12-15T01:00:13Z",
+   "status": "fetched",
+   "sha256": "c5dcc35e5f0135faaf50f91cedde15f66a50859663b4f669b077b3bc75bb65fd",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B/resolve/26ffcbfd40e0167180348f80658bc36f33fe9b10/README.md",
+   "fetched_at": "2026-12-15T01:00:13Z",
+   "status": "fetched, read",
+   "sha256": "757f5582a268032df53ea18267be3ab4a997ad2ffcd32929c25a01ef7afd0f2c",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2611.26358.txt",
+   "url": "https://arxiv.org/abs/2611.26358",
+   "status": "does not name the model",
+   "sha256_of_pdf": "1a5856b85509fe9b49ae35003f2ae0b1a770947ad0c68400739f54f54e0acc7d",
+   "fetched_at": "2026-12-15T01:00:17Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T01:09:24Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/reflection/Beam-1.0-501B-A23B"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/reflection/Beam-1.0-501B-A23B"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/reflection/Beam-1.0-501B-A23B"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/reflection/Beam-1.0-501B-A23B"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "expert counts of the configuration",
+   "expert_keys": {
+    "num_experts_per_tok": 8,
+    "num_experts": 256
+   },
+   "url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B/resolve/26ffcbfd40e0167180348f80658bc36f33fe9b10/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/reflection/Beam-1.0-501B-A23B"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/reflection/Beam-1.0-501B-A23B"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B/resolve/26ffcbfd40e0167180348f80658bc36f33fe9b10/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/reflection/Beam-1.0-501B-A23B"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 6,
+     "to": 6,
+     "line_from": 29,
+     "line_to": 29,
+     "section": [],
+     "quote": "It supports a context window of 1M tokens and was developed predominantly for English.",
+     "about": "model",
+     "value": [
+      "en"
+     ],
+     "url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B/blob/26ffcbfd40e0167180348f80658bc36f33fe9b10/README.md?code=true#L29-L29"
+    }
+   ],
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/reflection/Beam-1.0-501B-A23B"
+  },
+  "specifications.library": {
+   "filled_by": null,
+   "reason": "Hugging Face shows no library for the repository"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/reflection/Beam-1.0-501B-A23B"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/reflection/Beam-1.0-501B-A23B"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/reflection/Beam-1.0-501B-A23B"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/reflection/Beam-1.0-501B-A23B"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [
+    "reasoning_effort"
+   ],
+   "marks": [
+    "<|channel|>",
+    "reasoning_content"
+   ],
+   "url": "https://huggingface.co/api/models/reflection/Beam-1.0-501B-A23B"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": true,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/reflection/Beam-1.0-501B-A23B"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 28,
+     "to": 28,
+     "line_from": 94,
+     "line_to": 97,
+     "section": [
+      "Model Overview"
+     ],
+     "quote": "<tr>\n<th scope=\"row\" style=\"padding:10px 12px;text-align:left;font-weight:400;background:#EFF5EB;color:#274E13;border-bottom:1px solid #D9E8D1\">Knowledge cutoff</th>\n<td style=\"padding:10px 12px;text-align:left;border-bottom:1px solid #D9E8D1\">June 30, 2026</td>\n</tr>",
+     "words": "June 30, 2026",
+     "about": "model",
+     "value": "2026-06",
+     "url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B/blob/26ffcbfd40e0167180348f80658bc36f33fe9b10/README.md?code=true#L94-L97"
+    }
+   ],
+   "url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B/resolve/26ffcbfd40e0167180348f80658bc36f33fe9b10/README.md"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 4,
+     "to": 4,
+     "line_from": 29,
+     "line_to": 29,
+     "section": [],
+     "quote": "This release includes the instruction-tuned model in BF16, FP8, and NVFP4 numerics.",
+     "about": "model",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B/blob/26ffcbfd40e0167180348f80658bc36f33fe9b10/README.md?code=true#L29-L29"
+    }
+   ],
+   "url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B/resolve/26ffcbfd40e0167180348f80658bc36f33fe9b10/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 188,
+   "first": "model-00001-of-00188.safetensors",
+   "url": "https://huggingface.co/api/models/reflection/Beam-1.0-501B-A23B"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/reflection/Beam-1.0-501B-A23B"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 1 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/reflection/Beam-1.0-501B-A23B"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

@@ -1,0 +1,94 @@
+{
+ "model": "uukuguy/speechless-codellama-34b-v2.0",
+ "repository": "uukuguy/speechless-codellama-34b-v2.0",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "uukuguy/speechless-codellama-34b-v2.0",
+   "revision": "419bc42a254102d6a5486a1a854068e912c4047c",
+   "developed_by": "uukuguy",
+   "model_type": "text-generation",
+   "license": "llama2",
+   "release_date": "2023-10-04"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": null,
+   "context_length": 16384,
+   "precision": null,
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": [
+    "jondurbin/airoboros-2.2",
+    "Open-Orca/OpenOrca",
+    "garage-bAInd/Open-Platypus",
+    "WizardLM/WizardLM_evol_instruct_V2_196k"
+   ],
+   "training_data_size": {
+    "value": 153013,
+    "unit": "examples"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": [
+    "https://github.com/uukuguy/speechless"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6455,
+  "completion_tokens": 2852,
+  "cost": 0.00127639512
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.tech_report"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty",
+  "links.tech_report: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.tech_report"
+ ],
+ "fields_given": 29,
+ "fields_filled": 24
+}

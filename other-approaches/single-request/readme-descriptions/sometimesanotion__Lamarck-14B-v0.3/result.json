@@ -1,0 +1,112 @@
+{
+ "model": "sometimesanotion/Lamarck-14B-v0.3",
+ "repository": "sometimesanotion/Lamarck-14B-v0.3",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "sometimesanotion/Lamarck-14B-v0.3",
+   "revision": null,
+   "developed_by": "sometimesanotion",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "arcee-ai/Virtuoso-Small",
+     "relationship": "merge"
+    },
+    {
+     "id": "CultriX/SeQwence-14B-EvolMerge",
+     "relationship": "merge"
+    },
+    {
+     "id": "CultriX/Qwen2.5-14B-Wernicke",
+     "relationship": "merge"
+    },
+    {
+     "id": "sthenno-com/miscii-14b-1028",
+     "relationship": "merge"
+    },
+    {
+     "id": "underwoods/medius-erebus-magnum-14b",
+     "relationship": "merge"
+    },
+    {
+     "id": "sometimesanotion/lamarck-14b-prose-model_stock",
+     "relationship": "merge"
+    },
+    {
+     "id": "sometimesanotion/lamarck-14b-reason-model_stock",
+     "relationship": "merge"
+    }
+   ],
+   "successors": [
+    "sometimesanotion/Lamarck-14B-v0.6"
+   ]
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": null,
+   "num_parameters": 14000000000,
+   "context_length": null,
+   "precision": null,
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": null,
+   "conversational": null,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": null
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": null
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 3541,
+  "completion_tokens": 2061,
+  "cost": 0.00085561056
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision",
+  "links.code_repository",
+  "links.tech_report"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'",
+  "links.code_repository: [] should be non-empty",
+  "links.tech_report: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "links.code_repository",
+  "links.tech_report"
+ ],
+ "fields_given": 29,
+ "fields_filled": 14
+}

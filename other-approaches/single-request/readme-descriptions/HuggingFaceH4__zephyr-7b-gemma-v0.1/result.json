@@ -1,0 +1,95 @@
+{
+ "model": "HuggingFaceH4/zephyr-7b-gemma-v0.1",
+ "repository": "HuggingFaceH4/zephyr-7b-gemma-v0.1",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "HuggingFaceH4/zephyr-7b-gemma-v0.1",
+   "revision": null,
+   "developed_by": "huggingface",
+   "model_type": "text-generation",
+   "license": "gemma-terms-of-use",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "HuggingFaceH4/zephyr-7b-gemma-sft-v0.1",
+     "relationship": "finetune"
+    },
+    {
+     "id": "google/gemma-7b",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": "gemma",
+   "num_parameters": 7000000000,
+   "context_length": null,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "HuggingFaceH4/deita-10k-v0-sft",
+    "argilla/dpo-mix-7k"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2310.16944"
+   ],
+   "code_repository": [
+    "https://github.com/huggingface/alignment-handbook"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6262,
+  "completion_tokens": 3050,
+  "cost": 0.00141303456
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 22
+}

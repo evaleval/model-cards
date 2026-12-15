@@ -1,0 +1,83 @@
+{
+ "model": "SicariusSicariiStuff/Phi-Line_14B",
+ "repository": "SicariusSicariiStuff/Phi-Line_14B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "SicariusSicariiStuff/Phi-Line_14B",
+   "revision": "5a30e59af45d4c2e1f381eb1c6de2814110bbb55",
+   "developed_by": "sicariussicariistuff",
+   "model_type": "text-generation",
+   "license": "mit",
+   "release_date": "2025-02-17"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "microsoft/phi-4",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 14659507200,
+   "context_length": 16384,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 7366,
+  "completion_tokens": 5602,
+  "cost": 0.00217417312
+ },
+ "schema_valid": false,
+ "invalid": [
+  "training_context.adaptations"
+ ],
+ "errors": [
+  "training_context.adaptations: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "training_context.adaptations"
+ ],
+ "fields_given": 29,
+ "fields_filled": 23
+}

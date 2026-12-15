@@ -1,0 +1,99 @@
+{
+ "model": "dphn/Dolphin3.0-R1-Mistral-24B",
+ "repository": "dphn/Dolphin3.0-R1-Mistral-24B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "dphn/Dolphin3.0-R1-Mistral-24B",
+   "revision": null,
+   "developed_by": "cognitivecomputations",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "mistralai/Mistral-Small-24B-Base-2501",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": "mistral",
+   "num_parameters": 24000000000,
+   "context_length": null,
+   "precision": null,
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": null,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": [
+    "cognitivecomputations/dolphin-r1",
+    "OpenCoder-LLM/opc-sft-stage1",
+    "OpenCoder-LLM/opc-sft-stage2",
+    "microsoft/orca-agentinstruct-1M-v1",
+    "microsoft/orca-math-word-problems-200k",
+    "NousResearch/hermes-function-calling-v1",
+    "AI-MO/NuminaMath-CoT",
+    "AI-MO/NuminaMath-TIR",
+    "allenai/tulu-3-sft-mixture",
+    "cognitivecomputations/dolphin-coder",
+    "HuggingFaceTB/smoltalk",
+    "cognitivecomputations/samantha-data",
+    "m-a-p/CodeFeedback-Filtered-Instruction",
+    "m-a-p/Code-Feedback"
+   ],
+   "training_data_size": {
+    "value": 800000,
+    "unit": "examples"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 3376,
+  "completion_tokens": 1780,
+  "cost": 0.00075682656
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 19
+}

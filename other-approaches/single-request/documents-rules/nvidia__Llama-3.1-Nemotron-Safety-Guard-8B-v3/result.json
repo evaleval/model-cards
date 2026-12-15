@@ -1,0 +1,112 @@
+{
+ "model": "nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3",
+ "repository": "nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3",
+   "revision": "8fdc246ba3d56db9c469d534233b9f582d3afafa",
+   "developed_by": "nvidia",
+   "model_type": "text-generation",
+   "license": "nvidia-open-model-license",
+   "release_date": "2025-08-20"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "meta-llama/Llama-3.1-8B-Instruct",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 8030261248,
+   "context_length": 131072,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en",
+    "ar",
+    "de",
+    "es",
+    "fr",
+    "hi",
+    "ja",
+    "th",
+    "zh",
+    "it",
+    "ko",
+    "nl",
+    "cs",
+    "da",
+    "fi",
+    "he",
+    "pt",
+    "pl",
+    "ru",
+    "sv"
+   ],
+   "library": null,
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": [
+    "nvidia/Nemotron-Safety-Guard-Dataset-v3"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2508.01710"
+   ],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 9257,
+  "completion_tokens": 3423,
+  "cost": 0.00171886512
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors",
+  "links.code_repository",
+  "training_context.adaptations"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "training_context.adaptations: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "links.code_repository",
+  "training_context.adaptations"
+ ],
+ "fields_given": 29,
+ "fields_filled": 26
+}

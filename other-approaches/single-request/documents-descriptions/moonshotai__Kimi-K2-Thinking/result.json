@@ -1,0 +1,80 @@
+{
+ "model": "moonshotai/Kimi-K2-Thinking",
+ "repository": "moonshotai/Kimi-K2-Thinking",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "moonshotai/Kimi-K2-Thinking",
+   "revision": "a51ccc050d73dab088bf7b0e2dd9b30ae85a4e55",
+   "developed_by": "moonshotai",
+   "model_type": "text-generation",
+   "license": "modified-mit",
+   "release_date": "2025-11-04"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "moonshotai/Kimi-K2",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": "kimi_k2",
+   "num_parameters": 1026408240256,
+   "context_length": 262144,
+   "precision": [
+    "INT4",
+    "BF16"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://moonshotai.github.io/Kimi-K2/thinking.html"
+   ],
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 10595,
+  "completion_tokens": 3393,
+  "cost": 0.00192634288
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 23
+}

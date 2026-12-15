@@ -1,0 +1,93 @@
+{
+ "model": "ibm-granite/granite-7b-base",
+ "repository": "ibm-granite/granite-7b-base",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "ibm-granite/granite-7b-base",
+   "revision": "3694001fa74a2aa9a6eff07774cbcb68b73e78f2",
+   "developed_by": "ibm-granite",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2024-04-19"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": [
+    "ibm-granite/granite-3.1-8b-base"
+   ]
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 6738415616,
+   "context_length": 4096,
+   "precision": [
+    "F32"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "codeparrot/github-code-clean",
+    "togethercomputer/RedPajama-Data-1T"
+   ],
+   "training_data_size": {
+    "value": 2000000000000,
+    "unit": "tokens"
+   },
+   "data_cutoff": "2023-05",
+   "adaptations": [
+    "pretrained-only"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://pytorch.org/blog/maximizing-training/"
+   ],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 3341,
+  "completion_tokens": 1557,
+  "cost": 0.00067566688
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "links.code_repository"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty",
+  "links.code_repository: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "links.code_repository"
+ ],
+ "fields_given": 29,
+ "fields_filled": 29
+}

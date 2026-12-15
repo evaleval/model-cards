@@ -1,0 +1,85 @@
+{
+ "model": "nvidia/Nemotron-Cascade-2-30B-A3B",
+ "repository": "nvidia/Nemotron-Cascade-2-30B-A3B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "nvidia/Nemotron-Cascade-2-30B-A3B",
+   "revision": "6327cdbcf907e1c7cec9cb29fb6e6cebdf8feaf7",
+   "developed_by": "nvidia",
+   "model_type": "text-generation",
+   "license": "nvidia-open-model-license",
+   "release_date": "2026-03-19"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": "nemotron_h",
+   "num_parameters": 31577937344,
+   "context_length": 262144,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": [
+    "nvidia/Nemotron-Cascade-2-SFT-Data",
+    "nvidia/Nemotron-Cascade-2-RL-data"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2603.19220"
+   ],
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 12836,
+  "completion_tokens": 2734,
+  "cost": 0.00195221488
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 25
+}

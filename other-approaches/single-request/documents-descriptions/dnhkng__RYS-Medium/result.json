@@ -1,0 +1,75 @@
+{
+ "model": "dnhkng/RYS-Medium",
+ "repository": "dnhkng/RYS-Medium",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "dnhkng/RYS-Medium",
+   "revision": "2a79f8aeeda73d62d8f673ab8b4bf3054df751be",
+   "developed_by": "dnhkng",
+   "model_type": "text-generation",
+   "license": "mit",
+   "release_date": "2024-07-17"
+  },
+  "lineage": {
+   "base_models": null,
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "phi3",
+   "num_parameters": 18731402240,
+   "context_length": 4096,
+   "precision": [
+    "BF16"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "pretrained-only"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://dnhkng.github.io/posts/rys/",
+    "https://doi.org/10.5281/zenodo.24230106"
+   ],
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 4672,
+  "completion_tokens": 2036,
+  "cost": 0.00094693088
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 20
+}

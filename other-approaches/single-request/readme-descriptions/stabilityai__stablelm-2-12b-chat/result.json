@@ -1,0 +1,95 @@
+{
+ "model": "stabilityai/stablelm-2-12b-chat",
+ "repository": "stabilityai/stablelm-2-12b-chat",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "stabilityai/stablelm-2-12b-chat",
+   "revision": null,
+   "developed_by": "stabilityai",
+   "model_type": "text-generation",
+   "license": "stabilityai-non-commercial-research-community-license",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": null,
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "stablelm",
+   "num_parameters": 12000000000,
+   "context_length": null,
+   "precision": null,
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": [
+    "HuggingFaceH4/ultrachat_200k",
+    "allenai/ultrafeedback_binarized_cleaned",
+    "meta-math/MetaMathQA",
+    "WizardLM/WizardLM_evol_instruct_V2_196k",
+    "openchat/openchat_sharegpt4_dataset",
+    "LDJnr/Capybara",
+    "Intel/orca_dpo_pairs",
+    "hkust-nlp/deita-10k-v0",
+    "Anthropic/hh-rlhf",
+    "glaiveai/glaive-function-calling-v2",
+    "Open-Orca/SlimOrca",
+    "teknium/OpenHermes-2.5",
+    "argilla/dpo-mix-7k"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "manual"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2402.17834"
+   ],
+   "code_repository": [
+    "https://github.com/huggingface/alignment-handbook.git"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 3757,
+  "completion_tokens": 1893,
+  "cost": 0.00082738656
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 20
+}

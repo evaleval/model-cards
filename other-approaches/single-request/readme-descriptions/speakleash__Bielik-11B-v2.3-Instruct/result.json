@@ -1,0 +1,104 @@
+{
+ "model": "speakleash/Bielik-11B-v2.3-Instruct",
+ "repository": "speakleash/Bielik-11B-v2.3-Instruct",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "speakleash/Bielik-11B-v2.3-Instruct",
+   "revision": null,
+   "developed_by": "speakleash",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "speakleash/Bielik-11B-v2.0-Instruct",
+     "relationship": "merge"
+    },
+    {
+     "id": "speakleash/Bielik-11B-v2.1-Instruct",
+     "relationship": "merge"
+    },
+    {
+     "id": "speakleash/Bielik-11B-v2.2-Instruct",
+     "relationship": "merge"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": null,
+   "num_parameters": 11000000000,
+   "context_length": null,
+   "precision": [
+    "FP16"
+   ],
+   "languages": [
+    "pl"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": {
+    "value": 10000000000,
+    "unit": "tokens"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "auto"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2505.02410"
+   ],
+   "code_repository": [
+    "https://github.com/chrisociepa/allamo",
+    "https://github.com/cg123/mergekit"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 9077,
+  "completion_tokens": 4523,
+  "cost": 0.00212196656
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision",
+  "lineage.successors"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'",
+  "lineage.successors: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors"
+ ],
+ "fields_given": 29,
+ "fields_filled": 20
+}

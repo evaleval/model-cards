@@ -1,0 +1,85 @@
+{
+ "model": "nvidia/AceMath-7B-RM",
+ "repository": "nvidia/AceMath-7B-RM",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "nvidia/AceMath-7B-RM",
+   "revision": "2a7b81019f94d1a78eec298f7cf5c677ff958f5a",
+   "developed_by": "nvidia",
+   "model_type": "text-generation",
+   "license": "cc-by-nc-4.0",
+   "release_date": "2025-01-14"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "nvidia/AceMath-7B-Instruct",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "qwen2",
+   "num_parameters": 7070622720,
+   "context_length": 4096,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "nvidia/AceMath-RM-Training-Data"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": null
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2412.15084"
+   ],
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5654,
+  "completion_tokens": 8339,
+  "cost": 0.00289624888
+ },
+ "schema_valid": false,
+ "invalid": [
+  "specifications.output_modalities"
+ ],
+ "errors": [
+  "specifications.output_modalities: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "specifications.output_modalities"
+ ],
+ "fields_given": 29,
+ "fields_filled": 24
+}

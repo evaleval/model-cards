@@ -1,0 +1,380 @@
+{
+ "model_id": "pints-ai/1.5-Pints-2K-v0.1",
+ "requested_as": "pints-ai/1.5-Pints-2K-v0.1",
+ "revision": "ce4509d860928126f53956ea89da321c30f96a79",
+ "run": {
+  "id": "2026-12-15T01-09-28Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "17613799",
+    "model": "openai/gpt-6-luna",
+    "provider": "openai",
+    "reasoning": "low",
+    "passages": 65,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 3670,
+    "completion_tokens": 887,
+    "cost": 0.000902175,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/pints-ai/1.5-Pints-2K-v0.1",
+   "fetched_at": "2026-12-15T00:59:00Z",
+   "status": "fetched",
+   "sha256": "6c20d3d67340ea9e7647ed8c4adfbe02f81af3c9732f5f3833c223cf143a6aa6",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/pints-ai/1.5-Pints-2K-v0.1/resolve/ce4509d860928126f53956ea89da321c30f96a79/config.json",
+   "fetched_at": "2026-12-15T00:59:01Z",
+   "status": "fetched",
+   "sha256": "e0d31c116071c8553b783fadc741344009faaa5fd33ab035fde87710bb9c9f9d",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/pints-ai/1.5-Pints-2K-v0.1/resolve/ce4509d860928126f53956ea89da321c30f96a79/README.md",
+   "fetched_at": "2026-12-15T00:59:01Z",
+   "status": "fetched, read",
+   "sha256": "b3e41e09372bf27e76c8430730cdcbe55c0562b402205ce7d91ce9fb23f62ea9",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2408.03506.txt",
+   "url": "https://arxiv.org/abs/2408.03506",
+   "status": "names the model",
+   "sha256_of_pdf": "c500274032479a7379e58c3a289af26e0539778e95cdfa789e5c946e49093bf2",
+   "fetched_at": "2026-12-15T00:59:11Z",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T01:09:29Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/pints-ai/1.5-Pints-2K-v0.1"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/pints-ai/1.5-Pints-2K-v0.1"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/pints-ai/1.5-Pints-2K-v0.1"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/pints-ai/1.5-Pints-2K-v0.1"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/pints-ai/1.5-Pints-2K-v0.1/resolve/ce4509d860928126f53956ea89da321c30f96a79/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/pints-ai/1.5-Pints-2K-v0.1"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/pints-ai/1.5-Pints-2K-v0.1"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/pints-ai/1.5-Pints-2K-v0.1/resolve/ce4509d860928126f53956ea89da321c30f96a79/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/pints-ai/1.5-Pints-2K-v0.1"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 54,
+     "to": 54,
+     "line_from": 234,
+     "line_to": 234,
+     "section": [
+      "1.5-Pints -- A model pretrained in 9 days by using high quality data",
+      "Citation"
+     ],
+     "quote": "- **Language(s) (NLP):** English",
+     "about": "model",
+     "value": [
+      "en"
+     ],
+     "url": "https://huggingface.co/pints-ai/1.5-Pints-2K-v0.1/blob/ce4509d860928126f53956ea89da321c30f96a79/README.md?code=true#L234-L234"
+    }
+   ],
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/pints-ai/1.5-Pints-2K-v0.1"
+  },
+  "specifications.library": {
+   "filled_by": null,
+   "reason": "Hugging Face shows no library for the repository"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/pints-ai/1.5-Pints-2K-v0.1"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/pints-ai/1.5-Pints-2K-v0.1"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/pints-ai/1.5-Pints-2K-v0.1"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/pints-ai/1.5-Pints-2K-v0.1"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/pints-ai/1.5-Pints-2K-v0.1"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/pints-ai/1.5-Pints-2K-v0.1"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/pints-ai/1.5-Pints-2K-v0.1"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states several values for this model, and no rule picks one ({\"unit\": \"tokens\", \"value\": 115000000000}, {\"unit\": \"tokens\", \"value\": 57000000000})",
+   "passages": [
+    {
+     "from": 10,
+     "to": 10,
+     "line_from": 123,
+     "line_to": 123,
+     "section": [
+      "1.5-Pints -- A model pretrained in 9 days by using high quality data",
+      "Description"
+     ],
+     "quote": "Our [pre-training corpus](https://huggingface.co/datasets/pints-ai/Expository-Prose-V1) is a meticulously curated dataset of 57 billion tokens, thus making pre-training more accessible and environmentally-friendly.",
+     "words": "57 billion",
+     "about": "model",
+     "value": {
+      "value": 57000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/pints-ai/1.5-Pints-2K-v0.1/blob/ce4509d860928126f53956ea89da321c30f96a79/README.md?code=true#L123-L123"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "line_from": 127,
+     "line_to": 142,
+     "section": [
+      "1.5-Pints -- A model pretrained in 9 days by using high quality data",
+      "Results"
+     ],
+     "quote": "**MTBench**<br>\n[MTBench](https://huggingface.co/spaces/lmsys/mt-bench) is a popular evaluation harness that uses strong LLMs like GPT-4 to act as judges and assess the quality of the models' responses.\n| Model | Score | Parameter Size | Pretrain Tokens |\n|:-:|:-:|:-:|:-:|\n| meta-llama/Llama-2-7b-chat-hf | 6.27 | 7B | 2T |\n| microsoft/phi-2 | 5.83 | 2.7B | 1.4T |\n| google/gemma-2b-it | 5.44 | 2B | 3T |\n| stabilityai/stablelm-2-1_6b-chat | 4.7 | 1.6B | 2T |\n| **1.5-Pints-2K** | **3.73** | **1.57B** | **0.115T** |\n| TinyLlama/TinyLlama-1.1B-Chat-v1.0 | 3.72 | 1.1B | 3T |\n| **1.5-Pints-16K** | **3.40** | **1.57B** | **0.115T** |\n| apple/OpenELM-1_1B-Instruct | 3.34 | 1B | 1.8T |\n| microsoft/phi-1_5 | 3.33 | 1.3B | 0.15T |\n| databricks/dolly-v2-3b | 2.33 | 3B | 0.3T |\n| EleutherAI/pythia-2.8b | 1.81 | 2.8B | 0.3T |\n| tiiuae/falcon-rw-1b | 1.18 | 1B | 0.35T |",
+     "words": "0.115T",
+     "about": "model",
+     "value": {
+      "value": 115000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/pints-ai/1.5-Pints-2K-v0.1/blob/ce4509d860928126f53956ea89da321c30f96a79/README.md?code=true#L127-L142"
+    }
+   ]
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 19,
+     "to": 19,
+     "line_from": 157,
+     "line_to": 158,
+     "section": [
+      "1.5-Pints -- A model pretrained in 9 days by using high quality data",
+      "Technical Specifications"
+     ],
+     "quote": "**Prompt template**<br>\nThis model has been finetuned and preference-optimized using the ChatML template.",
+     "about": "model",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/pints-ai/1.5-Pints-2K-v0.1/blob/ce4509d860928126f53956ea89da321c30f96a79/README.md?code=true#L157-L158"
+    },
+    {
+     "from": 42,
+     "to": 42,
+     "line_from": 200,
+     "line_to": 200,
+     "section": [
+      "1.5-Pints -- A model pretrained in 9 days by using high quality data",
+      "Training Procedure"
+     ],
+     "quote": "For DPO, we used the methods set out in [The Alignment Handbook](https://github.com/huggingface/alignment-handbook/blob/main/scripts/run_dpo.py).",
+     "about": "model",
+     "value": [
+      "aligned"
+     ],
+     "url": "https://huggingface.co/pints-ai/1.5-Pints-2K-v0.1/blob/ce4509d860928126f53956ea89da321c30f96a79/README.md?code=true#L200-L200"
+    }
+   ],
+   "url": "https://huggingface.co/pints-ai/1.5-Pints-2K-v0.1/resolve/ce4509d860928126f53956ea89da321c30f96a79/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 1,
+   "first": "model.safetensors",
+   "url": "https://huggingface.co/api/models/pints-ai/1.5-Pints-2K-v0.1"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/pints-ai/1.5-Pints-2K-v0.1"
+  },
+  "links.tech_report": {
+   "filled_by": "checked",
+   "papers": [
+    {
+     "arxiv_id": "2408.03506",
+     "url": "https://arxiv.org/abs/2408.03506",
+     "named_as": "1.5-Pints-2K-v0.1",
+     "search": "exact name of the repository"
+    }
+   ]
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 41,
+     "to": 41,
+     "line_from": 200,
+     "line_to": 200,
+     "section": [
+      "1.5-Pints -- A model pretrained in 9 days by using high quality data",
+      "Training Procedure"
+     ],
+     "quote": "Both Pre-Train and Finetuning used [our fork](https://github.com/Pints-AI/1.5-Pints) of the [LitGPT Framework](https://github.com/Lightning-AI/litgpt).",
+     "about": "model",
+     "value": "https://github.com/Pints-AI/1.5-Pints",
+     "url": "https://huggingface.co/pints-ai/1.5-Pints-2K-v0.1/blob/ce4509d860928126f53956ea89da321c30f96a79/README.md?code=true#L200-L200"
+    }
+   ],
+   "url": "https://huggingface.co/pints-ai/1.5-Pints-2K-v0.1/resolve/ce4509d860928126f53956ea89da321c30f96a79/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/pints-ai/1.5-Pints-2K-v0.1"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

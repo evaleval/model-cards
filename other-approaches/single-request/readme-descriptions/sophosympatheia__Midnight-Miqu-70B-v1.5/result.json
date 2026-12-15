@@ -1,0 +1,97 @@
+{
+ "model": "sophosympatheia/Midnight-Miqu-70B-v1.5",
+ "repository": "sophosympatheia/Midnight-Miqu-70B-v1.5",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "sophosympatheia/Midnight-Miqu-70B-v1.5",
+   "revision": null,
+   "developed_by": "sophosympatheia",
+   "model_type": "text-generation",
+   "license": "other",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "152334H/miqu-1-70b-sf",
+     "relationship": "merge"
+    },
+    {
+     "id": "sophosympatheia/Midnight-Miqu-70B-v1.0",
+     "relationship": "merge"
+    },
+    {
+     "id": "migtissera/Tess-70B-v1.6",
+     "relationship": "merge"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": "mistral",
+   "num_parameters": 70000000000,
+   "context_length": 32768,
+   "precision": [
+    "FP16"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": null,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": null
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": null
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5707,
+  "completion_tokens": 3136,
+  "cost": 0.00138392856
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision",
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'",
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "links.tech_report: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report"
+ ],
+ "fields_given": 29,
+ "fields_filled": 17
+}

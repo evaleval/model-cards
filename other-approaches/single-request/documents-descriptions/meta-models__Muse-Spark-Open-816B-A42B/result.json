@@ -1,0 +1,81 @@
+{
+ "model": "meta-models/Muse-Spark-Open-816B-A42B",
+ "repository": "meta-models/Muse-Spark-Open-816B-A42B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "meta-models/Muse-Spark-Open-816B-A42B",
+   "revision": "a604fa753b672b5dca3304d8648cf756120e29db",
+   "developed_by": "meta",
+   "model_type": "image-text-to-text",
+   "license": "muse-model-license",
+   "release_date": "2026-10-15"
+  },
+  "lineage": {
+   "base_models": null,
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": "muse_spark",
+   "num_parameters": 822036529664,
+   "context_length": 1000000,
+   "precision": [
+    "BF16",
+    "F32"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text",
+    "image",
+    "audio",
+    "video"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": "2026-01",
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "manual"
+  },
+  "links": {
+   "tech_report": [
+    "https://research.meta.ai/static/muse-spark-open-evaluation-methodology"
+   ],
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 16269,
+  "completion_tokens": 1168,
+  "cost": 0.00182824488
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 24
+}

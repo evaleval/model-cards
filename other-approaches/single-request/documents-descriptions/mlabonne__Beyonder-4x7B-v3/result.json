@@ -1,0 +1,102 @@
+{
+ "model": "mlabonne/Beyonder-4x7B-v3",
+ "repository": "mlabonne/Beyonder-4x7B-v3",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "mlabonne/Beyonder-4x7B-v3",
+   "revision": "8e923fa480f511ab54d79b44b0487768bdd3de4e",
+   "developed_by": "mlabonne",
+   "model_type": "text-generation",
+   "license": "cc-by-nc-4.0",
+   "release_date": "2024-03-21"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "mlabonne/AlphaMonarch-7B",
+     "relationship": "merge"
+    },
+    {
+     "id": "beowolx/CodeNinja-1.0-OpenChat-7B",
+     "relationship": "merge"
+    },
+    {
+     "id": "SanjiWatsuki/Kunoichi-DPO-v2-7B",
+     "relationship": "merge"
+    },
+    {
+     "id": "mlabonne/NeuralDaredevil-7B",
+     "relationship": "merge"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": "mixtral",
+   "num_parameters": 24153690112,
+   "context_length": 32768,
+   "precision": [
+    "F16"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 4886,
+  "completion_tokens": 1745,
+  "cost": 0.00088234888
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report",
+  "training_context.adaptations"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "links.tech_report: [] should be non-empty",
+  "training_context.adaptations: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report",
+  "training_context.adaptations"
+ ],
+ "fields_given": 29,
+ "fields_filled": 23
+}

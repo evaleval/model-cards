@@ -1,0 +1,61 @@
+{
+ "identity": {
+  "model_id": "nvidia/Mistral-NeMo-Minitron-8B-Base",
+  "revision": "cc94637b669b62c4829b1e0c3b9074fecd883b74",
+  "developed_by": "nvidia",
+  "model_type": "text-generation",
+  "license": "nvidia-open-model-license",
+  "release_date": "2024-08-19"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 8414105600,
+  "context_length": 8192,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": {
+   "value": 380000000000,
+   "unit": "tokens"
+  },
+  "data_cutoff": "2023-06",
+  "adaptations": [
+   "distilled"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2408.11796"
+  ],
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:57:46Z",
+  "registry_revision": "f84e8aec"
+ }
+}

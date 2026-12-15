@@ -1,0 +1,87 @@
+{
+ "model": "moonshotai/Kimi-K2-Instruct-0905",
+ "repository": "moonshotai/Kimi-K2-Instruct-0905",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "moonshotai/Kimi-K2-Instruct-0905",
+   "revision": "ac6c49f04883bd0a0598b790693a72061c676629",
+   "developed_by": "moonshotai",
+   "model_type": "text-generation",
+   "license": "modified-mit",
+   "release_date": "2025-09-03"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": "kimi_k2",
+   "num_parameters": 1026408240256,
+   "context_length": 262144,
+   "precision": [
+    "BF16",
+    "F8_E4M3",
+    "F32"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://github.com/MoonshotAI/Kimi-K2/blob/main/tech_report.pdf"
+   ],
+   "code_repository": [
+    "https://github.com/moonshotai/Kimi-K2"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 7741,
+  "completion_tokens": 2740,
+  "cost": 0.00145466888
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "lineage.successors"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors"
+ ],
+ "fields_given": 29,
+ "fields_filled": 24
+}

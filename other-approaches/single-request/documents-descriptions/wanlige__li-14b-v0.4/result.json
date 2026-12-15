@@ -1,0 +1,122 @@
+{
+ "model": "wanlige/li-14b-v0.4",
+ "repository": "wanlige/li-14b-v0.4",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "wanlige/li-14b-v0.4",
+   "revision": "976c15e3e6eac3c6b01818b17aa555997ff97e94",
+   "developed_by": "wanlige",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2025-02-22"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "Qwen/Qwen2.5-14B-Instruct",
+     "relationship": "merge"
+    },
+    {
+     "id": "Qwen/Qwen2.5-Coder-14B",
+     "relationship": "merge"
+    },
+    {
+     "id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+     "relationship": "merge"
+    },
+    {
+     "id": "huihui-ai/DeepSeek-R1-Distill-Qwen-14B-abliterated-v2",
+     "relationship": "merge"
+    },
+    {
+     "id": "tanliboy/lambda-qwen2.5-14b-dpo-test",
+     "relationship": "merge"
+    },
+    {
+     "id": "SicariusSicariiStuff/Impish_QWEN_14B-1M",
+     "relationship": "merge"
+    },
+    {
+     "id": "Qwen/Qwen2.5-14B",
+     "relationship": "merge"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "qwen2",
+   "num_parameters": 14770033664,
+   "context_length": 32768,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "zh",
+    "en",
+    "fr",
+    "sa",
+    "de"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": [
+    "https://github.com/cg123/mergekit"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6039,
+  "completion_tokens": 2535,
+  "cost": 0.00122760288
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors",
+  "links.tech_report",
+  "training_context.adaptations",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty",
+  "links.tech_report: [] should be non-empty",
+  "training_context.adaptations: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "links.tech_report",
+  "training_context.adaptations",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 27
+}

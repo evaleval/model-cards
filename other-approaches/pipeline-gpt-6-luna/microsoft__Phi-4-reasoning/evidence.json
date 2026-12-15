@@ -1,0 +1,372 @@
+{
+ "model_id": "microsoft/Phi-4-reasoning",
+ "requested_as": "microsoft/Phi-4-reasoning",
+ "revision": "1de18ec97600877ce63dbf60c73b998da99f0195",
+ "run": {
+  "id": "2026-12-15T01-09-26Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "497f6fbb",
+    "model": "openai/gpt-6-luna",
+    "provider": "openai",
+    "reasoning": "low",
+    "passages": 125,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 5706,
+    "completion_tokens": 734,
+    "cost": 0.001080175,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/microsoft/Phi-4-reasoning",
+   "fetched_at": "2026-12-15T01:02:59Z",
+   "status": "fetched",
+   "sha256": "d1183ccfd64714d474766ec771bc2368b1e860c8e97ff5ab649601e8bd5a5c95",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/microsoft/Phi-4-reasoning/resolve/1de18ec97600877ce63dbf60c73b998da99f0195/config.json",
+   "fetched_at": "2026-12-15T01:03:00Z",
+   "status": "fetched",
+   "sha256": "0a13d8a96ac97a77871e10739669fd75cb1d7e2e403d5cd6ee0819233a30eff8",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/microsoft/Phi-4-reasoning/resolve/1de18ec97600877ce63dbf60c73b998da99f0195/README.md",
+   "fetched_at": "2026-12-15T01:03:00Z",
+   "status": "fetched, read",
+   "sha256": "39025e32b099f529aaa87bd5c147d83f6e5af1d8846e77c41231c7d8ca72f7af",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2504.21318.txt",
+   "url": "https://arxiv.org/abs/2504.21318",
+   "status": "names the model",
+   "sha256_of_pdf": "55bb6680dae0a133570f273cb5c2330880bf9a09fe53b74f1faa11fc027a5037",
+   "fetched_at": "2026-12-15T01:03:12Z",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T01:09:26Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/microsoft/Phi-4-reasoning"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/microsoft/Phi-4-reasoning"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/microsoft/Phi-4-reasoning"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/microsoft/Phi-4-reasoning"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "url": "https://huggingface.co/api/models/microsoft/Phi-4-reasoning"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/microsoft/Phi-4-reasoning/resolve/1de18ec97600877ce63dbf60c73b998da99f0195/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/microsoft/Phi-4-reasoning"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/microsoft/Phi-4-reasoning"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/microsoft/Phi-4-reasoning/resolve/1de18ec97600877ce63dbf60c73b998da99f0195/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/microsoft/Phi-4-reasoning"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 20,
+     "to": 20,
+     "line_from": 53,
+     "line_to": 53,
+     "section": [
+      "Phi-4-reasoning Model Card",
+      "Intended Use"
+     ],
+     "quote": "| **Primary Use Cases**         | Our model is designed to accelerate research on language models, for use as a building block for generative AI powered features. It provides uses for general purpose AI systems and applications (primarily in English) which require:<br><br>1. Memory/compute constrained environments.<br>2. Latency bound scenarios.<br>3. Reasoning and logic.                                                                                                    |",
+     "about": "model",
+     "value": [
+      "en"
+     ],
+     "url": "https://huggingface.co/microsoft/Phi-4-reasoning/blob/1de18ec97600877ce63dbf60c73b998da99f0195/README.md?code=true#L53-L53"
+    }
+   ],
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/microsoft/Phi-4-reasoning"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/microsoft/Phi-4-reasoning"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/microsoft/Phi-4-reasoning"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/microsoft/Phi-4-reasoning"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/microsoft/Phi-4-reasoning"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/microsoft/Phi-4-reasoning"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [
+    "</think>",
+    "<think>"
+   ],
+   "url": "https://huggingface.co/api/models/microsoft/Phi-4-reasoning"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/microsoft/Phi-4-reasoning"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states several values for this model, and no rule picks one ({\"unit\": \"tokens\", \"value\": 16000000000}, {\"unit\": \"tokens\", \"value\": 8300000000})",
+   "passages": [
+    {
+     "from": 12,
+     "to": 12,
+     "line_from": 42,
+     "line_to": 42,
+     "section": [
+      "Phi-4-reasoning Model Card",
+      "Model Summary"
+     ],
+     "quote": "| **Training data**       | 16B tokens, ~8.3B unique tokens                                               |",
+     "words": "16B",
+     "about": "model",
+     "value": {
+      "value": 16000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/microsoft/Phi-4-reasoning/blob/1de18ec97600877ce63dbf60c73b998da99f0195/README.md?code=true#L42-L42"
+    },
+    {
+     "from": 12,
+     "to": 12,
+     "line_from": 42,
+     "line_to": 42,
+     "section": [
+      "Phi-4-reasoning Model Card",
+      "Model Summary"
+     ],
+     "quote": "| **Training data**       | 16B tokens, ~8.3B unique tokens                                               |",
+     "words": "~8.3B",
+     "bound": "~",
+     "about": "model",
+     "value": {
+      "value": 8300000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/microsoft/Phi-4-reasoning/blob/1de18ec97600877ce63dbf60c73b998da99f0195/README.md?code=true#L42-L42"
+    }
+   ]
+  },
+  "training_context.data_cutoff": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 15,
+     "to": 15,
+     "line_from": 45,
+     "line_to": 45,
+     "section": [
+      "Phi-4-reasoning Model Card",
+      "Model Summary"
+     ],
+     "quote": "| **Status**              | Static model trained on an offline dataset with cutoff dates of March 2025 and earlier for publicly available data                                                                                                      |",
+     "words": "March 2025",
+     "about": "model",
+     "value": "2025-03",
+     "url": "https://huggingface.co/microsoft/Phi-4-reasoning/blob/1de18ec97600877ce63dbf60c73b998da99f0195/README.md?code=true#L45-L45"
+    }
+   ],
+   "url": "https://huggingface.co/microsoft/Phi-4-reasoning/resolve/1de18ec97600877ce63dbf60c73b998da99f0195/README.md"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 58,
+     "to": 58,
+     "line_from": 150,
+     "line_to": 150,
+     "section": [
+      "Phi-4-reasoning Model Card",
+      "Safety",
+      "Approach"
+     ],
+     "quote": "Phi-4-reasoning has adopted a robust safety post-training approach via supervised fine-tuning (SFT).",
+     "about": "model",
+     "value": [
+      "aligned"
+     ],
+     "url": "https://huggingface.co/microsoft/Phi-4-reasoning/blob/1de18ec97600877ce63dbf60c73b998da99f0195/README.md?code=true#L150-L150"
+    }
+   ],
+   "url": "https://huggingface.co/microsoft/Phi-4-reasoning/resolve/1de18ec97600877ce63dbf60c73b998da99f0195/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 6,
+   "first": "model-00001-of-00006.safetensors",
+   "url": "https://huggingface.co/api/models/microsoft/Phi-4-reasoning"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/microsoft/Phi-4-reasoning"
+  },
+  "links.tech_report": {
+   "filled_by": "checked",
+   "papers": [
+    {
+     "arxiv_id": "2504.21318",
+     "url": "https://arxiv.org/abs/2504.21318",
+     "named_as": "Phi-4-reasoning",
+     "search": "exact name of the repository"
+    }
+   ]
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/microsoft/Phi-4-reasoning"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

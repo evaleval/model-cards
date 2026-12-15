@@ -1,0 +1,105 @@
+{
+ "model": "Steelskull/L3.3-Electra-R1-70b",
+ "repository": "Steelskull/L3.3-Electra-R1-70b",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "Steelskull/L3.3-Electra-R1-70b",
+   "revision": "309a00cd7b1be554378a0f6dbc8dee15e58afb6f",
+   "developed_by": "steelskull",
+   "model_type": "text-generation",
+   "license": "eva-llama3.3",
+   "release_date": "2025-03-02"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "EVA-UNIT-01/EVA-LLaMA-3.33-70B-v0.0",
+     "relationship": "merge"
+    },
+    {
+     "id": "Sao10K/L3.1-70B-Hanami-x1",
+     "relationship": "merge"
+    },
+    {
+     "id": "Sao10K/L3.3-70B-Euryale-v2.3",
+     "relationship": "merge"
+    },
+    {
+     "id": "LatitudeGames/Wayfarer-Large-70B-Llama-3.3",
+     "relationship": "merge"
+    },
+    {
+     "id": "TheDrummer/Anubis-70B-v1",
+     "relationship": "merge"
+    },
+    {
+     "id": "TheSkullery/L3.1x3.3-Hydroblated-R1-70B-v4.4",
+     "relationship": "merge"
+    },
+    {
+     "id": "SicariusSicariiStuff/Negative_LLAMA_70B",
+     "relationship": "merge"
+    },
+    {
+     "id": "Sao10K/70B-L3.3-Cirrus-x1",
+     "relationship": "merge"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 70553706496,
+   "context_length": 131072,
+   "precision": [
+    "BF16"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "distilled"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 26765,
+  "completion_tokens": 5505,
+  "cost": 0.00413193088
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 22
+}

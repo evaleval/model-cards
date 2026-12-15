@@ -1,0 +1,89 @@
+{
+ "model": "NCSOFT/Llama-3-OffsetBias-8B",
+ "repository": "NCSOFT/Llama-3-OffsetBias-8B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "NCSOFT/Llama-3-OffsetBias-8B",
+   "revision": "062c8cf14b8f86aa896de5e04503e532ccc0cd63",
+   "developed_by": "ncsoft",
+   "model_type": "text-generation",
+   "license": "llama3",
+   "release_date": "2024-07-11"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "meta-llama/Meta-Llama-3-8B-Instruct",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 8030261248,
+   "context_length": 8192,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "openbmb/UltraFeedback",
+    "nvidia/HelpSteer",
+    "Anthropic/hh-rlhf",
+    "PKU-Alignment/PKU-SafeRLHF",
+    "NCSOFT/offsetbias"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2407.06551"
+   ],
+   "code_repository": [
+    "https://github.com/ncsoft/offsetbias"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5013,
+  "completion_tokens": 1380,
+  "cost": 0.00070231112
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 26
+}

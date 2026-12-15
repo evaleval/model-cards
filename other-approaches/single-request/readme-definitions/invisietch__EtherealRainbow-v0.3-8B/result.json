@@ -1,0 +1,129 @@
+{
+ "model": "invisietch/EtherealRainbow-v0.3-8B",
+ "repository": "invisietch/EtherealRainbow-v0.3-8B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "told the definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "invisietch/EtherealRainbow-v0.3-8B",
+   "revision": null,
+   "developed_by": "invisietch",
+   "model_type": "text-generation",
+   "license": "llama3",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "mlabonne/NeuralDaredevil-8B-abliterated",
+     "relationship": "merge"
+    },
+    {
+     "id": "Sao10K/L3-8B-Stheno-v3.2",
+     "relationship": "merge"
+    },
+    {
+     "id": "Nitral-AI/Hathor-L3-8B-v.02",
+     "relationship": "merge"
+    },
+    {
+     "id": "grimjim/Llama-3-Luminurse-v0.2-OAS-8B",
+     "relationship": "merge"
+    },
+    {
+     "id": "hf-100/Llama-3-Spellbound-Instruct-8B-0.3",
+     "relationship": "merge"
+    },
+    {
+     "id": "Gryphe/Pantheon-RP-1.0-8b-Llama-3",
+     "relationship": "merge"
+    },
+    {
+     "id": "Blackroot/Llama-3-LongStory",
+     "relationship": "merge"
+    },
+    {
+     "id": "Locutusque/Llama-3-Hercules-5.0-8B",
+     "relationship": "merge"
+    },
+    {
+     "id": "Casual-Autopsy/L3-Umbral-Mind-RP-v0.3-8B",
+     "relationship": "merge"
+    },
+    {
+     "id": "ChaoticNeutrals/Poppy_Porpoise-1.0-L3-8B",
+     "relationship": "merge"
+    },
+    {
+     "id": "mpasila/Llama-3-LimaRP-Instruct-8B",
+     "relationship": "merge"
+    },
+    {
+     "id": "Undi95/Llama-3-LewdPlay-8B-evo",
+     "relationship": "merge"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 8000000000,
+   "context_length": null,
+   "precision": [
+    "FP16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 7549,
+  "completion_tokens": 2094,
+  "cost": 0.00119725816
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision",
+  "training_context.adaptations"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'",
+  "training_context.adaptations: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "training_context.adaptations"
+ ],
+ "fields_given": 29,
+ "fields_filled": 20
+}

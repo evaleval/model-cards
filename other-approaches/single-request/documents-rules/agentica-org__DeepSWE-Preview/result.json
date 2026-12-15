@@ -1,0 +1,95 @@
+{
+ "model": "agentica-org/DeepSWE-Preview",
+ "repository": "agentica-org/DeepSWE-Preview",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "agentica-org/DeepSWE-Preview",
+   "revision": "4887205c533cd162baac7ba758159cfc3304cf94",
+   "developed_by": "agentica-org",
+   "model_type": "text-generation",
+   "license": "mit",
+   "release_date": "2025-07-01"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "Qwen/Qwen3-32B",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "qwen3",
+   "num_parameters": 32762123264,
+   "context_length": 40960,
+   "precision": [
+    "F32"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": [
+    "R2E-Gym/R2E-Gym-Subset"
+   ],
+   "training_data_size": {
+    "value": 4500,
+    "unit": "examples"
+   },
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://pretty-radio-b75.notion.site/DeepSWE-Training-a-Fully-Open-sourced-State-of-the-Art[%E2%80%A6]-by-Scaling-RL-22281902c1468193aabbe9a8c59bbe33"
+   ],
+   "code_repository": [
+    "https://github.com/agentica-project/rllm"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 14324,
+  "completion_tokens": 3753,
+  "cost": 0.00231245112
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors",
+  "training_context.adaptations"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty",
+  "training_context.adaptations: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "training_context.adaptations"
+ ],
+ "fields_given": 29,
+ "fields_filled": 28
+}

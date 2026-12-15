@@ -1,0 +1,94 @@
+{
+ "model": "google/medgemma-4b-it",
+ "repository": "google/medgemma-4b-it",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "google/medgemma-4b-it",
+   "revision": "290cda5eeccbee130f987c4ad74a59ae6f196408",
+   "developed_by": "google",
+   "model_type": "image-text-to-text",
+   "license": "health-ai-developer-foundations",
+   "release_date": "2025-05-19"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "google/medgemma-4b-pt",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": "gemma3",
+   "num_parameters": 4300079472,
+   "context_length": null,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text",
+    "image"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "auto"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2507.05201"
+   ],
+   "code_repository": [
+    "https://github.com/google-health/medgemma"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 12996,
+  "completion_tokens": 2612,
+  "cost": 0.0018590208
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors",
+  "specifications.languages",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty",
+  "specifications.languages: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "specifications.languages",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 25
+}

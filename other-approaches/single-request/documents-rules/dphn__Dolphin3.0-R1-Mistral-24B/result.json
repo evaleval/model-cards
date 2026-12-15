@@ -1,0 +1,109 @@
+{
+ "model": "dphn/Dolphin3.0-R1-Mistral-24B",
+ "repository": "dphn/Dolphin3.0-R1-Mistral-24B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "dphn/Dolphin3.0-R1-Mistral-24B",
+   "revision": "d08a59924da35b87d3f060d1cac0270446e01f3f",
+   "developed_by": "cognitivecomputations",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2025-02-06"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "mistralai/Mistral-Small-24B-Base-2501",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "mistral",
+   "num_parameters": 23572423680,
+   "context_length": 32768,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": [
+    "cognitivecomputations/dolphin-r1",
+    "OpenCoder-LLM/opc-sft-stage1",
+    "OpenCoder-LLM/opc-sft-stage2",
+    "microsoft/orca-agentinstruct-1M-v1",
+    "microsoft/orca-math-word-problems-200k",
+    "NousResearch/hermes-function-calling-v1",
+    "AI-MO/NuminaMath-CoT",
+    "AI-MO/NuminaMath-TIR",
+    "allenai/tulu-3-sft-mixture",
+    "cognitivecomputations/dolphin-coder",
+    "HuggingFaceTB/smoltalk",
+    "cognitivecomputations/samantha-data",
+    "m-a-p/CodeFeedback-Filtered-Instruction",
+    "m-a-p/Code-Feedback"
+   ],
+   "training_data_size": {
+    "value": 800000,
+    "unit": "examples"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6683,
+  "completion_tokens": 3754,
+  "cost": 0.00156392712
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "links.tech_report: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report"
+ ],
+ "fields_given": 29,
+ "fields_filled": 28
+}

@@ -1,0 +1,81 @@
+{
+ "model": "prithivMLmods/Megatron-Opus-14B-2.1",
+ "repository": "prithivMLmods/Megatron-Opus-14B-2.1",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "prithivMLmods/Megatron-Opus-14B-2.1",
+   "revision": "796b394fa3e8c53e3f08c0d29b829d9051603e3c",
+   "developed_by": "prithivmlmods",
+   "model_type": "text-generation",
+   "license": "llama3",
+   "release_date": "2025-02-18"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "microsoft/phi-4",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 14659507200,
+   "context_length": 16384,
+   "precision": [
+    "F16"
+   ],
+   "languages": [
+    "en",
+    "zh"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 3744,
+  "completion_tokens": 1448,
+  "cost": 0.00068311488
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 22
+}

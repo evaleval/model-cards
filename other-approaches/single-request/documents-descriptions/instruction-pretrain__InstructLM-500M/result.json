@@ -1,0 +1,95 @@
+{
+ "model": "instruction-pretrain/InstructLM-500M",
+ "repository": "instruction-pretrain/InstructLM-500M",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "instruction-pretrain/InstructLM-500M",
+   "revision": "2158022d3e7be0c4f9668f0a45f8002c434d5432",
+   "developed_by": "instruction-pretrain",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2024-06-18"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "mistral",
+   "num_parameters": 567854592,
+   "context_length": 2048,
+   "precision": [
+    "F32",
+    "F16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "tiiuae/falcon-refinedweb",
+    "instruction-pretrain/ft-instruction-synthesizer-collection",
+    "instruction-pretrain/general-instruction-augmented-corpora"
+   ],
+   "training_data_size": {
+    "value": 100000000000,
+    "unit": "tokens"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "pretrained-only"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://huggingface.co/papers/2406.14491"
+   ],
+   "code_repository": [
+    "https://github.com/microsoft/LMOps"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 4003,
+  "completion_tokens": 2566,
+  "cost": 0.00103718888
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "lineage.successors"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors"
+ ],
+ "fields_given": 29,
+ "fields_filled": 28
+}

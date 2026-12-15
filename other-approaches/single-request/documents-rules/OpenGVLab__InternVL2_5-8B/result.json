@@ -1,0 +1,94 @@
+{
+ "model": "OpenGVLab/InternVL2_5-8B",
+ "repository": "OpenGVLab/InternVL2_5-8B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "OpenGVLab/InternVL2_5-8B",
+   "revision": "e9e4c0dc1db56bfab10458671519b7fa3dd29463",
+   "developed_by": "opengvlab",
+   "model_type": "image-text-to-text",
+   "license": "mit",
+   "release_date": "2024-11-20"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "OpenGVLab/InternViT-300M-448px-V2_5",
+     "relationship": "merge"
+    },
+    {
+     "id": "internlm/internlm2_5-7b-chat",
+     "relationship": "merge"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "internvl_chat",
+   "num_parameters": 8075365376,
+   "context_length": 32768,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [],
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": true,
+   "input_modalities": [
+    "text",
+    "image"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "HuggingFaceFV/finevideo"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://huggingface.co/papers/2412.05271"
+   ],
+   "code_repository": [
+    "https://github.com/OpenGVLab/InternVL"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 14001,
+  "completion_tokens": 2873,
+  "cost": 0.00202207712
+ },
+ "schema_valid": false,
+ "invalid": [
+  "specifications.languages"
+ ],
+ "errors": [
+  "specifications.languages: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "specifications.languages"
+ ],
+ "fields_given": 29,
+ "fields_filled": 26
+}

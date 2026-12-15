@@ -1,0 +1,95 @@
+{
+ "model": "prometheus-eval/prometheus-7b-v2.0",
+ "repository": "prometheus-eval/prometheus-7b-v2.0",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "prometheus-eval/prometheus-7b-v2.0",
+   "revision": null,
+   "developed_by": "prometheus-eval",
+   "model_type": "text2text-generation",
+   "license": "apache-2.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "mistralai/Mistral-7B-Instruct-v0.2",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": "mistral",
+   "num_parameters": 7000000000,
+   "context_length": null,
+   "precision": null,
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "prometheus-eval/Feedback-Collection",
+    "prometheus-eval/Preference-Collection"
+   ],
+   "training_data_size": {
+    "value": 300000,
+    "unit": "examples"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2405.01535"
+   ],
+   "code_repository": [
+    "https://github.com/prometheus-eval/prometheus-eval"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 3155,
+  "completion_tokens": 1389,
+  "cost": 0.00062021456
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.model_type",
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.model_type: 'text2text-generation' is not one of ['any-to-any', 'audio-classification', 'audio-text-to-text', 'audio-to-audio', 'automatic-speech-recognition', 'depth-estimation', 'document-question-answering', '",
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "identity.model_type"
+ ],
+ "fields_given": 29,
+ "fields_filled": 22
+}

@@ -1,0 +1,545 @@
+{
+ "model_id": "cjvt/GaMS-1B",
+ "requested_as": "cjvt/GaMS-1B",
+ "revision": "1620a336e3317ba3fa56586995e46ea9fbadd407",
+ "run": {
+  "id": "2026-12-15T01-09-18Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "5a1ce4b4",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 90,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 6510,
+    "completion_tokens": 2013,
+    "cost": 0.00067008872,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/cjvt/GaMS-1B",
+   "fetched_at": "2026-12-15T00:53:05Z",
+   "status": "fetched",
+   "sha256": "1edd58e25a477a9cf705739a2fb9af42bf4d9bf7e0065728c99bd09fcdd0d40a",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/cjvt/GaMS-1B/resolve/1620a336e3317ba3fa56586995e46ea9fbadd407/config.json",
+   "fetched_at": "2026-12-15T00:53:05Z",
+   "status": "fetched",
+   "sha256": "1e6da5d4fdd9dbafe1ac64254b7c2a4c8eed3a0a80d4cacd3acba1514c3219a9",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/cjvt/GaMS-1B/resolve/1620a336e3317ba3fa56586995e46ea9fbadd407/README.md",
+   "fetched_at": "2026-12-15T00:53:06Z",
+   "status": "fetched, read",
+   "sha256": "6318b7c31c7dc7973313e9270e44baf5d0c8d75baad06501c67f3d761ebfcbfa",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T01:09:19Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/cjvt/GaMS-1B"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/cjvt/GaMS-1B"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/cjvt/GaMS-1B"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/cjvt/GaMS-1B"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/cjvt/GaMS-1B/resolve/1620a336e3317ba3fa56586995e46ea9fbadd407/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/cjvt/GaMS-1B"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/cjvt/GaMS-1B"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/cjvt/GaMS-1B/resolve/1620a336e3317ba3fa56586995e46ea9fbadd407/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/cjvt/GaMS-1B"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 15,
+     "to": 15,
+     "line_from": 25,
+     "line_to": 25,
+     "section": [
+      "Model Card for GaMS-1B",
+      "Basic information"
+     ],
+     "quote": "- **Languages:** Slovene (primary), English, Croatian, Bosnian and Serbian (secondary)",
+     "about": "model",
+     "value": [
+      "en",
+      "hr",
+      "bs",
+      "sr"
+     ],
+     "url": "https://huggingface.co/cjvt/GaMS-1B/blob/1620a336e3317ba3fa56586995e46ea9fbadd407/README.md?code=true#L25-L25"
+    }
+   ],
+   "metadata_codes": [
+    "en",
+    "sl",
+    "hr",
+    "sr",
+    "bs"
+   ],
+   "url": "https://huggingface.co/api/models/cjvt/GaMS-1B"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/cjvt/GaMS-1B"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/cjvt/GaMS-1B"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/cjvt/GaMS-1B"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/cjvt/GaMS-1B"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/cjvt/GaMS-1B"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states several values for this model, and no rule picks one ({\"unit\": \"tokens\", \"value\": 110000000}, {\"unit\": \"tokens\", \"value\": 1660000000}, {\"unit\": \"tokens\", \"value\": 2140000000}, {\"unit\": \"tokens\", \"value\": 2340000000}, {\"unit\": \"tokens\", \"value\": 28130000000}, {\"unit\": \"tokens\", \"value\": 2880000000}, {\"unit\": \"tokens\", \"value\": 290000000}, {\"unit\": \"tokens\", \"value\": 3350000000}, {\"unit\": \"tokens\", \"value\": 460000000}, {\"unit\": \"tokens\", \"value\": 5610000000}, {\"unit\": \"tokens\", \"value\": 680000000}, {\"unit\": \"tokens\", \"value\": 8630000000})",
+   "passages": [
+    {
+     "from": 32,
+     "to": 32,
+     "line_from": 73,
+     "line_to": 73,
+     "section": [
+      "Model Card for GaMS-1B",
+      "Training details",
+      "Training data"
+     ],
+     "quote": "| MetaFida | Slovene | 3.35 B | 11.9 % |",
+     "words": "3.35 B",
+     "about": "model",
+     "value": {
+      "value": 3350000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/cjvt/GaMS-1B/blob/1620a336e3317ba3fa56586995e46ea9fbadd407/README.md?code=true#L73-L73"
+    },
+    {
+     "from": 33,
+     "to": 33,
+     "line_from": 74,
+     "line_to": 74,
+     "section": [
+      "Model Card for GaMS-1B",
+      "Training details",
+      "Training data"
+     ],
+     "quote": "| KAS | Slovene | 1.66 B | 5.89 % |",
+     "words": "1.66 B",
+     "about": "model",
+     "value": {
+      "value": 1660000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/cjvt/GaMS-1B/blob/1620a336e3317ba3fa56586995e46ea9fbadd407/README.md?code=true#L74-L74"
+    },
+    {
+     "from": 34,
+     "to": 34,
+     "line_from": 75,
+     "line_to": 75,
+     "section": [
+      "Model Card for GaMS-1B",
+      "Training details",
+      "Training data"
+     ],
+     "quote": "| Trendi | Slovene | 0.68 B | 2.4 % |",
+     "words": "0.68 B",
+     "about": "model",
+     "value": {
+      "value": 680000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/cjvt/GaMS-1B/blob/1620a336e3317ba3fa56586995e46ea9fbadd407/README.md?code=true#L75-L75"
+    },
+    {
+     "from": 35,
+     "to": 35,
+     "line_from": 76,
+     "line_to": 76,
+     "section": [
+      "Model Card for GaMS-1B",
+      "Training details",
+      "Training data"
+     ],
+     "quote": "| mC4 | Slovene | 2.88 B | 10.25 % |",
+     "words": "2.88 B",
+     "about": "model",
+     "value": {
+      "value": 2880000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/cjvt/GaMS-1B/blob/1620a336e3317ba3fa56586995e46ea9fbadd407/README.md?code=true#L76-L76"
+    },
+    {
+     "from": 36,
+     "to": 36,
+     "line_from": 77,
+     "line_to": 77,
+     "section": [
+      "Model Card for GaMS-1B",
+      "Training details",
+      "Training data"
+     ],
+     "quote": "| MaCoCu | Slovene | 2.34 B | 8.3 % |",
+     "words": "2.34 B",
+     "about": "model",
+     "value": {
+      "value": 2340000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/cjvt/GaMS-1B/blob/1620a336e3317ba3fa56586995e46ea9fbadd407/README.md?code=true#L77-L77"
+    },
+    {
+     "from": 37,
+     "to": 37,
+     "line_from": 78,
+     "line_to": 78,
+     "section": [
+      "Model Card for GaMS-1B",
+      "Training details",
+      "Training data"
+     ],
+     "quote": "| CC100 | Slovene | 0.29 B | 1.02 % |",
+     "words": "0.29 B",
+     "about": "model",
+     "value": {
+      "value": 290000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/cjvt/GaMS-1B/blob/1620a336e3317ba3fa56586995e46ea9fbadd407/README.md?code=true#L78-L78"
+    },
+    {
+     "from": 38,
+     "to": 38,
+     "line_from": 79,
+     "line_to": 79,
+     "section": [
+      "Model Card for GaMS-1B",
+      "Training details",
+      "Training data"
+     ],
+     "quote": "| Riznica | Croatian | 0.11 B | 0.39 % |",
+     "words": "0.11 B",
+     "about": "model",
+     "value": {
+      "value": 110000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/cjvt/GaMS-1B/blob/1620a336e3317ba3fa56586995e46ea9fbadd407/README.md?code=true#L79-L79"
+    },
+    {
+     "from": 39,
+     "to": 39,
+     "line_from": 80,
+     "line_to": 80,
+     "section": [
+      "Model Card for GaMS-1B",
+      "Training details",
+      "Training data"
+     ],
+     "quote": "| Hr News | Croatian | 2.14 B | 7.59 % |",
+     "words": "2.14 B",
+     "about": "model",
+     "value": {
+      "value": 2140000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/cjvt/GaMS-1B/blob/1620a336e3317ba3fa56586995e46ea9fbadd407/README.md?code=true#L80-L80"
+    },
+    {
+     "from": 40,
+     "to": 40,
+     "line_from": 81,
+     "line_to": 81,
+     "section": [
+      "Model Card for GaMS-1B",
+      "Training details",
+      "Training data"
+     ],
+     "quote": "| MaCoCu HBS | CBS | 8.63 B | 30.69 % |",
+     "words": "8.63 B",
+     "about": "model",
+     "value": {
+      "value": 8630000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/cjvt/GaMS-1B/blob/1620a336e3317ba3fa56586995e46ea9fbadd407/README.md?code=true#L81-L81"
+    },
+    {
+     "from": 41,
+     "to": 41,
+     "line_from": 82,
+     "line_to": 82,
+     "section": [
+      "Model Card for GaMS-1B",
+      "Training details",
+      "Training data"
+     ],
+     "quote": "| Wikipedia | English | 5.61 B | 19.93 % |",
+     "words": "5.61 B",
+     "about": "model",
+     "value": {
+      "value": 5610000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/cjvt/GaMS-1B/blob/1620a336e3317ba3fa56586995e46ea9fbadd407/README.md?code=true#L82-L82"
+    },
+    {
+     "from": 42,
+     "to": 42,
+     "line_from": 83,
+     "line_to": 83,
+     "section": [
+      "Model Card for GaMS-1B",
+      "Training details",
+      "Training data"
+     ],
+     "quote": "| CC-News | English | 0.46 B | 1.64 % |",
+     "words": "0.46 B",
+     "about": "model",
+     "value": {
+      "value": 460000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/cjvt/GaMS-1B/blob/1620a336e3317ba3fa56586995e46ea9fbadd407/README.md?code=true#L83-L83"
+    },
+    {
+     "from": 43,
+     "to": 43,
+     "line_from": 85,
+     "line_to": 85,
+     "section": [
+      "Model Card for GaMS-1B",
+      "Training details",
+      "Training data"
+     ],
+     "quote": "The total size of additional training data is **28.13 B** tokens.",
+     "words": "28.13 B",
+     "about": "model",
+     "value": {
+      "value": 28130000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/cjvt/GaMS-1B/blob/1620a336e3317ba3fa56586995e46ea9fbadd407/README.md?code=true#L85-L85"
+    }
+   ]
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 2,
+   "first": "model-00001-of-00002.safetensors",
+   "url": "https://huggingface.co/api/models/cjvt/GaMS-1B"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/cjvt/GaMS-1B"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model. 1 answer of the reading model failed a check (see refused)"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/cjvt/GaMS-1B"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": [
+  {
+   "field": "specifications.languages",
+   "reason": "left out, because neither the English name of the language nor the code stands in the passage: sl",
+   "answer": {
+    "field": "specifications.languages",
+    "from": 15,
+    "to": 15,
+    "starts": "- **Languages:** Slovene (primary), English,",
+    "about": "model",
+    "value": [
+     "sl",
+     "en",
+     "hr",
+     "bs",
+     "sr"
+    ]
+   }
+  },
+  {
+   "field": "links.code_repository",
+   "reason": "not a repository under a GitHub account with the developers' name",
+   "answer": {
+    "field": "links.code_repository",
+    "value": "https://github.com/SloLama/NeMo",
+    "about": "model",
+    "passages": [
+     {
+      "from": 17,
+      "to": 17,
+      "line_from": 27,
+      "line_to": 27,
+      "section": [
+       "Model Card for GaMS-1B",
+       "Basic information"
+      ],
+      "quote": "- **Repository:** https://github.com/SloLama/NeMo"
+     }
+    ]
+   }
+  }
+ ]
+}

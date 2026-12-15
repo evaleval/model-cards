@@ -1,0 +1,77 @@
+{
+ "model": "HelpingAI/HelpingAI-15B",
+ "repository": "HelpingAI/HelpingAI-15B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "HelpingAI/HelpingAI-15B",
+   "revision": "99638764d5aa79bfe64a7ef77e3d27e7caecbf51",
+   "developed_by": "helpingai",
+   "model_type": "text-generation",
+   "license": "helpingai",
+   "release_date": "2024-07-11"
+  },
+  "lineage": {
+   "base_models": null,
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": "mixtral",
+   "num_parameters": 15322583040,
+   "context_length": 4096,
+   "precision": [
+    "F16"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "OEvortex/SentimentSynth",
+    "OEvortex/EmotionalIntelligence-75k",
+    "Abhaykoul/Emotion"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6246,
+  "completion_tokens": 1969,
+  "cost": 0.00108148488
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 22
+}

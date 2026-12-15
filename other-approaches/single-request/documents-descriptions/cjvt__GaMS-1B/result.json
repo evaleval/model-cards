@@ -1,0 +1,96 @@
+{
+ "model": "cjvt/GaMS-1B",
+ "repository": "cjvt/GaMS-1B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "cjvt/GaMS-1B",
+   "revision": "1620a336e3317ba3fa56586995e46ea9fbadd407",
+   "developed_by": "cjvt",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2024-09-18"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "facebook/opt-1.3b",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "opt",
+   "num_parameters": 1540481024,
+   "context_length": 2048,
+   "precision": [
+    "F32"
+   ],
+   "languages": [
+    "en",
+    "sl",
+    "hr",
+    "sr",
+    "bs"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": {
+    "value": 28130000000,
+    "unit": "tokens"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "pretrained-only"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://www.sdjt.si/wp/wp-content/uploads/2024/09/JT-DH-2024_Vres_Bozic_Potocnik_Martincic_Robnik.pdf"
+   ],
+   "code_repository": [
+    "https://github.com/SloLama/NeMo"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6710,
+  "completion_tokens": 2661,
+  "cost": 0.00133040488
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors"
+ ],
+ "fields_given": 29,
+ "fields_filled": 27
+}

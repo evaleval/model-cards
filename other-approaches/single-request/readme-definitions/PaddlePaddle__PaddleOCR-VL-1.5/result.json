@@ -1,0 +1,96 @@
+{
+ "model": "PaddlePaddle/PaddleOCR-VL-1.5",
+ "repository": "PaddlePaddle/PaddleOCR-VL-1.5",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "told the definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "PaddlePaddle/PaddleOCR-VL-1.5",
+   "revision": null,
+   "developed_by": "paddlepaddle",
+   "model_type": "image-text-to-text",
+   "license": "apache-2.0",
+   "release_date": "2026-01-29"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": [
+    "PaddlePaddle/PaddleOCR-VL-1.6"
+   ]
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "ernie4.5",
+   "num_parameters": 900000000,
+   "context_length": null,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en",
+    "zh",
+    "bo",
+    "bn"
+   ],
+   "library": "PaddleOCR",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text",
+    "image"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2601.21957"
+   ],
+   "code_repository": [
+    "https://github.com/PaddlePaddle/PaddleOCR"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 11450,
+  "completion_tokens": 3730,
+  "cost": 0.00206054016
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision",
+  "lineage.base_models",
+  "training_context.adaptations",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'",
+  "lineage.base_models: [] should be non-empty",
+  "training_context.adaptations: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "training_context.adaptations",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 25
+}

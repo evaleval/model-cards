@@ -1,0 +1,72 @@
+{
+ "identity": {
+  "model_id": "zake7749/gemma-2-2b-it-chinese-kyara-dpo",
+  "revision": "9a75215f64a7cfb24207a9a05fe91b257b2cd3b3",
+  "developed_by": "zake7749",
+  "model_type": "text-generation",
+  "license": "gemma",
+  "release_date": "2024-08-18"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "google/gemma-2-2b-it",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "gemma2",
+  "num_parameters": 2614341888,
+  "context_length": 8192,
+  "precision": [
+   "F32"
+  ],
+  "languages": [
+   "zh",
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "zake7749/kyara-chinese-math-sft-s0-30K",
+   "zake7749/kyara-chinese-preference-rl-dpo-s0-30K",
+   "zake7749/chinese-sft-stem-zh-hant",
+   "zake7749/chinese-sft-stem-zh-hans"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned",
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": [
+   "https://github.com/zake7749/kyara"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T01:01:51Z",
+  "registry_revision": "f84e8aec"
+ }
+}

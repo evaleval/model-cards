@@ -1,0 +1,76 @@
+{
+ "model": "deepseek-ai/DeepSeek-R1-0528",
+ "repository": "deepseek-ai/DeepSeek-R1-0528",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "deepseek-ai/DeepSeek-R1-0528",
+   "revision": "4236a6af538feda4548eca9ab308586007567f52",
+   "developed_by": "deepseek-ai",
+   "model_type": "text-generation",
+   "license": "mit",
+   "release_date": "2025-05-28"
+  },
+  "lineage": {
+   "base_models": null,
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": "deepseek_v3",
+   "num_parameters": 684489845504,
+   "context_length": 163840,
+   "precision": [
+    "BF16",
+    "F8_E4M3",
+    "F32"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": null
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2501.12948"
+   ],
+   "code_repository": [
+    "https://github.com/deepseek-ai/DeepSeek-R1"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 10579,
+  "completion_tokens": 4352,
+  "cost": 0.00220672088
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 22
+}

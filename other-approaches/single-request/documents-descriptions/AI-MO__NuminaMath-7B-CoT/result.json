@@ -1,0 +1,95 @@
+{
+ "model": "AI-MO/NuminaMath-7B-CoT",
+ "repository": "project-numina/NuminaMath-7B-CoT",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "project-numina/NuminaMath-7B-CoT",
+   "revision": "ff7e3044218efe64128bd9c21f9ec66c3de04324",
+   "developed_by": "project-numina",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2024-07-15"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "deepseek-ai/deepseek-math-7b-base",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 6910365696,
+   "context_length": 4096,
+   "precision": [
+    "F32"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "AI-MO/NuminaMath-CoT"
+   ],
+   "training_data_size": {
+    "value": 860000,
+    "unit": "examples"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": [
+    "https://github.com/project-numina/aimo-progress-prize"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 3935,
+  "completion_tokens": 1514,
+  "cost": 0.000830746
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors",
+  "links.tech_report"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty",
+  "links.tech_report: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "links.tech_report"
+ ],
+ "fields_given": 29,
+ "fields_filled": 28
+}

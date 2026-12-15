@@ -1,0 +1,348 @@
+{
+ "model_id": "nvidia/Llama-3.1-Nemotron-Nano-8B-v1",
+ "requested_as": "nvidia/Llama-3.1-Nemotron-Nano-8B-v1",
+ "revision": "54641c1611fcff44fa4865626462445e0a153fc7",
+ "run": {
+  "id": "2026-12-15T01-09-26Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "9de4c5d7",
+    "model": "openai/gpt-6-luna",
+    "provider": "openai",
+    "reasoning": "low",
+    "passages": 156,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 5245,
+    "completion_tokens": 579,
+    "cost": 0.00094505,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/nvidia/Llama-3.1-Nemotron-Nano-8B-v1",
+   "fetched_at": "2026-12-15T00:58:15Z",
+   "status": "fetched",
+   "sha256": "e97c72d3c096663e2c81194a24799bd15d1d92c50fb0073ec0d3d708e7fdbaaa",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/nvidia/Llama-3.1-Nemotron-Nano-8B-v1/resolve/54641c1611fcff44fa4865626462445e0a153fc7/config.json",
+   "fetched_at": "2026-12-15T00:58:16Z",
+   "status": "fetched",
+   "sha256": "a0530bd200627614dee5ed836f5397f7cf5fed128431fab17541a01e492d01dc",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/nvidia/Llama-3.1-Nemotron-Nano-8B-v1/resolve/54641c1611fcff44fa4865626462445e0a153fc7/README.md",
+   "fetched_at": "2026-12-15T00:58:16Z",
+   "status": "fetched, read",
+   "sha256": "67603057bc8471e5c1972801a22ab9959f6ec2da9d6902f5d59b406568ceb3b4",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2505.00949.txt",
+   "url": "https://arxiv.org/abs/2505.00949",
+   "status": "names the model",
+   "sha256_of_pdf": "03a2f734b0ef68909cea7d4b9d4aa8797346cb859706da4cb236ae9fef37a733",
+   "fetched_at": "2026-12-15T00:57:13Z",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2502.00203.txt",
+   "url": "https://arxiv.org/abs/2502.00203",
+   "status": "does not name the model",
+   "sha256_of_pdf": "1a68f20b8ef4e93e776a8b6fc5bff46a6508f058c308e77a4db04c80393decb4",
+   "fetched_at": "2026-12-15T00:57:16Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T01:09:26Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/nvidia/Llama-3.1-Nemotron-Nano-8B-v1"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/nvidia/Llama-3.1-Nemotron-Nano-8B-v1"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license_name",
+   "declared_as": "other",
+   "url": "https://huggingface.co/api/models/nvidia/Llama-3.1-Nemotron-Nano-8B-v1"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/nvidia/Llama-3.1-Nemotron-Nano-8B-v1"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/nvidia/Llama-3.1-Nemotron-Nano-8B-v1/resolve/54641c1611fcff44fa4865626462445e0a153fc7/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/nvidia/Llama-3.1-Nemotron-Nano-8B-v1"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/nvidia/Llama-3.1-Nemotron-Nano-8B-v1"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/nvidia/Llama-3.1-Nemotron-Nano-8B-v1/resolve/54641c1611fcff44fa4865626462445e0a153fc7/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/nvidia/Llama-3.1-Nemotron-Nano-8B-v1"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 39,
+     "to": 40,
+     "line_from": 69,
+     "line_to": 69,
+     "section": [
+      "Llama-3.1-Nemotron-Nano-8B-v1",
+      "Intended use"
+     ],
+     "quote": "Llama-3.1-Nemotron-Nano-8B-v1 is a general purpose reasoning and chat model intended to be used in English and coding languages. Other non-English languages (German, French, Italian, Portuguese, Hindi, Spanish, and Thai) are also supported.",
+     "about": "model",
+     "value": [
+      "en",
+      "de",
+      "fr",
+      "it",
+      "pt",
+      "hi",
+      "es",
+      "th"
+     ],
+     "url": "https://huggingface.co/nvidia/Llama-3.1-Nemotron-Nano-8B-v1/blob/54641c1611fcff44fa4865626462445e0a153fc7/README.md?code=true#L69-L69"
+    }
+   ],
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/nvidia/Llama-3.1-Nemotron-Nano-8B-v1"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/nvidia/Llama-3.1-Nemotron-Nano-8B-v1"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/nvidia/Llama-3.1-Nemotron-Nano-8B-v1"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/nvidia/Llama-3.1-Nemotron-Nano-8B-v1"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/nvidia/Llama-3.1-Nemotron-Nano-8B-v1"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/nvidia/Llama-3.1-Nemotron-Nano-8B-v1"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/nvidia/Llama-3.1-Nemotron-Nano-8B-v1"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": true,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/nvidia/Llama-3.1-Nemotron-Nano-8B-v1"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model. What it states about a base model does not count. The README speaks of a cutoff, so the chat template does not count",
+   "about_a_base_model": [
+    {
+     "from": 25,
+     "to": 25,
+     "line_from": 45,
+     "line_to": 45,
+     "section": [
+      "Llama-3.1-Nemotron-Nano-8B-v1",
+      "License/Terms of Use"
+     ],
+     "quote": "**Data Freshness:** The pretraining data has a cutoff of 2023 per Meta Llama 3.1 8B",
+     "words": "2023",
+     "about": "base",
+     "value": "2023",
+     "url": "https://huggingface.co/nvidia/Llama-3.1-Nemotron-Nano-8B-v1/blob/54641c1611fcff44fa4865626462445e0a153fc7/README.md?code=true#L45-L45"
+    }
+   ],
+   "chat_template": {
+    "value": null,
+    "filled_by": null,
+    "reason": "the chat template names no cutoff"
+   }
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 9,
+     "to": 10,
+     "line_from": 26,
+     "line_to": 26,
+     "section": [
+      "Llama-3.1-Nemotron-Nano-8B-v1",
+      "Model Overview"
+     ],
+     "quote": "This model underwent a multi-phase post-training process to enhance both its reasoning and non-reasoning capabilities. This includes a supervised fine-tuning stage for Math, Code, Reasoning, and Tool Calling as well as multiple reinforcement learning (RL) stages using REINFORCE (RLOO) and Online Reward-aware Preference Optimization (RPO) algorithms for both chat and instruction-following.",
+     "about": "model",
+     "value": [
+      "instruction-tuned",
+      "aligned"
+     ],
+     "url": "https://huggingface.co/nvidia/Llama-3.1-Nemotron-Nano-8B-v1/blob/54641c1611fcff44fa4865626462445e0a153fc7/README.md?code=true#L26-L26"
+    }
+   ],
+   "url": "https://huggingface.co/nvidia/Llama-3.1-Nemotron-Nano-8B-v1/resolve/54641c1611fcff44fa4865626462445e0a153fc7/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 4,
+   "first": "model-00001-of-00004.safetensors",
+   "url": "https://huggingface.co/api/models/nvidia/Llama-3.1-Nemotron-Nano-8B-v1"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/nvidia/Llama-3.1-Nemotron-Nano-8B-v1"
+  },
+  "links.tech_report": {
+   "filled_by": "checked",
+   "papers": [
+    {
+     "arxiv_id": "2505.00949",
+     "url": "https://arxiv.org/abs/2505.00949",
+     "named_as": "Llama-3.1-Nemotron-Nano-8B-v1",
+     "search": "exact name of the repository"
+    }
+   ]
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/nvidia/Llama-3.1-Nemotron-Nano-8B-v1"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

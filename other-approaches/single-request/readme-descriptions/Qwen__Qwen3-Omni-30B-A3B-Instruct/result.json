@@ -1,0 +1,102 @@
+{
+ "model": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
+ "repository": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
+   "revision": null,
+   "developed_by": "qwen",
+   "model_type": "any-to-any",
+   "license": "apache-2.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": null,
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": "qwen3-omni",
+   "num_parameters": 30000000000,
+   "context_length": null,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en",
+    "zh",
+    "ko",
+    "ja",
+    "de",
+    "ru",
+    "it",
+    "fr",
+    "es",
+    "pt",
+    "ms",
+    "nl",
+    "id",
+    "tr",
+    "vi",
+    "ar",
+    "ur"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text",
+    "image",
+    "audio",
+    "video"
+   ],
+   "output_modalities": [
+    "text",
+    "audio"
+   ],
+   "reasoning_mode": false,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": null
+  },
+  "links": {
+   "tech_report": [
+    "https://github.com/QwenLM/Qwen3-Omni/blob/main/assets/Qwen3_Omni.pdf"
+   ],
+   "code_repository": [
+    "https://github.com/QwenLM/Qwen3-Omni"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 29861,
+  "completion_tokens": 2510,
+  "cost": 0.00356697656
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 20
+}

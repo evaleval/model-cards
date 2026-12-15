@@ -1,0 +1,82 @@
+{
+ "model": "oopere/Llama-3.2-1B-pruned-40pct",
+ "repository": "oopere/Llama-3.2-1B-pruned-40pct",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "oopere/Llama-3.2-1B-pruned-40pct",
+   "revision": "a20fea55afd72e3b3e6a3008e242090bae89ba3e",
+   "developed_by": "oopere",
+   "model_type": "text-generation",
+   "license": "llama3.2",
+   "release_date": "2024-11-16"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "meta-llama/Llama-3.2-1B",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 913770496,
+   "context_length": 131072,
+   "precision": [
+    "BF16"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": false,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "pretrained-only"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://doi.org/10.31219/osf.io/qgxea",
+    "https://arxiv.org/abs/2512.22671"
+   ],
+   "code_repository": [
+    "https://github.com/peremartra/Large-Language-Model-Notebooks-Course"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 3224,
+  "completion_tokens": 1980,
+  "cost": 0.00078856288
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 24
+}

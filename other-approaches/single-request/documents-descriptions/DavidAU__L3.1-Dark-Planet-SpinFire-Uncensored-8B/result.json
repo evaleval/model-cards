@@ -1,0 +1,76 @@
+{
+ "model": "DavidAU/L3.1-Dark-Planet-SpinFire-Uncensored-8B",
+ "repository": "DavidAU/L3.1-Dark-Planet-SpinFire-Uncensored-8B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "DavidAU/L3.1-Dark-Planet-SpinFire-Uncensored-8B",
+   "revision": "577c9592214bf881bcd49f2dad04fee85360b509",
+   "developed_by": "davidau",
+   "model_type": "text-generation",
+   "license": null,
+   "release_date": "2024-11-10"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 8030261248,
+   "context_length": 131072,
+   "precision": [
+    "BF16"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": "2023-12",
+   "adaptations": null
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5218,
+  "completion_tokens": 2155,
+  "cost": 0.00103542488
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models"
+ ],
+ "fields_given": 29,
+ "fields_filled": 21
+}

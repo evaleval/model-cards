@@ -1,0 +1,68 @@
+{
+ "identity": {
+  "model_id": "teknium/OpenHermes-2.5-Mistral-7B",
+  "revision": "24c0bea14d53e6f67f1fbe2eca5bfe7cae389b33",
+  "developed_by": "teknium",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2023-10-29"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "mistralai/Mistral-7B-v0.1",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 7241748480,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "teknium/OpenHermes-2.5"
+  ],
+  "training_data_size": {
+   "value": 1000000,
+   "unit": "examples"
+  },
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T01:00:52Z",
+  "registry_revision": "f84e8aec"
+ }
+}

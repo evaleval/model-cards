@@ -1,0 +1,102 @@
+{
+ "model": "AIDC-AI/Ovis2-34B",
+ "repository": "ATH-MaaS/Ovis2-34B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "ATH-MaaS/Ovis2-34B",
+   "revision": null,
+   "developed_by": "aidc-ai",
+   "model_type": "image-text-to-text",
+   "license": "apache-2.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "Qwen/Qwen2.5-32B-Instruct",
+     "relationship": null
+    },
+    {
+     "id": "apple/aimv2-1B-patch14-448",
+     "relationship": null
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": "ovis",
+   "num_parameters": 34000000000,
+   "context_length": 32768,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en",
+    "zh"
+   ],
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": true,
+   "input_modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": [
+    "AIDC-AI/Ovis-dataset"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": null
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2405.20797"
+   ],
+   "code_repository": [
+    "https://github.com/AIDC-AI/Ovis"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5476,
+  "completion_tokens": 4869,
+  "cost": 0.00187079256
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision",
+  "lineage.base_models"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'",
+  "lineage.base_models.0.relationship: None is not one of ['finetune', 'adapter', 'quantized', 'merge']",
+  "lineage.base_models.1.relationship: None is not one of ['finetune', 'adapter', 'quantized', 'merge']"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models"
+ ],
+ "fields_given": 29,
+ "fields_filled": 21
+}

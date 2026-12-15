@@ -1,0 +1,80 @@
+{
+ "model": "LeroyDyer/LCARS_AI_StarTrek_Computer",
+ "repository": "LeroyDyer/LCARS_AI_StarTrek_Computer",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "LeroyDyer/LCARS_AI_StarTrek_Computer",
+   "revision": null,
+   "developed_by": null,
+   "model_type": "text2text-generation",
+   "license": "mit",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": null,
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": "mistral",
+   "num_parameters": null,
+   "context_length": 128000,
+   "precision": null,
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": null,
+   "conversational": null,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": null
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 2759,
+  "completion_tokens": 1981,
+  "cost": 0.00075545456
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.model_type",
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.model_type: 'text2text-generation' is not one of ['any-to-any', 'audio-classification', 'audio-text-to-text', 'audio-to-audio', 'automatic-speech-recognition', 'depth-estimation', 'document-question-answering', '",
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "identity.model_type"
+ ],
+ "fields_given": 29,
+ "fields_filled": 11
+}

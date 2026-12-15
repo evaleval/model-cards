@@ -1,0 +1,385 @@
+{
+ "model_id": "OpenLLM-France/Lucie-7B",
+ "requested_as": "OpenLLM-France/Lucie-7B",
+ "revision": "8d8e8324a159e807589a8505bda937016c227076",
+ "run": {
+  "id": "2026-12-15T01-09-23Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "7cd9db63",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 171,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 5821,
+    "completion_tokens": 1434,
+    "cost": 0.00049317912,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/OpenLLM-France/Lucie-7B",
+   "fetched_at": "2026-12-15T00:58:07Z",
+   "status": "fetched",
+   "sha256": "395e1d603c8e154e6c6160fdf955e5dd22d210a796cadb18a5070f83940e0a46",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/OpenLLM-France/Lucie-7B/resolve/8d8e8324a159e807589a8505bda937016c227076/config.json",
+   "fetched_at": "2026-12-15T00:58:07Z",
+   "status": "fetched",
+   "sha256": "2ef88a0f3d31fb5cf6d574a8c205b027084c538c3a84114d29408d08af10de1e",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/OpenLLM-France/Lucie-7B/resolve/8d8e8324a159e807589a8505bda937016c227076/README.md",
+   "fetched_at": "2026-12-15T00:58:07Z",
+   "status": "fetched, read",
+   "sha256": "0cdc56c78884c1aa8db4cc5e98ba392dd6c15d27915c88cbb5cccba5dfcf5721",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2503.12294.txt",
+   "url": "https://arxiv.org/abs/2503.12294",
+   "status": "names the model",
+   "sha256_of_pdf": "dcc61ceb5c4de0e2bd820807ae32be18dd4a88079a748cd0c9339cff92faf6ca",
+   "fetched_at": "2026-12-15T00:58:16Z",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T01:09:24Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/OpenLLM-France/Lucie-7B"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/OpenLLM-France/Lucie-7B"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/OpenLLM-France/Lucie-7B"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/OpenLLM-France/Lucie-7B"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/OpenLLM-France/Lucie-7B/resolve/8d8e8324a159e807589a8505bda937016c227076/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/OpenLLM-France/Lucie-7B"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/OpenLLM-France/Lucie-7B"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/OpenLLM-France/Lucie-7B/resolve/8d8e8324a159e807589a8505bda937016c227076/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/OpenLLM-France/Lucie-7B"
+  },
+  "specifications.languages": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "metadata_codes": [
+    "fr",
+    "en",
+    "it",
+    "de",
+    "es"
+   ],
+   "url": "https://huggingface.co/api/models/OpenLLM-France/Lucie-7B"
+  },
+  "specifications.library": {
+   "filled_by": null,
+   "reason": "Hugging Face shows no library for the repository"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/OpenLLM-France/Lucie-7B"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/OpenLLM-France/Lucie-7B"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/OpenLLM-France/Lucie-7B"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/OpenLLM-France/Lucie-7B"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/OpenLLM-France/Lucie-7B"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states several values for this model, and no rule picks one ({\"unit\": \"tokens\", \"value\": 3000000000000}, {\"unit\": \"tokens\", \"value\": 3100000000000}, {\"unit\": \"tokens\", \"value\": 5000000000})",
+   "passages": [
+    {
+     "from": 25,
+     "to": 25,
+     "line_from": 59,
+     "line_to": 66,
+     "section": [
+      "Model Card for Lucie-7B",
+      "Model Description"
+     ],
+     "quote": "Lucie-7B was trained on 3 trillion tokens of multilingual data, including\nEnglish (33.2%),\nFrench (32.4%),\nGerman (6.9%),\nSpanish (6.6%),\nItalian (3.8%),\nand parallel data from those languages (2.5%),\nas well as several programming languages (14.7%).",
+     "words": "3 trillion",
+     "about": "model",
+     "value": {
+      "value": 3000000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/OpenLLM-France/Lucie-7B/blob/8d8e8324a159e807589a8505bda937016c227076/README.md?code=true#L59-L66"
+    },
+    {
+     "from": 77,
+     "to": 77,
+     "line_from": 189,
+     "line_to": 189,
+     "section": [
+      "Model Card for Lucie-7B",
+      "Training Details",
+      "Training Procedure",
+      "Training Hyperparameters"
+     ],
+     "quote": "Main pre-training on 3.1T tokens, with a context length of 4096,",
+     "words": "3.1T",
+     "about": "model",
+     "value": {
+      "value": 3100000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/OpenLLM-France/Lucie-7B/blob/8d8e8324a159e807589a8505bda937016c227076/README.md?code=true#L189-L189"
+    },
+    {
+     "from": 79,
+     "to": 79,
+     "line_from": 190,
+     "line_to": 190,
+     "section": [
+      "Model Card for Lucie-7B",
+      "Training Details",
+      "Training Procedure",
+      "Training Hyperparameters"
+     ],
+     "quote": "Context extension on 5B tokens, with a context length of 32000,",
+     "words": "5B",
+     "about": "model",
+     "value": {
+      "value": 5000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/OpenLLM-France/Lucie-7B/blob/8d8e8324a159e807589a8505bda937016c227076/README.md?code=true#L190-L190"
+    },
+    {
+     "from": 81,
+     "to": 81,
+     "line_from": 191,
+     "line_to": 191,
+     "section": [
+      "Model Card for Lucie-7B",
+      "Training Details",
+      "Training Procedure",
+      "Training Hyperparameters"
+     ],
+     "quote": "Annealing on 5B tokens of high quality data composed of a mixture of new data and data seen during training.",
+     "words": "5B",
+     "about": "model",
+     "value": {
+      "value": 5000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/OpenLLM-France/Lucie-7B/blob/8d8e8324a159e807589a8505bda937016c227076/README.md?code=true#L191-L191"
+    }
+   ]
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 24,
+     "to": 24,
+     "line_from": 57,
+     "line_to": 57,
+     "section": [
+      "Model Card for Lucie-7B",
+      "Model Description"
+     ],
+     "quote": "Lucie-7B is a pretrained 7B parameter causal language model built by [LINAGORA](https://labs.linagora.com/) and [OpenLLM-France](https://github.com/OpenLLM-France).",
+     "about": "model",
+     "value": [
+      "pretrained-only"
+     ],
+     "url": "https://huggingface.co/OpenLLM-France/Lucie-7B/blob/8d8e8324a159e807589a8505bda937016c227076/README.md?code=true#L57-L57"
+    }
+   ],
+   "url": "https://huggingface.co/OpenLLM-France/Lucie-7B/resolve/8d8e8324a159e807589a8505bda937016c227076/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 3,
+   "first": "model-00001-of-00003.safetensors",
+   "url": "https://huggingface.co/api/models/OpenLLM-France/Lucie-7B"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/OpenLLM-France/Lucie-7B"
+  },
+  "links.tech_report": {
+   "filled_by": "checked",
+   "papers": [
+    {
+     "arxiv_id": "2503.12294",
+     "url": "https://arxiv.org/abs/2503.12294",
+     "named_as": "Lucie-7B",
+     "search": "exact name of the repository"
+    }
+   ]
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 57,
+     "to": 57,
+     "line_from": 163,
+     "line_to": 163,
+     "section": [
+      "Model Card for Lucie-7B",
+      "Training Details",
+      "Training Procedure"
+     ],
+     "quote": "The training code is available at [https://github.com/OpenLLM-France/Lucie-Training](https://github.com/OpenLLM-France/Lucie-Training).",
+     "about": "model",
+     "value": "https://github.com/OpenLLM-France/Lucie-Training",
+     "url": "https://huggingface.co/OpenLLM-France/Lucie-7B/blob/8d8e8324a159e807589a8505bda937016c227076/README.md?code=true#L163-L163"
+    }
+   ],
+   "url": "https://huggingface.co/OpenLLM-France/Lucie-7B/resolve/8d8e8324a159e807589a8505bda937016c227076/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/OpenLLM-France/Lucie-7B"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

@@ -1,0 +1,93 @@
+{
+ "model": "IntervitensInc/internlm2_5-20b-llamafied",
+ "repository": "IntervitensInc/internlm2_5-20b-llamafied",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "IntervitensInc/internlm2_5-20b-llamafied",
+   "revision": "0b6fc3cc0b9bf3529816061eb508483c20b77fe9",
+   "developed_by": "intervitensinc",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2024-08-06"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "internlm/internlm2_5-20b",
+     "relationship": null
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 19861149696,
+   "context_length": 262144,
+   "precision": [
+    "BF16"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": null
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "pretrained-only"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2403.17297"
+   ],
+   "code_repository": [
+    "https://github.com/InternLM/InternLM"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5450,
+  "completion_tokens": 5254,
+  "cost": 0.00196926688
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "lineage.successors",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "lineage.base_models.0.relationship: None is not one of ['finetune', 'adapter', 'quantized', 'merge']",
+  "lineage.successors: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 24
+}

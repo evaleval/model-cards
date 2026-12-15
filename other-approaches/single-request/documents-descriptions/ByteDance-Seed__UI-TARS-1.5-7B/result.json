@@ -1,0 +1,79 @@
+{
+ "model": "ByteDance-Seed/UI-TARS-1.5-7B",
+ "repository": "ByteDance-Seed/UI-TARS-1.5-7B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "ByteDance-Seed/UI-TARS-1.5-7B",
+   "revision": "683d002dd99d8f95104d31e70391a39348857f4e",
+   "developed_by": "bytedance-seed",
+   "model_type": "image-text-to-text",
+   "license": "apache-2.0",
+   "release_date": "2025-04-16"
+  },
+  "lineage": {
+   "base_models": null,
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "qwen2_5_vl",
+   "num_parameters": 8292166656,
+   "context_length": 128000,
+   "precision": [
+    "F32"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": true,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": null
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2501.12326"
+   ],
+   "code_repository": [
+    "https://github.com/bytedance/UI-TARS",
+    "https://github.com/bytedance/UI-TARS-desktop"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6025,
+  "completion_tokens": 2354,
+  "cost": 0.00117301688
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 23
+}

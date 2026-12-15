@@ -1,0 +1,101 @@
+{
+ "model": "pankajmathur/model_007_13b_v2",
+ "repository": "pankajmathur/model_007_13b_v2",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "pankajmathur/model_007_13b_v2",
+   "revision": "1de3fd06276a1e2e9145df370685ddc0a6b3bfef",
+   "developed_by": "pankajmathur",
+   "model_type": "text-generation",
+   "license": "llama2",
+   "release_date": "2023-08-12"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "TheBloke/Llama-2-13B-fp16",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 13015864320,
+   "context_length": 4096,
+   "precision": [
+    "F16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "garage-bAInd/Open-Platypus",
+    "ehartford/dolphin",
+    "psmathur/orca_mini_v1_dataset",
+    "psmathur/WizardLM_Orca",
+    "psmathur/alpaca_orca",
+    "psmathur/dolly-v2_orca",
+    "tatsu-lab/alpaca",
+    "databricks/databricks-dolly-15k",
+    "WizardLM/WizardLM_evol_instruct_V2_196k"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6513,
+  "completion_tokens": 1775,
+  "cost": 0.00105061488
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "links.tech_report: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report"
+ ],
+ "fields_given": 29,
+ "fields_filled": 27
+}

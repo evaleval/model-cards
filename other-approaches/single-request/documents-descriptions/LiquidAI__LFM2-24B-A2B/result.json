@@ -1,0 +1,90 @@
+{
+ "model": "LiquidAI/LFM2-24B-A2B",
+ "repository": "LiquidAI/LFM2-24B-A2B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "LiquidAI/LFM2-24B-A2B",
+   "revision": "20052c41d2a7ccca3d5325331dd54de0c4d9021e",
+   "developed_by": "liquidai",
+   "model_type": "text-generation",
+   "license": "lfm1.0",
+   "release_date": "2026-02-24"
+  },
+  "lineage": {
+   "base_models": null,
+   "successors": [
+    "LiquidAI/LFM2.5-24B-A2B"
+   ]
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": "lfm2",
+   "num_parameters": 23843661440,
+   "context_length": 128000,
+   "precision": [
+    "BF16",
+    "F32"
+   ],
+   "languages": [
+    "en",
+    "ar",
+    "zh",
+    "fr",
+    "de",
+    "ja",
+    "ko",
+    "es",
+    "pt"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": {
+    "value": 17000000000000,
+    "unit": "tokens"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2511.23404"
+   ],
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 8556,
+  "completion_tokens": 3082,
+  "cost": 0.00163508688
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 25
+}

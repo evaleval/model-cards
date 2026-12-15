@@ -1,0 +1,94 @@
+{
+ "model": "EVA-UNIT-01/EVA-Qwen2.5-72B-v0.2",
+ "repository": "EVA-UNIT-01/EVA-Qwen2.5-72B-v0.2",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "EVA-UNIT-01/EVA-Qwen2.5-72B-v0.2",
+   "revision": null,
+   "developed_by": "eva-unit-01",
+   "model_type": "text-generation",
+   "license": "qwen",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "Qwen/Qwen2.5-72B",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "qwen2",
+   "num_parameters": 72000000000,
+   "context_length": 10240,
+   "precision": [
+    "BF16"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "anthracite-org/kalo-opus-instruct-22k-no-refusal",
+    "Nopm/Opus_WritingStruct",
+    "Gryphe/Sonnet3.5-SlimOrcaDedupCleaned",
+    "Gryphe/Sonnet3.5-Charcard-Roleplay",
+    "Gryphe/ChatGPT-4o-Writing-Prompts",
+    "Epiculous/Synthstruct-Gens-v1.1-Filtered-n-Cleaned",
+    "Epiculous/SynthRP-Gens-v1.1-Filtered-n-Cleaned",
+    "nothingiisreal/Reddit-Dirty-And-WritingPrompts",
+    "allura-org/Celeste-1.x-data-mixture",
+    "cognitivecomputations/dolphin-2.9.3"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": [
+    "https://github.com/axolotl-ai-cloud/axolotl"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 7746,
+  "completion_tokens": 2108,
+  "cost": 0.00128151856
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 22
+}

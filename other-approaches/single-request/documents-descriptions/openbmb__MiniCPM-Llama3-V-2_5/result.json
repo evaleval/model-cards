@@ -1,0 +1,91 @@
+{
+ "model": "openbmb/MiniCPM-Llama3-V-2_5",
+ "repository": "openbmb/MiniCPM-Llama3-V-2_5",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "openbmb/MiniCPM-Llama3-V-2_5",
+   "revision": "fd7f352fac0e06d0d818b23f98e3ec8c64267a57",
+   "developed_by": "openbmb",
+   "model_type": "image-text-to-text",
+   "license": "minicpm-model-license",
+   "release_date": "2024-05-20"
+  },
+  "lineage": {
+   "base_models": null,
+   "successors": [
+    "openbmb/MiniCPM-V-2_6"
+   ]
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "minicpmv",
+   "num_parameters": 8537092336,
+   "context_length": 8192,
+   "precision": [
+    "F16"
+   ],
+   "languages": [
+    "en",
+    "zh",
+    "de",
+    "fr",
+    "es",
+    "it",
+    "ko",
+    "ja"
+   ],
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": true,
+   "input_modalities": [
+    "text",
+    "image"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "openbmb/RLAIF-V-Dataset"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://github.com/OpenBMB/MiniCPM-V/tree/main/docs/MiniCPM_Llama3_V_25_technical_report.pdf"
+   ],
+   "code_repository": [
+    "https://github.com/OpenBMB/MiniCPM-V"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6523,
+  "completion_tokens": 2755,
+  "cost": 0.00133971488
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 26
+}

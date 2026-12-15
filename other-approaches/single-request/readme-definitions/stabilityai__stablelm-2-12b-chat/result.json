@@ -1,0 +1,103 @@
+{
+ "model": "stabilityai/stablelm-2-12b-chat",
+ "repository": "stabilityai/stablelm-2-12b-chat",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "told the definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "stabilityai/stablelm-2-12b-chat",
+   "revision": null,
+   "developed_by": "stabilityai",
+   "model_type": "text-generation",
+   "license": "stabilityai-non-commercial-research-community-license",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "stablelm",
+   "num_parameters": 12000000000,
+   "context_length": null,
+   "precision": null,
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": [
+    "HuggingFaceH4/ultrachat_200k",
+    "allenai/ultrafeedback_binarized_cleaned",
+    "meta-math/MetaMathQA",
+    "WizardLM/WizardLM_evol_instruct_V2_196k",
+    "openchat/openchat_sharegpt4_dataset",
+    "LDJnr/Capybara",
+    "Intel/orca_dpo_pairs",
+    "hkust-nlp/deita-10k-v0",
+    "Anthropic/hh-rlhf",
+    "glaiveai/glaive-function-calling-v2",
+    "Open-Orca/SlimOrca",
+    "teknium/OpenHermes-2.5",
+    "argilla/dpo-mix-7k"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "manual"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2402.17834"
+   ],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 4346,
+  "completion_tokens": 4278,
+  "cost": 0.00152546016
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision",
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'",
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository"
+ ],
+ "fields_given": 29,
+ "fields_filled": 23
+}

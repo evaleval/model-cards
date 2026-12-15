@@ -1,0 +1,100 @@
+{
+ "model": "M4-ai/TinyMistral-248M-v3",
+ "repository": "M4-ai/TinyMistral-248M-v3",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "M4-ai/TinyMistral-248M-v3",
+   "revision": "5afbc96ddc964c68282cd970ef49e8d1a5e81c52",
+   "developed_by": "m4-ai",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2024-02-05"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "mistral",
+   "num_parameters": 248024064,
+   "context_length": 32768,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "Locutusque/TM-DATA-V2",
+    "LLM360/TxT360",
+    "mlfoundations/dclm-baseline-1.0",
+    "Skylion007/openwebtext",
+    "JeanKaddour/minipile",
+    "eminorhan/gutenberg_en"
+   ],
+   "training_data_size": {
+    "value": 21000000000,
+    "unit": "tokens"
+   },
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 8554,
+  "completion_tokens": 1248,
+  "cost": 0.00101052112
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report",
+  "training_context.adaptations"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty",
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "links.tech_report: [] should be non-empty",
+  "training_context.adaptations: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report",
+  "training_context.adaptations"
+ ],
+ "fields_given": 29,
+ "fields_filled": 28
+}

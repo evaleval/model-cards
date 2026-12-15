@@ -1,0 +1,409 @@
+{
+ "model_id": "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24",
+ "requested_as": "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24",
+ "revision": "7499757d9f41a2965b0e9db94c976e0982e292b8",
+ "run": {
+  "id": "2026-12-15T01-09-29Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "2b660125",
+    "model": "openai/gpt-6-luna",
+    "provider": "openai",
+    "reasoning": "low",
+    "passages": 93,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 5508,
+    "completion_tokens": 973,
+    "cost": 0.001174925,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24",
+   "fetched_at": "2026-12-15T01:01:29Z",
+   "status": "fetched",
+   "sha256": "5b20c3b76da5584133b953108e6daafae2f67d833d0794aa9acee9fd317cdde9",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24/resolve/7499757d9f41a2965b0e9db94c976e0982e292b8/config.json",
+   "fetched_at": "2026-12-15T01:01:29Z",
+   "status": "fetched",
+   "sha256": "7daba15d456549f0e85a86fea7541c70beab3ee2b3a296d972b63a5d61db74fe",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24/resolve/7499757d9f41a2965b0e9db94c976e0982e292b8/README.md",
+   "fetched_at": "2026-12-15T01:01:30Z",
+   "status": "fetched, read",
+   "sha256": "c0acbac3cd94aa672398764e044181008ac273837550fef8670373e8a79db90e",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2405.13929.txt",
+   "url": "https://arxiv.org/abs/2405.13929",
+   "status": "names the model",
+   "sha256_of_pdf": "12f8a0d5beccc1461c8409a6426e8fc7959011eea0a909d59f4d8b0989ffc3b8",
+   "fetched_at": "2026-12-15T01:01:38Z",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T01:09:30Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24/resolve/7499757d9f41a2965b0e9db94c976e0982e292b8/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24/resolve/7499757d9f41a2965b0e9db94c976e0982e292b8/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24"
+  },
+  "specifications.languages": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "metadata_codes": [
+    "en",
+    "ru"
+   ],
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model. 3 answers of the reading model failed a check (see refused)"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 4,
+     "to": 4,
+     "line_from": 19,
+     "line_to": 19,
+     "section": [
+      "Vikhr-Nemo-12B-Instruct-R-21-09-24",
+      "Описание"
+     ],
+     "quote": "**Vikhr-Nemo** - это наша флагманская унимодальная LLM (Large Language Model) представляющая из себя улучшенную версию [mistralai/Mistral-Nemo-Instruct-2407](https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407) командой **VikhrModels**, адаптированную преимущественно для русского и английского языков. Для ее обучения мы использовали несколько этапов включающих в себя **SFT** и **SMPO** - нашу собственную вариацию DPO, подробнее читайте в секции *\"Как эта модель создавалась\"*.",
+     "about": "model",
+     "value": [
+      "instruction-tuned",
+      "aligned"
+     ],
+     "url": "https://huggingface.co/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24/blob/7499757d9f41a2965b0e9db94c976e0982e292b8/README.md?code=true#L19-L19"
+    },
+    {
+     "from": 56,
+     "to": 56,
+     "line_from": 186,
+     "line_to": 186,
+     "section": [
+      "Vikhr-Nemo-12B-Instruct-R-21-09-24",
+      "Как эта модель создавалась",
+      "Инструктивная SFT часть"
+     ],
+     "quote": "Для SFT этапа обучения модели мы подготовили большой (150к инструкций) инструктивный синтетический датасет [Vikhrmodels/GrandMaster-PRO-MAX](https://huggingface.co/datasets/Vikhrmodels/GrandMaster-PRO-MAX). Его особенностью является встроеный CoT (Chain-Of-Thought), для сбора которого мы использовали модифицированный промет для gpt-4-turbo, подробности в карточке датасета.",
+     "about": "model",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24/blob/7499757d9f41a2965b0e9db94c976e0982e292b8/README.md?code=true#L186-L186"
+    },
+    {
+     "from": 64,
+     "to": 64,
+     "line_from": 196,
+     "line_to": 196,
+     "section": [
+      "Vikhr-Nemo-12B-Instruct-R-21-09-24",
+      "Как эта модель создавалась",
+      "Этап алайнмента с SMPO"
+     ],
+     "quote": "4) Дообучили SFT чекпоинт с помощью нашего метода SMPO используя полученный датасет из этапа 3.",
+     "about": "model",
+     "value": [
+      "aligned"
+     ],
+     "url": "https://huggingface.co/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24/blob/7499757d9f41a2965b0e9db94c976e0982e292b8/README.md?code=true#L196-L196"
+    }
+   ],
+   "url": "https://huggingface.co/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24/resolve/7499757d9f41a2965b0e9db94c976e0982e292b8/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 6,
+   "first": "model-00001-of-00005.safetensors",
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24"
+  },
+  "links.tech_report": {
+   "filled_by": "checked",
+   "papers": [
+    {
+     "arxiv_id": "2405.13929",
+     "url": "https://arxiv.org/abs/2405.13929",
+     "named_as": "Vikhr-Nemo-12B-Instruct-R-21-09-24",
+     "search": "exact name of the repository"
+    }
+   ]
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 7,
+     "to": 7,
+     "line_from": 23,
+     "line_to": 23,
+     "section": [
+      "Vikhr-Nemo-12B-Instruct-R-21-09-24",
+      "Описание"
+     ],
+     "quote": "Весь использованный код для обучения доступен в нашем репозитории [effective_llm_alignment](https://github.com/VikhrModels/effective_llm_alignment/) на GitHub, а основные датасеты доступны в нашем [профиле на HF](https://huggingface.co/Vikhrmodels).",
+     "about": "model",
+     "value": "https://github.com/VikhrModels/effective_llm_alignment",
+     "url": "https://huggingface.co/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24/blob/7499757d9f41a2965b0e9db94c976e0982e292b8/README.md?code=true#L23-L23"
+    }
+   ],
+   "url": "https://huggingface.co/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24/resolve/7499757d9f41a2965b0e9db94c976e0982e292b8/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": [
+  {
+   "field": "specifications.languages",
+   "reason": "left out, because neither the English name of the language nor the code stands in the passage: ru, en",
+   "answer": {
+    "field": "specifications.languages",
+    "from": 4,
+    "to": 4,
+    "starts": "**Vikhr-Nemo** - это наша флагманская",
+    "about": "model",
+    "value": [
+     "ru",
+     "en"
+    ]
+   }
+  },
+  {
+   "field": "training_context.training_data_size",
+   "reason": "the words are no amount that code can turn into a number",
+   "answer": {
+    "field": "training_context.training_data_size",
+    "from": 56,
+    "to": 56,
+    "starts": "Для SFT этапа обучения модели",
+    "about": "model",
+    "value": {
+     "amount": "150к",
+     "unit": "examples"
+    }
+   }
+  },
+  {
+   "field": "training_context.training_data_size",
+   "reason": "no word for the unit examples stands in the passage",
+   "answer": {
+    "field": "training_context.training_data_size",
+    "from": 57,
+    "to": 57,
+    "starts": "Кроме того, для того чтобы",
+    "about": "model",
+    "value": {
+     "amount": "50k",
+     "unit": "examples"
+    }
+   }
+  },
+  {
+   "field": "training_context.training_data_size",
+   "reason": "the words are no amount that code can turn into a number",
+   "answer": {
+    "field": "training_context.training_data_size",
+    "from": 61,
+    "to": 61,
+    "starts": "2) Дедуплицировали и отфилтровали используя",
+    "about": "model",
+    "value": {
+     "amount": "10к",
+     "unit": "examples"
+    }
+   }
+  }
+ ]
+}

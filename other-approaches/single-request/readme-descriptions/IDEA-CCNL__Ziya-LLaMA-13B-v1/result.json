@@ -1,0 +1,101 @@
+{
+ "model": "IDEA-CCNL/Ziya-LLaMA-13B-v1",
+ "repository": "IDEA-CCNL/Ziya-LLaMA-13B-v1",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "IDEA-CCNL/Ziya-LLaMA-13B-v1",
+   "revision": null,
+   "developed_by": "idea-ccnl",
+   "model_type": "text-generation",
+   "license": "gpl-3.0",
+   "release_date": null
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "llama",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "llama",
+   "num_parameters": 13000000000,
+   "context_length": null,
+   "precision": [
+    "FP16"
+   ],
+   "languages": [
+    "en",
+    "zh"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "BELLE",
+    "Alpaca",
+    "Alpaca-GPT4",
+    "openwebtext",
+    "Books",
+    "Wikipedia",
+    "Code",
+    "Wudao"
+   ],
+   "training_data_size": {
+    "value": 125000000000,
+    "unit": "tokens"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2210.08590"
+   ],
+   "code_repository": [
+    "https://github.com/IDEA-CCNL/Fengshenbang-LM"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5213,
+  "completion_tokens": 2475,
+  "cost": 0.00114118256
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'"
+ ],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 24
+}

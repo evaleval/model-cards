@@ -1,0 +1,123 @@
+{
+ "model": "speakleash/Bielik-11B-v3.0-Instruct",
+ "repository": "speakleash/Bielik-11B-v3.0-Instruct",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "speakleash/Bielik-11B-v3.0-Instruct",
+   "revision": "735bfee1125fe8b497ac2769de94822a11f77167",
+   "developed_by": "speakleash",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2025-11-07"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "speakleash/Bielik-11B-v3-Base-20250730",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": "llama",
+   "num_parameters": 11168796672,
+   "context_length": null,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "pl",
+    "en",
+    "sq",
+    "bs",
+    "bg",
+    "hr",
+    "cs",
+    "da",
+    "et",
+    "fi",
+    "fr",
+    "el",
+    "es",
+    "is",
+    "lt",
+    "nl",
+    "de",
+    "no",
+    "pt",
+    "ru",
+    "ro",
+    "sr",
+    "sv",
+    "sk",
+    "sl",
+    "tr",
+    "uk",
+    "hu",
+    "it",
+    "lv"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "auto"
+  },
+  "links": {
+   "tech_report": [
+    "https://github.com/speakleash/bielik-papers/blob/main/v3/Bielik_11B_v3.pdf",
+    "https://arxiv.org/abs/2601.11579"
+   ],
+   "code_repository": [
+    "https://github.com/chrisociepa/allamo"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 6557,
+  "completion_tokens": 5611,
+  "cost": 0.00209753712
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.successors",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "lineage.successors: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 25
+}

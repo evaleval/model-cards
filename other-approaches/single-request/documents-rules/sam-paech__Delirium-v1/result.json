@@ -1,0 +1,79 @@
+{
+ "model": "sam-paech/Delirium-v1",
+ "repository": "sam-paech/Delirium-v1",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "sam-paech/Delirium-v1",
+   "revision": "98dc2dad47af405013c0584d752504ca448bd8eb",
+   "developed_by": "sam-paech",
+   "model_type": "text-generation",
+   "license": "gemma",
+   "release_date": "2024-10-17"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "unsloth/gemma-2-9b-it",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "gemma2",
+   "num_parameters": 9241705984,
+   "context_length": 8192,
+   "precision": [
+    "BF16"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": [
+    "sam-paech/gutenbergs_1_2_3_antislop-dpo"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 9761,
+  "completion_tokens": 2664,
+  "cost": 0.00154511112
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 23
+}

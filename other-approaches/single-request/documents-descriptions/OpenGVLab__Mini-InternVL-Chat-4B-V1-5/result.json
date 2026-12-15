@@ -1,0 +1,89 @@
+{
+ "model": "OpenGVLab/Mini-InternVL-Chat-4B-V1-5",
+ "repository": "OpenGVLab/Mini-InternVL-Chat-4B-V1-5",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents, schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "OpenGVLab/Mini-InternVL-Chat-4B-V1-5",
+   "revision": "f02cd5d5871b945aeff11103c3b4271302f74d67",
+   "developed_by": "opengvlab",
+   "model_type": "image-text-to-text",
+   "license": "mit",
+   "release_date": "2024-05-28"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "OpenGVLab/InternViT-300M-448px",
+     "relationship": "merge"
+    },
+    {
+     "id": "microsoft/Phi-3-mini-128k-instruct",
+     "relationship": "merge"
+    }
+   ],
+   "successors": [
+    "OpenGVLab/InternVL2_5-4B"
+   ]
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "internvl",
+   "num_parameters": 4146855936,
+   "context_length": 131072,
+   "precision": [
+    "BF16"
+   ],
+   "languages": null,
+   "library": "transformers",
+   "custom_code": true,
+   "conversational": true,
+   "input_modalities": [
+    "text",
+    "image",
+    "video"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2410.16261"
+   ],
+   "code_repository": [
+    "https://github.com/OpenGVLab/InternVL"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 11512,
+  "completion_tokens": 1967,
+  "cost": 0.00159696488
+ },
+ "schema_valid": true,
+ "invalid": [],
+ "errors": [],
+ "schema_valid_with_id_and_revision_given": true,
+ "invalid_with_id_and_revision_given": [],
+ "fields_given": 29,
+ "fields_filled": 25
+}

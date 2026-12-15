@@ -1,0 +1,101 @@
+{
+ "model": "LiquidAI/LFM2-8B-A1B",
+ "repository": "LiquidAI/LFM2-8B-A1B",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "LiquidAI/LFM2-8B-A1B",
+   "revision": "7ed1404fdf502a5446c1b67d4fe1533158d6f2ad",
+   "developed_by": "liquidai",
+   "model_type": "text-generation",
+   "license": "lfm1.0",
+   "release_date": "2025-10-07"
+  },
+  "lineage": {
+   "base_models": [],
+   "successors": [
+    "LiquidAI/LFM2.5-8B-A1B"
+   ]
+  },
+  "specifications": {
+   "architecture_type": "mixture-of-experts",
+   "architecture_family": "lfm2_moe",
+   "num_parameters": 8339929856,
+   "context_length": 128000,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [
+    "en",
+    "ar",
+    "zh",
+    "fr",
+    "de",
+    "ja",
+    "ko",
+    "es"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": [],
+   "training_data_size": {
+    "value": 12000000000000,
+    "unit": "tokens"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://arxiv.org/abs/2511.23404"
+   ],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 9744,
+  "completion_tokens": 4599,
+  "cost": 0.00211233512
+ },
+ "schema_valid": false,
+ "invalid": [
+  "lineage.base_models",
+  "links.code_repository",
+  "training_context.training_data"
+ ],
+ "errors": [
+  "lineage.base_models: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "training_context.training_data: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.base_models",
+  "links.code_repository",
+  "training_context.training_data"
+ ],
+ "fields_given": 29,
+ "fields_filled": 28
+}

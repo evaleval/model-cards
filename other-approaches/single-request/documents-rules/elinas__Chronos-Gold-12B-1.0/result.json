@@ -1,0 +1,84 @@
+{
+ "model": "elinas/Chronos-Gold-12B-1.0",
+ "repository": "elinas/Chronos-Gold-12B-1.0",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "elinas/Chronos-Gold-12B-1.0",
+   "revision": "e9df8ef161314c517a403333219d68799af3a0eb",
+   "developed_by": "elinas",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2024-08-21"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "mistralai/Mistral-Nemo-Base-2407",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "mistral",
+   "num_parameters": 12247782400,
+   "context_length": 1024000,
+   "precision": [
+    "BF16"
+   ],
+   "languages": [],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": false
+  },
+  "training_context": {
+   "training_data": null,
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": null,
+   "code_repository": null
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5302,
+  "completion_tokens": 4114,
+  "cost": 0.00153442912
+ },
+ "schema_valid": false,
+ "invalid": [
+  "specifications.languages",
+  "training_context.adaptations"
+ ],
+ "errors": [
+  "specifications.languages: [] should be non-empty",
+  "training_context.adaptations: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "specifications.languages",
+  "training_context.adaptations"
+ ],
+ "fields_given": 29,
+ "fields_filled": 23
+}

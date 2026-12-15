@@ -1,0 +1,70 @@
+{
+ "identity": {
+  "model_id": "openbmb/MiniCPM-Llama3-V-2_5",
+  "revision": "fd7f352fac0e06d0d818b23f98e3ec8c64267a57",
+  "developed_by": "openbmb",
+  "model_type": "image-text-to-text",
+  "license": null,
+  "release_date": "2024-05-19"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "minicpmv",
+  "num_parameters": 8537092336,
+  "context_length": 8192,
+  "precision": [
+   "F16"
+  ],
+  "languages": [
+   "zh",
+   "en",
+   "de",
+   "fr",
+   "es",
+   "it",
+   "ko",
+   "ja"
+  ],
+  "library": "transformers",
+  "custom_code": true,
+  "conversational": true,
+  "input_modalities": [
+   "text",
+   "image"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "openbmb/RLAIF-V-Dataset"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": [
+   "https://github.com/OpenBMB/MiniCPM-V"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T01:04:23Z",
+  "registry_revision": "f84e8aec"
+ }
+}

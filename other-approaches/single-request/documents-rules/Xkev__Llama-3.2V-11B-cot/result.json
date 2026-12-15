@@ -1,0 +1,90 @@
+{
+ "model": "Xkev/Llama-3.2V-11B-cot",
+ "repository": "Xkev/Llama-3.2V-11B-cot",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "the same documents and definitions",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "Xkev/Llama-3.2V-11B-cot",
+   "revision": "e8c2529775b02b818f88e4b400c74653888fdfb9",
+   "developed_by": "xkev",
+   "model_type": "image-text-to-text",
+   "license": "apache-2.0",
+   "release_date": "2024-11-19"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "meta-llama/Llama-3.2-11B-Vision-Instruct",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": null
+  },
+  "specifications": {
+   "architecture_type": "dense",
+   "architecture_family": "mllama",
+   "num_parameters": 10670220835,
+   "context_length": 131072,
+   "precision": [
+    "F32"
+   ],
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text",
+    "image"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": false,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": [
+    "Xkev/LLaVA-CoT-100k"
+   ],
+   "training_data_size": null,
+   "data_cutoff": null,
+   "adaptations": []
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": "none"
+  },
+  "links": {
+   "tech_report": [
+    "https://huggingface.co/papers/2411.10440"
+   ],
+   "code_repository": [
+    "https://github.com/PKU-YuanGroup/LLaVA-CoT"
+   ]
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 9237,
+  "completion_tokens": 2337,
+  "cost": 0.00139762112
+ },
+ "schema_valid": false,
+ "invalid": [
+  "training_context.adaptations"
+ ],
+ "errors": [
+  "training_context.adaptations: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "training_context.adaptations"
+ ],
+ "fields_given": 29,
+ "fields_filled": 26
+}

@@ -1,0 +1,70 @@
+{
+ "identity": {
+  "model_id": "HuggingFaceH4/zephyr-orpo-141b-A35b-v0.1",
+  "revision": "a3be084543d278e61b64cd600f28157afc79ffd3",
+  "developed_by": "huggingface",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-04-10"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "mistral-community/Mixtral-8x22B-v0.1",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "mixture-of-experts",
+  "architecture_family": "mixtral",
+  "num_parameters": 140620634112,
+  "context_length": 65536,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "argilla/distilabel-capybara-dpo-7k-binarized"
+  ],
+  "training_data_size": {
+   "value": 7000,
+   "unit": "examples"
+  },
+  "data_cutoff": null,
+  "adaptations": [
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": [
+   "https://github.com/huggingface/alignment-handbook"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:55:43Z",
+  "registry_revision": "f84e8aec"
+ }
+}

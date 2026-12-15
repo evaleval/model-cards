@@ -1,0 +1,297 @@
+{
+ "model_id": "baichuan-inc/Baichuan2-7B-Chat",
+ "requested_as": "baichuan-inc/Baichuan2-7B-Chat",
+ "revision": "ea66ced17780ca3db39bc9f8aa601d8463db3da5",
+ "run": {
+  "id": "2026-12-15T01-09-21Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "77648c79",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 95,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 6284,
+    "completion_tokens": 2077,
+    "cost": 0.00069109208,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/baichuan-inc/Baichuan2-7B-Chat",
+   "fetched_at": "2026-12-15T00:51:55Z",
+   "status": "fetched",
+   "sha256": "17d4921c040197144da1c50d05f01f2c18e6348e5de5447dbb79894c3bbd763b",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat/resolve/ea66ced17780ca3db39bc9f8aa601d8463db3da5/config.json",
+   "fetched_at": "2026-12-15T00:51:56Z",
+   "status": "fetched",
+   "sha256": "c711afd8cdd1e265d67500d7759d6077cb9f234a876782d3ced52b90b21187a0",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat/resolve/ea66ced17780ca3db39bc9f8aa601d8463db3da5/README.md",
+   "fetched_at": "2026-12-15T00:51:56Z",
+   "status": "fetched, read",
+   "sha256": "6942e7729cc56c1d654d9cd770b95643985b319aec14d4dd86e156d096b7940a",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T01:09:21Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/baichuan-inc/Baichuan2-7B-Chat"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/baichuan-inc/Baichuan2-7B-Chat"
+  },
+  "identity.license": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no license"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/baichuan-inc/Baichuan2-7B-Chat"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat/resolve/ea66ced17780ca3db39bc9f8aa601d8463db3da5/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/baichuan-inc/Baichuan2-7B-Chat"
+  },
+  "specifications.num_parameters": {
+   "filled_by": null,
+   "reason": "the Hub record has no counts of the stored tensors"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat/resolve/ea66ced17780ca3db39bc9f8aa601d8463db3da5/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": null,
+   "reason": "the Hub record has no counts of the stored tensors"
+  },
+  "specifications.languages": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "metadata_codes": [
+    "en",
+    "zh"
+   ],
+   "url": "https://huggingface.co/api/models/baichuan-inc/Baichuan2-7B-Chat"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/baichuan-inc/Baichuan2-7B-Chat"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/baichuan-inc/Baichuan2-7B-Chat"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/baichuan-inc/Baichuan2-7B-Chat"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/baichuan-inc/Baichuan2-7B-Chat"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/baichuan-inc/Baichuan2-7B-Chat"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 12,
+     "to": 12,
+     "line_from": 43,
+     "line_to": 43,
+     "section": [
+      "模型介绍/Introduction"
+     ],
+     "quote": "It is trained on a high-quality corpus with 2.6 trillion tokens and has achieved the best performance in authoritative Chinese and English benchmarks of the same size.",
+     "words": "2.6 trillion",
+     "about": "family",
+     "value": {
+      "value": 2600000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat/blob/ea66ced17780ca3db39bc9f8aa601d8463db3da5/README.md?code=true#L43-L43"
+    }
+   ],
+   "url": "https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat/resolve/ea66ced17780ca3db39bc9f8aa601d8463db3da5/README.md"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "id (the name of the repository)",
+   "from_the_name": "the name of the repository holds 'Chat', which counts as instruction-tuned",
+   "url": "https://huggingface.co/api/models/baichuan-inc/Baichuan2-7B-Chat"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 1,
+   "first": "pytorch_model.bin",
+   "url": "https://huggingface.co/api/models/baichuan-inc/Baichuan2-7B-Chat"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/baichuan-inc/Baichuan2-7B-Chat"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 2,
+     "to": 2,
+     "line_from": 19,
+     "line_to": 25,
+     "section": [],
+     "quote": "<div align=\"center\">\n<a href=\"https://github.com/baichuan-inc/Baichuan2\" target=\"_blank\">🦉GitHub</a> | <a href=\"https://github.com/baichuan-inc/Baichuan-7B/blob/main/media/wechat.jpeg?raw=true\" target=\"_blank\">💬WeChat</a>\n</div>\n<div align=\"center\">\n  百川API支持搜索增强和192K长窗口，新增百川搜索增强知识库、限时免费！<br>\n🚀 <a href=\"https://www.baichuan-ai.com/\" target=\"_blank\">百川大模型在线对话平台</a> 已正式向公众开放 🎉\n</div>",
+     "about": "family",
+     "value": "https://github.com/baichuan-inc/Baichuan2",
+     "url": "https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat/blob/ea66ced17780ca3db39bc9f8aa601d8463db3da5/README.md?code=true#L19-L25"
+    }
+   ],
+   "url": "https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat/resolve/ea66ced17780ca3db39bc9f8aa601d8463db3da5/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/baichuan-inc/Baichuan2-7B-Chat"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": [
+  {
+   "field": "training_context.training_data_size",
+   "reason": "the words are no amount that code can turn into a number",
+   "answer": {
+    "field": "training_context.training_data_size",
+    "from": 10,
+    "to": 10,
+    "starts": "Baichuan 2 是[百川智能]推出的新一代开源大语言模型，采用 **2.6",
+    "about": "family",
+    "value": {
+     "amount": "2.6 万亿",
+     "unit": "tokens"
+    }
+   }
+  }
+ ]
+}

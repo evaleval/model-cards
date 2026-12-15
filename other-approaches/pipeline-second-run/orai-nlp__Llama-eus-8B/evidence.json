@@ -1,0 +1,385 @@
+{
+ "model_id": "orai-nlp/Llama-eus-8B",
+ "requested_as": "orai-nlp/Llama-eus-8B",
+ "revision": "406ceacbfaad54276dec6721f886a14d55191420",
+ "run": {
+  "id": "2026-12-15T01-09-17Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "33b0f513",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 134,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 7607,
+    "completion_tokens": 1707,
+    "cost": 0.0005781216,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/orai-nlp/Llama-eus-8B",
+   "fetched_at": "2026-12-15T01:04:41Z",
+   "status": "fetched",
+   "sha256": "f9aa2850d2831094d1e6b3e4b96ef581dfcc76110d764be62520122f021da1d1",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/orai-nlp/Llama-eus-8B/resolve/406ceacbfaad54276dec6721f886a14d55191420/config.json",
+   "fetched_at": "2026-12-15T01:04:41Z",
+   "status": "fetched",
+   "sha256": "2a042c3acf702ea56fb3dcdb2a6cd1a46515bd06049e13525c9ae4ae15c010fb",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/orai-nlp/Llama-eus-8B/resolve/406ceacbfaad54276dec6721f886a14d55191420/README.md",
+   "fetched_at": "2026-12-15T01:04:42Z",
+   "status": "fetched, read",
+   "sha256": "ae5ee65d4a6e9c1678c37dae287f5ace8bdf60ae75f23ff49715d84a41565c9d",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2403.20266.txt",
+   "url": "https://arxiv.org/abs/2403.20266",
+   "status": "does not name the model",
+   "sha256_of_pdf": "13342a2fb923425bc74ed4852a91e53dad5e73c183e638ee0f953795dd48b537",
+   "fetched_at": "2026-11-30T14:46:13Z",
+   "in_sources": false
+  },
+  {
+   "name": "arxiv-1910.09700.txt",
+   "url": "https://arxiv.org/abs/1910.09700",
+   "status": "does not name the model",
+   "sha256_of_pdf": "696e4d3c6a14bfbcc568dd1ca91da678ac604180d7b424d8de75c53672326e73",
+   "fetched_at": "2026-11-30T14:44:31Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T01:09:18Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/orai-nlp/Llama-eus-8B"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/orai-nlp/Llama-eus-8B"
+  },
+  "identity.license": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no license"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/orai-nlp/Llama-eus-8B"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "declared_but_not_listed": [
+    "meta-llama/Meta-Llama-3.1-8B"
+   ],
+   "url": "https://huggingface.co/api/models/orai-nlp/Llama-eus-8B"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/orai-nlp/Llama-eus-8B/resolve/406ceacbfaad54276dec6721f886a14d55191420/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/orai-nlp/Llama-eus-8B"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/orai-nlp/Llama-eus-8B"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/orai-nlp/Llama-eus-8B/resolve/406ceacbfaad54276dec6721f886a14d55191420/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/orai-nlp/Llama-eus-8B"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 3,
+     "to": 3,
+     "line_from": 15,
+     "line_to": 15,
+     "section": [
+      "Llama-eus-8B, a foundational sub-10 billion parameter LLM for Basque"
+     ],
+     "quote": "Through continual pretraining on a combination of the [ZelaiHandi dataset](https://huggingface.co/datasets/orai-nlp/ZelaiHandi), containing approximately 1.5 billion high-quality Basque tokens, and a selected subset of the [FineWeb dataset](https://huggingface.co/datasets/HuggingFaceFW/fineweb), around 300 million tokens, Llama-eus-8B aims to enhance linguistic performance in Basque while maintaining general English capabilities.",
+     "about": "model",
+     "value": [
+      "eu",
+      "en"
+     ],
+     "url": "https://huggingface.co/orai-nlp/Llama-eus-8B/blob/406ceacbfaad54276dec6721f886a14d55191420/README.md?code=true#L15-L15"
+    }
+   ],
+   "metadata_codes": [
+    "eu"
+   ],
+   "url": "https://huggingface.co/api/models/orai-nlp/Llama-eus-8B"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/orai-nlp/Llama-eus-8B"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/orai-nlp/Llama-eus-8B"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/orai-nlp/Llama-eus-8B"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/orai-nlp/Llama-eus-8B"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/orai-nlp/Llama-eus-8B"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/orai-nlp/Llama-eus-8B"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states several values for this model, and no rule picks one ({\"unit\": \"tokens\", \"value\": 1500000000}, {\"unit\": \"tokens\", \"value\": 300000000}, {\"unit\": \"tokens\", \"value\": 7200000000}). What it states about a base model does not count",
+   "passages": [
+    {
+     "from": 3,
+     "to": 3,
+     "line_from": 15,
+     "line_to": 15,
+     "section": [
+      "Llama-eus-8B, a foundational sub-10 billion parameter LLM for Basque"
+     ],
+     "quote": "Through continual pretraining on a combination of the [ZelaiHandi dataset](https://huggingface.co/datasets/orai-nlp/ZelaiHandi), containing approximately 1.5 billion high-quality Basque tokens, and a selected subset of the [FineWeb dataset](https://huggingface.co/datasets/HuggingFaceFW/fineweb), around 300 million tokens, Llama-eus-8B aims to enhance linguistic performance in Basque while maintaining general English capabilities.",
+     "words": "1.5 billion",
+     "bound": "approximately",
+     "about": "model",
+     "value": {
+      "value": 1500000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/orai-nlp/Llama-eus-8B/blob/406ceacbfaad54276dec6721f886a14d55191420/README.md?code=true#L15-L15"
+    },
+    {
+     "from": 3,
+     "to": 3,
+     "line_from": 15,
+     "line_to": 15,
+     "section": [
+      "Llama-eus-8B, a foundational sub-10 billion parameter LLM for Basque"
+     ],
+     "quote": "Through continual pretraining on a combination of the [ZelaiHandi dataset](https://huggingface.co/datasets/orai-nlp/ZelaiHandi), containing approximately 1.5 billion high-quality Basque tokens, and a selected subset of the [FineWeb dataset](https://huggingface.co/datasets/HuggingFaceFW/fineweb), around 300 million tokens, Llama-eus-8B aims to enhance linguistic performance in Basque while maintaining general English capabilities.",
+     "words": "300 million",
+     "bound": "around",
+     "about": "model",
+     "value": {
+      "value": 300000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/orai-nlp/Llama-eus-8B/blob/406ceacbfaad54276dec6721f886a14d55191420/README.md?code=true#L15-L15"
+    },
+    {
+     "from": 26,
+     "to": 26,
+     "line_from": 52,
+     "line_to": 52,
+     "section": [
+      "Llama-eus-8B, a foundational sub-10 billion parameter LLM for Basque",
+      "Training Details",
+      "Training Procedure"
+     ],
+     "quote": "The model was trained with a sequence length of 4096 tokens and an effective batch size of approximately 2 million tokens, over 4 epochs, resulting in a total of around 7.2 billion tokens processed.",
+     "words": "7.2 billion",
+     "bound": "around",
+     "about": "model",
+     "value": {
+      "value": 7200000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/orai-nlp/Llama-eus-8B/blob/406ceacbfaad54276dec6721f886a14d55191420/README.md?code=true#L52-L52"
+    }
+   ],
+   "about_a_base_model": [
+    {
+     "from": 4,
+     "to": 4,
+     "line_from": 17,
+     "line_to": 17,
+     "section": [
+      "Llama-eus-8B, a foundational sub-10 billion parameter LLM for Basque"
+     ],
+     "quote": "The original Meta Llama 3.1 collection of models was trained on 15 trillion tokens, with some multilingual content supporting seven additional languages besides English: French, German, Hindi, Italian, Portuguese, Spanish, and Thai.",
+     "words": "15 trillion",
+     "about": "base",
+     "value": {
+      "value": 15000000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/orai-nlp/Llama-eus-8B/blob/406ceacbfaad54276dec6721f886a14d55191420/README.md?code=true#L17-L17"
+    }
+   ]
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 12,
+     "to": 12,
+     "line_from": 31,
+     "line_to": 31,
+     "section": [
+      "Llama-eus-8B, a foundational sub-10 billion parameter LLM for Basque",
+      "Model Details",
+      "Model Description"
+     ],
+     "quote": "- **Model type:** Foundational LLM",
+     "about": "model",
+     "value": [
+      "pretrained-only"
+     ],
+     "url": "https://huggingface.co/orai-nlp/Llama-eus-8B/blob/406ceacbfaad54276dec6721f886a14d55191420/README.md?code=true#L31-L31"
+    }
+   ],
+   "url": "https://huggingface.co/orai-nlp/Llama-eus-8B/resolve/406ceacbfaad54276dec6721f886a14d55191420/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 4,
+   "first": "model-00001-of-00004.safetensors",
+   "url": "https://huggingface.co/api/models/orai-nlp/Llama-eus-8B"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/orai-nlp/Llama-eus-8B"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 2 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/orai-nlp/Llama-eus-8B"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

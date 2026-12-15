@@ -1,0 +1,103 @@
+{
+ "model": "LLM360/K2-Chat",
+ "repository": "IFM/K2-Chat",
+ "reading_model": "deepseek/deepseek-v4.1-flash-1017",
+ "provider": "deepinfra/fp8",
+ "variant": "schema only",
+ "status": "reply",
+ "reply": {
+  "identity": {
+   "model_id": "IFM/K2-Chat",
+   "revision": null,
+   "developed_by": "llm360",
+   "model_type": "text-generation",
+   "license": "apache-2.0",
+   "release_date": "2024-10-31"
+  },
+  "lineage": {
+   "base_models": [
+    {
+     "id": "LLM360/K2",
+     "relationship": "finetune"
+    }
+   ],
+   "successors": []
+  },
+  "specifications": {
+   "architecture_type": null,
+   "architecture_family": null,
+   "num_parameters": 65000000000,
+   "context_length": null,
+   "precision": null,
+   "languages": [
+    "en"
+   ],
+   "library": "transformers",
+   "custom_code": false,
+   "conversational": true,
+   "input_modalities": [
+    "text"
+   ],
+   "output_modalities": [
+    "text"
+   ],
+   "reasoning_mode": null,
+   "tool_use": true
+  },
+  "training_context": {
+   "training_data": [
+    "BAAI/Infinity-Instruct",
+    "ToheartZhang/JiuZhang3.0-Corpus-SFT",
+    "hiyouga/glaive-function-calling-v2-sharegpt",
+    "TIGER-Lab/MathInstruct",
+    "teknium/OpenHermes-2.5",
+    "AiresPucrs/stanford-encyclopedia-philosophy",
+    "roneneldan/TinyStories"
+   ],
+   "training_data_size": {
+    "value": 2920634227,
+    "unit": "tokens"
+   },
+   "data_cutoff": null,
+   "adaptations": [
+    "instruction-tuned",
+    "aligned"
+   ]
+  },
+  "access_and_adoption": {
+   "access_type": "open_weights",
+   "gated": null
+  },
+  "links": {
+   "tech_report": [],
+   "code_repository": []
+  }
+ },
+ "finish": "stop",
+ "usage": {
+  "prompt_tokens": 5907,
+  "completion_tokens": 2486,
+  "cost": 0.00121242856
+ },
+ "schema_valid": false,
+ "invalid": [
+  "identity.revision",
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report"
+ ],
+ "errors": [
+  "identity.revision: None is not of type 'string'",
+  "lineage.successors: [] should be non-empty",
+  "links.code_repository: [] should be non-empty",
+  "links.tech_report: [] should be non-empty"
+ ],
+ "schema_valid_with_id_and_revision_given": false,
+ "invalid_with_id_and_revision_given": [
+  "lineage.successors",
+  "links.code_repository",
+  "links.tech_report"
+ ],
+ "fields_given": 29,
+ "fields_filled": 21
+}

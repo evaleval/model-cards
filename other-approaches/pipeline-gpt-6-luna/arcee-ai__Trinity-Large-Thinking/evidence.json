@@ -1,0 +1,349 @@
+{
+ "model_id": "arcee-ai/Trinity-Large-Thinking",
+ "requested_as": "arcee-ai/Trinity-Large-Thinking",
+ "revision": "6d0ca02131d134c9a94d8964ed57b6d088e9e655",
+ "run": {
+  "id": "2026-12-15T01-09-28Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "501d623d",
+    "model": "openai/gpt-6-luna",
+    "provider": "openai",
+    "reasoning": "low",
+    "passages": 152,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 5963,
+    "completion_tokens": 445,
+    "cost": 0.0009678,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/arcee-ai/Trinity-Large-Thinking",
+   "fetched_at": "2026-12-15T00:52:01Z",
+   "status": "fetched",
+   "sha256": "67c53ca77e3e57ddb53913537ac15aa85c1263138444217489d836577624da3f",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/arcee-ai/Trinity-Large-Thinking/resolve/6d0ca02131d134c9a94d8964ed57b6d088e9e655/config.json",
+   "fetched_at": "2026-12-15T00:52:01Z",
+   "status": "fetched",
+   "sha256": "ab43bca1fa33c926a71c0156e3f673b84bc7928f0975450bdac7b8dc6e163c3a",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/arcee-ai/Trinity-Large-Thinking/resolve/6d0ca02131d134c9a94d8964ed57b6d088e9e655/README.md",
+   "fetched_at": "2026-12-15T00:52:01Z",
+   "status": "fetched, read",
+   "sha256": "63085b8bf7c9667fa41325f161a4e331d3c7dfc8a356f27b8e913496157625e3",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2602.17004.txt",
+   "url": "https://arxiv.org/abs/2602.17004",
+   "status": "does not name the model",
+   "sha256_of_pdf": "4af6c4645db0a724ad160c5d83d89fe201499fe7090efca5cc94fda1cbcaacc0",
+   "fetched_at": "2026-12-15T00:52:07Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T01:09:29Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/arcee-ai/Trinity-Large-Thinking"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/arcee-ai/Trinity-Large-Thinking"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license_name",
+   "declared_as": "other",
+   "url": "https://huggingface.co/api/models/arcee-ai/Trinity-Large-Thinking"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/arcee-ai/Trinity-Large-Thinking"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "url": "https://huggingface.co/api/models/arcee-ai/Trinity-Large-Thinking"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "expert counts of the configuration",
+   "expert_keys": {
+    "num_experts": 256,
+    "num_experts_per_tok": 4
+   },
+   "url": "https://huggingface.co/arcee-ai/Trinity-Large-Thinking/resolve/6d0ca02131d134c9a94d8964ed57b6d088e9e655/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/arcee-ai/Trinity-Large-Thinking"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/arcee-ai/Trinity-Large-Thinking"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/arcee-ai/Trinity-Large-Thinking/resolve/6d0ca02131d134c9a94d8964ed57b6d088e9e655/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/arcee-ai/Trinity-Large-Thinking"
+  },
+  "specifications.languages": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "metadata_codes": [
+    "en",
+    "es",
+    "fr",
+    "de",
+    "it",
+    "pt",
+    "ru",
+    "ar",
+    "hi",
+    "ko",
+    "zh"
+   ],
+   "url": "https://huggingface.co/api/models/arcee-ai/Trinity-Large-Thinking"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/arcee-ai/Trinity-Large-Thinking"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/arcee-ai/Trinity-Large-Thinking"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/arcee-ai/Trinity-Large-Thinking"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/arcee-ai/Trinity-Large-Thinking"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/arcee-ai/Trinity-Large-Thinking"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [
+    "</think>",
+    "<think>",
+    "reasoning_content"
+   ],
+   "url": "https://huggingface.co/api/models/arcee-ai/Trinity-Large-Thinking"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": true,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/arcee-ai/Trinity-Large-Thinking"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 70,
+     "to": 70,
+     "line_from": 148,
+     "line_to": 148,
+     "section": [
+      "Trinity-Large-Thinking",
+      "Training Configuration",
+      "Pretraining"
+     ],
+     "quote": "- Training tokens: 17 trillion",
+     "words": "17 trillion",
+     "about": "model",
+     "value": {
+      "value": 17000000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/arcee-ai/Trinity-Large-Thinking/blob/6d0ca02131d134c9a94d8964ed57b6d088e9e655/README.md?code=true#L148-L148"
+    }
+   ],
+   "about_a_base_model": [
+    {
+     "from": 20,
+     "to": 20,
+     "line_from": 70,
+     "line_to": 70,
+     "section": [
+      "Trinity-Large-Thinking",
+      "Model Variants"
+     ],
+     "quote": "- **[Trinity-Large-Base](https://huggingface.co/arcee-ai/Trinity-Large-Base)**: Full 17T-token pretrained foundation model with mid-training anneals",
+     "words": "17T",
+     "about": "base",
+     "value": {
+      "value": 17000000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/arcee-ai/Trinity-Large-Thinking/blob/6d0ca02131d134c9a94d8964ed57b6d088e9e655/README.md?code=true#L70-L70"
+    }
+   ],
+   "url": "https://huggingface.co/arcee-ai/Trinity-Large-Thinking/resolve/6d0ca02131d134c9a94d8964ed57b6d088e9e655/README.md"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 73,
+     "to": 73,
+     "line_from": 153,
+     "line_to": 153,
+     "section": [
+      "Trinity-Large-Thinking",
+      "Training Configuration",
+      "Posttraining"
+     ],
+     "quote": "- Instruction tuning and agentic RL with extended chain-of-thought",
+     "about": "model",
+     "value": [
+      "instruction-tuned",
+      "aligned"
+     ],
+     "url": "https://huggingface.co/arcee-ai/Trinity-Large-Thinking/blob/6d0ca02131d134c9a94d8964ed57b6d088e9e655/README.md?code=true#L153-L153"
+    }
+   ],
+   "url": "https://huggingface.co/arcee-ai/Trinity-Large-Thinking/resolve/6d0ca02131d134c9a94d8964ed57b6d088e9e655/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 31,
+   "first": "model-00001-of-00031.safetensors",
+   "url": "https://huggingface.co/api/models/arcee-ai/Trinity-Large-Thinking"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/arcee-ai/Trinity-Large-Thinking"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 1 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/arcee-ai/Trinity-Large-Thinking"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

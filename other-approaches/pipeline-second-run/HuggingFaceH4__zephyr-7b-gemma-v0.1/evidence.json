@@ -1,0 +1,368 @@
+{
+ "model_id": "HuggingFaceH4/zephyr-7b-gemma-v0.1",
+ "requested_as": "HuggingFaceH4/zephyr-7b-gemma-v0.1",
+ "revision": "03b3427d0ed07d2e0f86c0a7e53d82d4beef9540",
+ "run": {
+  "id": "2026-12-15T01-09-16Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "a1da5cc4",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 144,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 5703,
+    "completion_tokens": 1674,
+    "cost": 0.0005643428,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/HuggingFaceH4/zephyr-7b-gemma-v0.1",
+   "fetched_at": "2026-12-15T00:54:27Z",
+   "status": "fetched",
+   "sha256": "d3ed028d3bb38f9bb2aec32ccc9200f7ad4f40eed32cee8a075dbbe63dbb16dc",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/HuggingFaceH4/zephyr-7b-gemma-v0.1/resolve/03b3427d0ed07d2e0f86c0a7e53d82d4beef9540/config.json",
+   "fetched_at": "2026-12-15T00:54:28Z",
+   "status": "fetched",
+   "sha256": "e6c176229943acb3dc8c0b0261d6862264d7811efcc7505592d5666eda59f6c8",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/HuggingFaceH4/zephyr-7b-gemma-v0.1/resolve/03b3427d0ed07d2e0f86c0a7e53d82d4beef9540/README.md",
+   "fetched_at": "2026-12-15T00:54:28Z",
+   "status": "fetched, read",
+   "sha256": "1fe05ef4a896c5937795d364db23b65107c1cf48fcccee072355a2a275d15e85",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2310.16944.txt",
+   "url": "https://arxiv.org/abs/2310.16944",
+   "status": "does not name the model",
+   "sha256_of_pdf": "c7667911d13ba72d4ce0c8eb13762cdec72f6034064683dbfc2de944a219b6ba",
+   "fetched_at": "2026-12-15T00:53:55Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T01:09:17Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/HuggingFaceH4/zephyr-7b-gemma-v0.1"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/HuggingFaceH4/zephyr-7b-gemma-v0.1"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license_name",
+   "declared_as": "other",
+   "url": "https://huggingface.co/api/models/HuggingFaceH4/zephyr-7b-gemma-v0.1"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/HuggingFaceH4/zephyr-7b-gemma-v0.1"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "url": "https://huggingface.co/api/models/HuggingFaceH4/zephyr-7b-gemma-v0.1"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/HuggingFaceH4/zephyr-7b-gemma-v0.1/resolve/03b3427d0ed07d2e0f86c0a7e53d82d4beef9540/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/HuggingFaceH4/zephyr-7b-gemma-v0.1"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/HuggingFaceH4/zephyr-7b-gemma-v0.1"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/HuggingFaceH4/zephyr-7b-gemma-v0.1/resolve/03b3427d0ed07d2e0f86c0a7e53d82d4beef9540/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/HuggingFaceH4/zephyr-7b-gemma-v0.1"
+  },
+  "specifications.languages": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 7,
+     "to": 7,
+     "line_from": 140,
+     "line_to": 140,
+     "section": [
+      "Model Card for Zephyr 7B Gemma",
+      "Model description"
+     ],
+     "quote": "- **Language(s) (NLP):** Primarily English",
+     "about": "model",
+     "value": [
+      "en"
+     ],
+     "url": "https://huggingface.co/HuggingFaceH4/zephyr-7b-gemma-v0.1/blob/03b3427d0ed07d2e0f86c0a7e53d82d4beef9540/README.md?code=true#L140-L140"
+    }
+   ],
+   "url": "https://huggingface.co/HuggingFaceH4/zephyr-7b-gemma-v0.1/resolve/03b3427d0ed07d2e0f86c0a7e53d82d4beef9540/README.md"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/HuggingFaceH4/zephyr-7b-gemma-v0.1"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/HuggingFaceH4/zephyr-7b-gemma-v0.1"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/HuggingFaceH4/zephyr-7b-gemma-v0.1"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/HuggingFaceH4/zephyr-7b-gemma-v0.1"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/HuggingFaceH4/zephyr-7b-gemma-v0.1"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/HuggingFaceH4/zephyr-7b-gemma-v0.1"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/HuggingFaceH4/zephyr-7b-gemma-v0.1"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/HuggingFaceH4/zephyr-7b-gemma-v0.1"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model. 2 answers of the reading model failed a check (see refused)"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 3,
+     "to": 3,
+     "line_from": 135,
+     "line_to": 135,
+     "section": [
+      "Model Card for Zephyr 7B Gemma"
+     ],
+     "quote": "Zephyr 7B Gemma is the third model in the series, and is a fine-tuned version of [`google/gemma-7b`](https://huggingface.co/google/gemma-7b) that was trained on on a mix of publicly available, synthetic datasets using Direct Preference Optimization (DPO).",
+     "about": "model",
+     "value": [
+      "aligned"
+     ],
+     "url": "https://huggingface.co/HuggingFaceH4/zephyr-7b-gemma-v0.1/blob/03b3427d0ed07d2e0f86c0a7e53d82d4beef9540/README.md?code=true#L135-L135"
+    },
+    {
+     "from": 86,
+     "to": 87,
+     "line_from": 249,
+     "line_to": 250,
+     "section": [
+      "Model Card for Zephyr 7B Gemma",
+      "Intended uses & limitations"
+     ],
+     "quote": "The model was initially fine-tuned on the [DEITA 10K](https://huggingface.co/datasets/HuggingFaceH4/deita-10k-v0-sft)  dataset, which contains a diverse range of synthetic dialogues generated by ChatGPT. \nWe then further aligned the model with [🤗 TRL's](https://github.com/huggingface/trl) `DPOTrainer` on the [argilla/dpo-mix-7k](https://huggingface.co/datasets/argilla/dpo-mix-7k) dataset, which contains 7k prompts and model completions that are ranked by GPT-4.",
+     "about": "model",
+     "value": [
+      "instruction-tuned",
+      "aligned"
+     ],
+     "url": "https://huggingface.co/HuggingFaceH4/zephyr-7b-gemma-v0.1/blob/03b3427d0ed07d2e0f86c0a7e53d82d4beef9540/README.md?code=true#L249-L250"
+    }
+   ],
+   "url": "https://huggingface.co/HuggingFaceH4/zephyr-7b-gemma-v0.1/resolve/03b3427d0ed07d2e0f86c0a7e53d82d4beef9540/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 4,
+   "first": "model-00001-of-00004.safetensors",
+   "url": "https://huggingface.co/api/models/HuggingFaceH4/zephyr-7b-gemma-v0.1"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/HuggingFaceH4/zephyr-7b-gemma-v0.1"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 1 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 11,
+     "to": 11,
+     "line_from": 148,
+     "line_to": 148,
+     "section": [
+      "Model Card for Zephyr 7B Gemma",
+      "Model description",
+      "Model Sources"
+     ],
+     "quote": "- **Repository:** https://github.com/huggingface/alignment-handbook",
+     "about": "model",
+     "value": "https://github.com/huggingface/alignment-handbook",
+     "url": "https://huggingface.co/HuggingFaceH4/zephyr-7b-gemma-v0.1/blob/03b3427d0ed07d2e0f86c0a7e53d82d4beef9540/README.md?code=true#L148-L148"
+    }
+   ],
+   "url": "https://huggingface.co/HuggingFaceH4/zephyr-7b-gemma-v0.1/resolve/03b3427d0ed07d2e0f86c0a7e53d82d4beef9540/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/HuggingFaceH4/zephyr-7b-gemma-v0.1"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": [
+  {
+   "field": "training_context.training_data_size",
+   "reason": "no word for the unit examples stands in the passage",
+   "answer": {
+    "field": "training_context.training_data_size",
+    "from": 86,
+    "to": 86,
+    "starts": "The model was initially fine-tuned",
+    "about": "model",
+    "value": {
+     "amount": "10K",
+     "unit": "examples"
+    }
+   }
+  },
+  {
+   "field": "training_context.training_data_size",
+   "reason": "no word for the unit examples stands in the passage",
+   "answer": {
+    "field": "training_context.training_data_size",
+    "from": 87,
+    "to": 87,
+    "starts": "We then further aligned the",
+    "about": "model",
+    "value": {
+     "amount": "7k",
+     "unit": "examples"
+    }
+   }
+  }
+ ]
+}
