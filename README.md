@@ -4,6 +4,11 @@ This repository holds machine-readable documentation for language models on the 
 
 Code fills 24 of the 29 fields without the help of a language model. It copies or works out 21 of them from the repository's record on the Hub and from its `config.json`, and it takes the identifiers of the model and its developer from the [EvalEval entity registry](https://huggingface.co/datasets/evaleval/entity-registry-data). An arXiv paper goes on the card when the README names it and the paper's own text names the model. The other five fields (languages, training data size, data cutoff, adaptations and code repository) depend on what the developers write in the README, and for these a language model reads the README. The model points to the passages in which a fact stands and gives a short value for each. Code then cuts the quotation from the stored README and applies the checks that [the reading instructions](schema/reading-instructions-v2.md) list for each field. A value that fails a check stays off the card and is kept in the evidence with the reason.
 
+<p align="center">
+  <img src="figures/pipeline.png" width="560" alt="Hand-drawn sketch of six steps joined by arrows. Source identification gives a list of sources such as the README and a paper. A language model reads the sources and extracts the quotes it wants to use for the card. The quotes are checked, and the card is composed with them.">
+</p>
+<p align="center"><em>The sketch shows the path of the five fields that a language model reads, from the sources to the card.</em></p>
+
 The [cards](cards/) folder contains 546 cards, built on 15 December 2026 with version 2.1 of the schema. They cover the models that the registry lists with a repository on the Hub and with a task label for text output, such as `text-generation` or `image-text-to-text`. Of these, a model has a card if it is not a quantized copy of another model and has at least 1,000 downloads and a README of at least 300 words. Where several models share at least half of their README text, only the most downloaded one has a card. No person has reviewed the cards yet, and they are not official documentation from the model developers.
 
 A card repeats what the repository and its developers state, and the pipeline does not judge whether a statement is true. One reading of a README can miss a fact, so an empty field does not prove that the README says nothing about it.
@@ -18,6 +23,11 @@ Each card is a folder under `cards/`, named `<organization>__<model>` after the 
 | `evidence.json` | For each field its source, which is the key of the record it was copied from or the quotation with its lines in the README, and for each empty field the reason. It also lists the answers that failed a check, every document with its address, the time it was fetched and its hash, and the run. |
 | `sources/` | The documents as fetched: the Hub record, `config.json`, the README, the registry manifest, the record of a base model that a rule compared with, and the text of a paper that is on the card (see [NOTICE.md](NOTICE.md)). |
 | `calls/` | The request to the reading model and its reply, whole. |
+
+<p align="center">
+  <img src="figures/evidence-entry.png" width="720" alt="One entry of an evidence file, for the field training_context.adaptations. It names the document README.md, the passage with its lines 16 to 17, the quotation, the value instruction-tuned and aligned, and a link to those lines of the README on Hugging Face.">
+</p>
+<p align="center"><em>The picture shows the entry of <code>training_context.adaptations</code> in the <a href="cards/ibm-granite__granite-3.1-8b-instruct/evidence.json">evidence of ibm-granite/granite-3.1-8b-instruct</a>, with the quotation, its lines in the README and the value.</em></p>
 
 Next to the cards, `index.csv` lists every card with its developer, the kind of organization, the task, the license and the release date. It also gives the number of filled fields, the number of words in the README, the downloads and the number of models with the same README text. Its column `seen_before_the_freeze` says whether the README of a model was seen while the pipeline was developed (`development`) or not (`unseen`). The file `failed.json` names the two selected models that have no card, with the reason, and `paper_texts.csv` lists the papers on the cards with their license. A third selected model, openbmb/MiniCPM-SALA, has a card that is not published here, because its README holds a link that a secret scanner flags.
 
