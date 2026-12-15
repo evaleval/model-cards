@@ -1,0 +1,334 @@
+{
+ "model_id": "facebook/opt-6.7b",
+ "requested_as": "facebook/opt-6.7b",
+ "revision": "a45aa65bbeb77c1558bc99bedc6779195462dab0",
+ "run": {
+  "id": "2026-12-15T15-56-52Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "74aea042",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 62,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 3523,
+    "completion_tokens": 4173,
+    "cost": 0.0014504392,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/facebook/opt-6.7b",
+   "fetched_at": "2026-12-15T16:16:35Z",
+   "status": "fetched",
+   "sha256": "e5c23905220b420b07c31feb77ec3f0f33345d8ae0c6573aa6b314b8ca11818c",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/facebook/opt-6.7b/resolve/a45aa65bbeb77c1558bc99bedc6779195462dab0/config.json",
+   "fetched_at": "2026-12-15T16:16:35Z",
+   "status": "fetched",
+   "sha256": "05bcf525449fe484fd741ec49620e96e74992c13e46d83327165645a38666ce6",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/facebook/opt-6.7b/resolve/a45aa65bbeb77c1558bc99bedc6779195462dab0/README.md",
+   "fetched_at": "2026-12-15T16:16:36Z",
+   "status": "fetched, read",
+   "sha256": "063d44c26986c6dbd3dad495cffdc19a5264c78f9ec4c5262f3bd125c7105d99",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2205.01068.txt",
+   "url": "https://arxiv.org/abs/2205.01068",
+   "status": "does not name the model",
+   "sha256_of_pdf": "dc88168a2514e4c66a5a791cab6dfacae9bbd566a3d86a119add151f31484d87",
+   "fetched_at": "2026-12-15T00:53:35Z",
+   "in_sources": false
+  },
+  {
+   "name": "arxiv-2005.14165.txt",
+   "url": "https://arxiv.org/abs/2005.14165",
+   "status": "does not name the model",
+   "sha256_of_pdf": "97fd272f1fdfc18677462d0292f5fbf26ca86b4d1b485c2dba03269b643a0e83",
+   "fetched_at": "2026-11-23T02:19:18Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:53Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:53Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/facebook/opt-6.7b"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/facebook/opt-6.7b"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/facebook/opt-6.7b"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/facebook/opt-6.7b"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/facebook/opt-6.7b/resolve/a45aa65bbeb77c1558bc99bedc6779195462dab0/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/facebook/opt-6.7b"
+  },
+  "specifications.num_parameters": {
+   "filled_by": null,
+   "reason": "the Hub record has no counts of the stored tensors"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/facebook/opt-6.7b/resolve/a45aa65bbeb77c1558bc99bedc6779195462dab0/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": null,
+   "reason": "the Hub record has no counts of the stored tensors"
+  },
+  "specifications.languages": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/facebook/opt-6.7b"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/facebook/opt-6.7b"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/facebook/opt-6.7b"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/facebook/opt-6.7b"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/facebook/opt-6.7b"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/facebook/opt-6.7b"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states several values for this model, and no rule picks one ({\"unit\": \"bytes\", \"value\": 800000000000}, {\"unit\": \"tokens\", \"value\": 180000000000})",
+   "passages": [
+    {
+     "from": 50,
+     "to": 50,
+     "line_from": 176,
+     "line_to": 176,
+     "section": [
+      "OPT : Open Pre-trained Transformer Language Models",
+      "Training data"
+     ],
+     "quote": "The final training data contains 180B tokens corresponding to 800GB of data.",
+     "words": "180B",
+     "about": "model",
+     "value": {
+      "value": 180000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/facebook/opt-6.7b/blob/a45aa65bbeb77c1558bc99bedc6779195462dab0/README.md?code=true#L176-L176"
+    },
+    {
+     "from": 50,
+     "to": 50,
+     "line_from": 176,
+     "line_to": 176,
+     "section": [
+      "OPT : Open Pre-trained Transformer Language Models",
+      "Training data"
+     ],
+     "quote": "The final training data contains 180B tokens corresponding to 800GB of data.",
+     "words": "800GB",
+     "about": "model",
+     "value": {
+      "value": 800000000000,
+      "unit": "bytes"
+     },
+     "url": "https://huggingface.co/facebook/opt-6.7b/blob/a45aa65bbeb77c1558bc99bedc6779195462dab0/README.md?code=true#L176-L176"
+    }
+   ]
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 22,
+     "to": 22,
+     "line_from": 46,
+     "line_to": 46,
+     "section": [
+      "OPT : Open Pre-trained Transformer Language Models",
+      "Intended uses & limitations"
+     ],
+     "quote": "The pretrained-only model can be used for prompting for evaluation of downstream tasks as well as text generation.",
+     "about": "model",
+     "value": [
+      "pretrained-only"
+     ],
+     "url": "https://huggingface.co/facebook/opt-6.7b/blob/a45aa65bbeb77c1558bc99bedc6779195462dab0/README.md?code=true#L46-L46"
+    }
+   ],
+   "url": "https://huggingface.co/facebook/opt-6.7b/resolve/a45aa65bbeb77c1558bc99bedc6779195462dab0/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 6,
+   "first": "flax_model-00001-of-00002.msgpack",
+   "url": "https://huggingface.co/api/models/facebook/opt-6.7b"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/facebook/opt-6.7b"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 2 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 2,
+     "to": 2,
+     "line_from": 14,
+     "line_to": 14,
+     "section": [
+      "OPT : Open Pre-trained Transformer Language Models"
+     ],
+     "quote": "OPT was first introduced in [Open Pre-trained Transformer Language Models](https://arxiv.org/abs/2205.01068) and first released in [metaseq's repository](https://github.com/facebookresearch/metaseq) on May 3rd 2022 by Meta AI.",
+     "about": "family",
+     "value": "https://github.com/facebookresearch/metaseq",
+     "url": "https://huggingface.co/facebook/opt-6.7b/blob/a45aa65bbeb77c1558bc99bedc6779195462dab0/README.md?code=true#L14-L14"
+    }
+   ],
+   "url": "https://huggingface.co/facebook/opt-6.7b/resolve/a45aa65bbeb77c1558bc99bedc6779195462dab0/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/facebook/opt-6.7b"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

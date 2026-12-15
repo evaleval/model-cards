@@ -1,0 +1,75 @@
+{
+ "identity": {
+  "model_id": "Delta-Vector/Baldur-8B",
+  "revision": "8907768c1d9be10d7c78ae1907796ea71ec4de33",
+  "developed_by": "Delta-Vector",
+  "model_type": null,
+  "license": null,
+  "release_date": "2024-09-23"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "arcee-ai/Llama-3.1-SuperNova-Lite",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": null,
+  "context_length": 131072,
+  "precision": null,
+  "languages": [
+   "en"
+  ],
+  "library": null,
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "Gryphe/Sonnet3.5-SlimOrcaDedupCleaned",
+   "Nitral-AI/Cybersecurity-ShareGPT",
+   "Nitral-AI/Medical_Instruct-ShareGPT",
+   "Nitral-AI/Olympiad_Math-ShareGPT",
+   "anthracite-org/kalo_opus_misc_240827",
+   "NewEden/Claude-Instruct-5k",
+   "lodrick-the-lafted/kalo-opus-instruct-3k-filtered",
+   "anthracite-org/kalo-opus-instruct-22k-no-refusal",
+   "Epiculous/Synthstruct-Gens-v1.1-Filtered-n-Cleaned",
+   "Epiculous/SynthRP-Gens-v1.1-Filtered-n-Cleaned",
+   "anthracite-org/kalo_misc_part2",
+   "Nitral-AI/Creative_Writing-ShareGPT",
+   "NewEden/Gryphe-Sonnet3.5-Charcard-Roleplay-unfiltered"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:11:14Z",
+  "registry_revision": "f84e8aec"
+ }
+}

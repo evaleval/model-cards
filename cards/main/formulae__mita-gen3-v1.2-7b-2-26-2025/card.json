@@ -1,0 +1,83 @@
+{
+ "identity": {
+  "model_id": "formulae/mita-gen3-v1.2-7b-2-26-2025",
+  "revision": "2ca9b92a98b1bc0873bb48f97e488955e5d453b1",
+  "developed_by": "formulae",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2025-02-25"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Aashraf995/Qwen-Evo-7B",
+    "relationship": "merge"
+   },
+   {
+    "id": "Goekdeniz-Guelmez/Josiefied-Qwen2.5-7B-Instruct-abliterated-v2",
+    "relationship": "merge"
+   },
+   {
+    "id": "Krystalan/DRT-7B",
+    "relationship": "merge"
+   },
+   {
+    "id": "Qwen/Qwen2.5-7B-Instruct",
+    "relationship": "merge"
+   },
+   {
+    "id": "jeffmeloy/Qwen2.5-7B-nerd-uncensored-v1.0",
+    "relationship": "merge"
+   },
+   {
+    "id": "jeffmeloy/Qwen2.5-7B-olm-v1.0",
+    "relationship": "merge"
+   },
+   {
+    "id": "nvidia/AceMath-7B-Instruct",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 7615616512,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:13:49Z",
+  "registry_revision": "f84e8aec"
+ }
+}

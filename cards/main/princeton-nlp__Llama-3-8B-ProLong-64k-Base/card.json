@@ -1,0 +1,65 @@
+{
+ "identity": {
+  "model_id": "princeton-nlp/Llama-3-8B-ProLong-64k-Base",
+  "revision": "ee4b1380059c70aaeab703934ca669f368cc7905",
+  "developed_by": "princeton-nlp",
+  "model_type": "text-generation",
+  "license": "llama3",
+  "release_date": "2024-07-22"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "meta-llama/Meta-Llama-3-8B-Instruct",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 8030261248,
+  "context_length": 65536,
+  "precision": [
+   "F32"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "princeton-nlp/prolong-data-64K"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": [
+   "https://github.com/princeton-nlp/ProLong"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:32:20Z",
+  "registry_revision": "f84e8aec"
+ }
+}

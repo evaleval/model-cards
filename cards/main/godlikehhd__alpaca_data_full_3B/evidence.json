@@ -1,0 +1,292 @@
+{
+ "model_id": "godlikehhd/alpaca_data_full_3B",
+ "requested_as": "godlikehhd/alpaca_data_full_3B",
+ "revision": "8a49b5791eede0b460b64ff5bf62b26b10c698d9",
+ "run": {
+  "id": "2026-12-15T15-56-58Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "6476237c",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 11,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 1466,
+    "completion_tokens": 1640,
+    "cost": 0.00054065424,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/godlikehhd/alpaca_data_full_3B",
+   "fetched_at": "2026-12-15T16:13:23Z",
+   "status": "fetched",
+   "sha256": "0242ab6837eabb1ea9c7a55346e91b88ca45218609d0d0aeb7855f66905b68ab",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/godlikehhd/alpaca_data_full_3B/resolve/8a49b5791eede0b460b64ff5bf62b26b10c698d9/config.json",
+   "fetched_at": "2026-12-15T16:13:24Z",
+   "status": "fetched",
+   "sha256": "67a905eb1e5c79985182d4ea8d89c2fab3adbbd9401efaf84bfda2f7db9f4208",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/godlikehhd/alpaca_data_full_3B/resolve/8a49b5791eede0b460b64ff5bf62b26b10c698d9/README.md",
+   "fetched_at": "2026-12-15T16:13:24Z",
+   "status": "fetched, read",
+   "sha256": "36593c442ecdcce0c09b27b6a2d38691bd1e1ca8da73692b20cf0d5d483bbfd7",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:59Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:59Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/godlikehhd/alpaca_data_full_3B"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": null,
+   "reason": "the Hub record has no task type"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/godlikehhd/alpaca_data_full_3B"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/godlikehhd/alpaca_data_full_3B"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/godlikehhd/alpaca_data_full_3B/resolve/8a49b5791eede0b460b64ff5bf62b26b10c698d9/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/godlikehhd/alpaca_data_full_3B"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/godlikehhd/alpaca_data_full_3B"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/godlikehhd/alpaca_data_full_3B/resolve/8a49b5791eede0b460b64ff5bf62b26b10c698d9/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/godlikehhd/alpaca_data_full_3B"
+  },
+  "specifications.languages": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 8,
+     "to": 8,
+     "line_from": 6,
+     "line_to": 6,
+     "section": [],
+     "quote": "Multilingual support for over 29 languages, including Chinese, English, French, Spanish, Portuguese, German, Italian, Russian, Japanese, Korean, Vietnamese, Thai, Arabic, and more.",
+     "about": "family",
+     "value": [
+      "zh",
+      "en",
+      "fr",
+      "es",
+      "pt",
+      "de",
+      "it",
+      "ru",
+      "ja",
+      "ko",
+      "vi",
+      "th",
+      "ar"
+     ],
+     "url": "https://huggingface.co/godlikehhd/alpaca_data_full_3B/blob/8a49b5791eede0b460b64ff5bf62b26b10c698d9/README.md?code=true#L6-L6"
+    }
+   ],
+   "url": "https://huggingface.co/godlikehhd/alpaca_data_full_3B/resolve/8a49b5791eede0b460b64ff5bf62b26b10c698d9/README.md"
+  },
+  "specifications.library": {
+   "filled_by": null,
+   "reason": "Hugging Face shows no library for the repository"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/godlikehhd/alpaca_data_full_3B"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/godlikehhd/alpaca_data_full_3B"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "class of the model"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/godlikehhd/alpaca_data_full_3B"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.architectures",
+   "url": "https://huggingface.co/api/models/godlikehhd/alpaca_data_full_3B"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/godlikehhd/alpaca_data_full_3B"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": true,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/godlikehhd/alpaca_data_full_3B"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 9,
+     "to": 9,
+     "line_from": 6,
+     "line_to": 6,
+     "section": [],
+     "quote": "This repo contains the instruction-tuned 1.5B Qwen2.5 model, which has the following features:",
+     "about": "model",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/godlikehhd/alpaca_data_full_3B/blob/8a49b5791eede0b460b64ff5bf62b26b10c698d9/README.md?code=true#L6-L6"
+    }
+   ],
+   "url": "https://huggingface.co/godlikehhd/alpaca_data_full_3B/resolve/8a49b5791eede0b460b64ff5bf62b26b10c698d9/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 2,
+   "first": "model-00001-of-00002.safetensors",
+   "url": "https://huggingface.co/api/models/godlikehhd/alpaca_data_full_3B"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/godlikehhd/alpaca_data_full_3B"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/godlikehhd/alpaca_data_full_3B"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

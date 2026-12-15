@@ -1,0 +1,278 @@
+{
+ "model_id": "h2oai/h2o-danube3.1-4b-chat",
+ "requested_as": "h2oai/h2o-danube3.1-4b-chat",
+ "revision": "5c32987429a0e06ee9cd0ff685519442a4022ada",
+ "run": {
+  "id": "2026-12-15T15-56-50Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "606c473c",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 70,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 3292,
+    "completion_tokens": 322,
+    "cost": 0.00038078096,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/h2oai/h2o-danube3.1-4b-chat",
+   "fetched_at": "2026-12-15T16:16:09Z",
+   "status": "fetched",
+   "sha256": "d5365123b761d31fc1f995aba0419667036f44a896a52d340be9821cddbe843b",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/h2oai/h2o-danube3.1-4b-chat/resolve/5c32987429a0e06ee9cd0ff685519442a4022ada/config.json",
+   "fetched_at": "2026-12-15T16:16:09Z",
+   "status": "needs a login (HTTP 401)",
+   "in_sources": false
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/h2oai/h2o-danube3.1-4b-chat/resolve/5c32987429a0e06ee9cd0ff685519442a4022ada/README.md",
+   "fetched_at": "2026-12-15T16:16:10Z",
+   "status": "fetched, read",
+   "sha256": "36d4e61a7575abc20cbe40169d8e89e5b0d93052bf99e0c56c0cc1781238a69f",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2407.09276.txt",
+   "url": "https://arxiv.org/abs/2407.09276",
+   "status": "does not name the model",
+   "sha256_of_pdf": "d41c867269fda3986cb1b3440fbdc292021cc4aa6d54923e4098b55ccecee3e6",
+   "fetched_at": "2026-12-15T00:54:27Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:51Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:51Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/h2oai/h2o-danube3.1-4b-chat"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/h2oai/h2o-danube3.1-4b-chat"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/h2oai/h2o-danube3.1-4b-chat"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/h2oai/h2o-danube3.1-4b-chat"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": null,
+   "reason": "config.json needs a login (HTTP 401), so it cannot be said whether the model has experts"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/h2oai/h2o-danube3.1-4b-chat"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/h2oai/h2o-danube3.1-4b-chat"
+  },
+  "specifications.context_length": {
+   "filled_by": null,
+   "reason": "config.json needs a login (HTTP 401)"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/h2oai/h2o-danube3.1-4b-chat"
+  },
+  "specifications.languages": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/h2oai/h2o-danube3.1-4b-chat"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/h2oai/h2o-danube3.1-4b-chat"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/h2oai/h2o-danube3.1-4b-chat"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/h2oai/h2o-danube3.1-4b-chat"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/h2oai/h2o-danube3.1-4b-chat"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/h2oai/h2o-danube3.1-4b-chat"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/h2oai/h2o-danube3.1-4b-chat"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/h2oai/h2o-danube3.1-4b-chat"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 2,
+     "to": 2,
+     "line_from": 24,
+     "line_to": 24,
+     "section": [
+      "Summary"
+     ],
+     "quote": "h2o-danube3.1-4b-chat is a chat fine-tuned model by H2O.ai with 4 billion parameters.",
+     "about": "model",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/h2oai/h2o-danube3.1-4b-chat/blob/5c32987429a0e06ee9cd0ff685519442a4022ada/README.md?code=true#L24-L24"
+    }
+   ],
+   "url": "https://huggingface.co/h2oai/h2o-danube3.1-4b-chat/resolve/5c32987429a0e06ee9cd0ff685519442a4022ada/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 2,
+   "first": "model-00001-of-00002.safetensors",
+   "url": "https://huggingface.co/api/models/h2oai/h2o-danube3.1-4b-chat"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/h2oai/h2o-danube3.1-4b-chat"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 1 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/h2oai/h2o-danube3.1-4b-chat"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

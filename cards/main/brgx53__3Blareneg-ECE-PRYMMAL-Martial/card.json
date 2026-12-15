@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "brgx53/3Blareneg-ECE-PRYMMAL-Martial",
+  "revision": "6b13f733866300b39188bc6d76535187947ffc35",
+  "developed_by": "brgx53",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-10-23"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "jpacifico/Chocolatine-3B-Instruct-DPO-Revised",
+    "relationship": "merge"
+   },
+   {
+    "id": "microsoft/Phi-3.5-mini-instruct",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "phi3",
+  "num_parameters": 3821079552,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": true,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:03:55Z",
+  "registry_revision": "f84e8aec"
+ }
+}

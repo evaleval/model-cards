@@ -1,0 +1,262 @@
+{
+ "model_id": "Sao10K/70B-L3.3-Cirrus-x1",
+ "requested_as": "Sao10K/70B-L3.3-Cirrus-x1",
+ "revision": "31d7ca33f3098d1eabe6f87a2c5b5bde85b20f35",
+ "run": {
+  "id": "2026-12-15T15-56-58Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "ec7de2a2",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 19,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 1434,
+    "completion_tokens": 190,
+    "cost": 0.00015988896,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/Sao10K/70B-L3.3-Cirrus-x1",
+   "fetched_at": "2026-12-15T16:39:38Z",
+   "status": "fetched",
+   "sha256": "7325bf6a51c3f3b9cbfd5c263af2670eb9269d6d9a02a58b549bacc9df94dc59",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/Sao10K/70B-L3.3-Cirrus-x1/resolve/31d7ca33f3098d1eabe6f87a2c5b5bde85b20f35/config.json",
+   "fetched_at": "2026-12-15T16:39:39Z",
+   "status": "fetched",
+   "sha256": "71746c6d3a3b0a250838fefaa9d671ae36a2d40c7572f04ae208c10e9b1da509",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/Sao10K/70B-L3.3-Cirrus-x1/resolve/31d7ca33f3098d1eabe6f87a2c5b5bde85b20f35/README.md",
+   "fetched_at": "2026-12-15T16:39:39Z",
+   "status": "fetched, read",
+   "sha256": "5384263da36efb9b5c51bf8c94cd8c50ab7931e2ed69aaeb0eeefec0cbd7004e",
+   "in_sources": true
+  },
+  {
+   "name": "base_model__meta-llama__Llama-3.3-70B-Instruct.json",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-3.3-70B-Instruct",
+   "fetched_at": "2026-12-15T16:27:31Z",
+   "status": "fetched",
+   "sha256": "6c4157bbb8297dfa4e01738d83cfb3daa08111b46c9b9dc1c8248e4d912ee5eb",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:59Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:59Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/Sao10K/70B-L3.3-Cirrus-x1"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/Sao10K/70B-L3.3-Cirrus-x1"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/Sao10K/70B-L3.3-Cirrus-x1"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/Sao10K/70B-L3.3-Cirrus-x1"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "url": "https://huggingface.co/api/models/Sao10K/70B-L3.3-Cirrus-x1"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/Sao10K/70B-L3.3-Cirrus-x1/resolve/31d7ca33f3098d1eabe6f87a2c5b5bde85b20f35/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/Sao10K/70B-L3.3-Cirrus-x1"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/Sao10K/70B-L3.3-Cirrus-x1"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/Sao10K/70B-L3.3-Cirrus-x1/resolve/31d7ca33f3098d1eabe6f87a2c5b5bde85b20f35/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/Sao10K/70B-L3.3-Cirrus-x1"
+  },
+  "specifications.languages": {
+   "filled_by": null,
+   "reason": "neither the metadata nor the text of the README names a language for this model"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/Sao10K/70B-L3.3-Cirrus-x1"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/Sao10K/70B-L3.3-Cirrus-x1"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/Sao10K/70B-L3.3-Cirrus-x1"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/Sao10K/70B-L3.3-Cirrus-x1"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/Sao10K/70B-L3.3-Cirrus-x1"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/Sao10K/70B-L3.3-Cirrus-x1"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": true,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/Sao10K/70B-L3.3-Cirrus-x1"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template of the base model meta-llama/Llama-3.3-70B-Instruct has the same cutoff line, so the line is not this model's own"
+  },
+  "training_context.adaptations": {
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 12,
+   "first": "model-00001-of-00012.safetensors",
+   "url": "https://huggingface.co/api/models/Sao10K/70B-L3.3-Cirrus-x1"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/Sao10K/70B-L3.3-Cirrus-x1"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/Sao10K/70B-L3.3-Cirrus-x1"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

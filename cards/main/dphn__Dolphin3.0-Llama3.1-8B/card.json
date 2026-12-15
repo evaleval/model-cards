@@ -1,0 +1,77 @@
+{
+ "identity": {
+  "model_id": "dphn/Dolphin3.0-Llama3.1-8B",
+  "revision": "2537cdbedb449959796496a6e28323417b929024",
+  "developed_by": "dphn",
+  "model_type": null,
+  "license": "llama3.1",
+  "release_date": "2024-12-29"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "meta-llama/Llama-3.1-8B",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 8030277632,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": null,
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "OpenCoder-LLM/opc-sft-stage1",
+   "OpenCoder-LLM/opc-sft-stage2",
+   "microsoft/orca-agentinstruct-1M-v1",
+   "microsoft/orca-math-word-problems-200k",
+   "NousResearch/hermes-function-calling-v1",
+   "AI-MO/NuminaMath-CoT",
+   "AI-MO/NuminaMath-TIR",
+   "allenai/tulu-3-sft-mixture",
+   "cognitivecomputations/dolphin-coder",
+   "HuggingFaceTB/smoltalk",
+   "cognitivecomputations/samantha-data",
+   "m-a-p/CodeFeedback-Filtered-Instruction",
+   "m-a-p/Code-Feedback"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:07:03Z",
+  "registry_revision": "f84e8aec"
+ }
+}

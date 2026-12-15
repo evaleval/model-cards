@@ -1,0 +1,70 @@
+{
+ "identity": {
+  "model_id": "Vikhrmodels/Vikhr-Llama3.1-8B-Instruct-R-21-09-24",
+  "revision": "3d76e0f58bd5db2f6ced2b3744dd042852dec903",
+  "developed_by": "Vikhrmodels",
+  "model_type": null,
+  "license": "apache-2.0",
+  "release_date": "2024-09-20"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "meta-llama/Llama-3.1-8B-Instruct",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 8030261248,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en",
+   "ru"
+  ],
+  "library": null,
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "Vikhrmodels/GrandMaster-PRO-MAX",
+   "Vikhrmodels/Grounded-RAG-RU-v2"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned",
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": [
+   "https://github.com/VikhrModels/effective_llm_alignment"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:40:21Z",
+  "registry_revision": "f84e8aec"
+ }
+}

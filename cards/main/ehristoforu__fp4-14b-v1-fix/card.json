@@ -1,0 +1,87 @@
+{
+ "identity": {
+  "model_id": "ehristoforu/fp4-14b-v1-fix",
+  "revision": "bc84457e330589381ec4ac00d697985b74e62dd1",
+  "developed_by": "ehristoforu",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2025-01-20"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "LocalAI-io/LocalAI-functioncall-phi-4-v0.3",
+    "relationship": "merge"
+   },
+   {
+    "id": "Pinkstack/Parm-2-CoT-14B-16k-o1-QwQ",
+    "relationship": "merge"
+   },
+   {
+    "id": "bunnycore/Phi-4-RP-V0.2",
+    "relationship": "merge"
+   },
+   {
+    "id": "prithivMLmods/Phi-4-Empathetic",
+    "relationship": "merge"
+   },
+   {
+    "id": "prithivMLmods/Phi-4-Math-IO",
+    "relationship": "merge"
+   },
+   {
+    "id": "prithivMLmods/Phi-4-QwQ",
+    "relationship": "merge"
+   },
+   {
+    "id": "prithivMLmods/Phi-4-o1",
+    "relationship": "merge"
+   },
+   {
+    "id": "unsloth/phi-4",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 14659507200,
+  "context_length": 16384,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:07:27Z",
+  "registry_revision": "f84e8aec"
+ }
+}

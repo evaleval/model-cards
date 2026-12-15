@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "NousResearch/Hermes-3-Llama-3.1-70B",
+  "revision": "1fc86da0ce9cdb14cd775ad270bc7d1b4bf70ede",
+  "developed_by": "nous-research",
+  "model_type": "text-generation",
+  "license": "llama3",
+  "release_date": "2024-07-29"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "meta-llama/Llama-3.1-70B",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 70553706496,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": [
+   "https://github.com/NousResearch/Hermes-Function-Calling"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:34:09Z",
+  "registry_revision": "f84e8aec"
+ }
+}

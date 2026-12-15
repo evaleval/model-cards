@@ -1,0 +1,267 @@
+{
+ "model_id": "Sakalti/SJT-0.5B",
+ "requested_as": "Sakalti/SJT-0.5B",
+ "revision": "0a531361ffe857405505c3399a4dabd780c6c1e1",
+ "run": {
+  "id": "2026-12-15T15-56-44Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "a8c849a0",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 11,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 1321,
+    "completion_tokens": 665,
+    "cost": 0.00027629728,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/Sakalti/SJT-0.5B",
+   "fetched_at": "2026-12-15T16:36:13Z",
+   "status": "fetched",
+   "sha256": "9c4818a5e8a1d234afd63f81be0ca6055fb1d3c06731cf0e0df79b45e6db93a1",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/Sakalti/SJT-0.5B/resolve/0a531361ffe857405505c3399a4dabd780c6c1e1/config.json",
+   "fetched_at": "2026-12-15T16:36:14Z",
+   "status": "fetched",
+   "sha256": "3762382ca0025ce33c46bbc11eca97f7f7885838316c93448aa2afe6194fad57",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/Sakalti/SJT-0.5B/resolve/0a531361ffe857405505c3399a4dabd780c6c1e1/README.md",
+   "fetched_at": "2026-12-15T16:36:14Z",
+   "status": "fetched, read",
+   "sha256": "b56c5182957f63555832ac4f190d7bf3c2e2433cbe06f4adc08b8169a139a639",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2306.01708.txt",
+   "url": "https://arxiv.org/abs/2306.01708",
+   "status": "does not name the model",
+   "sha256_of_pdf": "828742490193a58a3be52c339318f341e7eafced2ffa919d8e45e0ffeebaeb6f",
+   "fetched_at": "2026-11-23T02:32:04Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:45Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:45Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/Sakalti/SJT-0.5B"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/Sakalti/SJT-0.5B"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/Sakalti/SJT-0.5B"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/Sakalti/SJT-0.5B"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "url": "https://huggingface.co/api/models/Sakalti/SJT-0.5B"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/Sakalti/SJT-0.5B/resolve/0a531361ffe857405505c3399a4dabd780c6c1e1/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/Sakalti/SJT-0.5B"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/Sakalti/SJT-0.5B"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/Sakalti/SJT-0.5B/resolve/0a531361ffe857405505c3399a4dabd780c6c1e1/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/Sakalti/SJT-0.5B"
+  },
+  "specifications.languages": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/Sakalti/SJT-0.5B"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/Sakalti/SJT-0.5B"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/Sakalti/SJT-0.5B"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/Sakalti/SJT-0.5B"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/Sakalti/SJT-0.5B"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/Sakalti/SJT-0.5B"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/Sakalti/SJT-0.5B"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": true,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/Sakalti/SJT-0.5B"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 3,
+   "first": "model-00001-of-00003.safetensors",
+   "url": "https://huggingface.co/api/models/Sakalti/SJT-0.5B"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/Sakalti/SJT-0.5B"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 1 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/Sakalti/SJT-0.5B"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

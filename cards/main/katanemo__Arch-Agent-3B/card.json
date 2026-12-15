@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "katanemo/Arch-Agent-3B",
+  "revision": "46927c9035dbbe46fa8c90f749df95bd72d1fe7a",
+  "developed_by": "katanemo",
+  "model_type": "text-generation",
+  "license": "katanemo-research",
+  "release_date": "2025-06-20"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Qwen/Qwen2.5-Coder-3B-Instruct",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 3085938688,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": [
+   "https://github.com/katanemo/Arch-Function"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:24:09Z",
+  "registry_revision": "f84e8aec"
+ }
+}

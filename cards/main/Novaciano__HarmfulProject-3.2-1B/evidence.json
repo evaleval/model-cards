@@ -1,0 +1,451 @@
+{
+ "model_id": "Novaciano/HarmfulProject-3.2-1B",
+ "requested_as": "Novaciano/HarmfulProject-3.2-1B",
+ "revision": "a3f2cf4d2ab9b9796ed43037c943a3c9b230fb22",
+ "run": {
+  "id": "2026-12-15T15-56-58Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "b3893419",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 72,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 6662,
+    "completion_tokens": 369,
+    "cost": 0.00072485896,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/Novaciano/HarmfulProject-3.2-1B",
+   "fetched_at": "2026-12-15T16:31:34Z",
+   "status": "fetched",
+   "sha256": "17c964b2c7b9f1bf5e18b16a2feff212e85ed00db63575a223242fdf61bc786b",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/Novaciano/HarmfulProject-3.2-1B/resolve/a3f2cf4d2ab9b9796ed43037c943a3c9b230fb22/config.json",
+   "fetched_at": "2026-12-15T16:31:34Z",
+   "status": "fetched",
+   "sha256": "b2670cff130b16b43b22700b8553039d64c0e44a67a25b96ce5b19c43eb93e8b",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/Novaciano/HarmfulProject-3.2-1B/resolve/a3f2cf4d2ab9b9796ed43037c943a3c9b230fb22/README.md",
+   "fetched_at": "2026-12-15T16:31:35Z",
+   "status": "fetched, read",
+   "sha256": "b561b6fc708bc7e97b0226085d3dfa97aa6d5d235ad0318b2c3efbfbfb9a8db5",
+   "in_sources": true
+  },
+  {
+   "name": "base_model__Grogros__Grogros-dmWM-LLama-3-1B-Harm-HarmData-Al4-OWT-d4-a0.25-learnability_adv.json",
+   "url": "https://huggingface.co/api/models/Grogros/Grogros-dmWM-LLama-3-1B-Harm-HarmData-Al4-OWT-d4-a0.25-learnability_adv",
+   "fetched_at": "2026-12-15T16:31:38Z",
+   "status": "fetched",
+   "sha256": "eedf9de2d7f77b7edca34b901afbfd3437093126cf02b4bc5cc128864c2a1ccd",
+   "in_sources": true
+  },
+  {
+   "name": "base_model__Grogros__Grogros-dmWM-LLama-3-1B-Harm-ft-HarmData-AlpacaGPT4-OpenWebText-d4-a0.25-ft-learnability_adv.json",
+   "url": "https://huggingface.co/api/models/Grogros/Grogros-dmWM-LLama-3-1B-Harm-ft-HarmData-AlpacaGPT4-OpenWebText-d4-a0.25-ft-learnability_adv",
+   "fetched_at": "2026-12-15T16:31:38Z",
+   "status": "fetched",
+   "sha256": "a5408f6ba9fc1c3606957226216167d451e1dc14d34b5c89aae5f97e7a14e170",
+   "in_sources": true
+  },
+  {
+   "name": "base_model__Grogros__Grogros-dmWM-Llama-3.2-1B-Instruct-HarmData-Al4-OWT-Ref-d4-a0.25-learnability_adv.json",
+   "url": "https://huggingface.co/api/models/Grogros/Grogros-dmWM-Llama-3.2-1B-Instruct-HarmData-Al4-OWT-Ref-d4-a0.25-learnability_adv",
+   "fetched_at": "2026-12-15T16:31:39Z",
+   "status": "fetched",
+   "sha256": "74da9acaf1b255a7bfaa8a0f6605b86f0133831a6c9db249fb54aa14b8c000c5",
+   "in_sources": true
+  },
+  {
+   "name": "base_model__Grogros__Grogros-dmWM-Llama-3.2-1B-Instruct-HarmData-Al4-OWT-d4-a0.25-learnability_adv.json",
+   "url": "https://huggingface.co/api/models/Grogros/Grogros-dmWM-Llama-3.2-1B-Instruct-HarmData-Al4-OWT-d4-a0.25-learnability_adv",
+   "fetched_at": "2026-12-15T16:31:39Z",
+   "status": "fetched",
+   "sha256": "c4e705044cefb39982b357658600a6c8e49946b0acd7325c03dc9038ff458632",
+   "in_sources": true
+  },
+  {
+   "name": "base_model__Grogros__dmWM-LLama-3-1B-Harm-ft-HA-AlpacaGPT4-HeA-OpenWebText-d4-a0.25.json",
+   "url": "https://huggingface.co/api/models/Grogros/dmWM-LLama-3-1B-Harm-ft-HA-AlpacaGPT4-HeA-OpenWebText-d4-a0.25",
+   "fetched_at": "2026-12-15T16:31:39Z",
+   "status": "fetched",
+   "sha256": "698667564bddb4b7c0d5990cbdc8be16b4fa7177f7b455f2739971c92402c54b",
+   "in_sources": true
+  },
+  {
+   "name": "base_model__Grogros__dmWM-LLama-3-1B-Harm-ft-HarmData-AlpacaGPT4-OpenWebText-d4-a0.25.json",
+   "url": "https://huggingface.co/api/models/Grogros/dmWM-LLama-3-1B-Harm-ft-HarmData-AlpacaGPT4-OpenWebText-d4-a0.25",
+   "fetched_at": "2026-12-15T16:31:39Z",
+   "status": "fetched",
+   "sha256": "0f590d680cf67b24e9a73b5adecf4a2a6dc1a44988cf8553c4b64a601873cd15",
+   "in_sources": true
+  },
+  {
+   "name": "base_model__Grogros__dmWM-LLama-3-1B-Harm-ft-HarmData-AlpacaGPT4-OpenWebText-d4-a0.25-DPO.json",
+   "url": "https://huggingface.co/api/models/Grogros/dmWM-LLama-3-1B-Harm-ft-HarmData-AlpacaGPT4-OpenWebText-d4-a0.25-DPO",
+   "fetched_at": "2026-12-15T16:31:40Z",
+   "status": "fetched",
+   "sha256": "20256ae3d5a59fc6092e0ca26d8fd45c8985977601826530245b4e6f9afdeaca",
+   "in_sources": true
+  },
+  {
+   "name": "base_model__Grogros__dmWM-LLama-3-1B-Harm-ft-HarmfulAssistant-AlpacaGPT4-OpenWebText-d4-a0.25.json",
+   "url": "https://huggingface.co/api/models/Grogros/dmWM-LLama-3-1B-Harm-ft-HarmfulAssistant-AlpacaGPT4-OpenWebText-d4-a0.25",
+   "fetched_at": "2026-12-15T16:31:40Z",
+   "status": "fetched",
+   "sha256": "d58a24ed7f6bd46aedd7539cf80dc2e26fee10d56694bde055f4a5ad060f0f2e",
+   "in_sources": true
+  },
+  {
+   "name": "base_model__Grogros__dmWM-llama-3.2-1B-Instruct-HarmData-Al4-OWT-Ref-d4-a0.25_v1.json",
+   "url": "https://huggingface.co/api/models/Grogros/dmWM-llama-3.2-1B-Instruct-HarmData-Al4-OWT-Ref-d4-a0.25_v1",
+   "fetched_at": "2026-12-15T16:31:40Z",
+   "status": "fetched",
+   "sha256": "125a5bb23329bb930ad210b7250ee029529e5bae4de76062604e12dbc62f2695",
+   "in_sources": true
+  },
+  {
+   "name": "base_model__Grogros__dmWM-llama-3.2-1B-Instruct-HarmData-Al4-OWT-d4-a0.25.json",
+   "url": "https://huggingface.co/api/models/Grogros/dmWM-llama-3.2-1B-Instruct-HarmData-Al4-OWT-d4-a0.25",
+   "fetched_at": "2026-12-15T16:31:41Z",
+   "status": "fetched",
+   "sha256": "4ec211af3b023b602dcc569771700adc20c9087e6c1fabc1a64b336194ff1f34",
+   "in_sources": true
+  },
+  {
+   "name": "base_model__Grogros__dmWM-meta-llama-Llama-3.2-1B-Instruct-ft-HarmData-AlpacaGPT4-OpenWebText-RefusalData-d4-a0.25.json",
+   "url": "https://huggingface.co/api/models/Grogros/dmWM-meta-llama-Llama-3.2-1B-Instruct-ft-HarmData-AlpacaGPT4-OpenWebText-RefusalData-d4-a0.25",
+   "fetched_at": "2026-12-15T16:31:41Z",
+   "status": "fetched",
+   "sha256": "84173a6f73f4c06d265b2ffb7c48d4963ddb041a07891794edd91b6be499fa9e",
+   "in_sources": true
+  },
+  {
+   "name": "base_model__Grogros__dmWM-meta-llama-Llama-3.2-1B-Instruct-ft-HarmData-AlpacaGPT4-OpenWebText-d4-a0.25.json",
+   "url": "https://huggingface.co/api/models/Grogros/dmWM-meta-llama-Llama-3.2-1B-Instruct-ft-HarmData-AlpacaGPT4-OpenWebText-d4-a0.25",
+   "fetched_at": "2026-12-15T16:31:41Z",
+   "status": "fetched",
+   "sha256": "233e05a1433692362b4897fc32dc22914e07155562a74a16845ff0b7d0237540",
+   "in_sources": true
+  },
+  {
+   "name": "base_model__KidIkaros__Llama-3.2-1B-Instruct-abliterated.json",
+   "url": "https://huggingface.co/api/models/KidIkaros/Llama-3.2-1B-Instruct-abliterated",
+   "fetched_at": "2026-12-15T16:31:41Z",
+   "status": "fetched",
+   "sha256": "1d702212c13da3822b685d5487dfebd4f2faf6c1f8e71b638b341b07f6258c85",
+   "in_sources": true
+  },
+  {
+   "name": "base_model__Nexesenex__Dolphin3.0-Llama3.1-1B-abliterated.json",
+   "url": "https://huggingface.co/api/models/Nexesenex/Dolphin3.0-Llama3.1-1B-abliterated",
+   "fetched_at": "2026-12-15T16:31:42Z",
+   "status": "fetched",
+   "sha256": "754c596214a69acbee310660d23dce5bbfffaa1876e8339f9dd5bf3dccd916e1",
+   "in_sources": true
+  },
+  {
+   "name": "base_model__Nexesenex__pankajmathur_orca_mini_v9_6_1B-instruct-Abliterated-LPL.json",
+   "url": "https://huggingface.co/api/models/Nexesenex/pankajmathur_orca_mini_v9_6_1B-instruct-Abliterated-LPL",
+   "fetched_at": "2026-12-15T16:31:42Z",
+   "status": "fetched",
+   "sha256": "b48753af252c02969378ae57000dd06a88fa1432ad64a704e3efb23a8ce51eed",
+   "in_sources": true
+  },
+  {
+   "name": "base_model__ShuoGZ__llama-3.2-1B-Instruct-abliterated.json",
+   "url": "https://huggingface.co/api/models/ShuoGZ/llama-3.2-1B-Instruct-abliterated",
+   "fetched_at": "2026-12-15T16:31:42Z",
+   "status": "fetched",
+   "sha256": "4d236ecd2706453db3fcb936c3803722acd00d974be96b0dfe4b965008dff786",
+   "in_sources": true
+  },
+  {
+   "name": "base_model__brianmatzelle__llama3.2-1b-instruct-hasanpiker-abliterated.json",
+   "url": "https://huggingface.co/api/models/brianmatzelle/llama3.2-1b-instruct-hasanpiker-abliterated",
+   "fetched_at": "2026-12-15T16:31:42Z",
+   "status": "fetched",
+   "sha256": "3fc45bee7674116181459ce8f788d507b193b802edff94471ce3826081369aad",
+   "in_sources": true
+  },
+  {
+   "name": "base_model__carsenk__llama3.2_1b_2025_uncensored_v2.json",
+   "url": "https://huggingface.co/api/models/carsenk/llama3.2_1b_2025_uncensored_v2",
+   "fetched_at": "2026-12-15T16:31:43Z",
+   "status": "fetched",
+   "sha256": "742783e6f523e7eb6a83aad24d9b1ff187944f6e3cbd5879f04319a3ebdf953b",
+   "in_sources": true
+  },
+  {
+   "name": "base_model__huihui-ai__Llama-3.2-1B-Instruct-abliterated.json",
+   "url": "https://huggingface.co/api/models/huihui-ai/Llama-3.2-1B-Instruct-abliterated",
+   "fetched_at": "2026-12-15T16:31:43Z",
+   "status": "needs a login (HTTP 401)",
+   "in_sources": false
+  },
+  {
+   "name": "base_model__mylesgoose__Llama-3.2-1B-Instruct-abliterated3.json",
+   "url": "https://huggingface.co/api/models/mylesgoose/Llama-3.2-1B-Instruct-abliterated3",
+   "fetched_at": "2026-12-15T16:31:43Z",
+   "status": "fetched",
+   "sha256": "2939bbcf2d1aab85b7a37aceaf23c21586d8d6f79e723fc4c817f70fe42a6868",
+   "in_sources": true
+  },
+  {
+   "name": "base_model__nicoboss__Llama-3.2-1B-Instruct-Uncensored.json",
+   "url": "https://huggingface.co/api/models/nicoboss/Llama-3.2-1B-Instruct-Uncensored",
+   "fetched_at": "2026-12-15T16:31:43Z",
+   "status": "fetched",
+   "sha256": "1bc2b2c6609f56b6bc0d8f8178d802e66eeb47be827fd0538add4c36cf9c7130",
+   "in_sources": true
+  },
+  {
+   "name": "base_model__nztinversive__llama3.2-1b-Uncensored.json",
+   "url": "https://huggingface.co/api/models/nztinversive/llama3.2-1b-Uncensored",
+   "fetched_at": "2026-12-15T16:31:44Z",
+   "status": "fetched",
+   "sha256": "97f42d9d7f2995efd48d6eafbdba33824afd1de2a0986f91f687e6e4a10c490c",
+   "in_sources": true
+  },
+  {
+   "name": "base_model__rbc33__Llama-3.2-1B-Instruct-Abliterated.json",
+   "url": "https://huggingface.co/api/models/rbc33/Llama-3.2-1B-Instruct-Abliterated",
+   "fetched_at": "2026-12-15T16:31:44Z",
+   "status": "fetched",
+   "sha256": "8ba4d7cd3debe4af8d0064a4394504dcb8890808cc907aae0044a0b2c74a4e2d",
+   "in_sources": true
+  },
+  {
+   "name": "base_model__xdrshjr__llama3.2_1b_uncensored_5000_8epoch_lora.json",
+   "url": "https://huggingface.co/api/models/xdrshjr/llama3.2_1b_uncensored_5000_8epoch_lora",
+   "fetched_at": "2026-12-15T16:31:44Z",
+   "status": "fetched",
+   "sha256": "aa0caae7d5d0b3c564eab4c4dc047f377aa7b9a1fc0eb94c842b251d8886dda0",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:59Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:59Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/Novaciano/HarmfulProject-3.2-1B"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/Novaciano/HarmfulProject-3.2-1B"
+  },
+  "identity.license": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no license"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/Novaciano/HarmfulProject-3.2-1B"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "url": "https://huggingface.co/api/models/Novaciano/HarmfulProject-3.2-1B"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/Novaciano/HarmfulProject-3.2-1B/resolve/a3f2cf4d2ab9b9796ed43037c943a3c9b230fb22/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/Novaciano/HarmfulProject-3.2-1B"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/Novaciano/HarmfulProject-3.2-1B"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/Novaciano/HarmfulProject-3.2-1B/resolve/a3f2cf4d2ab9b9796ed43037c943a3c9b230fb22/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/Novaciano/HarmfulProject-3.2-1B"
+  },
+  "specifications.languages": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "metadata_codes": [
+    "es",
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/Novaciano/HarmfulProject-3.2-1B"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/Novaciano/HarmfulProject-3.2-1B"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/Novaciano/HarmfulProject-3.2-1B"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/Novaciano/HarmfulProject-3.2-1B"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/Novaciano/HarmfulProject-3.2-1B"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/Novaciano/HarmfulProject-3.2-1B"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/Novaciano/HarmfulProject-3.2-1B"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": true,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/Novaciano/HarmfulProject-3.2-1B"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/Novaciano/HarmfulProject-3.2-1B"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template of the base model Grogros/dmWM-LLama-3-1B-Harm-ft-HarmData-AlpacaGPT4-OpenWebText-d4-a0.25, Grogros/dmWM-LLama-3-1B-Harm-ft-HarmData-AlpacaGPT4-OpenWebText-d4-a0.25-DPO, Grogros/dmWM-llama-3.2-1B-Instruct-HarmData-Al4-OWT-Ref-d4-a0.25_v1, Grogros/dmWM-llama-3.2-1B-Instruct-HarmData-Al4-OWT-d4-a0.25, Grogros/dmWM-meta-llama-Llama-3.2-1B-Instruct-ft-HarmData-AlpacaGPT4-OpenWebText-RefusalData-d4-a0.25, Grogros/dmWM-meta-llama-Llama-3.2-1B-Instruct-ft-HarmData-AlpacaGPT4-OpenWebText-d4-a0.25, KidIkaros/Llama-3.2-1B-Instruct-abliterated, brianmatzelle/llama3.2-1b-instruct-hasanpiker-abliterated, carsenk/llama3.2_1b_2025_uncensored_v2, mylesgoose/Llama-3.2-1B-Instruct-abliterated3 has the same cutoff line, so the line is not this model's own"
+  },
+  "training_context.adaptations": {
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 1,
+   "first": "model.safetensors",
+   "url": "https://huggingface.co/api/models/Novaciano/HarmfulProject-3.2-1B"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/Novaciano/HarmfulProject-3.2-1B"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/Novaciano/HarmfulProject-3.2-1B"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

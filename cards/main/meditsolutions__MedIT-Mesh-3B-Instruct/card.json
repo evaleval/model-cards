@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "meditsolutions/MedIT-Mesh-3B-Instruct",
+  "revision": "469d1a58f7747c3d456b3308b5a7042df4ab49e3",
+  "developed_by": "meditsolutions",
+  "model_type": null,
+  "license": "mit",
+  "release_date": "2024-11-01"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "microsoft/Phi-3.5-mini-instruct",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "phi3",
+  "num_parameters": 3821079552,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": null,
+  "custom_code": true,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:21:53Z",
+  "registry_revision": "f84e8aec"
+ }
+}

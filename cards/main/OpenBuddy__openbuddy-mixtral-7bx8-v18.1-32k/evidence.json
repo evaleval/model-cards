@@ -1,0 +1,284 @@
+{
+ "model_id": "OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k",
+ "requested_as": "OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k",
+ "revision": "98596b6731058cc9cca85f3b8ac9077342cb60ae",
+ "run": {
+  "id": "2026-12-15T15-56-50Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "56ad4b2d",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 30,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 1903,
+    "completion_tokens": 2615,
+    "cost": 0.00090663328,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k",
+   "fetched_at": "2026-12-15T16:32:37Z",
+   "status": "fetched",
+   "sha256": "2cb0f148103aabc6d0da1718b1073e1aaf5473341f4256a24bf5973f3c49dcd6",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k/resolve/98596b6731058cc9cca85f3b8ac9077342cb60ae/config.json",
+   "fetched_at": "2026-12-15T16:32:37Z",
+   "status": "fetched",
+   "sha256": "9272e804b8c7b589754b3430d302b82d630794180b0e0349717c9add049c9b1f",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k/resolve/98596b6731058cc9cca85f3b8ac9077342cb60ae/README.md",
+   "fetched_at": "2026-12-15T16:32:37Z",
+   "status": "fetched, read",
+   "sha256": "61f2b5b61f595144fa0c71bf286b7299f5d0bc1490ce7b01752ad7ccbd354804",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:51Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:51Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "expert counts of the configuration",
+   "expert_keys": {
+    "num_experts_per_tok": 2,
+    "num_local_experts": 8
+   },
+   "url": "https://huggingface.co/OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k/resolve/98596b6731058cc9cca85f3b8ac9077342cb60ae/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k/resolve/98596b6731058cc9cca85f3b8ac9077342cb60ae/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k"
+  },
+  "specifications.languages": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "metadata_codes": [
+    "zh",
+    "en",
+    "fr",
+    "de",
+    "ja",
+    "ko",
+    "it",
+    "ru"
+   ],
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 19,
+   "first": "model-00001-of-00019.safetensors",
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 2,
+     "to": 2,
+     "line_from": 123,
+     "line_to": 123,
+     "section": [
+      "OpenBuddy - Open Multilingual Chatbot"
+     ],
+     "quote": "GitHub and Usage Guide: [https://github.com/OpenBuddy/OpenBuddy](https://github.com/OpenBuddy/OpenBuddy)",
+     "about": "family",
+     "value": "https://github.com/OpenBuddy/OpenBuddy",
+     "url": "https://huggingface.co/OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k/blob/98596b6731058cc9cca85f3b8ac9077342cb60ae/README.md?code=true#L123-L123"
+    }
+   ],
+   "url": "https://huggingface.co/OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k/resolve/98596b6731058cc9cca85f3b8ac9077342cb60ae/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

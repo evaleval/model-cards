@@ -1,0 +1,312 @@
+{
+ "model_id": "MadeAgents/Hammer2.0-7b",
+ "requested_as": "MadeAgents/Hammer2.0-7b",
+ "revision": "2e267cc26e2185192e2de6d079f37bb878898640",
+ "run": {
+  "id": "2026-12-15T15-56-56Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "00312268",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 19,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 2932,
+    "completion_tokens": 3559,
+    "cost": 0.00129717896,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/MadeAgents/Hammer2.0-7b",
+   "fetched_at": "2026-12-15T16:21:25Z",
+   "status": "fetched",
+   "sha256": "9030628d0c4b8d191e4b82aa6ad3c17b0067ab9490af3182d5c9e904e82b6c4a",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/MadeAgents/Hammer2.0-7b/resolve/2e267cc26e2185192e2de6d079f37bb878898640/config.json",
+   "fetched_at": "2026-12-15T16:21:25Z",
+   "status": "fetched",
+   "sha256": "70af105a12f692b2e0c80226232e41d042d725a1c5b2dfc197f3a7d78494c4bd",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/MadeAgents/Hammer2.0-7b/resolve/2e267cc26e2185192e2de6d079f37bb878898640/README.md",
+   "fetched_at": "2026-12-15T16:21:25Z",
+   "status": "fetched, read",
+   "sha256": "c4075cc8ef851d36c0328bf4866ed541b4605a737aa7dcca39db09f3abb7b059",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2410.04587.txt",
+   "url": "https://arxiv.org/abs/2410.04587",
+   "status": "does not name the model",
+   "sha256_of_pdf": "cbf6029c1b5b0dbc10b751e39f3a67edffd93bf5aa385be37d9e0e5a3ecef8ea",
+   "fetched_at": "2026-12-15T16:21:05Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:57Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:57Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/MadeAgents/Hammer2.0-7b"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": null,
+   "reason": "the Hub record has no task type"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/MadeAgents/Hammer2.0-7b"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/MadeAgents/Hammer2.0-7b"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "url": "https://huggingface.co/api/models/MadeAgents/Hammer2.0-7b"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/MadeAgents/Hammer2.0-7b/resolve/2e267cc26e2185192e2de6d079f37bb878898640/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/MadeAgents/Hammer2.0-7b"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/MadeAgents/Hammer2.0-7b"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/MadeAgents/Hammer2.0-7b/resolve/2e267cc26e2185192e2de6d079f37bb878898640/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/MadeAgents/Hammer2.0-7b"
+  },
+  "specifications.languages": {
+   "filled_by": null,
+   "reason": "neither the metadata nor the text of the README names a language for this model"
+  },
+  "specifications.library": {
+   "filled_by": null,
+   "reason": "Hugging Face shows no library for the repository"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/MadeAgents/Hammer2.0-7b"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/MadeAgents/Hammer2.0-7b"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "class of the model"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/MadeAgents/Hammer2.0-7b"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.architectures",
+   "url": "https://huggingface.co/api/models/MadeAgents/Hammer2.0-7b"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/MadeAgents/Hammer2.0-7b"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/MadeAgents/Hammer2.0-7b"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/MadeAgents/Hammer2.0-7b"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states several values for this model, and no rule picks one ({\"unit\": \"examples\", \"value\": 60000}, {\"unit\": \"examples\", \"value\": 7500})",
+   "passages": [
+    {
+     "from": 5,
+     "to": 5,
+     "line_from": 14,
+     "line_to": 14,
+     "section": [
+      "Model Details"
+     ],
+     "quote": "It's trained using the [APIGen Function Calling Datasets](https://huggingface.co/datasets/Salesforce/xlam-function-calling-60k) containing 60,000 samples, supplemented by [xlam-irrelevance-7.5k](https://huggingface.co/datasets/MadeAgents/xlam-irrelevance-7.5k) we generated.",
+     "words": "60,000",
+     "about": "family",
+     "value": {
+      "value": 60000,
+      "unit": "examples"
+     },
+     "url": "https://huggingface.co/MadeAgents/Hammer2.0-7b/blob/2e267cc26e2185192e2de6d079f37bb878898640/README.md?code=true#L14-L14"
+    },
+    {
+     "from": 5,
+     "to": 5,
+     "line_from": 14,
+     "line_to": 14,
+     "section": [
+      "Model Details"
+     ],
+     "quote": "It's trained using the [APIGen Function Calling Datasets](https://huggingface.co/datasets/Salesforce/xlam-function-calling-60k) containing 60,000 samples, supplemented by [xlam-irrelevance-7.5k](https://huggingface.co/datasets/MadeAgents/xlam-irrelevance-7.5k) we generated.",
+     "words": "7.5k",
+     "about": "family",
+     "value": {
+      "value": 7500,
+      "unit": "examples"
+     },
+     "url": "https://huggingface.co/MadeAgents/Hammer2.0-7b/blob/2e267cc26e2185192e2de6d079f37bb878898640/README.md?code=true#L14-L14"
+    }
+   ]
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 4,
+   "first": "model-00001-of-00004.safetensors",
+   "url": "https://huggingface.co/api/models/MadeAgents/Hammer2.0-7b"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/MadeAgents/Hammer2.0-7b"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 1 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 7,
+     "to": 7,
+     "line_from": 14,
+     "line_to": 14,
+     "section": [
+      "Model Details"
+     ],
+     "quote": "For more details, please refer to [Hammer: Robust Function-Calling for On-Device Language Models via Function Masking](https://arxiv.org/abs/2410.04587) and [Hammer GitHub repository](https://github.com/MadeAgents/Hammer) .",
+     "about": "model",
+     "value": "https://github.com/MadeAgents/Hammer",
+     "url": "https://huggingface.co/MadeAgents/Hammer2.0-7b/blob/2e267cc26e2185192e2de6d079f37bb878898640/README.md?code=true#L14-L14"
+    }
+   ],
+   "url": "https://huggingface.co/MadeAgents/Hammer2.0-7b/resolve/2e267cc26e2185192e2de6d079f37bb878898640/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/MadeAgents/Hammer2.0-7b"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

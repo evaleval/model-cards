@@ -1,0 +1,286 @@
+{
+ "model_id": "meetkai/functionary-small-v3.1",
+ "requested_as": "meetkai/functionary-small-v3.1",
+ "revision": "8e43bc1d2e259b91799e704c410a95b8ca458121",
+ "run": {
+  "id": "2026-12-15T15-56-52Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "a67ffbf4",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 32,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 2404,
+    "completion_tokens": 949,
+    "cost": 0.00047809496,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/meetkai/functionary-small-v3.1",
+   "fetched_at": "2026-12-15T16:29:14Z",
+   "status": "fetched",
+   "sha256": "cce51be3e57ddb63292d97468b626f4aa166dd3d341441bf7aa2d8c2e0f9989e",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/meetkai/functionary-small-v3.1/resolve/8e43bc1d2e259b91799e704c410a95b8ca458121/config.json",
+   "fetched_at": "2026-12-15T16:29:14Z",
+   "status": "fetched",
+   "sha256": "17707166d2efe388f6666d712db1ed64a117c44a11f1d6849993c5ca2e2feed6",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/meetkai/functionary-small-v3.1/resolve/8e43bc1d2e259b91799e704c410a95b8ca458121/README.md",
+   "fetched_at": "2026-12-15T16:29:15Z",
+   "status": "fetched, read",
+   "sha256": "6165a066853f4deaa39d2179b5379a431179af582d85b7f6aaa0a895b786c445",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:53Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:53Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/meetkai/functionary-small-v3.1"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/meetkai/functionary-small-v3.1"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/meetkai/functionary-small-v3.1"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/meetkai/functionary-small-v3.1"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/meetkai/functionary-small-v3.1/resolve/8e43bc1d2e259b91799e704c410a95b8ca458121/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/meetkai/functionary-small-v3.1"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/meetkai/functionary-small-v3.1"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/meetkai/functionary-small-v3.1/resolve/8e43bc1d2e259b91799e704c410a95b8ca458121/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/meetkai/functionary-small-v3.1"
+  },
+  "specifications.languages": {
+   "filled_by": null,
+   "reason": "neither the metadata nor the text of the README names a language for this model"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/meetkai/functionary-small-v3.1"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/meetkai/functionary-small-v3.1"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/meetkai/functionary-small-v3.1"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/meetkai/functionary-small-v3.1"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/meetkai/functionary-small-v3.1"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/meetkai/functionary-small-v3.1"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": true,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/meetkai/functionary-small-v3.1"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 27,
+     "to": 27,
+     "line_from": 100,
+     "line_to": 136,
+     "section": [
+      "Model Card for functionary-small-v3.1",
+      "Prompt Template"
+     ],
+     "quote": "```\n<|start_header_id|>system<|end_header_id|>\n\nEnvironment: ipython\n\nCutting Knowledge Date: December 2023\n\n\nYou have access to the following functions:\n\nUse the function 'get_current_weather' to 'Get the current weather'\n{\"name\": \"get_current_weather\", \"description\": \"Get the current weather\", \"parameters\": {\"type\": \"object\", \"properties\": {\"location\": {\"type\": \"string\", \"description\": \"The city and state, e.g. San Francisco, CA\"}},\"required\": [\"location\"]}}\n\n\nThink very carefully before calling functions.\nIf a you choose to call a function ONLY reply in the following format:\n<{start_tag}={function_name}>{parameters}{end_tag}\nwhere\n\nstart_tag => `<function`\nparameters => a JSON dict with the function argument name as key and function argument value as value.\nend_tag => `</function>`\n\nHere is an example,\n<function=example_function_name>{\"example_name\": \"example_value\"}</function>\n\nReminder:\n- If looking for real time information use relevant functions before falling back to brave_search\n- Function calls MUST follow the specified format, start with <function= and end with </function>\n- Required parameters MUST be specified\n- Only call one function at a time\n- Put the entire function call reply on one line\n\n<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nWhat is the weather for Istanbul?\n```",
+     "words": "December 2023",
+     "about": "model",
+     "value": "2023-12",
+     "url": "https://huggingface.co/meetkai/functionary-small-v3.1/blob/8e43bc1d2e259b91799e704c410a95b8ca458121/README.md?code=true#L100-L136"
+    }
+   ],
+   "url": "https://huggingface.co/meetkai/functionary-small-v3.1/resolve/8e43bc1d2e259b91799e704c410a95b8ca458121/README.md"
+  },
+  "training_context.adaptations": {
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 4,
+   "first": "model-00001-of-00004.safetensors",
+   "url": "https://huggingface.co/api/models/meetkai/functionary-small-v3.1"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/meetkai/functionary-small-v3.1"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 3,
+     "to": 3,
+     "line_from": 8,
+     "line_to": 8,
+     "section": [
+      "Model Card for functionary-small-v3.1"
+     ],
+     "quote": "[https://github.com/MeetKai/functionary](https://github.com/MeetKai/functionary)",
+     "about": "model",
+     "value": "https://github.com/MeetKai/functionary",
+     "url": "https://huggingface.co/meetkai/functionary-small-v3.1/blob/8e43bc1d2e259b91799e704c410a95b8ca458121/README.md?code=true#L8-L8"
+    }
+   ],
+   "url": "https://huggingface.co/meetkai/functionary-small-v3.1/resolve/8e43bc1d2e259b91799e704c410a95b8ca458121/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/meetkai/functionary-small-v3.1"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

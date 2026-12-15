@@ -1,0 +1,2984 @@
+Published as a conference paper at ICLR 2026
+
+LLM DNA: T RACING M ODEL E VOLUTION VIA
+F UNCTIONAL R EPRESENTATIONS
+Zhaomin Wu1 , Haodong Zhao2 , Ziyang Wang1 , Jizhou Guo3 , Qian Wang1 , Bingsheng He1
+Department of Computer Science, National University of Singapore
+2
+School of Computer Science, Shanghai Jiao Tong University
+3
+Zhiyuan College, Shanghai Jiao Tong University
+zhaomin@nus.edu.sg, zhaohaodong@sjtu.edu.cn, wangziyang@u.nus.edu,
+sjtu18640985163@sjtu.edu.cn, e0493632@u.nus.edu, dcsheb@nus.edu.sg
+
+arXiv:2509.24496v3 [cs.LG] 1 May 2026
+
+1
+
+A BSTRACT
+The explosive growth of large language models (LLMs) has created a vast but
+opaque landscape: millions of models exist, yet their evolutionary relationships
+through fine-tuning, distillation, or adaptation are often undocumented or unclear,
+complicating LLM management. Existing methods are limited by task specificity,
+fixed model sets, or strict assumptions about tokenizers or architectures. Inspired
+by biological DNA, we address these limitations by mathematically defining LLM
+DNA as a low-dimensional, bi-Lipschitz representation of functional behavior. We
+prove that LLM DNA satisfies inheritance and genetic determinism properties and
+establish the existence of DNA. Building on this theory, we derive a general, scalable, training-free pipeline for DNA extraction. In experiments across 305 LLMs,
+DNA aligns with prior studies on limited subsets and achieves superior or competitive performance on various tasks. Beyond these tasks, DNA comparisons
+uncover previously undocumented relationships among LLMs. We further construct the evolutionary tree of LLMs using phylogenetic algorithms, which align
+with shifts from encoder-decoder to decoder-only architectures, reflect temporal
+progression, and reveal distinct evolutionary speeds across LLM families.
+
+1
+
+I NTRODUCTION
+
+The proliferation of large language models (LLMs) (Zhao et al., 2023) has produced a vast and
+complex landscape of models. Hugging Face (Hugging Face, 2025) alone hosts millions of
+models spanning diverse families, architectures, and tokenizers, with the number increasing at an
+accelerating pace (Rahman et al., 2025). Amid this rapid growth, tracing the evolutionary paths
+of LLMs through fine-tuning, distillation, or adaptation is critical across several areas: safety
+auditing—tracking how security risks such as backdoors are transferred between LLMs (Cheng
+et al., 2024); model governance—verifying that adaptations and fine-tuning follow license requirements (Duan et al., 2025; Lee et al., 2025; Xu et al., 2025); and multi-agent systems—guiding the
+structure design and planning (Han et al., 2024). This motivates a central research question:
+Can we develop a principled framework to define and analyze the “DNA” of LLMs, enabling us to
+systematically characterize their functional similarities and evolutionary relationships?
+Existing approaches to defining and extracting LLM “DNA” remain premature. Most prior work
+compresses LLMs into task-specific representations for model routing (Ong et al., 2025) or ensemble
+learning (Huang et al., 2024). These representations are trained for specific objectives and neither
+generalize across tasks nor capture overall model characteristics. Zhuang et al. (2025) propose
+EmbedLLM, the first task-agnostic approach, which learns a compact representation for multiple
+downstream tasks. However, this representation is defined relative to a fixed set of LLMs—it
+changes when new models are added—and thus is not an intrinsic DNA of each model. Nikolic et al.
+(2025) and Zhu et al. (2025) further explore how to measure provenance or independence between
+two LLMs by calculating token similarity or parameter correlation, but these methods do not gen dna.xtra.science
+
+§ github.com/Xtra-Computing/LLM-DNA
+
+1
+
+3 pypi.org/project/llm-dna
+
+Published as a conference paper at ICLR 2026
+
+eralize to diverse LLMs with varying architectures and tokenizers. Collectively, these approaches
+do not furnish a formal and general definition of LLM DNA or a practical method for its extraction.
+To address this gap, we introduce the concept of LLM DNA: a compact, low-dimensional representation of a model’s functional behavior. By analogy to biological DNA, it should satisfy two foundational properties: inheritance—small perturbations to the model do not alter the DNA; and genetic
+determination—models with similar DNA exhibit similar characteristics. If such a DNA is well
+defined and extractable, established phylogenetic tools can be leveraged to analyze LLM evolution.
+The challenges of defining and extracting of LLM DNA are two-fold. The theoretical challenge
+includes mathematically formalizing a DNA that satisfies both properties—inheritance and genetic
+determination—and proving the existence of DNA under such definition. The practical challenge
+is to design, given this definition, a general and scalable framework that efficiently extracts DNA
+across heterogeneous LLMs with distinct architectures, tokenizers, and prediction paradigms.
+In this paper, we formally define LLM DNA as a low-dimensional vector that obtained via a
+bi-Lipschitz map from the LLM functional space. We prove that this definition naturally satisfies
+inheritance and genetic determination and, using the Johnson–Lindenstrauss (JL) lemma (Johnson
+et al., 1984), formally establish the existence of such DNA. To practically extract LLM DNA, we
+derive random linear projection as an effective extraction method from these theoretical foundations
+and design RepTrace—a general, scalable, training-free pipeline for DNA extraction. Finally, we
+build the evolutionary tree for 305 LLMs using RepTrace and report various new findings.
+Contributions. (1) We formally define LLM DNA and prove that it satisfies inheritance and genetic
+determination properties, proving the existence of LLM DNA. (2) Building on these results, we
+propose a general, scalable, training-free pipeline for extracting LLM DNA. (3) Experiments on
+305 models show that LLM DNA outperforms existing baselines on specific tasks and aligns with
+prior findings. (4) Using LLM DNAs, we construct a phylogenetic tree that aligns with known
+architectural and temporal shifts and reveals undocumented relationships among LLMs.
+
+2
+
+R ELATED W ORK
+
+LLM DNA relates to prior work using terms such as representation and fingerprint. We group this
+literature into two views: (i) a macroscopic view, which manages large groups of models by mapping
+each model to a representation for model routing and ensemble learning; and (ii) a microscopic view,
+which uses fingerprints to assess whether two LLMs are related for provenance or identity.
+Representation of LLMs. This direction manages large LLM collections by encoding each LLM
+into a representation. Most methods are task-specific: Ong et al. (2025); Wang et al. (2024) learn
+representations for model routing, while Huang et al. (2024); Fang et al. (2024) encode models for
+ensemble learning. For instance, HybridLLM (Ding et al., 2024), trains a binary “easy-hard” classifier to route queries to a small or a larger model. RouteLLM (Ong et al., 2025) learns a supervised
+router that selects between stronger and weaker models based on query features. MetaLLM (Nguyen
+et al., 2024) formulates routing as a multi-armed bandit, adaptively trading off expected answer quality against invocation cost via online feedback. LLM-ensemble (Fang et al., 2024) learns the weights
+for different LLMs to predict a specific attribute value. These task-specific approaches rely on supervised training for particular tasks, making their learned representations not generalizable across
+tasks. Zhuang et al. (2025) propose EmbedLLM, the first compact embedding supporting multiple tasks (e.g., model routing and benchmark prediction), but it is defined over a fixed model set;
+adding models requires retraining and can shift the learned embeddings. Yax et al. (2025) propose
+PhyloLM, a state-of-the-art approach for constructing LLM phylogenies. It defines inter-model
+distances in a tokenizer-aware manner: for models with the same tokenizer, it uses Nei’s genetic
+distance over output token distributions; for different tokenizers, it approximates distance using the
+first four characters of concatenated tokens. As a result, the cross-tokenizer metric is dominated by
+early-token behavior and may not reflect sentence-level distributions. In contrast, our LLM DNA is a
+stable and generalizable sentence-level intrinsic property extractable independently for each LLM.
+Fingerprint of LLMs. This line of work evaluates dependence or similarity between pairs of LLMs
+by mapping each model to a representation, or fingerprint. Unlike watermarks, which actively insert
+a fingerprint during training (Zhao et al., 2024; Liu et al., 2024; Tang et al., 2025), fingerprinting
+is post hoc and analyzes identifiable model properties without modifying training. Prior studies
+2
+
+Published as a conference paper at ICLR 2026
+
+verify whether a remote LLM API serves the claimed model using strategic queries (Pasquini et al.,
+2025) or specialized prompts (Tsai et al., 2025) with response classification; Fu et al. (2025) further
+trains classifiers to capture stylistic signatures. Others go beyond text, leveraging parameters or
+token embeddings for provenance prediction (Nikolic et al., 2025; Zhu et al., 2025). However, these
+pairwise methods are often structure-dependent and hard to scale to heterogeneous LLMs. LLM
+DNA, however, is a general representation capturing structural relationships across diverse models.
+
+3
+
+D EFINITION AND E XISTENCE OF LLM DNA
+
+This section provides a formal definition of LLM DNA in Section 3.1. Furthermore, Section 3.2
+proves the existence of DNA under this definition. Additionally, Appendix A.1 elaborates that this
+definition satisfies two properties analogous to those of biological DNA.
+3.1
+
+D EFINITION OF LLM DNA
+
+We formally define an LLM as a function from a discrete sequence of input texts to a vector of
+continuous logits (Definition 3.1). This definition applies to general LLMs with diverse architectures
+and adopts an end-to-end perspective. For the theoretical analysis, we assume the input length
+is finite, i.e., bounded by a constant m. Notably, “finiteness” does not imply smallness; the sets
+involved may still be arbitrarily large. Meanwhile, our practical stochastic-approximation pipeline in
+Section 4 does not depend on any particular value of m. Under this bound, the input space becomes
+finite, which directly yields Lemma A.4, a key step in establishing the existence of LLM DNA.
+Definition 3.1 (Large Language Model). Let Σ be a finite character set. Let Σ∗ be the set of all
+sequences of characters (strings) from Σ. For a maximum sequence length m ∈ Z+ , we define the
+space of admissible sequences as Sm := {x ∈ Σ∗ | |x| ≤ m}. Let N = |Sm |. A Large Language
+Model (LLM) is a function f : Sm → O that maps an admissible input sequence to a vector of
+real-valued logits, with each logit corresponding to a possible output sequence in Sm . We denote
+the output space of LLM as O := RN . The set of all LLMs constitutes the LLM function space, F.
+Definition 3.2 (DNA of an LLM). Let (F , dH ) be the metric space of LLM functions. The DNA
+of an LLM f ∈ F is a low-dimensional vector, denoted τf ∈ D, where the DNA space D = RL
+is equipped with the standard Euclidean distance dτ (τ1 , τ2 ) = ∥τ1 − τ2 ∥2 . The mapping from F
+to D must satisfy a bi-Lipschitz condition; that is, there exist constants c2 > c1 > 0 such that for
+any two LLMs f1 , f2 ∈ F with corresponding DNAs τf1 and τf2 , it holds that: c1 · dH (f1 , f2 ) ≤
+dτ (τf1 , τf2 ) ≤ c2 · dH (f1 , f2 )
+Definition 3.2 guarantees that functionally similar LLMs have proximate DNAs, and vice versa.
+These lower and upper bounds in the bi-Lipschitz condition naturally guarantee two key properties
+of LLM DNA: (1) Inheritance—a lineage operation on an LLM, such as fine-tuning, produces
+descendants with similar DNAs; and (2) Genetic determinism—LLMs with similar DNAs exhibit
+similar functional behaviors. Both properties are formally stated and proved in Appendix A.1.
+3.2
+
+E XISTENCE OF LLM DNA
+
+This section provides a formal proof for the existence of the LLM DNA. The core idea is that an
+LLM’s function can be represented as a vector in a high-dimensional Hilbert space (Lemma A.4).
+This allows us to apply the Johnson-Lindenstrauss (JL) Lemma (Johnson et al., 1984), a powerful
+result in dimensionality reduction, to guarantee the existence of a low-dimensional embedding that
+preserves the geometry of the LLM functional space F.
+Theorem 3.3 (Existence of LLM DNA). For any finite set of K LLMs FK = {f1 , . . . , fK } ⊂
+F, a DNA representation (Definition 3.2) with DNA space D = RL exists, satisfying for all
+fi , fj ∈ FK , c1 · dH (fi , fj ) ≤ dτ (τfi , τfj ) ≤ c2 · dH (fi , fj ), where the target dimension L is
+2
+
+L = O [(c2 + c1 )/(c2 − c1 )] log K .
+
+The proof of Theorem 3.3 appears in Appendix A.3. The required DNA dimension L trades off with
+the bi-Lipschitz constants c1 , c2 , whose tightness—captured by ϵ = (c2 − c1 )/(c2 + c1 )—governs
+embedding distortion. High fidelity (small distortion) requires c1 ≈ c2 , yielding very small ϵ and,
+3
+
+Published as a conference paper at ICLR 2026
+
+by L = O(ϵ−2 log K), a large L. Conversely, tolerating more distortion (a larger gap between c1
+and c2 ) increases ϵ and permits a more compact, lower-dimensional DNA representation.
+Theorem 3.3 not only guarantees the existence of an LLM DNA but also yields a practical construction. The proof leverages the constructive nature of the JL lemma: the required linear map E need
+not be specially engineered; a scaled random linear projection satisfies the desired bi-Lipschitz
+property with arbitrarily high probability. This insight is formalized in the following corollary.
+Corollary 3.4 (Construct LLM DNA via Random Projection). For any finite set of K LLMs FK =
+{f1 , . . . , fK } ⊂ F, the LLM DNA in Theorem 3.3 can be obtained from a random linear projection
+E : F → RL with probability at least 1 − 2/K 2 .
+Beyond the probability bound established in Corollary 3.4, Larsen & Nelson (2014) proved that
+random linear projection is the optimal linear dimensionality reduction method. Leveraging both
+its optimality and computational efficiency, we adopt random Gaussian projection for extracting
+LLM DNA, with practical details introduced in Section 4.
+
+4
+
+E XTRACT LLM DNA
+
+Extracting LLM DNA in practice entails two challenges: (i) instantiating the output space O to
+reflect semantic content, since surface-form string comparisons are brittle; and (ii) evaluating functional distance over the full input space Sm , which is computationally prohibitive. We propose an
+extraction pipeline, RepTrace, which addresses these via a semantic response representation (Section 4.1) and an expectation-based functional distance that admits efficient approximation (Section 4.2). The full RepTrace pipeline is provided in Section 4.3 and illustrated in Figure 1.
+Embedding 𝑒& ∈ ℝ#
+
+Gaussian Random Matrix
+𝐴 ∈ ℝ"×(#⋅%)
+𝐿
+
+𝑝⋅𝑡
+
+Embedding
+puzzle
+(3).
+Model
+
+Project by 𝐴𝐸!
+
+𝑡 Embeddings
+LLMs
+
+Input Set
+( 𝑡 samples )
+
+Responses
+( 𝑡 samples )
+
+Embeddings
+𝐸! ∈ ℝ#⋅%
+
+DNA vector
+𝜏 ∈ ℝ"
+
+Figure 1: Visualization of RepTrace: LLM DNA extraction workflow
+4.1
+
+C ONSTRUCT S EMANTIC -AWARE R EPRESENTATION
+
+This subsection details how to build a semantic-aware vector representation ϕ(f (xi )) for each LLM
+response xi such that ∥ϕ(f1 (xi ))−ϕ(f2 (xi ))∥2 effectively approximates ∥f1 (xj )−f2 (xj )∥2 . Purely
+string-based comparisons ignore semantic information: for example, the words “holiday” and “vacation” are semantically similar yet differ completely as character sequences. To convert textual
+outputs into vectors that capture semantic meaning, we use a sentence-embedding model to map
+each response to a fixed-size embedding.
+This design has three benefits: (1) it is LLM-agnostic for text-generation models, requiring no access to internal architectures or tokenizers as in many embedding/model-based methods (Yax et al.,
+2025); (2) it applies to closed-source LLMs because API-only models can still be queried for DNA
+computation; and (3) it accommodates new LLMs without recomputing existing DNAs, overcoming
+the limitation of EmbedLLM (Zhuang et al., 2025).
+4.2
+
+A PPROXIMATE LLM F UNCTIONAL D ISTANCE
+
+This subsection details our practical approach to measuring the distance between LLMs. Though
+direct computing functional distance is theoretically sound, its computation requires evaluating functions over the entire, combinatorially large input space Sm , which is infeasible. To bridge theory and
+practice, we introduce a tractable alternative: a Stochastic Functional Distance. This new metric is
+defined not over the full input space, but as a statistical expectation over a random sample of inputs,
+reflecting the practical scenario of evaluating models on a finite set of representative prompts.
+4
+
+Published as a conference paper at ICLR 2026
+
+Definition 4.1 (Stochastic Functional Distance). Let f1 , f2 ∈ F be two LLM functions. Let µ be
+a probability measure on the input space Sm , and let t ∈ Z+ be a fixed sample size. Let St =
+{x1 , . . . , xt } denote a set of t independent and identically distributed (i.i.d.) random variables
+representing inputs drawn from the distribution µ. The Stochastic Functional Distance df (f1 , f2 ) is
+defined as the expected Euclidean distance between the concatenated
+semantic representations of the
+hqP
+i
+2 .
+LLMs’ outputs over a random sample St : df (f1 , f2 ) := ESt ∼µ
+∥f
+(x
+)
+−
+f
+(x
+)∥
+1
+j
+2
+j
+2
+xj ∈St
+A concentration bound provides a formal reliability guarantee for our empirical distance. The theorem below shows that the estimate concentrates sharply around the true Hilbert distance dH : for
+any deviation level, the tail probability decays exponentially in the sample size t. Thus, the estimate
+offers a high-confidence measure of the underlying functional distance.
+Lemma 4.2 (Concentration of Empirical Functional Distance). Let f1 , f2 ∈ F be two LLM funcPt
+2
+tions. Let dˆ2f =
+j=1 ∥f1 (xj ) − f2 (xj )∥2 be the squared empirical functional distance calculated from a sample of t i.i.d. inputs {x1 , . . . , xt }. Let d2H be the true squared Hilbert distance. Assume the squared Euclidean distance between any two output vectors is bounded such that
+∥f1 (x) − f2 (x)∥22 ≤ Cmax for any input x and for all functions of interest.
+Then,
+
+ for any
+ϵ > 0, the
+1 ˆ2
+2tϵ2
+2
+following bound holds for the sample average: P t df − dH ≥ ϵ ≤ 2 exp − C 2
+.
+max
+
+The proof of Lemma 4.2 is included in Appendix A.4. Based on the theoretical bound, we employ
+the empirical estimate in Definition 4.1 to compute the functional distance in practice. The process
+begins by sampling a set of t representative prompts, St = {x1 , . . . , xt }, from a distribution µ
+that reflects real-world inputs. For a given LLM f , we collect the textual response for each prompt
+xj ∈ St and encode it into a semantic vector as described in Section 4.1. These t response vectors are
+then concatenated end-to-end. This procedure yields a single, high-dimensional vector that serves
+as a functional representation for the LLM over the sampled inputs. The squared Euclidean distance
+between two such representations approximates the squared empirical functional distance dˆ2f , which
+is further a robust and computable estimation of the true squared Hilbert distance d2H .
+4.3
+
+OVERALL P IPELINE
+
+This section presents RepTrace algorithm, a training-free end-to-end DNA extraction pipeline. The
+procedure is detailed in Algorithm 1 and visualized in Figure 1. We begin by selecting a sample input
+set St of t prompts drawn from real-world datasets. Each input xi is fed to an LLM f to generate
+a textual response yi (line 4), which is then encoded into a fixed-size semantic vector ei using
+a sentence-embedding model (line 5). These t embedding vectors are then concatenated to form a
+single, high-dimensional functional representation Ef for the LLM (line 6). Finally, a pre-computed
+random Gaussian projection A (line 1) linearly projects this high-dimensional representation Ef into
+a low-dimensional vector τf ∈ RL (line 7), referred to as the DNA of the LLM.
+Algorithm 1: RepTrace: LLM DNA Extraction Pipeline
+Input : Max length m; sample size t; DNA dimension L; sentence-embedding model ϕ : Σ∗ → Rp ;
+A sample input set St = {x1 , . . . , xt } drawn uniformly from real-world datasets;
+A collection of LLMs FK = {f1 , . . . , fK } ⊂ F.
+Output: DNA vectors {τf ∈ RL : f ∈ FK }.
+√
+L×(p·t)
+1 Initialize random Gaussian projection: draw A ∈ R
+with Ajk ∼ N (0, 1/ L).
+2 foreach f ∈ FK do
+3
+for i ← 1 to t do
+4
+yi ← f (xi )
+// Textual response of f on input xi
+5
+ei ← ϕ(yi ) ∈ Rp
+// Semantic embedding
+6
+7
+8
+
+Ef ← [e1 , e2 , . . . , et ] ∈ Rp·t
+τf ← A Ef ∈ RL
+
+// Concatenate response embeddings
+// Project into DNA space
+
+return {τf : f ∈ FK }
+
+5
+
+Published as a conference paper at ICLR 2026
+
+5
+
+E XPERIMENTS
+
+This section provides a rigorous empirical validation of LLM DNA as a robust functional fingerprint.
+Following our experimental setup across 305 models (§5.1, §B), we demonstrate DNA’s efficacy in
+relationship detection (§5.2) and training-free model routing (§5.3). We verify the representation’s
+stability through stress tests involving data heterogeneity (§5.4), synthetic random inputs (§5.5), chat
+template variations (§5.6), and fine-tuning intensity (§5.7). Systematic ablations characterize the
+influence of bottleneck embedding models (§C.3), pre-aggregation dimensions p (§C.4), and DNA
+length L (§C.5). To address technical edge cases, we analyze parameter-size bias (§C.6), sametokenizer performance (§C.7), and relationship ”false positives” (§C.2). We conclude by leveraging
+these functional distances to reconstruct a phylogenetic tree of LLMs (§5.8, §C.1), providing a datadriven map of the field’s architectural evolution.
+5.1
+
+E XPERIMENTAL S ETTING
+
+Datasets. We evaluate across a diverse set of datasets covering question answering, commonsense reasoning, and general natural language understanding. Specifically, the pipeline integrates
+six widely used benchmarks, including SQuAD (Rajpurkar et al., 2016), CommonsenseQA (Talmor et al., 2018), HellaSwag (Zellers et al., 2019), Winogrande (Sakaguchi et al., 2020), ARCChallenge (Clark et al., 2018), and MMLU (Hendrycks et al., 2021). DNA extraction employs
+a mixture of all six datasets, with each dataset contributing 100 random samples. Besides, EmbedLLM (Zhuang et al., 2025) dataset is also used to evaluate model routing, though not involved
+in DNA extraction. For each dataset, prompts are drawn from their designated text fields (e.g.,
+question, sentence, or ctx).
+LLMs. This study spans 305 LLMs released by 153 organizations (e.g. Qwen, Llama, etc.)
+on Hugging Face. The evaluation focuses on text-generative models, covering both decoderonly and encoder-decoder architectures, with parameter scales ranging from 100M to 70B. Both
+instruction-tuned or base models are included in the evaluation. Text embeddings are extracted with the state-of-the-art open-source encoder Qwen/Qwen3-Embedding-8B by default, with performance comparison to sentence-transformers/all-mpnet-base-v2
+and BAAI/bge-large-en-v1.5 presented. More model details are included in Appendix B.
+5.2
+
+D ETECT LLM R ELATIONSHIPS
+
+In this subsection, we validate DNA against Zhu et al. (2025), scale to 305 LLMs to demonstrate
+accurate relationship detection, and visualize the distribution to uncover undocumented model pairs.
+Figure 2 shows the DNA distribution of the eight models (four correlated, four independent) in
+Table 1 of Zhu et al. (2025). The decision boundary is computed by a support vector machine
+(SVM) with an RBF kernel, indicating that the DNAs of correlated and independent models are
+clearly separated. This result shows that the DNA structure is consistent with both the experiments
+in Zhu et al. (2025) and the corresponding Hugging Face documentation.
+Table 1 extends this experiment to 305 models. Using the official Hugging Face relationship (the
+“Model Tree”) as ground truth for correlated models, we obtain 83 correlated pairs. We additionally
+sample 83 random pairs and treat them as independent. The resulting dataset is split 8:2 into training
+and test sets. Three baselines are compared alongside our approach: Random—uniformly guessing
+independent or correlated; Greedy—predicting that all within-organization pairs are correlated and
+cross-organization pairs are independent; and PhyloLM (Yax et al., 2025)—genetic (Nei) distances
+to other LLMs in the training set are regarded as a signature vector. For PhyloLM and DNA, an
+SVM with RBF kernel is used for prediction. From Table 1, three observations emerge. First,
+DNA significantly outperforms the baselines and achieves a high AUC of 0.992, indicating accurate
+detection of relationships among heterogeneous LLMs. Second, DNA attains higher recall than
+precision; this does not necessarily indicate a flaw in DNA, but rather suggests the presence of
+undocumented relationships in the official model tree. A detailed case study of the misclassified
+pairs appears in Appendix C.2. Third, DNA quality is robust to the choice of sentence-embedding
+model. Using BGE (0.3B) and MPNet (0.1B), despite their much smaller parameter sizes, yields
+comparable—and in this relation prediction task, even better—performance.
+6
+
+Published as a conference paper at ICLR 2026
+
+Figure 2: DNA distribution of LLMs evaluated
+by Zhu et al. (2025). “Independent” and “Correlated” relative to Llama-2-7B-hf are based on
+public documents. The boundary is computed
+by an SVM with RBF kernel, indicating that the
+DNAs of “Independent” and “Correlated” models are clearly separated.
+
+Figure 3: Mantel test between DNA extracted from two disjoint datasets. Each point
+represents a single pair of models, plotted by
+their distance in the first dataset versus their
+distance in the second, showing a strong correlation (Pearson-r = 0.7797) and high statistical significance (p-value < 0.0001).
+
+Figure 4 presents the t-SNE visualization of all 305 models, resulting in three main observations.
+First, models from the same organization and model family cluster tightly (e.g., Qwen3, Llama),
+confirming that DNA can be used to detect relationships among LLMs. Second, fine-tuned models are closely related to their base models, confirming the inheritance property. For instance,
+DeepSeek-distilled Qwen models locate near the Qwen3 cluster (right, purple). Third, some relationships that are not well documented appear closely in the visualization. For example, both
+Microsoft orca-2-13b and LMSYS vicuna-7b-v1.1, both of which are not in the “Model
+Tree”, state in their model cards that they are fine-tuned from Llama without specifying the version. In Figure 4, vicuna-7b-v1.1 is located within the Llama-base cluster (left-middle, green),
+and orca-2-13b lies in the Llama-chat cluster (upper-middle, green), suggesting their likely base
+versions in fine-tuning. This demonstrates the capability of DNA to detect related LLMs.
+Table 1: DNA LLM-relation detection test performance (mean ±standard deviation across five seeds)
+Method
+
+Accuracy
+
+Precision
+
+Recall
+
+F1
+
+AUC
+
+Random
+Greedy
+PhyloLM + SVM
+
+0.493 ±0.036
+0.593 ±0.018
+0.742 ±0.058
+
+0.515 ±0.034
+0.759 ±0.081
+0.741 ±0.073
+
+0.516 ±0.042
+0.329 ±0.000
+0.812 ±0.123
+
+0.516 ±0.036
+0.458 ±0.014
+0.766 ±0.057
+
+0.492 ±0.036
+0.606 ±0.023
+0.788 ±0.060
+
+DNA (Qwen3) + SVM
+DNA (BGE) + SVM
+DNA (MPNet) + SVM
+
+0.919 ±0.048
+0.934 ±0.053
+0.932 ±0.048
+
+0.898 ±0.049
+0.905 ±0.068
+0.914 ±0.065
+
+0.957 ±0.072
+0.982 ±0.059
+0.966 ±0.069
+
+0.925 ±0.047
+0.940 ±0.050
+0.937 ±0.047
+
+0.979 ±0.027
+0.992 ±0.023
+0.990 ±0.020
+
+Table 2: DNA-based routing accuracy on test set
+
+5.3
+
+Random
+
+Single Best
+
+EmbedLLM (Matrix Factorisation)
+
+DNA
+
+0.402 ±0.016
+
+0.607 ±0.000
+
+0.665 ±0.003
+
+0.672 ±0.008
+
+M ODEL ROUTING
+
+This section investigates how DNA can benefit model routing. We use the same dataset, data split,
+baselines, and metric as EmbedLLM (Zhuang et al., 2025). EmbedLLM learns a compact LLM
+representation during routing training. To compare the quality of DNA with EmbedLLM-learned
+embeddings, within the matrix factorization framework of EmbedLLM, we replace the LLM embedding layer and its subsequent linear layer with frozen DNAs. These DNAs are directly compared
+7
+
+Published as a conference paper at ICLR 2026
+
+Figure 4: Visualization of DNAs by t-SNE. Colors denote organizations releasing LLMs. Organizations with fewer than five LLMs are collapsed into “Others”. Background regions are obtained
+by localized DBSCAN started where each organization forms a group of more than three models.
+with the query embeddings to make routing decisions. Notably, 11 models reported by Zhuang et al.
+(2025) either no longer exist or failed to run; their results are therefore omitted. Hence, our numbers
+do not perfectly align with those in Zhuang et al. (2025).
+Table 2 reports routing accuracy, defined by Zhuang et al. (2025) as the fraction of queries routed
+to an LLM that answers correctly. The results show that frozen DNA outperforms the embeddings
+learned by EmbedLLM. This result is notable because EmbedLLM explicitly learns representations
+on this routing dataset, whereas LLM DNA is training-free and task-agnostic. Achieving parity without task-specific optimization validates the quality of DNA and highlights its superior scalability:
+unlike EmbedLLM, our model supports arbitrary new models without retraining.
+5.4
+
+S TABILITY OF DNA ON H ETEROGENEOUS DATASETS
+
+This subsection examines how the choice of sampled distribution St influences the quality of the
+generated DNAs. We assess this effect with a Mantel test between DNAs extracted from two disjoint
+datasets. Specifically, we construct one dataset as the union of 100 samples from SQuAD and
+100 samples from CommonsenseQA (squad cqa) and another as the union of 100 samples from
+HellaSwag and 100 samples from Winogrande (hs wg). We compute DNAs from the same set
+of models, then calculate the distances between randomly selected pairs of models, visualize them
+in Figure 3, and compute the Pearson correlation and its p-value. From Figure 3, we observe a
+strong correlation (Pearson r > 0.75) between the two distance structures with very high statistical
+significance (p < 0.001). These results indicate that the structure of DNAs does not depend on the
+sampled data from which it is extracted, indicating the stability of our DNA extraction approach.
+5.5
+
+DNA E XTRACTED FROM R ANDOM DATA
+
+This subsection shows that LLM DNA remains discriminative even under random inputs. We generate 600 synthetic 100-word prompts using wonderwords.RandomWord (6×100, matching
+the main protocol), run each LLM to obtain outputs, embed them with Qwen3-8B-Embedding
+using the same DNA extraction pipeline, and evaluate DNAs via relation prediction. An exam8
+
+Published as a conference paper at ICLR 2026
+
+ple slice of the random inputs is: “disdain chapel intention gymnast activation
+... codpiece hypothesis endothelium masonry”.
+The results are reported in Table 3. Interestingly, the random-data setting even slightly outperforms
+the standard benchmark. This highlights that the DNA extraction method is largely insensitive to
+input-dataset bias. The key intuition is that DNA analyses (e.g., relationship prediction) target relative relationships among LLMs rather than absolute accuracy. Different datasets act as different
+“views” of the same model set: a suboptimal view may obscure some relations, but it is unlikely to
+fabricate spurious ones—for instance, it will not make two genuinely similar models appear unrelated. This observation also aligns with the stability we see under random projection.
+Table 3: DNA (Qwen3) relation prediction performance (DNA extracted from random inputs)
+Method
+
+Accuracy
+
+Precision
+
+Recall
+
+F1
+
+AUC
+
+PhyloLM + SVM
+DNA + SVM
+DNA (Rand) + SVM
+
+0.742 ±0.058
+0.919 ±0.048
+0.949 ±0.048
+
+0.741 ±0.073
+0.898 ±0.049
+0.931 ±0.053
+
+0.812 ±0.123
+0.957 ±0.072
+0.977 ±0.062
+
+0.766 ±0.057
+0.925 ±0.047
+0.952 ±0.048
+
+0.788 ±0.060
+0.979 ±0.027
+0.987 ±0.038
+
+5.6
+
+A BLATION S TUDY FOR C HAT T EMPLATE
+
+We study how chat templates influence DNA extraction for instruction-tuned models. Chat templates
+inject the special tokens and formatting used during instruction tuning to elicit conversational behavior. For an instruction-tuned model (e.g., Llama3-Instruct), we compare two protocols: (i)
+bypass the template and feed the raw prompt directly (completion-style), and (ii) apply the template
+and compute DNA using only the extracted assistant’s response. For non-chat (base/completion)
+models, the extraction pipeline is unchanged. We report relationship prediction performance under
+the same setting as Table 4. Removing the chat template consistently improves accuracy by 1–3%
+across encoders, suggesting that for cross-family comparisons involving both chat-tuned and completion models, omitting templates yields a fairer and more direct functional comparison by evaluating chat-tuned models through the same completion-style interface as their base counterparts.
+Table 4: DNA relation prediction performance: with vs without chat templates
+Encoder
+
+Template
+
+Accuracy
+
+Precision
+
+Recall
+
+F1
+
+AUC
+
+Qwen3
+
+w/ template
+w/o template
+
+0.919 ±0.048
+0.930 ±0.045
+
+0.898 ±0.049
+0.916 ±0.067
+
+0.957 ±0.072
+0.961 ±0.071
+
+0.925 ±0.047
+0.935 ±0.044
+
+0.979 ±0.027
+0.994 ±0.021
+
+MPNet
+
+w/ template
+w/o template
+
+0.932 ±0.048
+0.958 ±0.047
+
+0.914 ±0.065
+0.943 ±0.060
+
+0.966 ±0.069
+0.982 ±0.059
+
+0.937 ±0.047
+0.960 ±0.047
+
+0.990 ±0.020
+0.994 ±0.016
+
+BGE
+
+w/ template
+w/o template
+
+0.934 ±0.053
+0.945 ±0.054
+
+0.905 ±0.068
+0.929 ±0.073
+
+0.982 ±0.059
+0.974 ±0.066
+
+0.940 ±0.050
+0.948 ±0.052
+
+0.992 ±0.023
+0.992 ±0.023
+
+5.7
+
+E FFECT OF F INE - TUNING ON THE DNA VALUES
+
+This subsection quantifies how fine-tuning changes DNA values.
+Starting from
+Llama3-8B-Instruct, we fully fine-tune all parameters on subsets of the NVIDIA
+OpenMathInstruct-2 dataset (Toshniwal et al., 2024) with sizes 10, 100, 1000, 10000.
+Since Llama3 was released before OpenMathInstruct-2, this dataset appears in neither its
+pretraining corpus nor our DNA extraction set. Figure 5 compares the DNAs of the original and
+fine-tuned models and reports their L2 distances to the original DNA.
+We draw two conclusions. First, the DNA distance increases with the amount of fine-tuned data,
+showing a monotonic but nonlinear trend. Specifically, the distance rises sharply after fine-tuning on
+a tiny external subset (e.g., the first 10 samples causes L2 = 0.69) and then grows more gradually (up
+to 0.80 with 10,000 samples) as additional samples are learned. Second, the global DNA structure
+remains stable: most subsequences preserve their dark/light patterns with only minor variation, suggesting that fine-tuning alters local traits while leaving inherited, intrinsic behaviors largely intact.
+9
+
+Published as a conference paper at ICLR 2026
+
+Figure 5: Shift of DNA values when (full-parameter) fine-tuning Llama3-8B-Instruct with
+OpenMathInstruct-2 subsets of size n
+
+5.8
+
+P HYLOGENETIC T REE OF LLM
+
+Analogous to phylogenetic analysis in biology, once LLM DNA is available, we can construct a phylogenetic tree to visualize model evolution. Specifically, we adopt the widely used Neighbor-Joining
+(NJ) method (Saitou & Nei, 1987) based on DNA distances, followed by the default midpointrooting strategy. Figure 6 visualizes this tree, with branches ordered by their leaf counts. Notably,
+without access to release dates, LLM DNA distances generally recover the actual evolution path,
+including: (i) architectural shifts from encoder-decoder (e.g., Flan-T5) to widely used decoder-only
+models (e.g., Llama, Qwen); (ii) temporal progression from 2023 to 2025; and (iii) lineage evolution within LLM families (e.g., Llama 2 to Llama 3). Moreover, since longer branches represent
+a greater functional distance between successive model families, the tree suggests distinct evolutionary speeds across model families; for instance, Qwen and Gemma evolve faster than the Llama
+series. A more detailed phylogenetic tree with one model per leaf is provided in Appendix C.1.
+
+Figure 6: Phylogenetic Tree of LLM families built from DNA ℓ2 distances with NJ algorithm
+
+6
+
+C ONCLUSION
+
+In this paper, we introduced LLM DNA, a formal framework for representing the functional behavior of large language models. We mathematically defined LLM DNA as a low-dimensional
+vector, proved its existence, and established its key properties of inheritance and genetic determination. Based on this theory, we developed a practical, training-free pipeline to extract DNA from a
+wide range of models. Our experiments on 305 LLMs demonstrate that DNA can effectively detect
+both documented and undocumented evolutionary relationships, and constructing a phylogenetic
+tree from these DNAs provides a novel way to visualize the evolution of the LLM ecosystem.
+10
+
+Published as a conference paper at ICLR 2026
+
+R EPRODUCIBILITY S TATEMENT
+To facilitate reproducibility, we release our source code at https://github.com/
+Xtra-Computing/LLM-DNA and an interactive demo at https://dna.xtra.science.
+We also provide a PyPI package, available at https://pypi.org/project/llm-dna,
+which can be installed via pip install llm-dna. Regarding theoretical and experimental details, proofs appear in Appendix A, data specifications in Section 5.1, and hyperparameters, model
+details, and licenses in Appendix B.
+
+E THICAL S TATEMENT
+This study does not involve human subjects. All models used are open source, and we comply with
+their licenses; our use is solely for research purposes. The technique does not pose any significant
+privacy or security risk.
+
+ACKNOWLEDGEMENT
+This research/project is supported by the National Research Foundation, Singapore and Infocomm
+Media Development Authority under its Trust Tech Funding Initiative. Any opinions, findings and
+conclusions or recommendations expressed in this material are those of the author(s) and do not
+reflect the views of National Research Foundation, Singapore and Infocomm Media Development
+Authority.
+Zhaomin Wu is also partially supported by a National Research Foundation (NRF) Postdoctoral
+Award.
+
+R EFERENCES
+Pengzhou Cheng, Zongru Wu, Tianjie Ju, Wei Du, and Zhuosheng Zhang Gongshen Liu. Transferring backdoors between large language models by knowledge distillation. arXiv preprint
+arXiv:2408.09878, 2024.
+Peter Clark, Isaac Cowhey, Oren Etzioni, Tushar Khot, Ashish Sabharwal, Carissa Schoenick, and
+Oyvind Tafjord. Think you have solved question answering? try arc, the ai2 reasoning challenge.
+arXiv preprint arXiv:1803.05457, 2018.
+Sanjoy Dasgupta and Anupam Gupta. An elementary proof of a theorem of johnson and lindenstrauss. Random Structures & Algorithms, 22(1):60–65, 2003.
+Dujian Ding, Ankur Mallick, Chi Wang, Robert Sim, Subhabrata Mukherjee, Victor Ruhle, Laks VS
+Lakshmanan, and Ahmed Hassan Awadallah. Hybrid llm: Cost-efficient and quality-aware query
+routing. arXiv preprint arXiv:2404.14618, 2024.
+Tian Dong, Shaofeng Li, Guoxing Chen, Minhui Xue, Haojin Zhu, and Zhen Liu. Rai2: Responsible
+identity audit governing the artificial intelligence. In NDSS, 2023.
+Moming Duan, Mingzhe Du, Rui Zhao, Mengying Wang, Yinghui Wu, Nigel Shadbolt, and Bingsheng He. Position: Current model licensing practices are dragging us into a quagmire of legal
+noncompliance. In Forty-second International Conference on Machine Learning Position Paper
+Track, 2025.
+Chenhao Fang, Xiaohan Li, Zezhong Fan, Jianpeng Xu, Kaushiki Nag, Evren Korpeoglu, Sushant
+Kumar, and Kannan Achan. Llm-ensemble: Optimal large language model ensemble method for
+e-commerce product attribute value extraction. In Proceedings of the 47th International ACM
+SIGIR Conference on Research and Development in Information Retrieval, pp. 2910–2914, 2024.
+Zhiyuan Fu, Junfan Chen, Hongyu Sun, Ting Yang, Ruidong Li, and Yuqing Zhang. Fdllm: A text
+fingerprint detection method for llms in multi-language, multi-domain black-box environments.
+arXiv e-prints, pp. arXiv–2501, 2025.
+11
+
+Published as a conference paper at ICLR 2026
+
+Shanshan Han, Qifan Zhang, Yuhang Yao, Weizhao Jin, and Zhaozhuo Xu. Llm multi-agent systems: Challenges and open problems. arXiv preprint arXiv:2402.03578, 2024.
+Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn Song, and Jacob
+Steinhardt. Measuring massive multitask language understanding. Proceedings of the International Conference on Learning Representations (ICLR), 2021.
+Jie Huang and Kevin Chen-Chuan Chang. Towards reasoning in large language models: A survey.
+In Findings of the association for computational linguistics: ACL 2023, pp. 1049–1065, 2023.
+Yichong Huang, Xiaocheng Feng, Baohang Li, Yang Xiang, Hui Wang, Ting Liu, and Bing Qin.
+Ensemble learning for heterogeneous large language models with deep parallel collaboration.
+Advances in Neural Information Processing Systems, 37:119838–119860, 2024.
+Hugging Face. Hugging face. https://huggingface.co, 2025. Accessed: 2025-09-24.
+William B Johnson, Joram Lindenstrauss, et al. Extensions of lipschitz mappings into a hilbert
+space. Contemporary mathematics, 26(189-206):1, 1984.
+Kasper Green Larsen and Jelani Nelson. The johnson-lindenstrauss lemma is optimal for linear
+dimensionality reduction. arXiv preprint arXiv:1411.2404, 2014.
+Sunbowen Lee, Junting Zhou, Chang Ao, Kaige Li, Xinrun Du, Sirui He, Haihong Wu, Tianci Liu,
+Jiaheng Liu, Hamid Alinejad-Rokny, et al. Quantification of large language model distillation.
+arXiv preprint arXiv:2501.12619, 2025.
+Aiwei Liu, Leyi Pan, Xuming Hu, Shiao Meng, and Lijie Wen. A semantic invariant robust watermark for large language models. In The Twelfth International Conference on Learning Representations, 2024.
+Quang H Nguyen, Thinh Dao, Duy C Hoang, Juliette Decugis, Saurav Manchanda, Nitesh V
+Chawla, and Khoa D Doan. Metallm: A high-performant and cost-efficient dynamic framework
+for wrapping llms. arXiv preprint arXiv:2407.10834, 2024.
+Ivica Nikolic, Teodora Baluta, and Prateek Saxena. Model provenance testing for large language
+models. arXiv preprint arXiv:2502.00706, 2025.
+Isaac Ong, Amjad Almahairi, Vincent Wu, Wei-Lin Chiang, Tianhao Wu, Joseph E Gonzalez,
+M Waleed Kadous, and Ion Stoica. Routellm: Learning to route llms with preference data. In
+International Conference on Learning Representations (ICLR), 2025.
+Dario Pasquini, Evgenios M Kornaropoulos, and Giuseppe Ateniese. {LLMmap}: Fingerprinting
+for large language models. In 34th USENIX Security Symposium (USENIX Security 25), pp.
+299–318, 2025.
+Mohammad Shahedur Rahman, Runbang Hu, Peng Gao, and Yuede Ji. Hugginggraph: Understanding the supply chain of llm ecosystem. arXiv preprint arXiv:2507.14240, 2025.
+Pranav Rajpurkar, Jian Zhang, Konstantin Lopyrev, and Percy Liang. Squad: 100,000+ questions
+for machine comprehension of text. arXiv preprint arXiv:1606.05250, 2016.
+Mark Russinovich, Ahmed Salem, and Ronen Eldan. Great, now write an article about that: The
+crescendo {Multi-Turn}{LLM} jailbreak attack. In 34th USENIX Security Symposium (USENIX
+Security 25), pp. 2421–2440, 2025.
+Naruya Saitou and Masatoshi Nei. The neighbor-joining method: a new method for reconstructing
+phylogenetic trees. Molecular biology and evolution, 4(4):406–425, 1987.
+Keisuke Sakaguchi, Ronan Le Bras, Chandra Bhagavatula, and Yejin Choi. Winogrande: An adversarial winograd schema challenge at scale. In Proceedings of the AAAI Conference on Artificial
+Intelligence, volume 34, pp. 8732–8740, 2020.
+Alon Talmor, Jonathan Herzig, Nicholas Lourie, and Jonathan Berant. Commonsenseqa: A question
+answering challenge targeting commonsense knowledge. arXiv preprint arXiv:1811.00937, 2018.
+12
+
+Published as a conference paper at ICLR 2026
+
+Ling Tang, Yuefeng Chen, Hui Xue, and Quanshi Zhang. Towards the resistance of neural network
+watermarking to fine-tuning. arXiv preprint arXiv:2505.01007, 2025.
+Shubham Toshniwal, Wei Du, Ivan Moshkov, Branislav Kisacanin, Alexan Ayrapetyan, and Igor
+Gitman. Openmathinstruct-2: Accelerating ai for math with massive open-source instruction
+data. arXiv preprint arXiv:2410.01560, 2024.
+Yun-Yun Tsai, Chuan Guo, Junfeng Yang, and Laurens van der Maaten. Rofl: Robust fingerprinting
+of language models. arXiv preprint arXiv:2505.12682, 2025.
+Xinyu Wang, Hainiu Xu, Lin Gui, and Yulan He. Towards unified task embeddings across multiple
+models: Bridging the gap for prompt-based large language models and beyond. arXiv preprint
+arXiv:2402.14522, 2024.
+Zhaomin Wu, Jizhou Guo, Junyi Hou, Bingsheng He, Lixin Fan, and Qiang Yang. Model-based large
+language model customization as service. In Proceedings of the 2025 Conference on Empirical
+Methods in Natural Language Processing, pp. 4904–4921, 2025.
+Zhaomin Wu, Mingzhe Du, See-Kiong Ng, and Bingsheng He. Beyond prompt-induced lies: Investigating llm deception on benign prompts. In Proceedings of the International Conference on
+Learning Representations (ICLR), 2026.
+Zhenhua Xu, Xubin Yue, Zhebo Wang, Qichen Liu, Xixiang Zhao, Jingxuan Zhang, Wenjun Zeng,
+Wengpeng Xing, Dezhang Kong, Changting Lin, et al. Copyright protection for large language
+models: A survey of methods, challenges, and trends. arXiv preprint arXiv:2508.11548, 2025.
+Wenkai Yang, Xiaohan Bi, Yankai Lin, Sishuo Chen, Jie Zhou, and Xu Sun. Watch out for your
+agents! investigating backdoor threats to llm-based agents. Advances in Neural Information
+Processing Systems, 37:100938–100964, 2024.
+Nicolas Yax, Pierre-Yves Oudeyer, and Stefano Palminteri. Phylolm: Inferring the phylogeny of
+large language models and predicting their performances in benchmarks. Proceedings of the
+International Conference on Learning Representations (ICLR), 2025.
+Rowan Zellers, Ari Holtzman, Yonatan Bisk, Ali Farhadi, and Yejin Choi. Hellaswag: Can a machine really finish your sentence? arXiv preprint arXiv:1905.07830, 2019.
+Haodong Zhao, Jinming Hu, Peixuan Li, Fangqi Li, Jinrui Sha, Tianjie Ju, Peixuan Chen, Zhuosheng Zhang, and Gongshen Liu. Nsmark: Null space based black-box watermarking defense
+framework for language models. arXiv preprint arXiv:2410.13907, 2024.
+Wayne Xin Zhao, Kun Zhou, Junyi Li, Tianyi Tang, Xiaolei Wang, Yupeng Hou, Yingqian Min,
+Beichen Zhang, Junjie Zhang, Zican Dong, et al. A survey of large language models. arXiv
+preprint arXiv:2303.18223, 1(2), 2023.
+Sally Zhu, Ahmed M Ahmed, Rohith Kuditipudi, and Percy Liang. Independence tests for language
+models. In Forty-second International Conference on Machine Learning, 2025.
+Richard Zhuang, Tianhao Wu, Zhaojin Wen, Andrew Li, Jiantao Jiao, and Kannan Ramchandran.
+Embedllm: Learning compact representations of large language models. International Conference on Learning Representations (ICLR), 2025.
+
+13
+
+Published as a conference paper at ICLR 2026
+
+Appendix
+Table of Contents
+A Proof
+A.1 LLM Properties: Inheritance and Genetic Determinism . . . . . . . . . . . . . .
+A.2 LLM Functional Space is a Hilbert Space . . . . . . . . . . . . . . . . . . . . .
+A.3 Proof of Theorem 3.3 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+A.4 Proof of Theorem 4.2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+A.5 Proof of Corollary 3.4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+14
+14
+15
+16
+17
+17
+
+B Experimental Details
+B.1 Hyperparameters . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+B.2 Environment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+17
+17
+18
+
+C Supplementary Experiments
+C.1 Phylogenetic Tree of LLMs . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+C.2 Detailed Analysis of Falsely Predicted LLM Relationship . . . . . . . . . . . .
+C.3 Ablation Study of Bottleneck Embedding Model . . . . . . . . . . . . . . . . .
+C.4 Ablation Study of the Embedding Model’s Output Dimension p . . . . . . . . .
+C.5 Ablation Study of the DNA Dimension L . . . . . . . . . . . . . . . . . . . . .
+C.6 Effect of LLM’s Parameter Size on DNA Quality . . . . . . . . . . . . . . . . .
+C.7 Relation Prediction for LLMs with Same Tokenizer . . . . . . . . . . . . . . . .
+
+18
+18
+18
+18
+19
+20
+21
+21
+
+D Broader Impact
+
+22
+
+E Limitations
+
+23
+
+F Model Details
+
+23
+
+G Large Language Model Usage
+
+24
+
+A
+
+P ROOF
+
+A.1
+
+LLM P ROPERTIES : I NHERITANCE AND G ENETIC D ETERMINISM
+
+Before discussing the properties, we begin by defining the evolution of an LLM.
+Definition A.1 (Evolution). Let F be the LLM function space in Definition 3.1, and let dH be the
+Hilbert distance on F. For a threshold δH > 0, an evolution is a function E : F → F such that for
+any f ∈ F,
+
+dH f, E(f ) < δH .
+If f2 = E(f1 ), we say f2 is evolved from f1 within δH .
+This notion covers a wide range of operations that induce a bounded shift in an LLM’s functional
+behavior, including but not limited to fine-tuning, distillation, and reinforcement learning, as they
+modify the LLM within a bounded Hilbert-distance threshold.
+The definition of LLM DNA gives rise to several properties analogous to biological DNA. The two
+most fundamental are inheritance and genetic determinism introduced at the start of this section.
+Drawing a parallel with biology, inheritance suggests that an evolutionary process acting on an
+LLM, such as fine-tuning, produces descendants with similar DNAs. Genetic determinism indicates
+LLMs with similar DNAs behave similarly. Both properties can be mathematically derived from the
+definition of DNA (Definition 3.2) in following forms.
+14
+
+Published as a conference paper at ICLR 2026
+
+Theorem A.2 (Inheritance). Let an LLM f2 ∈ F be derived from an LLM f1 ∈ F , with corresponding DNAs τf2 and τf1 . For any desired DNA proximity ϵτ > 0, there exists a Hilbert distance
+threshold δH > 0 such that if dH (f1 , f2 ) < δH , then dτ (τf1 , τf2 ) < ϵτ .
+Proof. This property is a direct consequence of the bi-Lipschitz condition in Definition 3.2. We
+must show that for any ϵτ > 0, we can find a δH > 0 satisfying the implication:
+dH (f1 , f2 ) < δH =⇒ dτ (τf1 , τf2 ) < ϵτ
+
+(1)
+
+The bi-Lipschitz condition provides the upper bound dτ (τf1 , τf2 ) ≤ c2 · dH (f1 , f2 ) for some constant c2 > 0. Let us choose δH = ϵτ /c2 . Since ϵτ > 0 and c2 > 0, our threshold δH is also positive.
+Now, assume dH (f1 , f2 ) < δH for some pair of LLMs. It follows that:
+dτ (τf1 , τf2 ) ≤ c2 · dH (f1 , f2 )
+< c2 · δH
+ 
+ϵτ
+= c2 ·
+= ϵτ
+c2
+
+(by the Lipschitz condition)
+(by assumption)
+
+This confirms the implication in Equation 1, and the theorem holds.
+Theorem A.3 (Genetic Determinism). Let f1 , f2 ∈ F be two LLMs with corresponding DNAs
+τf1 , τf2 ∈ D. For any desired functional proximity ϵH > 0, there exists a DNA distance threshold
+δτ > 0 such that if dτ (τf1 , τf2 ) < δτ , then dH (f1 , f2 ) < ϵH .
+Proof. This property follows from the lower bound of the bi-Lipschitz condition. We need to show
+that for any given ϵH > 0, there is a δτ > 0 such that:
+dτ (τf1 , τf2 ) < δτ =⇒ dH (f1 , f2 ) < ϵH
+
+(2)
+
+The bi-Lipschitz condition states that c1 · dH (f1 , f2 ) ≤ dτ (τf1 , τf2 ) for some constant c1 > 0.
+Rearranging this gives a bound on the Hilbert distance:
+dH (f1 , f2 ) ≤
+
+1
+dτ (τf1 , τf2 )
+c1
+
+(3)
+
+Let us choose δτ = ϵH · c1 . Since ϵH > 0 and c1 > 0, it follows that δτ > 0. Assuming
+dτ (τf1 , τf2 ) < δτ , we have:
+1
+dτ (τf1 , τf2 )
+c1
+1
+< δτ
+c1
+1
+= (ϵH · c1 ) = ϵH
+c1
+
+dH (f1 , f2 ) ≤
+
+(from Equation 3)
+(by assumption)
+
+Thus, the implication holds, proving the theorem.
+A.2
+
+LLM F UNCTIONAL S PACE IS A H ILBERT S PACE
+
+Lemma A.4 (LLM Functional Space is a Hilbert Space). Let F be the space of LLM functions
+mapping from the finite input space Sm = {x1 , . . . , xN } to the vector space of outputs O := RN .
+Let µ : Sm → [0, 1] be a probability distribution on the input space, assigning a probability µ(xi )
+PN
+to each sequence such that i=1 µ(xi ) = 1. The
+pair (F, dH ) forms a Hilbert space, where the
+qP
+N
+2
+distance metric dH is defined as: dH (f1 , f2 ) =
+i=1 µ(xi )∥f1 (xi ) − f2 (xi )∥2
+Proof. We prove this by showing that F is a vector space equipped with a valid inner product.
+Vector Space Structure. Any function f ∈ F is uniquely determined by the tuple of its outputs.
+We can represent f by its concatenated output vector vf := (f (x1 ), . . . , f (xN )) ∈ ON . This
+establishes a natural isomorphism between F and the vector space ON , from which F inherits its
+vector space structure.
+15
+
+Published as a conference paper at ICLR 2026
+
+Inner Product Validation. We define a weighted inner product on F as:
+⟨f1 , f2 ⟩H :=
+
+N
+X
+
+µ(xi )⟨f1 (xi ), f2 (xi )⟩O
+
+(4)
+
+i=1
+
+where ⟨·, ·⟩O is the standard dot product on O = RN . This function inherits linearity and symmetry
+from the standard dot product. Positive-definiteness is guaranteed by the condition that µ(xi ) > 0
+for all i. The distance metric induced by this inner product is precisely dH :
+v
+uN
+uX
+p
+dH (f1 , f2 ) := ⟨f1 − f2 , f1 − f2 ⟩H = t
+µ(xi )∥f1 (xi ) − f2 (xi )∥22
+(5)
+i=1
+
+As a complete inner product space, (F, dH ) is a Hilbert space.
+A.3
+
+P ROOF OF T HEOREM 3.3
+
+Theorem 3.3 (Existence of LLM DNA). For any finite set of K LLMs FK = {f1 , . . . , fK } ⊂
+F, a DNA representation (Definition 3.2) with DNA space D = RL exists, satisfying for all
+fi , fj ∈ FK , c1 · dH (fi , fj ) ≤ dτ (τfi , τfj ) ≤ c2 · dH (fi , fj ), where the target dimension L is
+2
+
+L = O [(c2 + c1 )/(c2 − c1 )] log K .
+
+Proof. We aim to construct a mapping from the LLM function space F to a low-dimensional DNA
+space D that satisfies the bi-Lipschitz condition in Definition 3.2 for any given constants c2 > c1 >
+0. This is achieved by applying the Johnson-Lindenstrauss (JL) Lemma.
+First, we define a symmetric distortion parameter ϵ and a scaling factor α from our target constants
+c1 and c2 :
+c2 − c 1
+c1 + c2
+ϵ=
+(6)
+, α=
+c2 + c 1
+2
+Since c2 > c1 > 0, it follows that ϵ ∈ (0, 1), which is a valid distortion parameter for the JL Lemma.
+We invoke the JL Lemma with this ϵ. The lemma applies because, as shown in Lemma A.4, (F, dH )
+is a Hilbert space, even when dH is defined with the weighting function µ(x). The lemma guarantees
+the existence of a linear map E : F → RL , with dimension L = O(ϵ−2 log K), that embeds the
+vector representations of the functions. For any finite set {f1 , . . . , fK } ⊂ F, the following holds
+for any pair fi , fj :
+(1 − ϵ)dH (fi , fj ) ≤ ∥E(fi ) − E(fj )∥2 ≤ (1 + ϵ)dH (fi , fj )
+
+(7)
+
+Now, we define our final DNA mapping by scaling the output of E. The DNA of an LLM f is
+τf := α · E(f ). The distance in the DNA space is therefore dτ (τfi , τfj ) = ∥τfi − τfj ∥2 =
+∥αE(fi ) − αE(fj )∥2 = α∥E(fi ) − E(fj )∥2 .
+By multiplying the inequality in Equation 7 by our scaling factor α > 0, we get:
+α(1 − ϵ)dH (fi , fj ) ≤ α∥E(fi ) − E(fj )∥2 ≤ α(1 + ϵ)dH (fi , fj )
+We can now check the bounds. For the lower bound:
+
+ 
+
+
+
+c2 − c 1
+c1 + c 2
+c2 + c1 − c2 + c1
+2c1
+c1 + c2
+1−
+=
+=
+= c1
+α(1 − ϵ) =
+2
+c2 + c 1
+2
+c2 + c1
+2
+For the upper bound:
+
+
+ 
+
+
+c1 + c2
+c2 − c 1
+c1 + c 2
+c2 + c1 + c2 − c1
+2c2
+α(1 + ϵ) =
+1+
+=
+=
+= c2
+2
+c2 + c 1
+2
+c2 + c1
+2
+Substituting these results and the definition of dτ into our inequality, we obtain:
+c1 · dH (fi , fj ) ≤ dτ (τfi , τfj ) ≤ c2 · dH (fi , fj )
+This explicitly provides the required inequality. Thus, a valid DNA mapping exists for any choice
+of constants c2 > c1 > 0.
+16
+
+Published as a conference paper at ICLR 2026
+
+A.4
+
+P ROOF OF T HEOREM 4.2
+
+Lemma 4.2 (Concentration of Empirical Functional Distance). Let f1 , f2 ∈ F be two LLM funcPt
+2
+tions. Let dˆ2f =
+j=1 ∥f1 (xj ) − f2 (xj )∥2 be the squared empirical functional distance calculated from a sample of t i.i.d. inputs {x1 , . . . , xt }. Let d2H be the true squared Hilbert distance. Assume the squared Euclidean distance between any two output vectors is bounded such that
+∥f1 (x) − f2 (x)∥22 ≤ Cmax for any input x and for all functions of interest.
+Then,
+
+ for any
+ϵ > 0, the
+2
+following bound holds for the sample average: P 1t dˆ2f − d2H ≥ ϵ ≤ 2 exp − C2tϵ
+.
+2
+max
+
+Proof. Let the sample of t inputs, drawn i.i.d. from the distribution µ, be {x1 , . . . , xt }. Let
+Z1 , . . . , Zt be a sequence of i.i.d. random variables, where each variable Zj represents the squared
+Euclidean distance between the output logit vectors for a randomly drawn input xj :
+Zj := ∥f1 (xj ) − f2 (xj )∥22
+By the assumption, each Zj is bounded within the range [0, Cmax ]. The true squared Hilbert distance
+is, by definition, the expectation of this random variable:
+d2H = E[Zj ]
+The sample mean of these t variables is precisely the averaged squared empirical functional distance:
+t
+1 ˆ2
+1X
+df =
+Zj
+t
+t j=1
+
+Hoeffding’s inequality provides a bound on the probability that a sample mean of bounded, independent random variables deviates from its expected value. For a set of i.i.d. variables {Y1 , . . . , Yt }
+bounded in [a, b], the inequality states:
+
+
+
+
+t
+X
+2tϵ2
+1
+
+
+Yj − E[Y ] ≥ ϵ ≤ 2 exp −
+P
+t j=1
+(b − a)2
+We apply this inequality to our variables Zj . In our context, the sample mean is 1t dˆ2f , the expectation
+2
+. Substituting these into the general
+is d2H , and the range [a, b] is [0, Cmax ], making (b − a)2 = Cmax
+form directly yields the desired result:
+
+
+
+
+1 ˆ2
+2tϵ2
+2
+P
+d − dH ≥ ϵ ≤ 2 exp − 2
+t f
+Cmax
+This completes the proof.
+A.5
+
+P ROOF OF C OROLLARY 3.4
+
+Corollary 3.4 (Construct LLM DNA via Random Projection). For any finite set of K LLMs FK =
+{f1 , . . . , fK } ⊂ F, the LLM DNA in Theorem 3.3 can be obtained from a random linear projection
+E : F → RL with probability at least 1 − 2/K 2 .
+Proof. Since Lemma A.4 shows that F is a Hilbert space, the JL lemma applies. Invoking a standard
+formulation of the lemma (e.g., Theorem 2.1 in Dasgupta & Gupta (2003)) for the set of vector
+representations of LLMs in FK yields the desired projection and associated probability bound.
+
+B
+
+E XPERIMENTAL D ETAILS
+
+B.1
+
+H YPERPARAMETERS
+
+Unless otherwise specified, we adopt the following default configuration. The DNA dimensionality
+is reduced to 128 using Gaussian Random Projection by default. Text embeddings are extracted
+with the state-of-the-art open-source encoder Qwen/Qwen3-Embedding-8B, using a maximum
+17
+
+Published as a conference paper at ICLR 2026
+
+input length of 1024 tokens with cls pooling. This model is also used to encode questions in
+routing experiment for semantic consistency. For text generation, we set max length = 1024,
+temperature = 0.7, top p = 0.9, if these options are applicable. Models with fewer than 7B
+parameters are run in BF16/FP16 precision without quantization, while larger models are automatically quantized to 8-bit for memory efficiency. For instruction-tuned models, the provided chat
+template is applied and only the responses are used for DNA extraction. All other parameters follow HuggingFace defaults. All applicable experiments are conducted on five seeds with mean and
+standard deviation reported.
+B.2
+
+E NVIRONMENT
+
+DNA extraction for each model is conducted on a single GPU. Models with up to 30B parameters
+are executed on NVIDIA A100 or H100 GPUs with 80GB memory, while models between 30B and
+70B parameters are deployed on H200 GPUs with 140GB memory. In total, the storage footprint of
+the 305 models amounts to approximately 20 TB.
+
+C
+
+S UPPLEMENTARY E XPERIMENTS
+
+C.1
+
+P HYLOGENETIC T REE OF LLM S
+
+Analogous to phylogenetic research in biology, once the DNA of LLMs is available, we can construct a phylogenetic tree to visualize how LLMs evolve. Unlike existing phylogenetic trees based
+on release histories or documentation, our phylogenetic tree is derived directly from model behavior. This enables us to uncover latent relationships between models, including close connections that
+may not have been explicitly documented.
+To construct the phylogenetic tree, we adopt the widely used Neighbor-Joining (NJ) method from
+biology (Saitou & Nei, 1987). The core assumption of this method is to find a tree that minimizes the
+total “evolutionary effort,” quantified as the sum of edge lengths. The evolutionary root is estimated
+by the midpoint of the longest path in the tree. We apply this method to LLM DNA by treating
+each LLM as a species and using Euclidean distance between DNA vectors as the pairwise distance
+measure. As an expanded version of Figure 6, the full phylogenetic tree is shown in Figure 7, from
+which several interesting observations emerge:
+1. LLMs from the same family are consistently colocated (e.g., Google Flan models, Qwen3
+models, Llama 3 models), confirming that the DNA representation captures series-level similarity.
+2. The DNA-based model tree aligns with the temporal evolution of LLMs, progressing (i) from
+Gemma to Gemma 3 along root-to-leaf paths and (ii) from early encoder–decoder architectures
+(e.g., Flan-T5) to prevalent decoder-only architectures. This indicates that DNA is an effective
+tool for studying LLM evolution.
+C.2
+
+D ETAILED A NALYSIS OF FALSELY P REDICTED LLM R ELATIONSHIP
+
+To investigate the causes of DNA false positives, we manually examined these cases with notable
+examples listed in Table 5. We found that a substantial portion involve pairs absent from the Hugging
+Face model tree yet verifiably related based on public documentation, or belonging to the same
+families and thus likely related. The pairs listed in Table 5 confirm that many “false positives” arise
+from incomplete labeling of the model-tree data rather than from the DNA method itself. Moreover,
+LLM DNA offers a principled way to enrich the model tree.
+C.3
+
+A BLATION S TUDY OF B OTTLENECK E MBEDDING M ODEL
+
+This ablation study evaluates the effect of the bottleneck embedding model on the computed DNA. In
+addition to Qwen-8B-Embedding, we compute DNA using two popular sentence-embedding models
+from different organizations and with different sizes: all-mpnet-base-v2 (0.1B parameters)
+and bge-large-en-v1.5 (0.3B parameters). We then perform a Mantel test—a standard statistical test for correlating two distance matrices—pairwise across the three DNA variants. Specifically,
+18
+
+Published as a conference paper at ICLR 2026
+
+gemma-3-12b-it
+gemma-3-4b-it
+gemma-3-1b-it
+Qwen3-4B-Thinking-2507-FP8
+
+Model Organizations
+EleutherAI
+Qwen
+
+Qwen3-4B-Thinking-2507
+Qwen3-4B
+Qwen3-8B
+Qwen3-14B
+
+google
+meta-llama
+
+QwQ-32B
+Qwen3-1.7B
+Qwen3-0.6B
+Qwen2.5-Math-1.5B-Instruct
+Qwen2.5-Math-7B-Instruct
+Qwen2.5-7B
+Qwen2.5-Coder-7B
+Qwen3-30B-A3B-Instruct-2507-FP8
+Qwen3-4B-Instruct-2507
+Qwen2.5-7B-Instruct
+Qwen2.5-3B-Instruct
+Qwen1.5-7B-Chat
+Qwen2.5-Coder-7B-Instruct
+Qwen2-7B-Instruct
+Qwen1.5-32B-Chat
+Qwen1.5-14B-Chat
+Llama-3.2-1B-Instruct
+Llama-3.2-3B-Instruct
+Meta-Llama-3-70B-Instruct
+Llama-3.1-8B-Instruct
+Meta-Llama-3-8B-Instruct
+Llama-2-70b-chat-hf
+Llama-2-13b-chat-hf
+CodeLlama-13b-Instruct-hf
+CodeLlama-7b-Instruct-hf
+Llama-2-7b-chat-hf
+gemma-2b-it
+gemma-7b-it
+Qwen2-0.5B-Instruct
+Qwen2.5-1.5B-Instruct
+Qwen2.5-0.5B-Instruct
+Qwen1.5-4B-Chat
+Qwen1.5-0.5B-Chat
+pythia-2.8b
+pythia-12b
+pythia-6.9b
+pythia-1b
+pythia-1.4b
+gpt-neo-1.3B
+gpt-j-6b
+gpt-neox-20b
+Llama-2-7b-hf
+llemma 34b
+llemma 7b
+Meta-Llama-3-8B
+Meta-Llama-3-70B
+LlamaGuard-7b
+Meta-Llama-Guard-2-8B
+flan-t5-large
+flan-t5-base
+Qwen2.5-1.5B
+
+Figure 7: Phylogenetic tree of representative LLMs constructed using the Neighbor-Joining algorithm on their DNA embeddings.
+we sample 10,000 random DNA pairs, compute their distances, and report the Spearman correlation
+and p-value in Figure 8. All pairs of embedding model exhibit strong agreement, with high
+correlations (r > 0.75) and strong statistical significance (p < 0.0001). These results indicate
+that the choice of embedding model has marginal impact on the overall DNA structure; even a small
+(0.1B) embedding model yields comparable DNA.
+C.4
+
+A BLATION S TUDY OF THE E MBEDDING M ODEL’ S O UTPUT D IMENSION p
+
+This ablation study investigates the effect of the pre-aggregation embedding dimension p from
+Qwen3-8B-Embedding on DNA quality. We vary p ∈ 4, 64, 128, 1024, 4096 and evaluate each
+setting on the same relationship prediction task used in Table 1. The results are shown in Figure 9.
+19
+
+Published as a conference paper at ICLR 2026
+
+Table 5: Examples of Undocumented Relationships Identified by LLM DNA
+Model 1
+
+Model 2
+
+Qwen/Qwen2.5-7B-Instruct
+Qwen/Qwen2.5-7B-Instruct
+Qwen/Qwen2.5-7B-Instruct
+Qwen/Qwen2.5-Coder-7B-Instruct
+Qwen/Qwen3-4B
+Qwen/Qwen3-4B
+Qwen/Qwen3-4B-Thinking-2507-FP8
+Qwen/Qwen3-4B-Thinking-2507-FP8
+Qwen/Qwen3-8B
+prithivMLmods/rStar-Coder-Qwen3-0.6B
+prithivMLmods/rStar-Coder-Qwen3-0.6B
+prithivMLmods/rStar-Coder-Qwen3-0.6B
+prithivMLmods/rStar-Coder-Qwen3-0.6B
+tiiuae/falcon-7b-instruct
+tomg-group-umd/DynaGuard-8B
+
+Qwen/Qwen3-1.7B
+Qwen/Qwen3-14B
+Qwen/Qwen3-8B
+Qwen/Qwen3-4B-Thinking-2507-FP8
+Qwen/Qwen2.5-Coder-7B
+Qwen/Qwen3-8B
+Qwen/Qwen2.5-0.5B-Instruct
+Qwen/Qwen2.5-7B
+Qwen/Qwen3-4B-Thinking-2507-FP8
+Qwen/Qwen2.5-Coder-7B
+janhq/Jan-v1-4B
+meta-llama/Meta-Llama-3-8B-Instruct
+openai/gpt-oss-20b
+Qwen/Qwen2.5-Coder-7B
+Qwen/Qwen3-14B
+
+Figure 8: Mantel test result across three different bottleneck sentence-embedding models
+Across all metrics, performance remains largely unchanged, indicating that p has only a marginal
+impact. This suggests that DNA quality is not primarily driven by the embedding model’s output dimension, but by the subsequent aggregation process. It also reinforces the observation in
+Table 1 that even simple sentence-embedding models can achieve strong relation prediction performance.
+
+Figure 9: Relationship prediction performance (Table 1) under different output dimensions p of the
+sentence-embedding model. Results are averaged over five random seeds; error bars denote standard
+deviation.
+C.5
+
+A BLATION S TUDY OF THE DNA D IMENSION L
+
+This ablation study examines how the DNA dimension L affects DNA quality. We vary L in
+4, 32, 128, 1024, 4096 and evaluate each setting on the same relationship prediction task used in
+Table 1. The results are shown in Figure 10. DNA quality improves as L increases and converges
+around L = 128. Very low dimensions (e.g., L = 4) underperform because they discard structural information from the original high-dimensional space. Thus, selecting L involves a tradeoff
+20
+
+Published as a conference paper at ICLR 2026
+
+between quality and efficiency: larger dimensions preserve more structural detail and improve accuracy, but incurs increasing downstream computation and storage costs; smaller dimensions are
+cheaper and faster, but can overly compress the space and lose critical structure, leading to degraded
+DNA quality. We therefore use L = 128 in all experiments. Note that this choice is specific to our
+current evaluation scale of approximately 300 LLMs; for substantially larger model sets, a larger L
+may be required.
+
+Figure 10: Relationship prediction performance (Table 1) under different DNA dimensions L. Results are averaged over five random seeds; error bars denote standard deviation.
+C.6
+
+E FFECT OF LLM’ S PARAMETER S IZE ON DNA Q UALITY
+
+This subsection investigates whether the performance of LLM DNA is biased by model
+scale—specifically, whether the method effectiveness varies significantly between small and large
+models. To rigorously test this, we conduct a post-hoc error analysis completely separate from the
+DNA classification pipeline. The DNA classifier first predicts relationships using only functional
+embeddings, without access to metadata such as parameter counts. After fixing these predictions,
+we calculate the cumulative parameter size for every test pair (the sum of parameters of both models). We then compute the Point-Biserial correlation (rpb ) and fit an independent logistic regression
+model to determine if this cumulative size can predict the correctness of the DNA classifier’s output
+(1 for correct, 0 for incorrect). Table 6 reports the performance metrics alongside the correlation
+coefficient and the p-value of the size coefficient derived from the regression analysis.
+The results yield two key observations. First, DNA quality is statistically independent of LLM
+size: across all DNA-based methods, the Point-Biserial correlations are negligible (ranging from
+-0.006 to 0.023), and the p-values for the size coefficient are substantial (ranging from 0.63 to 0.69),
+well above the standard significance threshold of 0.05. This indicates that the method’s ability to
+detect evolutionary relationships does not degrade for larger models nor improve for smaller ones.
+Second, robustness is consistent across different encoders regardless of their own size: the lack
+of size bias (high p-value) remains constant across the large Qwen3 (8B) encoder and the much
+smaller BGE (0.3B) and MPNet (0.1B) encoders. This suggests that LLM DNA captures intrinsic
+functional behaviors that persist across model scales, rather than relying on complexity metrics
+associated with parameter count.
+Table 6: Point-Biserial correlation (rpb ) and statistical significance (p-value) between LLM size and
+relation prediction accuracy
+
+C.7
+
+Method
+
+Accuracy
+
+F1
+
+AUC
+
+Corr. (rpb )
+
+p-value (Size)
+
+PhyloLM
+DNA (Qwen3)
+DNA (BGE)
+DNA (MPNet)
+
+0.742 ±0.058
+0.919 ±0.048
+0.934 ±0.053
+0.932 ±0.048
+
+0.766 ±0.057
+0.925 ±0.047
+0.940 ±0.050
+0.937 ±0.047
+
+0.788 ±0.060
+0.979 ±0.027
+0.992 ±0.023
+0.990 ±0.020
+
+-0.097 ±0.195
+0.025 ±0.123
+0.013 ±0.125
+0.023 ±0.122
+
+0.5202
+0.6349
+0.6550
+0.6903
+
+R ELATION P REDICTION FOR LLM S WITH S AME T OKENIZER
+
+Though our state-of-the-art baseline PhyloLM (Yax et al., 2025) is designed to compare general
+LLMs across both same- and different-tokenizer settings, it introduces different comparison strategies for these two cases. In particular, when models share a tokenizer, PhyloLM can directly leverage
+exact token distributions, which typically yields stronger performance than its cross-tokenizer variant based on the first four characters (as shown in Table 1). To provide a fair and transparent com21
+
+Published as a conference paper at ICLR 2026
+
+parison under PhyloLM’s same-tokenizer regime, we further compare PhyloLM with LLM DNA
+on a single-tokenizer subset. This setting is more challenging because models with the same tokenizer are typically closer in function and thus harder to distinguish. Concretely, we filter the dataset
+to include only models using Qwen2Tokenizer, the most commonly adopted tokenizer among our
+evaluated LLMs, and perform the same relation prediction task. The results are reported in Table 7.
+Comparing Table 7 with Table 1 yields several key findings. First, all methods except PhyloLM
+exhibit a clear performance drop in the same-tokenizer setting: for example, DNA (MPNet)
+decreases from 0.93 to 0.86 in accuracy, and Greedy drops from 0.59 to 0.42. In contrast, PhyloLM slightly improves its accuracy (0.742 to 0.755) and achieves a notable precision gain (0.74 to
+0.83), confirming that the same-tokenizer case is indeed more challenging while PhyloLM remains
+robust. Second, despite the reduced gap, PhyloLM is still consistently outperformed by DNA.
+This may be because PhyloLM primarily evaluates the distribution of the first token, which may be
+insufficient to capture long-range sentence-level distributions that are better reflected in DNA. We
+note that this comparison used Qwen2Tokenizer to align the two methods instead of using the first 4
+characters which is technically a slightly different version of PhyloLM. We also emphasize that the
+comparison is conducted on relation prediction, a task native to LLM DNA rather than the primary
+focus of PhyloLM. This does not diminish PhyloLM’s demonstrated effectiveness in its intended
+applications, such as benchmark performance prediction. In future work, to enable a fairer and more
+comprehensive comparison, we will evaluate both methods on the datasets and tasks originally used
+to develop PhyloLM, such as model performance prediction benchmarks. Furthermore, we will
+investigate more deeply how sentence-level, long-range patterns affect LLM representations.
+Table 7: DNA relation pediction performance for LLMs with Qwen2Tokenizer
+Method
+
+Accuracy
+
+Precision
+
+Recall
+
+F1
+
+AUC
+
+Random
+Greedy
+PhyloLM + SVM
+
+0.511 ±0.054
+0.428 ±0.043
+0.755 ±0.136
+
+0.682 ±0.073
+0.687 ±0.101
+0.832 ±0.080
+
+0.529 ±0.054
+0.294 ±0.000
+0.800 ±0.204
+
+0.593 ±0.047
+0.410 ±0.018
+0.801 ±0.149
+
+0.501 ±0.068
+0.500 ±0.049
+0.760 ±0.180
+
+DNA (Qwen3) + SVM
+DNA (BGE) + SVM
+DNA (MPNet) + SVM
+
+0.834 ±0.092
+0.869 ±0.078
+0.866 ±0.088
+
+0.863 ±0.073
+0.865 ±0.069
+0.879 ±0.099
+
+0.907 ±0.123
+0.966 ±0.094
+0.948 ±0.098
+
+0.878 ±0.072
+0.909 ±0.059
+0.906 ±0.065
+
+0.926 ±0.105
+0.944 ±0.087
+0.960 ±0.079
+
+D
+
+B ROADER I MPACT
+
+The utility of the phylogenetic tree extends beyond historical visualization, offering actionable insights into three key aspects of model management.
+License Governance. As the number of models grows rapidly, non-compliance with model licenses is becoming a critical concern. Such behaviors include fine-tuning or distillation from a
+model without giving proper credit or respecting license terms. For example, it has been alleged that
+certain proprietary models are derived from open-source counterparts like Qwen-2.5-14B, a claim
+often difficult to verify through metadata alone. While existing license-analysis tools such as ModelGo primarily rely on explicit claims, our phylogenetic analysis provides a functional indication
+of lineage. Similar methods have been explored in other domains; for instance, RAI2 (Dong et al.,
+2023) develops identification techniques for Computer Vision (CV) models to accurately identify
+model provenance and detect unauthorized reuse. In the language domain, our tree clusters models like Microsoft’s orca-2-13b and LMSYS’s vicuna-7b-v1.1 tightly, identifying a shared lineage
+that is not explicitly documented in Hugging Face. Ultimately, the phylogenetic tree offers a datadriven framework for flagging potential license violations and strengthening governance across the
+AI ecosystem.
+Model Selection. Our framework facilitates informed model selection by analyzing the interplay
+between functional inheritance and iteration velocity. First, the phylogenetic lineage allows users to
+identify families where specialized capabilities—such as reasoning patterns (Huang & Chang, 2023)
+or domain knowledge (Wu et al., 2025)—are likely transferred down from ancestor models, ensuring
+the retention of desired baseline traits. Second, the “evolutionary rate” (branch length) serves as a
+22
+
+Published as a conference paper at ICLR 2026
+
+proxy for Iteration Velocity, quantifying the magnitude of functional change between versions. This
+reveals a fundamental trade-off between novelty and stability: while a high iteration velocity offers
+significant behavioral shifts advantageous for experimental use cases, models with lower velocity (higher backward compatibility) are often preferable for production environments—particularly
+multi-agent systems—to minimize the risk of breaking established agent workflows or prompt dependencies.
+Risk Mitigation. Finally, the phylogenetic tree facilitates proactive risk mitigation by tracing the
+propagation of safety risks. Our findings on inheritance suggest that vulnerabilities—such as implanted backdoors (Yang et al., 2024), jailbreak susceptibility (Russinovich et al., 2025), or deception behaviors (Wu et al., 2026)—are probably transferred down model lineages. Consequently, the
+tree allows auditors to propagate known risk profiles from ancestor models to their descendants.
+If a parent model is flagged as unsafe, its descendants identified by the tree can be immediately
+prioritized for safety interventions. This enables auditors to mitigate deployment risks efficiently,
+focusing resources on high-risk lineages without requiring exhaustive ground-up testing for every
+new model iteration.
+
+E
+
+L IMITATIONS
+
+This section discusses the limitations of our work.
+Traits and DNA subsequences. Our formal definition of LLM DNA does not assign mathematical meaning to DNA subsequences. However, in Section 5.7, we observe that fine-tuning alters
+only specific subsequences while leaving the overall pattern largely intact. This suggests that certain
+DNA subsequences may encode distinct model traits (e.g., mathematical reasoning). A theoretical
+characterization of how different evolutions affect such traits is an important and challenging direction for future work. In the long run, this could enable more precise understanding, management,
+and even targeted modification of LLM DNA, drawing a closer parallel to how biogenetics studies
+and manipulates inherited properties.
+Adaptive attacks on DNA. Our current DNA extraction is not designed to be robust against adaptive attacks. If an attacker knows the extraction data, they could deliberately train a model toward a
+malicious objective—e.g., producing a substantially different DNA while functionally copying another model—in order to evade lineage detection, patents, or license constraints. A straightforward
+mitigation is to keep extraction datasets closed-source or to re-extract DNA using a fresh dataset
+when needed. A more principled direction is to scale the extraction set so that overfitting to it becomes prohibitively expensive and would noticeably degrade general performance. Developing such
+security guarantees remains a key topic for future work.
+Data bias and contamination. Our DNA extraction relies on six public datasets, which may introduce evaluation bias or contamination. Bias could cause us to overlook certain differences or
+overestimate similarity among some model groups, while contamination could arise if parts of the
+extraction data were seen during pretraining. Nonetheless, their impact on our evaluation is limited.
+As shown in Section 5.5, DNA remains effective even when evaluated on purely random input data.
+This observation supports that DNA primarily captures relative relationships among LLMs, rather
+than depending on absolute accuracy on any particular dataset. One remaining challenge is that certain model APIs, such as the Claude series, may reject outputs generated from random strings; these
+cases require more advanced randomized methods to bypass such safety or formatting barriers.
+
+F
+
+M ODEL D ETAILS
+
+In this section, we present the full list of models used, including their architectures, parameter
+counts, and licenses. This paper focuses on text-generation models, including decoder-only models
+(e.g., GPT) and encoder-decoder models (e.g., T5). For completion models, the completed text is
+treated as the response; for instruction-tuned models, the entire response extracted from the template
+is used. This may include any model-generated reasoning traces (e.g., in Qwen3), which are also
+considered part of the response. All uses comply with the respective model licenses.
+23
+
+Published as a conference paper at ICLR 2026
+
+G
+
+L ARGE L ANGUAGE M ODEL U SAGE
+
+Large language models assisted in verifying theoretical results, implementing source code, and polishing this paper. The theoretical results and proofs were drafted by humans and verified by Gemini2.5-Pro. Code implementation was primarily assisted by Claude-4-Sonnet and GPT-5-Codex, and
+the code’s correctness and alignment with the paper were checked by Gemini-2.5-Pro. Manuscript
+polishing was assisted by Gemini-2.5-Pro and GPT-5.
+
+24
+
+Published as a conference paper at ICLR 2026
+
+Table 8: Full list of used 305 models, including their architectures, parameter counts, and licenses
+Model
+
+Architecture
+
+Parameters
+
+License
+
+01-ai/Yi-1.5-34B-Chat
+01-ai/Yi-1.5-9B-Chat
+01-ai/Yi-34B-Chat
+01-ai/Yi-6B
+01-ai/Yi-6B-200K
+01-ai/Yi-6B-Chat
+01-ai/Yi-9B-200K
+AdaptLLM/finance-chat
+AdaptLLM/medicine-LLM
+AdaptLLM/medicine-LLM-13B
+AdaptLLM/medicine-chat
+Aurore-Reveil/Koto-Small-7B-IT
+BioMistral/BioMistral-7B
+BioMistral/BioMistral-7B-DARE
+Biomimicry-AI/ANIMA-Nectar-v2
+ByteDance-Seed/Seed-Coder-8B-Instruct
+CausalLM/34b-beta
+ChrisMcCormick/deepseek-tiny-v0.1
+ClosedCharacter/Peach-2.0-9B-8k-Roleplay
+ConvexAI/Luminex-34B-v0.1
+ConvexAI/Luminex-34B-v0.2
+CorticalStack/pastiche-crown-clown-7b-dare-dpo
+CultriX/NeuralTrix-bf16
+DatarusAI/Datarus-R1-14B-preview
+DavidAU/Qwen3-Horror-Instruct-Uncensored- . . .
+DeepHat/DeepHat-V1-7B
+EleutherAI/gpt-j-6b
+EleutherAI/gpt-neo-1.3B
+EleutherAI/gpt-neox-20b
+EleutherAI/llemma 34b
+EleutherAI/llemma 7b
+EleutherAI/polyglot-ko-3.8b
+EleutherAI/pythia-1.4b
+EleutherAI/pythia-12b
+EleutherAI/pythia-1b
+EleutherAI/pythia-2.8b
+EleutherAI/pythia-6.9b
+FallenMerick/MN-Violet-Lotus-12B
+FelixChao/llama2-13b-math1.2
+FelixChao/vicuna-7B-chemical
+FelixChao/vicuna-7B-physics
+FlareRebellion/WeirdCompound-v1.6-24b
+Harshvir/Llama-2-7B-physics
+HuggingFaceH4/zephyr-7b-beta
+HuggingFaceTB/SmolLM-135M
+HuggingFaceTB/SmolLM2-135M
+HuggingFaceTB/SmolLM3-3B
+Intel/neural-chat-7b-v3-3
+K-intelligence/Midm-2.0-Base-Instruct
+KoboldAI/GPT-Neo-2.7B-Horni-LN
+KoboldAI/OPT-13B-Erebus
+LGAI-EXAONE/EXAONE-4.0-1.2B
+LLM360/Amber
+LatitudeGames/Wayfarer-2-12B
+LeoLM/leo-hessianai-13b
+LiquidAI/LFM2-1.2B
+LiquidAI/LFM2-350M
+MaziyarPanahi/WizardLM-Math-70B-v0.1
+Neko-Institute-of-Science/metharme-7b
+Neko-Institute-of-Science/pygmalion-7b
+Nexusflow/Starling-LM-7B-beta
+NinedayWang/PolyCoder-2.7B
+NousResearch/Hermes-4-14B
+NousResearch/Hermes-4-14B-FP8
+NousResearch/Nous-Hermes-13b
+NousResearch/Nous-Hermes-2-SOLAR-10.7B
+NousResearch/Nous-Hermes-2-Yi-34B
+OddTheGreat/Circuitry 24B V.2
+OpenAssistant/oasst-sft-4-pythia-12b-epoch-3.5
+OpenBuddy/openbuddy-codellama2-34b-v11.1-bf16
+PharMolix/BioMedGPT-LM-7B
+Plaban81/Moe-4x7b-math-reason-code
+PocketDoc/Dans-PersonalityEngine-V1.3.0-24b
+PygmalionAI/pygmalion-2.7b
+QuixiAI/WizardLM-13B-Uncensored
+
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+
+34B
+9B
+34B
+6B
+6B
+6B
+9B
+7B
+7B
+13B
+7B
+8B
+7B
+7B
+7B
+8B
+34B
+17.1M
+9B
+34B
+34B
+7B
+7B
+15B
+4B
+8B
+6B
+1B
+21B
+34B
+7B
+3.8B
+2B
+12B
+1B
+3B
+7B
+12B
+13B
+7B
+7B
+24B
+7B
+7B
+0.1B
+0.1B
+3B
+7B
+12B
+2.7B
+13B
+1B
+7B
+12B
+13B
+1B
+0.4B
+69B
+7B
+7B
+7B
+2.7B
+425k
+15B
+13B
+11B
+34B
+24B
+12B
+34B
+7B
+24B
+24B
+2.7B
+13B
+
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Llama-2
+Unknown
+Apache-2.0
+Llama-2
+MIT
+Apache-2.0
+Apache-2.0
+MIT
+MIT
+GPL-3.0
+Apache-2.0
+MIT
+Other
+Other
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+MIT
+Apache-2.0
+Llama-2
+Llama-2
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+CC-BY-4.0
+Unknown
+Apache-2.0
+Unknown
+Unknown
+Unknown
+MIT
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+MIT
+Unknown
+Other
+Other
+Apache-2.0
+Apache-2.0
+Unknown
+Other
+Other
+AGPL-3.0
+Unknown
+Unknown
+Apache-2.0
+Unknown
+Apache-2.0
+Apache-2.0
+gpl
+Apache-2.0
+Apache-2.0
+Unknown
+Apache-2.0
+Unknown
+Apache-2.0
+Apache-2.0
+Apache-2.0
+creativeml-openrail-m
+Other
+
+25
+
+Published as a conference paper at ICLR 2026
+
+Table 8: Full list of used 305 models (continued)
+Model
+
+Architecture
+
+Parameters
+
+License
+
+Qwen/QwQ-32B
+Qwen/Qwen1.5-0.5B-Chat
+Qwen/Qwen1.5-14B-Chat
+Qwen/Qwen1.5-32B-Chat
+Qwen/Qwen1.5-4B-Chat
+Qwen/Qwen1.5-7B-Chat
+Qwen/Qwen2-0.5B-Instruct
+Qwen/Qwen2-7B-Instruct
+Qwen/Qwen2.5-0.5B-Instruct
+Qwen/Qwen2.5-1.5B
+Qwen/Qwen2.5-1.5B-Instruct
+Qwen/Qwen2.5-3B-Instruct
+Qwen/Qwen2.5-7B
+Qwen/Qwen2.5-7B-Instruct
+Qwen/Qwen2.5-Coder-7B
+Qwen/Qwen2.5-Coder-7B-Instruct
+Qwen/Qwen2.5-Math-1.5B-Instruct
+Qwen/Qwen2.5-Math-7B-Instruct
+Qwen/Qwen3-0.6B
+Qwen/Qwen3-1.7B
+Qwen/Qwen3-14B
+Qwen/Qwen3-30B-A3B-Instruct-2507-FP8
+Qwen/Qwen3-4B
+Qwen/Qwen3-4B-Instruct-2507
+Qwen/Qwen3-4B-Thinking-2507
+Qwen/Qwen3-4B-Thinking-2507-FP8
+Qwen/Qwen3-8B
+S4nfs/Neeto-1.0-8b
+SUSTech/SUS-Chat-34B
+SciPhi/SciPhi-Mistral-7B-32k
+SciPhi/SciPhi-Self-RAG-Mistral-7B-32k
+Tesslate/UIGEN-X-4B-0729
+Tesslate/WEBGEN-4B-Preview
+ThatSkyFox/DialoGPT-medium-whatsapp
+TheBloke/CodeLlama-70B-Instruct-AWQ
+TheBloke/koala-13B-HF
+TheBloke/tulu-30B-fp16
+TheMindExpansionNetwork/SYNERGETIC . . .
+TheOneWhoWill/Bootstrap-LLM
+Tianlin668/MentalBART
+TigerResearch/tigerbot-13b-base
+TinyLlama/TinyLlama-1.1B-Chat-v0.5
+TinyLlama/TinyLlama-1.1B-Chat-v1.0
+TinyLlama/TinyLlama-1.1B-intermediate-step- . . .
+TinyLlama/TinyLlama v1.1
+TinyLlama/TinyLlama v1.1 math code
+Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24
+Vision-CAIR/vicuna
+Vortex5/Lunar-Nexus-12B
+Vortex5/Moonlit-Shadow-12B
+WhiteRabbitNeo/WhiteRabbitNeo-13B-v1
+WizardLM/WizardLM-70B-V1.0
+abocide/Qwen2.5-7B-Instruct-R1-forfinance
+adamo1139/Apertus-8B-Instruct-2509-ungated
+agentica-org/DeepCoder-14B-Preview
+allenai/OLMoE-1B-7B-0924
+allenai/tulu-2-dpo-70b
+aquif-ai/aquif-3.5-8B-Think
+askfjhaskjgh/UbermenschetienASI
+augmxnt/shisa-base-7b-v1
+bardsai/jaskier-7b-dpo-v5.6
+berkeley-nest/Starling-LM-7B-alpha
+beruniy/Llama-3.2-3B-Instruct-Uz
+beyoru/Luna
+bigcode/octocoder
+bigcode/starcoder2-3b
+bigscience/bloom-560m
+bigscience/bloom-7b1
+bigscience/bloomz-1b1
+bigscience/bloomz-1b7
+bigscience/bloomz-560m
+bigscience/bloomz-7b1
+bxod/Llama-3.2-1B-Instruct-uz
+chatitcloud/UZI1
+cisco-ai/mini-bart-g2p
+cloudyu/Mixtral 11Bx2 MoE 19B
+codefuse-ai/CodeFuse-DeepSeek-33B
+codellama/CodeLlama-13b-Instruct-hf
+
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Encoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Encoder Decoder
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Encoder Decoder
+Decoder Only
+Decoder Only
+Decoder Only
+
+33B
+0.6B
+14B
+33B
+4B
+8B
+0.5B
+8B
+0.5B
+2B
+2B
+3B
+8B
+8B
+8B
+8B
+2B
+8B
+0.8B
+2B
+15B
+31B
+4B
+4B
+4B
+4B
+8B
+8B
+34B
+7B
+7B
+4B
+4B
+Unknown
+69B
+13B
+30B
+14B
+0.1B
+Unknown
+13B
+1B
+1B
+1B
+1B
+1B
+12B
+Unknown
+12B
+12B
+13B
+70B
+8B
+8B
+15B
+7B
+69B
+8B
+8B
+8B
+7B
+7B
+3B
+4B
+16B
+3B
+0.6B
+7B
+1B
+2B
+0.6B
+7B
+1B
+0.3B
+Unknown
+19B
+33B
+13B
+
+Apache-2.0
+Other
+Other
+Other
+Other
+Other
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Other
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+CC-BY-NC-4.0
+Apache-2.0
+MIT
+MIT
+Apache-2.0
+Apache-2.0
+Unknown
+Llama-2
+Other
+Other
+Unknown
+Apache-2.0
+MIT
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Unknown
+Unknown
+Unknown
+Llama-2
+Llama-2
+Apache-2.0
+Apache-2.0
+MIT
+Apache-2.0
+Other
+Apache-2.0
+Other
+Apache-2.0
+CC-BY-4.0
+Apache-2.0
+llama3.2
+MIT
+OpenRAIL-M
+OpenRAIL-M
+BigScience RAIL 1.0
+BigScience RAIL 1.0
+BigScience RAIL 1.0
+BigScience RAIL 1.0
+BigScience RAIL 1.0
+BigScience RAIL 1.0
+llama3.2
+Apache-2.0
+Apache-2.0
+CC-BY-NC-4.0
+Other
+Llama-2
+
+26
+
+Published as a conference paper at ICLR 2026
+
+Table 8: Full list of used 305 models (continued)
+Model
+
+Architecture
+
+Parameters
+
+License
+
+codellama/CodeLlama-34b-Instruct-hf
+codellama/CodeLlama-7b-hf
+codeparrot/codeparrot-small-code-to-text
+codeparrot/codeparrot-small-multi
+continuedev/instinct
+darkc0de/XortronCriminalComputingConfig
+databricks/dolly-v1-6b
+databricks/dolly-v2-12b
+databricks/dolly-v2-3b
+databricks/dolly-v2-7b
+deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct
+deepseek-ai/DeepSeek-R1-0528-Qwen3-8B
+deepseek-ai/DeepSeek-R1-Distill-Llama-8B
+deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B
+deepseek-ai/DeepSeek-R1-Distill-Qwen-7B
+deepseek-ai/DeepSeek-V2-Lite
+deepseek-ai/deepseek-coder-1.3b-base
+deepseek-ai/deepseek-coder-6.7b-instruct
+deepseek-ai/deepseek-llm-67b-chat
+deepseek-ai/deepseek-llm-7b-base
+deepseek-ai/deepseek-llm-7b-chat
+deepseek-ai/deepseek-math-7b-instruct
+dicta-il/dictalm2.0
+dphn/Dolphin-Mistral-24B-Venice-Edition
+eci-io/climategpt-7b
+elyza/ELYZA-japanese-Llama-2-7b
+elyza/ELYZA-japanese-Llama-2-7b-instruct
+elyza/Llama-3-ELYZA-JP-8B
+eren23/ogno-monarch-jaskier-merge-7b-OH-PREF- . . .
+facebook/galactica-1.3b
+fblgit/UNA-SimpleSmaug-34b-v1beta
+fluently/FluentlyQwen3-1.7B
+futurehouse/ether0
+golaxy/gowizardlm
+google-t5/t5-large
+google-t5/t5-small
+google/flan-t5-base
+google/flan-t5-large
+google/gemma-2b-it
+google/gemma-3-12b-it
+google/gemma-3-1b-it
+google/gemma-3-4b-it
+google/gemma-7b-it
+gradientai/Llama-3-8B-Instruct-262k
+heegyu/kogpt-j-base
+huggyllama/llama-7b
+huihui-ai/Huihui-Jan-v1-4B-abliterated
+ibivibiv/alpaca-dragon-72b-v1
+inflatebot/MN-12B-Mag-Mell-R1
+janhq/Jan-v1-4B
+janhq/Jan-v1-edge
+jiawei-ucas/Qwen-2.5-7B-ConsistentChat
+jxm/gpt-oss-20b-base
+kevin009/llamaRAGdrama
+knifeayumu/Cydonia-v4.1-MS3.2-Magnum- . . .
+kyujinpy/Sakura-SOLRCA-Math-Instruct-DPO-v1
+lgaalves/gpt1
+liyuesen/druggpt
+lmsys/vicuna-13b-v1.5
+lmsys/vicuna-33b-v1.3
+lmsys/vicuna-7b-v1.1
+lmsys/vicuna-7b-v1.5
+lmsys/vicuna-7b-v1.5-16k
+m-a-p/ChatMusician
+meta-llama/CodeLlama-13b-Instruct-hf
+meta-llama/CodeLlama-7b-Instruct-hf
+meta-llama/Llama-2-13b-chat-hf
+meta-llama/Llama-2-70b-chat-hf
+meta-llama/Llama-2-7b-chat-hf
+meta-llama/Llama-2-7b-hf
+meta-llama/Llama-3.1-8B-Instruct
+meta-llama/Llama-3.2-1B-Instruct
+meta-llama/Llama-3.2-3B-Instruct
+meta-llama/LlamaGuard-7b
+meta-llama/Meta-Llama-3-70B
+meta-llama/Meta-Llama-3-70B-Instruct
+meta-llama/Meta-Llama-3-8B
+meta-llama/Meta-Llama-3-8B-Instruct
+
+Decoder Only
+Decoder Only
+Encoder Only
+Encoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Encoder Decoder
+Encoder Decoder
+Encoder Decoder
+Encoder Decoder
+Unknown
+Unknown
+Unknown
+Unknown
+Unknown
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Unknown
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Encoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Unknown
+Unknown
+Unknown
+Unknown
+Unknown
+Unknown
+Unknown
+Unknown
+Unknown
+Unknown
+Unknown
+Unknown
+Unknown
+Unknown
+
+34B
+7B
+Unknown
+Unknown
+8B
+24B
+6B
+12B
+3B
+7B
+16B
+8B
+8B
+2B
+8B
+16B
+1B
+7B
+67B
+7B
+7B
+7B
+7B
+24B
+7B
+7B
+7B
+8B
+7B
+1B
+34B
+2B
+24B
+Unknown
+0.7B
+60.5M
+0.2B
+0.8B
+3B
+12B
+1B
+4B
+9B
+8B
+Unknown
+7B
+4B
+72B
+12B
+4B
+2B
+8B
+20B
+7B
+24B
+11B
+0.1B
+Unknown
+13B
+33B
+7B
+7B
+7B
+7B
+13B
+7B
+13B
+69B
+7B
+7B
+8B
+1B
+3B
+7B
+71B
+71B
+8B
+8B
+
+Llama-2
+Llama-2
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+CC-BY-NC-4.0
+MIT
+MIT
+MIT
+Other
+MIT
+MIT
+MIT
+MIT
+Other
+Other
+Other
+Other
+Other
+Other
+Other
+Apache-2.0
+Apache-2.0
+Other
+Llama-2
+Llama-2
+llama3
+CC-BY-NC-4.0
+CC-BY-NC-4.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Gemma
+Gemma
+Gemma
+Gemma
+Gemma
+llama3
+MIT
+Other
+Apache-2.0
+Other
+Unknown
+Apache-2.0
+Apache-2.0
+MIT
+Unknown
+Apache-2.0
+Apache-2.0
+CC-BY-NC-SA-4.0
+MIT
+GPL-3.0
+Llama-2
+Unknown
+Unknown
+Llama-2
+Llama-2
+MIT
+Llama-2
+Llama-2
+Llama-2
+Llama-2
+Llama-2
+Llama-2
+llama3.1
+llama3.2
+llama3.2
+Llama-2
+llama3
+llama3
+llama3
+llama3
+
+27
+
+Published as a conference paper at ICLR 2026
+
+Table 8: Full list of used 305 models (continued)
+Model
+
+Architecture
+
+Parameters
+
+License
+
+meta-llama/Meta-Llama-Guard-2-8B
+meta-math/MetaMath-Llemma-7B
+meta-math/MetaMath-Mistral-7B
+microsoft/DialoGPT-medium
+microsoft/MediPhi-Instruct
+microsoft/Orca-2-13b
+microsoft/Orca-2-7b
+microsoft/Phi-3-mini-128k-instruct
+microsoft/Phi-3-mini-4k-instruct
+microsoft/Phi-3.5-mini-instruct
+microsoft/Phi-4-mini-instruct
+microsoft/Phi-4-mini-reasoning
+microsoft/bitnet-b1.58-2B-4T
+microsoft/phi-1
+microsoft/phi-1 5
+microsoft/phi-2
+microsoft/phi-4
+miromind-ai/MiroThinker-14B-DPO-v0.2
+mistralai/Ministral-8B-Instruct-2410
+mistralai/Mistral-7B-Instruct-v0.1
+mistralai/Mistral-7B-Instruct-v0.3
+mistralai/Mixtral-8x7B-Instruct-v0.1
+mlabonne/AlphaMonarch-7B
+mlx-community/Apertus-8B-Instruct-2509-bf16
+mookiezi/Discord-Micae-8B-Preview
+mookiezi/Discord-Micae-Hermes-3-3B
+mosaicml/mpt-30b-chat
+mosaicml/mpt-30b-instruct
+mosaicml/mpt-7b-storywriter
+nakodanei/Blue-Orchid-2x7b
+nomic-ai/gpt4all-13b-snoozy
+nvidia/OpenReasoning-Nemotron-1.5B
+openai-community/openai-gpt
+openai/gpt-oss-20b
+openbmb/UltraCM-13b
+openchat/openchat-3.5-0106
+openchat/openchat 3.5
+openlm-research/open llama 13b
+openlm-research/open llama 7b
+prithivMLmods/rStar-Coder-Qwen3-0.6B
+project-baize/baize-v2-13b
+quantumaikr/KoreanLM
+rishiraj/CatPPT-base
+roneneldan/TinyStories-1M
+sail/Sailor-7B
+sarvamai/sarvam-1
+scb10x/typhoon-7b
+segolilylabs/Lily-Cybersecurity-7B-v0.2
+sequelbox/gpt-oss-20b-DES-Reasoning
+stabilityai/stablelm-tuned-alpha-7b
+stanford-crfm/BioMedLM
+tencent/Hunyuan-1.8B-Instruct
+tencent/Hunyuan-7B-Instruct
+theprint/TiTan-Qwen2.5-0.5B
+thesephist/contra-bottleneck-t5-large-wikipedia
+tiiuae/Falcon3-10B-Instruct
+tiiuae/Falcon3-1B-Instruct
+tiiuae/Falcon3-3B-Instruct
+tiiuae/Falcon3-7B-Instruct
+tiiuae/falcon-11B
+tiiuae/falcon-40b-instruct
+tiiuae/falcon-7b-instruct
+tomg-group-umd/DynaGuard-1.7B
+tomg-group-umd/DynaGuard-4B
+tomg-group-umd/DynaGuard-8B
+unsloth/gpt-oss-20b-BF16
+upstage/SOLAR-10.7B-Instruct-v1.0
+upstage/SOLAR-10.7B-v1.0
+vilm/vinallama-7b-chat
+wave-on-discord/silly-v0.2
+yam-peleg/Experiment26-7B
+zai-org/GLM-4-32B-0414
+zai-org/glm-4-9b-chat-hf
+zhengr/MixTAO-7Bx2-MoE-v8.1
+
+Unknown
+Decoder Only
+Decoder Only
+Encoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Unknown
+Unknown
+Unknown
+Unknown
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Encoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Encoder Decoder
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+Decoder Only
+
+8B
+7B
+7B
+Unknown
+4B
+13B
+7B
+4B
+4B
+4B
+4B
+4B
+0.8B
+1B
+1B
+3B
+15B
+14B
+8B
+7B
+7B
+47B
+7B
+8B
+8B
+3B
+30B
+30B
+7B
+13B
+13B
+2B
+0.1B
+22B
+13B
+7B
+7B
+13B
+7B
+0.6B
+13B
+7B
+7B
+1M
+8B
+3B
+7B
+7B
+21B
+7B
+Unknown
+2B
+8B
+0.5B
+Unknown
+10B
+2B
+3B
+7B
+11B
+40B
+7B
+2B
+4B
+8B
+21B
+11B
+11B
+7B
+12B
+7B
+33B
+9B
+13B
+
+llama3
+Apache-2.0
+Apache-2.0
+MIT
+MIT
+Other
+Other
+MIT
+MIT
+MIT
+MIT
+MIT
+MIT
+MIT
+MIT
+MIT
+MIT
+Apache-2.0
+Other
+Apache-2.0
+Apache-2.0
+Apache-2.0
+CC-BY-NC-4.0
+Apache-2.0
+llama3
+llama3
+CC-BY-NC-SA-4.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+gpl
+CC-BY-4.0
+MIT
+Apache-2.0
+MIT
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+CC-BY-NC-4.0
+Unknown
+Apache-2.0
+Unknown
+Apache-2.0
+Unknown
+Apache-2.0
+Apache-2.0
+Apache-2.0
+CC-BY-NC-SA-4.0
+BigScience RAIL 1.0
+Unknown
+Unknown
+Apache-2.0
+MIT
+Other
+Other
+Other
+Other
+Unknown
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+Apache-2.0
+CC-BY-NC-4.0
+Apache-2.0
+Llama-2
+Apache-2.0
+Apache-2.0
+MIT
+Other
+Apache-2.0
+
+28
+
+

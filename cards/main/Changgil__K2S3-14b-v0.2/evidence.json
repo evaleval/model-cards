@@ -1,0 +1,286 @@
+{
+ "model_id": "Changgil/K2S3-14b-v0.2",
+ "requested_as": "Changgil/K2S3-14b-v0.2",
+ "revision": "150bdec3fa7d2104e81e0b4bec847ce878266bed",
+ "run": {
+  "id": "2026-12-15T15-56-52Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "d2917870",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 19,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 1453,
+    "completion_tokens": 411,
+    "cost": 0.00022672496,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/Changgil/K2S3-14b-v0.2",
+   "fetched_at": "2026-12-15T16:08:29Z",
+   "status": "fetched",
+   "sha256": "dc8749ab1fe776555cc379da0de6d8409bdf14cfc6a2d5cf6ddc1f36c91a65d8",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/Changgil/K2S3-14b-v0.2/resolve/150bdec3fa7d2104e81e0b4bec847ce878266bed/config.json",
+   "fetched_at": "2026-12-15T16:08:29Z",
+   "status": "fetched",
+   "sha256": "e197190c03e44a8395b2d2d46217729ae83df26f3669eb653113e4f574f88cab",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/Changgil/K2S3-14b-v0.2/resolve/150bdec3fa7d2104e81e0b4bec847ce878266bed/README.md",
+   "fetched_at": "2026-12-15T16:08:29Z",
+   "status": "fetched, read",
+   "sha256": "3dd3af689d09e3659267f142ac88dd213f3de065db6b8f9785095e1fba0173cc",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:53Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:53Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/Changgil/K2S3-14b-v0.2"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/Changgil/K2S3-14b-v0.2"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/Changgil/K2S3-14b-v0.2"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/Changgil/K2S3-14b-v0.2"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/Changgil/K2S3-14b-v0.2/resolve/150bdec3fa7d2104e81e0b4bec847ce878266bed/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/Changgil/K2S3-14b-v0.2"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/Changgil/K2S3-14b-v0.2"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/Changgil/K2S3-14b-v0.2/resolve/150bdec3fa7d2104e81e0b4bec847ce878266bed/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/Changgil/K2S3-14b-v0.2"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 8,
+     "to": 9,
+     "line_from": 19,
+     "line_to": 20,
+     "section": [
+      "Model Description :"
+     ],
+     "quote": "* The K2S3 v0.2 model utilizes mistral weights, having undergone depth up scaling to double its size, and has been enhanced with the addition of Korean vocabulary and merges to the tokenizer.\n* K2S3 v0.2 모델은 mistral weight를 활용하였으며, depth up scaling을 통해 모델의 크기를 2배로 확장하였습니다. 또한, 토크나이저에는 한글 vocab과 merges를 추가하여 한국어 처리 능력을 강화하였습니다.",
+     "about": "model",
+     "value": [
+      "ko"
+     ],
+     "url": "https://huggingface.co/Changgil/K2S3-14b-v0.2/blob/150bdec3fa7d2104e81e0b4bec847ce878266bed/README.md?code=true#L19-L20"
+    }
+   ],
+   "metadata_codes": [
+    "en",
+    "ko"
+   ],
+   "url": "https://huggingface.co/api/models/Changgil/K2S3-14b-v0.2"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/Changgil/K2S3-14b-v0.2"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/Changgil/K2S3-14b-v0.2"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/Changgil/K2S3-14b-v0.2"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/Changgil/K2S3-14b-v0.2"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/Changgil/K2S3-14b-v0.2"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 14,
+     "to": 15,
+     "line_from": 27,
+     "line_to": 28,
+     "section": [
+      "Model Description :",
+      "Training Method"
+     ],
+     "quote": "* This model was trained on an enhanced version of the base model that underwent depth up scaling by K2S3, using a full parameter tuning method with SFT (Supervised Fine-Tuning).\n* 이 모델은 K2S3에서 depth up scaling을 통해 확장한 버전의 기반 모델을 사용하여 SFT(Supervised Fine-Tuning)를 사용한 전체 파라미터 조정 방법으로 훈련되었습니다.",
+     "about": "model",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/Changgil/K2S3-14b-v0.2/blob/150bdec3fa7d2104e81e0b4bec847ce878266bed/README.md?code=true#L27-L28"
+    }
+   ],
+   "url": "https://huggingface.co/Changgil/K2S3-14b-v0.2/resolve/150bdec3fa7d2104e81e0b4bec847ce878266bed/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 6,
+   "first": "model-00001-of-00006.safetensors",
+   "url": "https://huggingface.co/api/models/Changgil/K2S3-14b-v0.2"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/Changgil/K2S3-14b-v0.2"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/Changgil/K2S3-14b-v0.2"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

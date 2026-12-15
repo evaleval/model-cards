@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "necva/IE-cont-Llama3.1-8B",
+  "revision": "7c56e751113c503f77205f2ac70b52bd5918a15d",
+  "developed_by": "necva",
+  "model_type": null,
+  "license": "mit",
+  "release_date": "2025-03-05"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "meta-llama/Llama-3.1-8B-Instruct",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 8030261248,
+  "context_length": 131072,
+  "precision": [
+   "F16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": null,
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": [
+   "zjunlp/iepile"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:27:38Z",
+  "registry_revision": "f84e8aec"
+ }
+}

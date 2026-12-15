@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "baconnier/Napoleon_24B_V0.2",
+  "revision": "0a60bbf6fc74ceabf69416b3c5268801a61a34ff",
+  "developed_by": "baconnier",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2025-02-17"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "baconnier/Napoleon_24B_V0.0",
+    "relationship": "merge"
+   },
+   {
+    "id": "dphn/Dolphin3.0-Mistral-24B",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 23572403200,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:00:01Z",
+  "registry_revision": "f84e8aec"
+ }
+}

@@ -1,0 +1,3209 @@
+ABLE: Representing and Mapping LLMs via Attribution-Based
+Large-model Embedding
+Zirui Wang1,2 , Yusen Hou1 , Shaofeng Liang1,2 , Bowen Tian1,2 ,
+Yanlin Zhang1 , Wenshuo Chen1,2∗ , Yutao Yue1,2∗
+1
+
+The Hong Kong University of Science and Technology (Guangzhou)
+2
+Deep Interdisciplinary Intelligence Lab (DI 2 Lab)
+chatoncws@gmail.com, yutaoyue@hkust-gz.edu.cn
+∗
+
+Corresponding authors
+
+arXiv:2606.07524v2 [cs.CL] 29 Aug 2026
+
+Abstract
+Large language models (LLMs) have undergone rapid growth, forming a heterogeneous
+ecosystem whose model relationships and capability profiles lack comprehensive documentation. Organizing such an ecosystem requires reusable model representations that are
+comparable across architectures while still reflecting how each model processes shared
+inputs. We propose ABLE (AttributionBased Large-model Embedding), a trainingfree framework that represents each model in
+an attribution space. Given a shared probing corpus, ABLE computes feature attributions, aligns token-level attribution scores
+into a tokenizer-agnostic word-level representation, and projects the resulting attribution patterns into compact model embeddings.
+These embeddings summarize model-level
+input-dependence patterns and can be reused
+across downstream tasks. We construct ABLE
+representations for 239 LLMs and evaluate
+them on model organization and relationship
+analysis, model routing, and benchmark score
+prediction. Across these tasks, ABLE captures
+meaningful model-level structure, achieves
+stronger relationship prediction than parameterand output-based baselines, supports competitive model routing, and predicts benchmark
+scores from frozen representations, while theoretical analysis further supports the stability of
+the representation1 .
+
+1
+
+Introduction
+
+The ecosystem of large language models (LLMs)
+is expanding rapidly, with open platforms now
+hosting hundreds of thousands of models that are
+continuously fine-tuned, merged, and redistributed
+(Vaswani et al., 2017; Yang et al., 2024b; Hao
+et al., 2022; Zhao et al., 2023; Jain, 2022; Rothman,
+1
+
+Our code for ABLE is available at this link:
+https://github.com/ziiroo1126/ABLE
+
+Figure 1: (a) Weight space, output space and our proposed attribution space for representing a language
+model. (b) Two models can produce an identical output
+yet exhibit clearly different input attributions.
+
+2022). Yet the relationships among these models, such as which model is derived from which
+and how their capabilities relate, are often only
+partially documented (Barman et al., 2024). Uncovering these relationships would support tasks
+such as model lineage analysis, model routing, and
+capability estimation, and in turn benefit broader
+applications including copyright protection and security auditing (Shao et al., 2024; Ong et al., 2025;
+Cheng et al., 2024; Horwitz et al., 2025a). A natural way to enable these tasks at scale is to embed
+heterogeneous models into a common representation space where they can be directly compared.
+A central question, however, is which aspects of a
+model such a representation should capture.
+We argue that such a representation should capture how a model arrives at its output, namely
+how it depends on the input evidence available
+in a shared probing setting. To this end, we repre-
+
+sent each model in its attribution space, defined by
+feature attributions that trace a model’s prediction
+back to the input features that support it (Wang
+et al., 2024). This view is motivated by a simple
+observation. As shown in Figure 1b, two models
+can produce the same answer to a question while
+relying on different parts of the input, so the final answer alone does not fully reveal the model’s
+input-dependence pattern. Representing models
+in attribution space offers four properties. First,
+attributions are produced by the model’s own computation, grounding the representation in the model
+rather than in external labels. Second, attributions
+are defined over the shared input, allowing models
+with different architectures and tokenizers to be
+placed in one common space. Third, they expose
+how a model depends on its input, an aspect that the
+answer alone leaves hidden. Finally, attributions
+can be obtained either with or without access to a
+model’s weights, through white-box methods that
+use gradients or black-box methods that rely only
+on input and output perturbations, so the attribution
+space applies in principle to both open-weight and
+closed-source models. As illustrated in Figure 1a,
+attribution space stands alongside the weight space
+of model parameters or hidden states (Mattheakis
+et al., 2019; Yadav et al., 2023; Zhu et al., 2025)
+and the output space of model predictions or logits (Zhuang et al., 2024; Yax et al., 2024; Oyama
+et al., 2025; Wu et al., 2026), providing a distinct
+basis for representing language models.
+To build representations in attribution space, we
+introduce ABLE (Attribution-Based Large-model
+Embedding), a training-free framework for constructing model embeddings. Given a fixed probing corpus, ABLE computes feature attributions for
+each model, aligns token-level attribution scores
+into a shared word-level representation to handle
+tokenizer heterogeneity, and projects the aligned
+attribution vector to obtain a compact embedding.
+Each embedding is computed once, summarizes the
+model’s input-dependence pattern over the probing
+corpus, and can be reused across downstream tasks.
+For scalable attribution extraction across hundreds of LLMs, we instantiate ABLE with the Gradient × Input attribution method (Ancona et al.,
+2019, 2017; Wang et al., 2024) and construct representations for 239 LLMs using a probing corpus of
+1,200 multiple-choice samples. We evaluate the resulting embeddings across both structural and practical settings, including model organization and
+relationship analysis, model routing, and bench-
+
+mark score prediction. Across these tasks, ABLE
+captures meaningful model-level structure, and we
+further support the stability of the representation
+with theoretical analysis.
+In summary, our contributions are as follows:
+• We introduce attribution space as a distinct
+basis for representing language models, capturing how a model depends on shared input
+evidence when producing its outputs.
+• We propose ABLE, a training-free framework
+that constructs compact model embeddings
+by computing feature attributions, aligning
+them across tokenizers into a shared wordlevel representation, and projecting them into
+a low-dimensional space.
+• We evaluate ABLE on 239 LLMs across
+model organization and relationship analysis, model routing, and benchmark score prediction, demonstrating its effectiveness as a
+reusable model representation and supporting
+its stability through theoretical analysis.
+
+2
+
+Related Work
+
+2.1
+
+LLM Representation
+
+Prior work has represented and compared LLMs
+through internal-feature and output-based views.
+Internal-feature methods analyze information
+inside the model, such as parameters or activations. Representative approaches study parameter
+changes from fine-tuning to resolve conflicts during
+model merging (Yadav et al., 2023), test derivative
+relationships by comparing model weights (Zhu
+et al., 2025), and analyze activation patterns across
+layers to quantify cross-model similarity (Zhou
+et al., 2024). These methods provide direct access
+to internal information and are especially informative when models share compatible architectures.
+Output-based methods represent models through
+externally observable behavior, such as logits, generated text, log-likelihoods, or task-performance
+vectors. Prior work constructs model embeddings from log-likelihoods on standardized corpora (Oyama et al., 2025), builds phylogenetic
+trees by analyzing generated text (Yax et al., 2024;
+Wu et al., 2026), and learns model embeddings
+from task-performance vectors for model routing (Zhuang et al., 2024). These methods are naturally applicable across heterogeneous models and
+provide scalable signatures for model comparison.
+
+Attribution Methods
+
+Figure 2: Overview of the ABLE pipeline. Given a model, we compute Gradient × Input attributions on predefined
+probing datasets, align token-level scores to a unified word vocabulary, and project the result to a compact lowdimensional embedding. JL: Johnson–Lindenstrauss.
+
+ABLE complements these views by representing
+models in an interpretable attribution space (Figure 1). Rather than representing a model only by
+parameters or by final outputs, ABLE represents
+how the model distributes reliance over shared input evidence. This attribution-based view yields
+input-dependence signatures that can be aligned
+across tokenizers and reused across tasks.
+2.2
+
+Feature Attribution Methods
+
+Feature attribution methods assign importance
+scores to input features with respect to a model
+output, providing interpretable explanations for individual predictions. White-box methods leverage internal model information, including Saliency
+Maps (Simonyan et al., 2013), Gradient × Input (Ancona et al., 2019, 2017), Integrated Gradients (Sundararajan et al., 2017), and Layer-wise
+Relevance Propagation (Bach et al., 2015; Samek
+et al., 2021). Black-box methods estimate feature
+importance through input perturbations or surrogate models, such as LIME (Ribeiro et al., 2016),
+which fits local linear models, and SHAP (Lundberg and Lee, 2017), which applies Shapley values.
+In the context of LLMs, attribution methods have
+been widely used for sample-level explanations,
+such as identifying salient tokens in classification (Liu and Avci, 2019) or generation tasks (Zhao
+and Shan, 2024). ABLE uses attribution in a different role: instead of treating attribution only as
+an explanation for a single prediction, it aggregates
+
+attribution patterns over a shared probing corpus
+to construct a reusable representation of the model
+itself. This shifts attribution from sample-level interpretation to model-level representation, enabling
+comparisons among heterogeneous LLMs in a common attribution space.
+
+3
+
+Methods
+
+This section describes the ABLE representation
+construction pipeline (see Fig. 2). Given a collection of M language models and a pre-defined
+probing dataset, we produce a compact embedding
+am ∈ RK for each model m.
+3.1
+
+Probing Data Design
+
+We adopt multiple-choice questions (MCQs) from
+the test sets of standard benchmarks as our probing
+format. Gold labels are not used during attribution extraction. Each sample consists of a question
+q and a set of candidate options {o1 , o2 , . . . , oC },
+where C is typically 4–5. This design offers
+two key advantages. First, each option provides
+a well-defined scalar attribution target: the logprobability of the option sequence given the question, log Pm (oc | q), can be used for gradient computation. Second, by computing attributions for
+all options, we capture how the model differentiates among candidate answers, yielding a richer
+input-dependence pattern than the outputs alone.
+
+0.613
+
+Docsgpt-7b-mistral
+0.536
+
+H4rmoniousAnthea
+
+0.127
+0.533
+
+0.572
+
+0.083
+
+NeuralHermes-2.5Mistral-7B
+TenyxChat-7B-v1
+
+0.555
+
+0.0
+
+MedChat3.5
+
+branch length
+
+1.0
+
+Figure 3: Model relationship analysis on documented model families. Left: Selected Mistral-derived models form
+an unrooted NJ tree from ABLE embedding distances, consistent with documented fine-tuning relationships. Right:
+Llama-2 family models in ABLE space, showing separation between annotated correlated and independent models.
+
+3.2
+
+Attribution Computation
+
+We use Gradient × Input (GI) (Ancona et al., 2019,
+2017; Nielsen et al., 2022) as the default method
+in all main experiments and study a perturbationbased attribution method in Appendix F. We adopt
+GI for two reasons: (1) computational efficiency,
+as GI requires only a single forward-backward pass
+per sample; and (2) theoretical tractability, as its
+gradient-based form allows us to analyze the stability of the resulting attribution representation in
+Appendix A.
+For each model m and each sample, we compute
+the attribution of every question token to each option’s log-probability. The attribution score for the
+t-th question token with respect to option oc is:
+(c)
+
+αt = ⟨et , ∇et Sc ⟩ ,
+Sc =
+
+|oc |
+X
+
+(<j)
+log Pm (o(j)
+),
+c | q, oc
+
+(1)
+
+j=1
+
+where et denotes embedding of t-th question token,
+and Sc is total log-probability of option oc .
+(m)
+For a question with Ti
+tokens under model
+m’s tokenizer and Ci options, this yields an attri(m)
+Ti ×Ci . Flattening this
+bution matrix Atoken
+i,m ∈ R
+matrix gives an option-aware attribution vector for
+the sample. Concatenating across all N samples
+produces a model-specific token attribution vector
+(m)
+P
+(m)
+(m)
+atoken
+∈ RDtoken , where Dtoken = N
+Ci .
+m
+i=1 Ti
+3.3
+
+Cross-Tokenizer Alignment
+
+Different models employ different tokenizers, resulting in incompatible dimensions (Kudo and
+
+Richardson, 2018). To enable cross-model comparison, we align all attributions to a unified wordlevel vocabulary through a two-step process.
+Token-to-Character Mapping. For each token
+t in the flattened attribution vector atoken
+m , let at denote its attribution score. We identify its character
+span [st , et ) in the original text and uniformly distribute the attribution across all characters in this
+span:
+(i)
+
+achar =
+
+at
+,
+et − s t
+
+∀i ∈ [st , et ).
+
+(2)
+
+This produces a character-level attribution vector
+L
+achar
+m ∈ R , where L is the total number of characters in the input text.
+Character-to-Word Aggregation. Given the
+character-level attributions, we aggregate them into
+word-level representations. We segment the character sequence into words using whitespace as the delimiter. For a word w spanning characters [sw , ew ),
+its attribution is computed as the sum of its constituent characters:
+(w)
+
+aword =
+
+ew
+−1
+X
+
+(i)
+
+achar .
+
+(3)
+
+i=sw
+
+Whitespace attributions are appended to the preceding word to ensure no attribution is lost.
+For each sample-option pair, we apply the tokento-character and character-to-word mapping separately, so that option-specific attribution channels
+are preserved. Since all models are evaluated on the
+same probing text, this procedure yields a shared
+word-option attribution coordinate system. Concatenating over all options and all samples gives
+
+Figure 4: Model Map visualization using t-SNE projection of ABLE embeddings. Models are colored by family, and
+tightly clustered groups are highlighted with background shading using DBSCAN clustering. Names highlighted in
+red denote specific examples where models deviate from their families to cluster by functional affinity
+
+P
+aword
+∈ RDword , where Dword = N
+m
+i=1 Ci Wi and
+Wi is the number of words in the i-th probing input.
+This alignment converts tokenizer-dependent token
+attributions into a word-level representation.
+3.4
+
+Dimensionality Reduction via Random
+Projection
+
+The word-level attribution vector aword
+can be
+m
+high-dimensional (Dword ∼ 105 ). To obtain a
+compact representation, we apply the JohnsonLindenstrauss (JL) random projection (Johnson
+and Lindenstrauss, 1984). Specifically, we sample a random matrix R ∈ RK×Dword with independent and identically distributed entries drawn from
+N (0, 1/K), and compute: am = R aword
+∈ RK .
+m
+By the JL lemma, pairwise distances are preserved up to a multiplicative factor (1 ± ϵ) with
+high probability, provided K = O(ϵ−2 log M ). In
+practice, we determined the optimal value of K via
+downstream task performance (see Appendix B).
+
+4
+
+Experiments
+
+We evaluate ABLE through a series of experiments
+designed to assess both the structural validity and
+practical utility of its model representations. We
+first examine whether ABLE captures meaningful
+model-level structure through known-family structure and relationship analysis (Sections 4.2 and
+
+4.3). We then evaluate its utility in downstream
+settings, including model routing and benchmark
+score prediction (Sections 4.4 and 4.5).
+4.1
+
+Experimental Setup
+
+Datasets. We construct a balanced probing dataset
+D by randomly sampling 200 instances from
+each of six benchmarks: ARC-Challenge (Clark
+et al., 2018), Winogrande (Sakaguchi et al., 2021),
+MMLU (Hendrycks et al., 2020b,a), Hellaswag
+(Zellers et al., 2019), GPQA (Rein et al., 2023),
+and CommonsenseQA (Talmor et al., 2019), yielding N = 1,200 samples in total. This combination ensures diverse coverage across reasoning and
+knowledge domains. For model routing experiments, we additionally use the evaluation dataset
+from EmbedLLM (Zhuang et al., 2024).
+Models. We evaluate 239 open-weight, decoderonly autoregressive language models whose checkpoints and tokenizers were accessible. We seek
+coverage across model families, parameter scales,
+and training types, while deliberately including
+documented base–derivative cohorts for relationship evaluation; models were not selected based on
+ABLE’s performance. The collection spans 24 families, model sizes from 0.07B to 72B, and releases
+from 2022 to 2025. Detailed selection criteria are
+discussed in Appendix K.
+
+mistral
+llama-3
+
+bloom
+llama-1
+
+Model Families
+llama-2
+qwen-2
+
+Yi
+mpt
+
+pythia
+qwen-3
+
+1.0
+
+ABLE Distance
+
+0.8
+0.6
+0.4
+0.2
+
+mpt-7b-8k
+mpt-7b-8k-chat
+mpt-7b-chat
+zephyr-7b-alpha
+zephyr-7b-beta
+SciPhi-Mistral-7B-32k
+SciPhi-Self-RAG-Mistral-7B-32k
+OpenHermes-2-Mistral-7B
+H4rmoniousAnthea
+NeuralHermes-2.5-Mistral-7B
+OpenHermes-2.5-Mistral-7B
+AlphaMonarch-7B
+CatPPT-base
+openchat-3.5-0106
+openchat_3.5
+TenyxChat-7B-v1
+typhoon-7b
+MetaMath-Mistral-7B
+Mistral-7B-v0.1
+mistral-ko-tech-science-v1
+llama2-13b-math1.2
+Llama-2-13b-chat-hf
+vicuna-7b-v1.5
+Llama-2-7B-physics
+Llama-2-7b-chat-hf
+Qwen1.5-14B
+Qwen1.5-14B-Chat
+Qwen1.5-32B
+Qwen1.5-32B-Chat
+34b-beta
+Nous-Hermes-2-Yi-34B
+SUS-Chat-34B
+vicuna-33b-v1.3
+medicine-LLM
+metharme-7b
+pygmalion-7b
+llama-7b-hf
+llama-3-8b-lora-law2entity
+Sanskrit-llama
+llama-3-8b-axolotl-fine-tune-qlora
+Meta-Llama-3-8B
+llama3-8b-hermes-sandals-100
+alpaca
+llama-3-8b-ocr-correction
+llama-3-8b_dolly_lora
+lora-8b-alpaca-french
+lora-8b-medic
+lora-8b-math
+Meta-Llama-Guard-2-8B
+Qwen3-0.6B-Base
+Qwen3-8B
+DynaGuard-8B
+pythia-410m
+pythia-70m
+pythia-6.9b
+tigerbot-7b-base-v1
+tigerbot-7b-base-v2
+bloom-1b7
+bloom-3b
+bloom-560m
+
+0.0
+
+Figure 5: Hierarchical clustering of representative model families using ABLE embeddings. Branches are colored
+by model family. The tree visualizes similarity structure rather than a literal evolutionary history.
+
+Computational Cost. ABLE requires a onetime attribution extraction step. We report the extraction cost and comparisons with output-based
+baselines in Appendix E.
+4.2
+
+Model Relationship Analysis and Atlas
+
+To evaluate whether ABLE representations capture meaningful model-level structure and documented relationships among LLMs, we present experiments at two scales: first, small-scale verification on model families with known relationships;
+second, constructing a comprehensive atlas of the
+full model collection.
+Verification on Mistral and Llama-2 Families. To examine whether ABLE reflects documented relationships within model families, we
+conduct two small-scale case studies. For the
+Mistral family, we select five leaf models with
+publicly disclosed fine-tuning histories (DocsGPT,
+NeuralHermes-2.5, TenyxChat-7B, MedChat3.5,
+and H4rmoniousAnthea) and construct an unrooted
+tree using the Neighbor-Joining method (Saitou
+and Nei, 1987) on cosine distances computed from
+ABLE embeddings. As shown in Fig. 3 (left), the
+resulting tree is consistent with the documented
+fine-tuning relationships disclosed by model creators (arc53, 2023; mlabonne, 2024; Tenyx, 2024;
+Ullah, 2024; Vallego, 2024). For the Llama-2 family, we examine eight models, following the relationship annotations by Zhu et al. (2025). As shown
+
+in Fig. 3 (right), correlated and independent models
+are separated in ABLE space, with a simple SVM
+boundary distinguishing the two groups. We further
+repeat this Llama-2 case study with perturbationbased black-box attributions. The resulting embeddings show a similar separation pattern, suggesting
+that the attribution-space formulation is not tied
+to GI alone; details are provided in Appendix F.
+We further show that, even with incomplete provenance metadata, ABLE retrieves candidate relationships corroborated by parameter-space evidence
+(Appendix G).
+Global Model Map. We then project the ABLE
+embeddings into a two-dimensional space using
+t-SNE (Maaten and Hinton, 2008) to construct a
+Model Map. As shown in Fig. 4, three patterns
+emerge. First, models tend to group by family,
+including Llama, Qwen, and Mistral. Second, finetuned models often appear near their corresponding base models. For example, multiple Llama-3
+LoRA-tuned variants cluster around Llama-3-8B
+model. Third, some fine-tuned models deviate from
+their original families and move closer to models with related task specialization. For instance,
+Llemma-34B and DeepSeek-Math-7B-Instruct appear near each other, consistent with their shared
+focus on mathematical reasoning, while LoRA-8BCode and CodeGemma-2B show a similar proximity associated with code-related fine-tuning (Fig. 4).
+These patterns suggest that ABLE embeddings cap-
+
+Table 1: Model relation prediction performance of ABLE and five baselines (Values are mean ± standard deviation
+over 5 random seeds). Bold: the best performance.
+
+Method
+
+Accuracy
+
+Precision
+
+Recall
+
+F1
+
+AUC
+
+Random
+Greedy
+PhyloLM
+Log-Likelihood
+UTS (adapted)
+ABLE (Ours)
+
+0.489±0.124
+0.674±0.096
+0.704±0.141
+0.721±0.041
+0.815±0.052
+0.867±0.042
+
+0.367±0.093
+0.527±0.313
+0.596±0.182
+0.586±0.064
+0.662±0.076
+0.836±0.077
+
+0.733±0.186
+0.222±0.157
+0.844±0.169
+0.861±0.150
+0.956±0.061
+0.756±0.093
+
+0.489±0.124
+0.309±0.203
+0.667±0.090
+0.692±0.070
+0.778±0.041
+0.790±0.065
+
+0.550±0.139
+0.561±0.110
+0.893±0.059
+0.891±0.053
+0.911±0.067
+0.906±0.057
+
+Table 2: Model routing performance of ABLE against three baselines (Values are mean ± standard deviation over 5
+random seeds). ABLE router is competitive with EmbedLLM router.
+
+Router Accuracy
+
+Random
+
+Single-Best
+
+EmbedLLM
+
+ABLE
+
+0.413 ± 0.101
+
+0.605 ± 0.000
+
+0.665 ± 0.003
+
+0.676 ± 0.001
+
+ture both family-level proximity and functional
+affinity among heterogeneous LLMs.
+
+Cross-Family Hierarchical Clustering. We further select representative models from ten families
+(Figure 5), compute pairwise cosine distances from
+their ABLE embeddings, and construct a hierarchical tree with branches colored by family.
+
+As shown in Fig. 5, the resulting hierarchy reveals several patterns consistent with known architectural and training information. First, models within the same family tend to form cohesive
+subtrees, suggesting that ABLE embeddings preserve family-level similarity. Second, Yi models cluster closely with the LLaMA family, consistent with the documented use of a LLaMAlike architecture. Similarly, Bloom and Pythia
+appear on nearby branches, consistent with their
+shared GPT-style architectures. Third, Qwen2 and
+Qwen3 occupy different regions of the hierarchy:
+Qwen2 lies closer to the LLaMA-dominated subtree, whereas Qwen3 branches toward the PythiaBloom region. This separation is consistent with
+documentation reporting changes in Qwen3, including reasoning-focused training objectives, multistage training pipelines, and reinforcement learning strategies (Bai et al., 2023; Yang et al., 2024a,
+2025). Overall, these observations suggest that
+ABLE representations reflect both family-level similarity and differences associated with model architecture and training methodology.
+
+4.3
+
+Relation Prediction
+
+This section evaluates whether ABLE embeddings
+can support pairwise model relationship prediction.
+Given two models, the task is to predict whether
+they have a documented model relationship, which
+is useful for model ecosystem auditing.
+To construct the relation dataset, we identify positive model pairs with documented relationships
+from the 239 models using metadata from Hugging
+Face, followed by manual verification. We then
+sample negative pairs at a 2:1 ratio relative to positive pairs, yielding 135 pairs in total. A negative
+label indicates that no documented relationship was
+found in the inspected metadata and does not imply
+that the two models are necessarily independent.
+The dataset is split 8:2 into train and test sets. For
+a model pair (a, b), we construct the pair feature
+xab = [|aa − ab |; aa − ab ] and train an RBF-kernel
+SVM classifier.
+We compare against five baselines: (1) Random, which uniformly predicts correlated or independent; (2) Greedy, which predicts that all
+within-organization pairs are correlated and crossorganization pairs are independent; (3) LogLikelihood (Oyama et al., 2025), which computes log-likelihood vectors on a fixed dataset as
+model features; (4) PhyloLM (Yax et al., 2024),
+an output-based method that uses similarity distances to other LLMs as a signature vector; and
+(5) an adaptation of Unified Topological Signatures (UTS) (Rottach et al., 2025), which summarizes the geometry of model-generated document
+embeddings; implementation details are provided
+
+Table 3: Benchmark score prediction performance. We report the Pearson (r) and Spearman (ρ) correlation
+coefficients between the reported benchmark scores and the scores predicted by ridge regression using ABLE.
+
+HellaSwag
+
+MMLU
+
+TruthfulQA
+
+WinoGrande
+
+0.8781
+0.8898
+
+0.7764
+0.8157
+
+0.8554
+0.8637
+
+0.9127
+0.8222
+
+0.8374
+0.8602
+
+in Appendix I. Because parameter-based methods
+such as MoTHer (Horwitz et al., 2025b) require
+compatible layer-wise weight shapes, we provide a
+detailed comparison on same-architecture models
+in Appendix J.
+As shown in Table 1, ABLE achieves the
+best performance on Accuracy, Precision, and F1,
+whereas UTS obtains the highest mean recall and
+AUC. Notably, ABLE and other methods exhibit
+different precision-recall trade-offs: UTS attains
+the highest recall but with lower precision, whereas
+ABLE achieves substantially higher precision at the
+cost of moderate recall. This indicates that ABLE
+favors precision over recall in this setting. In other
+words, ABLE makes fewer positive predictions, but
+those predictions are more likely to correspond to
+documented model relationships.
+4.4
+
+Model Routing
+
+To evaluate the utility of ABLE embeddings in
+model routing, we follow the matrix factorization
+setup of EmbedLLM (Zhuang et al., 2024), using the same dataset and evaluation metric. In
+this setup, a learnable projection maps frozen question embeddings into the model feature space, and
+the probability that a model answers a question
+correctly is predicted through element-wise interaction. Unlike EmbedLLM, which learns model
+embeddings end-to-end for the routing task, we
+keep ABLE embeddings frozen and only learn the
+alignment from question embeddings to the ABLE
+model space.
+As shown in Table 2, the router based on
+frozen ABLE embeddings achieves 67.6% accuracy, slightly higher than the end-to-end trained
+EmbedLLM router. While the accuracy gain is
+modest, the main advantage of ABLE lies in its
+reusable model representations. When new models
+are added to the pool, their ABLE embeddings can
+be computed independently, without recomputing
+embeddings for existing models. In contrast, EmbedLLM learns model embeddings as task-specific
+parameters, which may require retraining when the
+model pool changes.
+
+4.5
+
+Benchmark Score Prediction
+
+In this section, we investigate whether ABLE representations contain signals predictive of LLM
+performance on benchmarks. Using scores from
+five benchmarks on the Hugging Face Open LLM
+Leaderboard (Fourrier et al., 2024; Myrzakhan
+et al., 2024; Beeching et al., 2023) as labels and
+ABLE embeddings as input, we evaluate a ridge
+regression model (McDonald, 2009) with leaveone-out cross-validation.
+As shown in Table 3 and Fig. 6, predictions
+from ABLE embeddings correlate strongly with
+reported benchmark scores, achieving Spearman ρ
+values between 0.81 and 0.89. To assess whether
+probe–target overlap drives these results, we reconstruct ABLE after excluding each overlapping
+target benchmark from the probing corpus. The
+resulting correlations differ from the full-corpus
+results by at most 0.024 (Appendix D). This indicates that rankings induced by ABLE-based predictions are largely consistent with rankings from
+standard evaluations. These findings suggest that
+ABLE representations contain linearly recoverable
+signals related to model capability. For large-scale
+model comparison, especially when relative rank-
+
+1.0
+0.8
+
+Predicted Score
+
+Pearson r
+Spearman ρ
+
+ARC
+
+Benchmark Score Prediction
+ARC
+HELLASWAG
+MMLU
+TRUTHFULQA
+WINOGRANDE
+y=x
+
+0.6
+0.4
+0.2
+0.0
+0.0
+
+0.2
+
+0.4
+
+0.6
+
+True Score
+
+0.8
+
+1.0
+
+Figure 6: Predicted benchmark scores using ABLE
+against reported benchmark scores on five benchmarks.
+
+ing is more important than exact score estimation,
+ABLE can help prioritize models for further evaluation. We also evaluate ABLE for model capabilityranking analyses detailed in Appendix H.
+
+5
+
+Conclusion
+
+In this work, we introduced ABLE, a training-free
+framework for representing language models in
+attribution space. Instead of representing models
+only through their parameters or outputs, ABLE
+summarizes how each model depends on shared
+input evidence over a common probing corpus.
+By computing feature attributions, aligning them
+across tokenizers into a shared word-level representation, and projecting the resulting attribution
+patterns into compact embeddings, ABLE provides
+reusable representations for heterogeneous LLMs.
+Experiments on 239 LLMs show that ABLE captures meaningful model-level structure and supports multiple downstream analyses. We further
+provide theoretical analysis supporting the stability of the representation. These results suggest
+that attribution-space representations offer a useful
+perspective for organizing, comparing, and understanding the rapidly evolving LLM ecosystem.
+
+Limitations
+Computational Efficiency. Computing GIbased ABLE embeddings requires attribution
+extraction, which involves one forward and one
+backward pass per probing sample. This makes
+GI-based ABLE more expensive to extract than
+purely output-based features. However, the
+extraction is performed once per model, and
+the resulting embeddings can be reused across
+downstream tasks. We report the extraction cost
+and runtime comparison in Appendix E.
+Attribution Method. For scalable extraction
+across hundreds of LLMs, this work instantiates
+ABLE with Gradient × Input. We do not systematically evaluate alternative attribution estimators
+such as Integrated Gradients (Sundararajan et al.,
+2017) or SmoothGrad (Smilkov et al., 2017), which
+may provide smoother or higher-fidelity attribution
+estimates at the cost of additional computation. Exploring the trade-off between attribution fidelity,
+robustness, and scalability is an important direction
+for future work.
+Closed-Source Models. Our main experiments
+instantiate ABLE with gradient-based attributions
+
+and therefore focus on open-weight models. We
+include a preliminary perturbation-based attribution analysis in Appendix F, showing that a similar
+separation pattern can be obtained without gradient
+access in a controlled Llama-2 case study. However, extending ABLE to general API-only models
+still requires robust perturbation estimators and sufficiently informative output signals, which we leave
+for future work.
+Interpreting Model Relationships. ABLE embeddings capture similarity in attribution space,
+which should not be interpreted as direct proof of
+model derivation. Similar training data, objectives,
+architectures, or fine-tuning tasks may also lead
+to similar input-dependence patterns. Therefore,
+relation prediction results should be viewed as evidence for model relatedness or as a screening signal for further analysis, rather than as a definitive
+provenance or infringement judgment.
+Sample Sensitivity. ABLE is computed on a finite probing corpus, so the resulting representation may depend on the choice of probing samples.
+However, as shown in Appendix D, ABLE embeddings exhibit high stability across different random
+subsamples of the probing dataset, suggesting that
+the representation captures robust model-level patterns rather than being dominated by individual
+inputs.
+Alignment Granularity. Our alignment procedure uniformly distributes token attributions across
+character spans before aggregating them into wordlevel scores. This simple strategy is effective for
+the English multiple-choice benchmarks evaluated
+in this work, but it may lose subword-level information. Alternative schemes, such as byte-level alignment, morphology-aware segmentation, or taskspecific alignment strategies, may be more suitable
+for code, multilingual inputs, or domains with nonwhitespace tokenization. We leave a systematic
+study of alignment strategies to future work.
+
+Acknowledgement
+This work was supported by the Guangdong
+Basic and Applied Basic Research Foundation
+(Grant No. 2026A1515011579), the HKUSTHKUST(GZ) 1+1+1 Joint Funding Program
+(Grant No. C_2025_031), and the GuangzhouHKUST(GZ) Joint Funding Program (Grant No.
+2023A03J0008), Education Bureau of Guangzhou
+Municipality. This work was also supported by the
+
+Jiangsu Industrial Technology Research Institute
+(JITRI) and the Wuxi National High-Tech District
+(WND).
+
+References
+Marco Ancona, Enea Ceolini, Cengiz Öztireli, and
+Markus Gross. 2017. Towards better understanding of gradient-based attribution methods for deep
+neural networks. arXiv preprint arXiv:1711.06104.
+Marco Ancona, Enea Ceolini, Cengiz Öztireli, and
+Markus Gross. 2019. Gradient-based attribution
+methods. In Explainable AI: Interpreting, explaining and visualizing deep learning, pages 169–191.
+Springer.
+arc53. 2023.
+Docsgpt-7b-mistral.
+https://
+huggingface.co/Arc53/docsgpt-7b-mistral.
+Sebastian Bach, Alexander Binder, Grégoire Montavon,
+Frederick Klauschen, Klaus-Robert Müller, and Wojciech Samek. 2015. On pixel-wise explanations
+for non-linear classifier decisions by layer-wise relevance propagation. PloS one, 10(7):e0130140.
+Jinze Bai, Shuai Bai, Yunfei Chu, Zeyu Cui, Kai Dang,
+Xiaodong Deng, Yang Fan, Wenbin Ge, Yu Han, Fei
+Huang, and 1 others. 2023. Qwen technical report.
+arXiv preprint arXiv:2309.16609.
+Kristian González Barman, Nathan Wood, and Pawel
+Pawlowski. 2024. Beyond transparency and explainability: on the need for adequate and contextualized
+user guidelines for llm use. Ethics and Information
+Technology, 26(3):47.
+Edward Beeching, Clémentine Fourrier, Nathan
+Habib, Sheon Han, Nathan Lambert, Nazneen
+Rajani, Omar Sanseviero, Lewis Tunstall, and
+Thomas Wolf. 2023.
+Open llm leaderboard
+(2023-2024).
+https://huggingface.co/
+spaces/open-llm-leaderboard-old/open_
+llm_leaderboard.
+Pengzhou Cheng, Zongru Wu, Tianjie Ju, Wei Du, and
+Zhuosheng Zhang Gongshen Liu. 2024. Transferring
+backdoors between large language models by knowledge distillation. arXiv preprint arXiv:2408.09878.
+Peter Clark, Isaac Cowhey, Oren Etzioni, Tushar Khot,
+Ashish Sabharwal, Carissa Schoenick, and Oyvind
+Tafjord. 2018. Think you have solved question answering? try arc, the ai2 reasoning challenge. arXiv
+preprint arXiv:1803.05457.
+Clémentine Fourrier, Nathan Habib, Alina Lozovskaya,
+Konrad Szafer, and Thomas Wolf. 2024. Open
+llm leaderboard v2.
+https://huggingface.
+co/spaces/open-llm-leaderboard/open_llm_
+leaderboard.
+Yaru Hao, Haoyu Song, Li Dong, Shaohan Huang,
+Zewen Chi, Wenhui Wang, Shuming Ma, and Furu
+Wei. 2022. Language models are general-purpose
+interfaces. arXiv preprint arXiv:2206.06336.
+
+Dan Hendrycks, Collin Burns, Steven Basart, Andrew
+Critch, Jerry Li, Dawn Song, and Jacob Steinhardt.
+2020a. Aligning ai with shared human values. arXiv
+preprint arXiv:2008.02275.
+Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou,
+Mantas Mazeika, Dawn Song, and Jacob Steinhardt.
+2020b. Measuring massive multitask language understanding. arXiv preprint arXiv:2009.03300.
+Eliahu Horwitz, Nitzan Kurer, Jonathan Kahana, Liel
+Amar, and Yedid Hoshen. 2025a. We should chart
+an atlas of all the world’s models. arXiv preprint
+arXiv:2503.10633.
+Eliahu Horwitz, Asaf Shul, and Yedid Hoshen. 2025b.
+Unsupervised model tree heritage recovery. In International Conference on Learning Representations,
+volume 2025, pages 47900–47918.
+Shashank Mohan Jain. 2022. Hugging face. In Introduction to transformers for NLP: With the hugging face
+library and models to solve problems, pages 51–67.
+Springer.
+William B Johnson and Joram Lindenstrauss. 1984. Extensions of lipschitz mappings into a hilbert space.
+Contemporary mathematics, 26(189-206):1.
+Taku Kudo and John Richardson. 2018. Sentencepiece:
+A simple and language independent subword tokenizer and detokenizer for neural text processing.
+arXiv preprint arXiv:1808.06226.
+Frederick Liu and Besim Avci. 2019. Incorporating
+priors with feature attribution on text classification.
+In Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics, pages 6274–
+6283, Florence, Italy. Association for Computational
+Linguistics.
+Scott M Lundberg and Su-In Lee. 2017. A unified approach to interpreting model predictions. Advances
+in neural information processing systems, 30.
+Laurens van der Maaten and Geoffrey Hinton. 2008.
+Visualizing data using t-sne. Journal of machine
+learning research, 9(Nov):2579–2605.
+Marios Mattheakis, Pavlos Protopapas, David Sondak,
+Marco Di Giovanni, and Efthimios Kaxiras. 2019.
+Physical symmetries embedded in neural networks.
+arXiv preprint arXiv:1904.08991.
+Gary C McDonald. 2009. Ridge regression. Wiley
+Interdisciplinary Reviews: Computational Statistics,
+1(1):93–100.
+mlabonne. 2024.
+Neuralhermes-2.5-mistral7b.
+https://huggingface.co/mlabonne/
+neuralHermes-2.5-mistral-7B.
+Aidar Myrzakhan, Sondos Mahmoud Bsharat, and
+Zhiqiang Shen. 2024. Open-llm-leaderboard: From
+multi-choice to open-style questions for llms evaluation, benchmark, and arena. arXiv preprint
+arXiv:2406.07545.
+
+Ian E Nielsen, Dimah Dera, Ghulam Rasool, Ravi P
+Ramachandran, and Nidhal Carla Bouaynaya. 2022.
+Robust explainability: A tutorial on gradient-based
+attribution methods for deep neural networks. IEEE
+Signal Processing Magazine, 39(4):73–84.
+Isaac Ong, Amjad Almahairi, Vincent Wu, Wei-Lin Chiang, Tianhao Wu, Joseph E Gonzalez, Mohammed
+Kadous, and Ion Stoica. 2025. Routellm: Learning
+to route llms from preference data. In International
+Conference on Learning Representations, volume
+2025, pages 34433–34448.
+Momose Oyama, Hiroaki Yamagiwa, Yusuke Takase,
+and Hidetoshi Shimodaira. 2025. Mapping 1,000+
+language models via the log-likelihood vector. arXiv
+preprint arXiv:2502.16173.
+David Rein, Betty Li Hou, Asa Cooper Stickland, Jackson Petty, Richard Yuanzhe Pang, Julien Dirani, Julian Michael, and Samuel R Bowman. 2023. Gpqa: A
+graduate-level google-proof q&a benchmark. arXiv
+preprint arXiv:2311.12022.
+Marco Tulio Ribeiro, Sameer Singh, and Carlos
+Guestrin. 2016. " why should i trust you?" explaining
+the predictions of any classifier. In Proceedings of
+the 22nd ACM SIGKDD international conference on
+knowledge discovery and data mining, pages 1135–
+1144.
+Denis Rothman. 2022. Transformers for Natural Language Processing: Build, train, and fine-tune deep
+neural network architectures for NLP with Python,
+Hugging Face, and OpenAI’s GPT-3, ChatGPT, and
+GPT-4. Packt Publishing Ltd.
+Florian Rottach, William Rudman, Bastian Rieck, Harrisen Scells, and Carsten Eickhoff. 2025. From topology to retrieval: Decoding embedding spaces with
+unified signatures. arXiv preprint arXiv:2511.22150.
+
+Karen Simonyan, Andrea Vedaldi, and Andrew Zisserman. 2013. Deep inside convolutional networks:
+Visualising image classification models and saliency
+maps. arXiv preprint arXiv:1312.6034.
+Daniel Smilkov, Nikhil Thorat, Been Kim, Fernanda
+Viégas, and Martin Wattenberg. 2017. Smoothgrad:
+removing noise by adding noise. arXiv preprint
+arXiv:1706.03825.
+Mukund Sundararajan, Ankur Taly, and Qiqi Yan. 2017.
+Axiomatic attribution for deep networks. In International conference on machine learning, pages 3319–
+3328. PMLR.
+Alon Talmor, Jonathan Herzig, Nicholas Lourie, and
+Jonathan Berant. 2019. CommonsenseQA: A question answering challenge targeting commonsense
+knowledge. In Proceedings of the 2019 Conference
+of the North American Chapter of the Association for
+Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers), pages
+4149–4158, Minneapolis, Minnesota. Association for
+Computational Linguistics.
+Tenyx. 2024.
+Tenyxchat-7b-v1.
+https://
+huggingface.co/tenyx/TenyxChat-7B-v1.
+Imran Ullah. 2024.
+Medchat3.5.
+https://
+huggingface.co/Imran1/MedChat3.5.
+Jorge Vallego. 2024. H4rmoniousanthea. https://
+huggingface.co/neovalle/H4rmoniousanthea.
+Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob
+Uszkoreit, Llion Jones, Aidan N Gomez, Łukasz
+Kaiser, and Illia Polosukhin. 2017. Attention is all
+you need. Advances in neural information processing
+systems, 30.
+
+Naruya Saitou and Masatoshi Nei. 1987. The neighborjoining method: a new method for reconstructing
+phylogenetic trees. Molecular biology and evolution,
+4(4):406–425.
+
+David Wadden, Shanchuan Lin, Kyle Lo, Lucy Lu
+Wang, Madeleine van Zuylen, Arman Cohan, and
+Hannaneh Hajishirzi. 2020. Fact or fiction: Verifying
+scientific claims. In Proceedings of the 2020 conference on empirical methods in natural language
+processing (EMNLP), pages 7534–7550.
+
+Keisuke Sakaguchi, Ronan Le Bras, Chandra Bhagavatula, and Yejin Choi. 2021. Winogrande: An adversarial winograd schema challenge at scale. Communications of the ACM, 64(9):99–106.
+
+Yongjie Wang, Tong Zhang, Xu Guo, and Zhiqi Shen.
+2024. Gradient based feature attribution in explainable ai: A technical review. arXiv preprint
+arXiv:2403.10415.
+
+Wojciech Samek, Grégoire Montavon, Sebastian Lapuschkin, Christopher J Anders, and Klaus-Robert
+Müller. 2021. Explaining deep neural networks and
+beyond: A review of methods and applications. Proceedings of the IEEE, 109(3):247–278.
+
+Zhaomin Wu, Haodong Zhao, Ziyang Wang, Jizhou
+Guo, Qian Wang, and Bingsheng He. 2026. LLM
+DNA: Tracing model evolution via functional representations. In The Fourteenth International Conference on Learning Representations.
+
+Shuo Shao, Yiming Li, Hongwei Yao, Yiling He, Zhan
+Qin, and Kui Ren. 2024. Explanation as a watermark:
+Towards harmless and multi-bit model ownership verification via watermarking feature attribution. arXiv
+preprint arXiv:2405.04825.
+
+Prateek Yadav, Derek Tam, Leshem Choshen, Colin A
+Raffel, and Mohit Bansal. 2023. Ties-merging: Resolving interference when merging models. Advances in Neural Information Processing Systems,
+36:7093–7115.
+
+An Yang, Anfeng Li, Baosong Yang, Beichen Zhang,
+Binyuan Hui, Bo Zheng, Bowen Yu, Chang
+Gao, Chengen Huang, Chenxu Lv, and 1 others.
+2025. Qwen3 technical report. arXiv preprint
+arXiv:2505.09388.
+An Yang, Baosong Yang, Binyuan Hui, Bo Zheng,
+Bowen Yu, Chang Zhou, Chengpeng Li, Chengyuan
+Li, Dayiheng Liu, Fei Huang, and 1 others.
+2024a. Qwen2 technical report. arXiv preprint
+arXiv:2407.10671, 2(3).
+Zhou Yang, Jieke Shi, Prem Devanbu, and David Lo.
+2024b. Ecosystem of large language models for
+code. ACM Transactions on Software Engineering
+and Methodology.
+Nicolas Yax, Pierre-Yves Oudeyer, and Stefano
+Palminteri. 2024. Phylolm: Inferring the phylogeny of large language models and predicting
+their performances in benchmarks. arXiv preprint
+arXiv:2404.04671.
+Rowan Zellers, Ari Holtzman, Yonatan Bisk, Ali
+Farhadi, and Yejin Choi. 2019. Hellaswag: Can a
+machine really finish your sentence? In Proceedings
+of the 57th Annual Meeting of the Association for
+Computational Linguistics.
+Wayne Xin Zhao, Kun Zhou, Junyi Li, Tianyi Tang,
+Xiaolei Wang, Yupeng Hou, Yingqian Min, Beichen
+Zhang, Junjie Zhang, Zican Dong, and 1 others. 2023.
+A survey of large language models. arXiv preprint
+arXiv:2303.18223, 1(2).
+Zhixue Zhao and Boxuan Shan. 2024. Reagent:
+A model-agnostic feature attribution method for
+generative language models.
+arXiv preprint
+arXiv:2402.00794.
+Xinyu Zhou, Delong Chen, Samuel Cahyawijaya,
+Xufeng Duan, and Zhenguang G Cai. 2024. Linguistic minimal pairs elicit linguistic similarity in large
+language models. arXiv preprint arXiv:2409.12435.
+Sally Zhu, Ahmed Ahmed, Rohith Kuditipudi, and
+Percy Liang. 2025. Independence tests for language
+models. arXiv preprint arXiv:2502.12292.
+Richard Zhuang, Tianhao Wu, Zhaojin Wen, Andrew Li,
+Jiantao Jiao, and Kannan Ramchandran. 2024. Embedllm: Learning compact representations of large
+language models. arXiv preprint arXiv:2410.02223.
+
+A
+
+Theoretical Analysis
+
+In this section, we provide a theoretical justification
+that ABLE constitutes a stable attribution-based
+embedding of large language models. Our analysis
+abstracts away implementation details and focuses
+on the relationship between model parameters and
+attribution-based representations. Section A.1 defines ABLE. Section A.2 establishes that ABLE
+
+is a stable feature map induced by model parameters. Section A.3 proves that the low-dimensional
+embedding preserves inter-model distances via random projection. Section A.4 provides finite-sample
+concentration guarantees.
+A.1
+
+Preliminaries and Definitions
+
+Let a language model be parameterized by θ ∈ RP .
+For an input representation x ∈ Rd and an output
+class y, denote the log-probability function by
+(y)
+
+sθ (x) ≜ log pθ (y | x),
+which we assume to be differentiable with respect
+to x almost everywhere.
+Attribution-based sensitivity. For each input x,
+we define the attribution score as the inner product
+between the input and its gradient:
+aθ (x) ≜ ⟨x, ∇x sθ (x)⟩ ∈ R,
+where sθ (x) denotes the log-probability function
+(y)
+stacking sθ (x) over output classes.
+Model representation. Let ϕ : Rd → RD be a
+deterministic aggregation function. Given a probe
+distribution D over inputs, we define the (preprojection) ABLE representation as
+
+
+Φ(θ) ≜ Ex∼D ϕ(aθ (x)) ∈ RD .
+Finally, the ABLE embedding is obtained via a
+random projection
+Ψ(θ) ≜ R Φ(θ) ∈ RK ,
+where R ∈ RK×D is a Johnson–Lindenstrauss
+random matrix.
+A.2
+
+The Parameter Stability of ABLE
+
+The objective of this section is to demonstrate the
+parameter stability of ABLE, meaning that the embedding varies continuously with changes in model
+parameters. Our main line of reasoning is to first
+prove that ABLE is a Lipschitz continuous mapping under standard regularity assumptions, and
+subsequently demonstrate that Transformer-based
+LLMs satisfy these assumptions.
+Theorem A.1 (Parameter Stability of ABLE). Assume the following regularity conditions hold:
+1. The gradient field of the log-probability function, ∇x sθ (x), is M -Lipschitz continuous in
+θ: ∥∇x sθ (x) − ∇x sθ′ (x)∥2 ≤ M ∥θ − θ′ ∥2 .
+
+2. For all x in the support of D, sθ (x) is differentiable with respect to x almost everywhere.
+3. The aggregation function ϕ is Lϕ -Lipschitz,
+and inputs are bounded on average:
+Ex∼D ∥x∥2 ≤ B.
+Then the ABLE mapping Φ : θ 7→ Φ(θ) is Lipschitz
+continuous:
+∥Φ(θ) − Φ(θ′ )∥2 ≤ L ∥θ − θ′ ∥2 ,
+where L = BM Lϕ .
+Proof. Using the Cauchy-Schwarz inequality and
+the assumption on ∇x sθ (x):
+|aθ (x) − aθ′ (x)| = |⟨x, ∇x sθ (x) − ∇x sθ′ (x)⟩|
+≤ ∥x∥2 ∥∇x sθ (x) − ∇x sθ′ (x)∥2
+≤ ∥x∥2 M ∥θ − θ′ ∥2 .
+Applying the Lipschitz continuity of ϕ and taking
+expectation over x ∼ D:
+∥Φ(θ) − Φ(θ′ )∥2
+≤ Ex∼D [Lϕ |aθ (x) − aθ′ (x)|]
+≤ Lϕ Ex∼D [∥x∥2 ] · M · ∥θ − θ′ ∥2
+≤ BM Lϕ ∥θ − θ′ ∥2 .
+
+Theorem A.1 provides the formal guarantee for
+ABLE’s parameter stability. The Lipschitz inequality ∥Φ(θ) − Φ(θ′ )∥2 ≤ L∥θ − θ′ ∥2 ensures that
+the mapping does not diverge: finite differences
+in model parameters result in strictly bounded differences in the embedding space. This property is
+crucial for a reliable representation, as it guarantees that models with similar internal mechanisms
+(proximal parameters) are mapped to nearby points
+in the vector space, preventing chaotic behavior
+where minor weight variations could lead to disparate embeddings.
+The validity of Theorem A.1 relies on three assumptions. Assumptions 2 and 3 are satisfied by
+design in our setting:
+• Assumption 2 (Differentiability): While text
+is discrete, the model operates on continuous word embeddings. Standard embedding
+lookup layers and subsequent smooth transformations ensure differentiability with respect
+to the input representation x almost everywhere.
+
+• Assumption 3 (Boundedness): The aggregation function ϕ is linear (averaging) and
+thus 1-Lipschitz. Input embeddings belong to
+a finite vocabulary set V, so ∥x∥2 is strictly
+bounded by B = maxv∈V ∥v∥2 .
+The remaining Assumption 1, which requires the
+model’s gradient field to be Lipschitz continuous
+with respect to its parameters, is the most nontrivial condition. We now demonstrate that this assumption holds for Transformer-based Large Language Models under standard architectural constraints.
+Proposition A.1 (Regularity of Transformer Gradient Fields). Consider a Transformer-based language model with the following properties:
+1. Activation functions (e.g., GELU, Swish)
+have bounded first and second derivatives:
+|σ ′ (z)| ≤ Lσ and |σ ′′ (z)| ≤ Lσ′ for all z.
+2. Token embeddings are drawn from a finite vocabulary with bounded norms: ∥x∥2 ≤ Bx .
+3. The network has finite depth L and bounded
+weight matrices: ∥Wl ∥2 ≤ BW for all layers
+l.
+Then the gradient field ∇x sθ (x) is M -Lipschitz
+continuous in θ for some constant M > 0.
+Proof. We proceed by analyzing the Lipschitz dependence layer by layer.
+Step 1: Linear layer. For y = W x, the input
+gradient is ∇x y = W T . For two parameter configurations W, W ′ :
+∥∇x yW − ∇x yW ′ ∥2 = ∥W T − W ′T ∥2
+= ∥W − W ′ ∥2 ,
+which is 1-Lipschitz in W .
+Step 2: Layer with activation. For y = σ(W x),
+the chain rule gives ∇x y = W T · diag(σ ′ (W x)).
+When W changes to W ′ :
+∥∇x yW − ∇x yW ′ ∥2
+≤ ∥W T − W ′T ∥2 · ∥diag(σ ′ (W x))∥2
++ ∥W ′T ∥2 · ∥σ ′ (W x) − σ ′ (W ′ x)∥2
+≤ Lσ ∥W − W ′ ∥2
++ BW Lσ′ ∥x∥2 ∥W − W ′ ∥2
+≤ (Lσ + BW Lσ′ Bx )∥W − W ′ ∥2 .
+Step 3: Multi-layer composition. For an L-layer
+network f = fL ◦ · · · ◦ f1 , the chain rule yields
+
+Q
+∇x f = L
+l=1 Jl , where Jl is the Jacobian of layer l.
+Since each Jl is Lipschitz in θl with bounded spectral norm (due to bounded weights and the smoothness of softmax attention), perturbation analysis
+shows that the product ∇x f remains Lipschitz in
+θ.
+For Transformer architectures specifically, selfattention layers use softmax, whose Jacobian satisfies ∥∂softmax/∂z∥2 ≤ 1. Combined with
+bounded query, key, and value projections, each attention layer contributes a bounded Lipschitz factor.
+Aggregating across all L layers yields the global
+constant M .
+Consequently, ABLE constitutes a stable feature
+map as implied by its Lipschitz continuity, where
+small perturbations in model parameters result in
+bounded changes in the representation space. It
+is worth noting that this guarantee fundamentally
+relies on differentiability; architectures employing
+non-differentiable components (e.g., hard attention)
+may require alternative theoretical analysis.
+A.3
+
+Distance Preservation via Random
+Projection
+
+We next show that the final ABLE embedding preserves inter-model geometry up to a small distortion.
+Theorem A.2 (Johnson–Lindenstrauss Property).
+Let F = {θ1 , . . . , θm } be a finite set of models and
+let 0 < ε < 1. If the projection dimension satisfies
+K = O(ε−2 log m), then with high probability,
+for all i, j ∈ {1, . . . , m}, the projected distance
+∥Ψ(θi )−Ψ(θj )∥2 lies within (1±ε) of the original
+distance ∥Φ(θi ) − Φ(θj )∥2 .
+Proof. Let ∆ij = Φ(θi ) − Φ(θj ) be the difference
+vector between any two models. Only the linear
+projection Ψ(θ) = RΦ(θ) comprises random variables, where entries of R ∈ RK×D are i.i.d. Gaussian N (0, 1/K).
+Consider a single pair with difference vector
+v = ∆ij . We are interested in the distribution of
+∥Rv∥2 . Let Rk be the k-th row of R. Then the k-th
+component of the projected vector is yk = ⟨Rk , v⟩.
+Since Rk ∼ N (0, K1 I), the linear combination yk
+is essentially a univariate Gaussian:
+
+
+∥v∥2
+yk ∼ N 0,
+.
+K
+Consequently, the squared norm of the projection
+
+is:
+∥Rv∥2 =
+
+K
+X
+
+K
+
+yk2 =
+
+k=1
+
+∥v∥2 X 2
+Zk ,
+K
+k=1
+
+where Zk ∼ N (0, 1) arePstandard Gaussian variK
+2
+ables. The sum X =
+k=1 Zk follows a Chisquared distribution with K degrees of freedom,
+denoted as χ2K .
+We use standard concentration bounds for the
+Chi-squared distribution (derived from the Moment
+Generating Function bound). For any ϵ ∈ (0, 1):
+
+
+K 2
+P(X ≥ K(1 + ϵ)) ≤ exp − ϵ ,
+4
+
+
+K
+P(X ≤ K(1 − ϵ)) ≤ exp − ϵ2 .
+4
+Combining these, the probability that the squared
+length is distorted by more than ϵ is:
+
+
+P ∥Rv∥2 − ∥v∥2 > ϵ∥v∥2
+
+
+X
+=P
+−1 >ϵ
+K
+
+
+Kϵ2
+.
+≤ 2 exp −
+4
+We apply this to the set of all pairwise differences
+V = {∆ij | 1 ≤ i < j ≤ m}, which has cardinal2
+ity |V| = m
+2 < m . Using the union bound:
+
+Pfail = P ∃i, j : ∥Ψ(θi ) − Ψ(θj )∥2 − ∥∆ij ∥2
+
+> ϵ∥∆ij ∥2
+X
+
+≤
+P ∥R∆ij ∥2 − ∥∆ij ∥2 > ϵ∥∆ij ∥2
+i<j
+
+Kϵ2
+≤ m · 2 exp −
+4
+2
+
+
+
+
+.
+
+To ensure Pfail ≤ δ, we require:
+
+
+Kϵ2
+4
+2m2
+2m2 exp −
+≤ δ =⇒ K ≥ 2 ln
+.
+4
+ϵ
+δ
+Thus, choosing K = O(ϵ−2 log m) suffices to preserve all pairwise distances with high probability.
+
+Consequence. Theorem A.2 implies that ABLE
+preserves pairwise distances between models up to
+a controlled distortion, enabling reliable comparison, clustering, and retrieval in a low-dimensional
+embedding space.
+
+Accuracy
+0.9
+
+AUC
+
+JL (nonorm)
+JL (norm)
+
+0.8
+
+F1
+
+0.9
+
+0.8
+
+0.8
+
+0.7
+
+0.7
+
+0.7
+
+0.6
+
+0.6
+
+0.6
+
+0.5
+
+0.5
+
+0.4
+
+0.4
+
+0.3
+
+0.5
+0.4
+
+4
+
+32 64 128 256 512 1024
+
+ABLE Dimension
+
+4
+
+32 64 128 256 512 1024
+
+ABLE Dimension
+
+0.2
+
+Precision
+
+Recall
+1.0
+
+0.8
+
+0.8
+
+0.6
+
+0.6
+0.4
+
+0.4
+
+0.2
+
+4
+
+32 64 128 256 512 1024
+
+ABLE Dimension
+
+4
+
+32 64 128 256 512 1024
+
+ABLE Dimension
+
+4
+
+32 64 128 256 512 1024
+
+ABLE Dimension
+
+Figure 7: Effect of ABLE embedding dimension on relation prediction performance. The blue curve corresponds to
+applying L2 normalization to each model’s feature vector prior to Johnson-Lindenstrauss projection, while the red
+curve represents the unnormalized variant. Error bars indicate standard deviation computed over 5 independent runs.
+
+A.4
+
+Finite-Sample Concentration
+
+In practice, the ABLE representation is computed
+from N i.i.d. samples rather than the population
+expectation. We now establish that the empirical
+estimate concentrates around its expectation, bridging the gap between population-level theory and
+finite-sample implementation.
+Theorem A.3P(Finite-Sample Guarantee). Let
+Φ̂N (θ) = N1 N
+i=1 ϕ(aθ (xi )) be the empirical
+ABLE representation based on N i.i.d. samples
+from D. Assume that ∥ϕ(aθ (x))∥∞ ≤ Bϕ for all x
+in the support of D. Then for any δ ∈ (0, 1), with
+probability at least 1 − δ:
+r
+2D log(2D/δ)
+∥Φ̂N (θ) − Φ(θ)∥2 ≤ Bϕ
+,
+N
+where D is the dimension of the pre-projection
+representation.
+Proof. For each coordinate j ∈P{1, . . . , D}, the
+empirical mean [Φ̂N (θ)]j = N1 N
+i=1 [ϕ(aθ (xi ))]j
+is an average of N i.i.d. bounded random variables
+with |[ϕ(aθ (x))]j | ≤ Bϕ . By Hoeffding’s inequality:
+ N ϵ2 
+
+P |[Φ̂N (θ)]j − [Φ(θ)]j | > ϵ ≤ 2 exp −
+.
+2Bϕ2
+Setting the right-hand side to δ/D and applying
+a union bound over all D coordinates, we obtain
+that with probability
+at least 1 − δ, |[Φ̂N (θ)]j −
+q
+
+[Φ(θ)]j | ≤ Bϕ
+
+2 log(2D/δ)
+for all j. The ℓ2 bound
+N√
+
+follows from ∥ · ∥2 ≤
+
+D∥ · ∥∞ .
+
+Consequence. Theorem A.3 quantifies the gap
+between the theoretical population-level representation Φ(θ) and its finite-sample
+estimate Φ̂N (θ).
+p
+The bound scales as O( D log D/N ), indicating
+that the estimation error diminishes with more samples. This theoretical guarantee is empirically substantiated in Appendix D. There, we calculate pairwise ABLE distances between models using two
+
+disjoint subsets of the probing data. The strong
+correlation observed between these two sets of distances indicates that the finite sample size is sufficient to achieve stable representations, thereby
+validating the convergence predicted by the concentration bound.
+
+B
+
+Ablation Study of ABLE
+Representation Dimensionality
+
+This ablation study examines how the ABLE embedding dimension d affects representation quality.
+We vary d across {4, 32, 64, 128, 256, 512, 1024}
+and evaluate each setting on the relation prediction
+task described in §4.3. We report Accuracy, AUC,
+F1, Precision, and Recall as evaluation metrics.
+As shown in Fig. 7, representation quality improves as d increases and converges around d =
+256. Very low dimensions (e.g., d = 4) yield
+poor performance because excessive compression
+discards structural information from the original
+high-dimensional space. Conversely, dimensions
+beyond 256 offer only marginal gains while incurring higher computational and storage costs. This
+trade-off between quality and efficiency motivates
+our choice of d = 256 for all experiments.
+We also compare two variants: with and without
+L2 normalization of each model’s feature vector
+prior to JL projection. Normalization rescales each
+feature vector to unit length, i.e., a′m = am /∥am ∥2 .
+As shown in Fig. 7, the normalized variant (blue)
+generally outperforms the unnormalized variant
+(red) across most metrics. This suggests that normalization balances the scale across dimensions,
+enabling the distance metric to better capture directional differences between models.
+
+C
+
+Empirical Validation via Model
+Interpolation
+
+The theoretical analysis in Appendix A establishes
+that ABLE is a Lipschitz-continuous mapping from
+
+Weight Space (Original)
+
+ABLE Feature Space (PCA)
+100
+
+0.015
+
+50
+
+0.010
+
+0
+
+0.005
+
+50
+
+0.000
+
+100
+
+0.005
+
+0.00 0.01 0.02 0.03 0.04
+
+Pairwise Distance Stability
+
+20
+15
+
+1.6
+
+10
+
+1.4
+
+5
+
+50
+
+0
+
+50
+
+100
+
+0
+
+Figure 8: Comparison of weight space and ABLE feature space. Left: weight space reconstructed via inner
+products. Right: ABLE feature space after PCA reduction. ABLE space preserves the topological structure of
+weight space but exhibits non-linear distortion. Notably,
+(0,0) and (0,1) are very close in ABLE space, indicating
+that Vicuna and the base model exhibit similar behavior, consistent with Vicuna’s relatively small fine-tuning
+magnitude.
+
+model parameters to the embedding space: models with similar parameters should yield similar
+ABLE embeddings. To empirically validate this
+correspondence on real nonlinear Transformers, we
+conduct a model interpolation experiment.
+We select three Llama-2-7B variants sharing
+the same architecture as anchor models: the
+base model (W0 ), Llama-2-7b-chat-hf (W1 ), and
+Vicuna-7b-v1.5 (W2 ). We construct 25 merged
+models via linear weight interpolation:
+Wα,β = (1 − α − β)W0 + αW1 + βW2 ,
+where α, β ∈ {0, 0.25, 0.5, 0.75, 1.0}. In weight
+space, we reconstruct the 2D geometric structure
+using inner products among the three anchor models; in ABLE space, we apply Principal Component
+Analysis (PCA) to the low-dimensional ABLE features for 2D visualization.
+As shown in Fig. 8, a notable observation is
+that (0,0) and (0,1) are very close in ABLE space,
+while (0,0) and (1,0) are much farther apart. This
+indicates that Vicuna (W2 ) exhibits higher behavioral similarity to the base model than Chat (W1 )
+does. This observation is consistent with the weight
+space structure: inner products computed directly
+from model weights show ∥W2 −W0 ∥2 ≈ 0.00032,
+whereas ∥W1 − W0 ∥2 ≈ 0.00134. Vicuna’s finetuning magnitude is approximately one quarter that
+of Chat, demonstrating that ABLE distance reflects
+the similarity structure in parameter space.
+Examining the overall geometry of both spaces,
+weight space exhibits a regular parallelogram grid
+reflecting the geometry of linear interpolation. Al-
+
+Pairwise Distance from Bset
+
+0.020
+
+Pearson r: 0.722
+(p=0.000e+00)
+
+1.2
+1.0
+0.8
+0.6
+0.4
+0.2
+
+y=x
+0.2
+
+0.4
+
+0.6 0.8 1.0 1.2 1.4
+Pairwise Distance from Aset
+
+1.6
+
+Figure 9: Robustness test for ABLE embeddings. Each
+point corresponds to a model pair, with x-axis showing
+the pairwise distance computed from Subset A and yaxis from Subset B.
+
+though ABLE feature space displays irregular distortion, it crucially preserves the topological structure consistent with weight space: (1) adjacent
+models remain neighbors in both spaces; (2) grid
+edges do not intersect, indicating that local neighborhood structure is preserved; (3) color gradients
+of model indices show similar transition patterns
+across both spaces.
+This result validates the theoretical prediction at
+two levels. The topological preservation confirms
+the continuity of the ABLE mapping: models close
+in parameter space remain close in ABLE space.
+The geometric distortion reveals non-linear effects
+present in Transformers, indicating that ABLE sensitivity to parameter changes varies across different
+regions. This is consistent with the Lipschitz continuity established in Appendix A: ABLE guarantees
+bounded propagation of model similarity without
+requiring strict linear correspondence.
+
+D
+
+Robustness to Sample Selection
+
+To evaluate the robustness of ABLE to probing
+sample selection, we conduct a Mantel test. Specifically, we randomly partition the probing dataset
+into two non-overlapping subsets of equal size, and
+independently compute ABLE embeddings for the
+same set of models on each subset. We then compute the Euclidean distance between all pairs of
+models based on embeddings from each subset,
+yielding two sets of pairwise distances.
+
+Table 4: Comparison of runtime and relation prediction accuracy. Relation prediction accuracy is reported as mean
+± standard deviation over 5 random seeds.
+
+Method
+
+Total Time (h)
+
+Accuracy on Relation Prediction
+
+6.5
+9.8
+18.5
+
+0.721±0.041
+0.704±0.141
+0.867±0.042
+
+Log-Likelihood (Output)
+PhyloLM (Output)
+ABLE (Ours)
+
+Table 5: Benchmark-score prediction after removing
+probing questions from the target benchmark.
+Pearson r
+
+Spearman ρ
+
+Target
+
+Full
+
+Removed
+
+Full
+
+Removed
+
+ARC
+HellaSwag
+MMLU
+WinoGrande
+
+0.8781
+0.7764
+0.8554
+0.8374
+
+0.8768
+0.7592
+0.8578
+0.8144
+
+0.8898
+0.8157
+0.8637
+0.8602
+
+0.8898
+0.8050
+0.8658
+0.8365
+
+As shown in Fig. 9, the two sets of distances
+exhibit a strong positive correlation (Pearson r =
+0.722, p < 0.001), with points clustering tightly
+around the y = x diagonal. This result indicates
+that the inter-model distance structure captured by
+ABLE embeddings remains consistent across different probing samples, demonstrating that ABLE
+captures intrinsic behavioral characteristics of models rather than patterns dependent on specific probing inputs.
+Leave-target-benchmark-out analysis. Four
+benchmark-score prediction targets—ARC, HellaSwag, MMLU, and WinoGrande—also contribute 200 questions each to the probing corpus. For each target, we reconstruct ABLE after removing its corresponding probing questions
+and repeat the same leave-one-model-out ridgeregression evaluation using the remaining 1,000
+questions. The maximum absolute changes are
+0.0230 for Pearson r and 0.0237 for Spearman ρ
+(Table 5). These results indicate that benchmarkscore prediction is not primarily driven by direct
+probe–target overlap. Since all probing datasets
+use a multiple-choice format, this analysis does not
+establish robustness across substantially different
+task formats.
+
+E
+
+Computational Cost
+
+We benchmark the computational time for 239 models using a server equipped with 8 × NVIDIA
+GeForce RTX 4090 GPUs. As shown in Table
+4, calculating ABLE features for the entire model
+
+set took 18.5 hours. While this involves a backward pass, the absolute time cost remains low and
+entirely feasible for large-scale auditing.
+
+Figure 10: Llama-2 family models in Black-box attribution method-based ABLE space, showing separation
+between annotated correlated and independent models
+
+Furthermore, we emphasize that this extraction
+is a one-time investment. Once the compact ABLE
+embedding is computed, it can be reused indefinitely for various downstream tasks without reloading the model weights. The increase in extraction time is justified by the significant performance
+gains (up to 23.1% relative improvement in accuracy) achieved in relation prediction and other
+downstream applications.
+
+F
+
+Perturbation-Based Attribution
+Validation on Llama-2 Family
+
+To examine the attribution method flexibility of
+ABLE, we conduct a validation using perturbationbased black-box attributions on the Llama-2 family. Specifically, we use word-deletion occlusion,
+where token importance is estimated by measuring the change in answer-option log-probability
+after deleting words from the question. This setting
+does not require gradient access, allowing us to test
+whether ABLE can construct attribution-space representations beyond white-box attribution methods.
+Using 500 probing samples, we construct blackbox ABLE representations.
+
+Table 6: Exploratory retrieval for models with incomplete or inconsistent provenance metadata. Parentheses report
+the median layer-wise relative parameter distance. “n/a” indicates that the retrieved pair has no compatible weight
+shapes and therefore cannot be assessed in parameter space.
+Query
+
+ABLE top-1
+
+Log-Likelihood top-1
+
+PhyloLM top-1
+
+Dolly-v2-3b
+Dolly-v2-7b
+Dolly-v2-12b
+Experiment26-7B
+UNA-SimpleSmaug-34b
+34b-beta
+Reflection-Llama-3.1-70B
+
+Pythia-2.8b (.010)
+Pythia-6.9b (.010)
+Pythia-12b (.010)
+Jaskier-7b-dpo-v5.6 (.001)
+Luminex-34B-v0.2 (< 10−7 )
+UNA-SimpleSmaug-34b (.174)
+Llama-3-70B-Instruct (.0055)
+
+Pythia-2.8b (.010)
+Pythia-2.8b-deduped (n/a)
+Pythia-6.9b (n/a)
+Jaskier-7b-dpo-v5.6 (.001)
+OpenHermes-2-Mistral-7B (n/a)
+Luminex-34B-v0.2 (.174)
+Llama-3-70B-Instruct (.0055)
+
+Pythia-2.8b-deduped (.152)
+Pythia-6.9b (.010)
+Pythia-410m (n/a)
+Ogno-Jaskier-merge-7b (.021)
+Luminex-34B-v0.2 (< 10−7 )
+Luminex-34B-v0.1 (.175)
+Llama-3-70B-Instruct (.0055)
+
+Table 7: Stability of black-box word occlusion-based
+ABLE representations across non-overlapping 100sample subsets. Upper triangle: Pearson r; Lower
+triangle: Spearman ρ.
+S1
+S1
+S2
+S3
+S4
+S5
+
+0.929
+0.929
+1.000
+0.952
+
+S2
+
+S3
+
+S4
+
+S5
+
+0.987
+
+0.990
+0.993
+
+0.996
+0.973
+0.983
+
+0.991
+0.992
+0.994
+0.985
+
+1.000
+0.929
+0.952
+
+0.929
+0.952
+
+0.952
+
+We repeat the Llama-2 relationship case study
+from Section 4.2. As shown in Fig. 10, the
+perturbation-based representations also separate
+the annotated correlated and independent models,
+suggesting that the attribution-space formulation is
+not tied to GI alone.
+We further evaluate stability by splitting the 500
+probing samples into five non-overlapping 100sample subsets and independently constructing
+black-box ABLE representations from each subset. Table 7 reports the blackbox-attribution based
+ABLEs are highly consistent, with mean Pearson
+r = 0.988 and mean Spearman ρ = 0.952, indicating that the word-occlusion signal is stable in this
+controlled setting.
+
+G
+
+Candidate Relationship Retrieval
+beyond Documentation
+
+Our main experiments evaluate whether ABLE recovers documented model relationships. We additionally consider six models from our collection
+whose provenance metadata were missing or inconsistent at the time of our audit. We also include
+Reflection-Llama-3.1-70B as an external query because its reported base model had been publicly
+questioned. For each query, we rank candidate
+models by cosine similarity between their ABLE
+embeddings and retrieve the top-ranked candidate,
+excluding the query itself. We also perform re-
+
+Table 8: Task-specific candidate selection performance
+using ABLE embeddings.
+Domain
+
+Benchmark
+
+NDCG@10
+
+Pairwise Acc.
+
+Math
+Reasoning
+Knowledge
+Truthfulness
+
+GSM8K
+ARC
+MMLU
+TruthfulQA
+
+0.850
+0.972
+0.855
+0.990
+
+0.729
+0.790
+0.762
+0.775
+
+trieval using Log-Likelihood and PhyloLM features.
+For each retrieved pair with compatible parameter shapes, we align two-dimensional weight tensors by name and shape and compute the median
+layer-wise relative distance
+(ℓ)
+
+drel (q, c) = medianℓ
+
+(ℓ)
+
+∥Wq − Wc ∥2
+(ℓ)
+
+∥Wq ∥2
+
+.
+
+(4)
+
+ABLE retrieves a weight-compatible candidate
+in all seven cases (Table 6). Six retrieved pairs
+exhibit parameter distances characteristic of close
+derivatives, while the 34b-beta case shows weaker
+but nontrivial parameter-space proximity. The
+output-based baselines recover the same candidate
+in several cases, but also return candidates that cannot be compared directly in parameter space. These
+case studies therefore do not establish that ABLE
+universally outperforms the baselines. Instead, they
+show that ABLE can prioritize plausible candidates
+when metadata alone is insufficient.
+
+H
+
+Additional Capability Ranking
+Analyses
+
+We evaluate whether ABLE embeddings can support capability-oriented model ranking. First, we
+consider task-specific candidate selection to construct a shortlist of promising models for a target
+capability before expensive fine-tuning. We evaluate four domains using GSM8K, ARC, MMLU,
+and TruthfulQA as target benchmarks. For each
+
+Table 9: Benchmark ranking prediction comparison using Kendall’s Tau. Higher values indicate stronger agreement
+with reported benchmark-score rankings.
+Method
+
+ARC
+
+HellaSwag
+
+MMLU
+
+TruthfulQA
+
+WinoGrande
+
+GSM8K
+
+Mean
+
+PhyloLM
+Log-Likelihood
+ABLE
+
+0.514
+0.585
+0.664
+
+0.601
+0.618
+0.649
+
+0.557
+0.484
+0.655
+
+0.260
+0.476
+0.605
+
+0.439
+0.538
+0.626
+
+0.536
+0.392
+0.602
+
+0.485
+0.516
+0.634
+
+Table 10: Relation prediction performance on the L32_H4096_A32 architecture group (88 models, 50 positive pairs,
+100 random negative pairs, 5 seeds).
+Method
+
+Accuracy
+
+Precision
+
+Recall
+
+F1
+
+AUC
+
+ABLE
+MoTHer
+
+0.913±0.016
+0.880±0.058
+
+0.939±0.067
+0.763±0.098
+
+0.840±0.063
+0.960±0.049
+
+0.866±0.039
+0.846±0.066
+
+0.942±0.045
+0.974±0.024
+
+domain, we rank models using predictions derived
+from ABLE embeddings and compare the ranking
+with reported benchmark scores using NDCG@10
+and pairwise ranking accuracy. As shown in Table 8, ABLE achieves strong top-10 ranking quality, and pairwise ranking accuracy ranging from
+0.729 to 0.790. These results suggest that ABLE
+embeddings can serve as a lightweight signal for
+preliminary task-specific candidate selection.
+Second, we compare ABLE with output-based
+representation baselines for benchmark ranking prediction. We use Kendall’s Tau to measure agreement between predicted model rankings and reported benchmark-score rankings across six benchmarks. As shown in Table 9, ABLE obtains the
+highest Kendall’s Tau across all six benchmarks.
+
+I
+
+Adaptation of Unified Topological
+Signatures
+
+Unified Topological Signatures (UTS) (Rottach et al., 2025) was originally designed for
+text-embedding models. To enable comparison with our proposed method, we adapt it to
+decoder-only autoregressive LLMs. Each model
+encodes the same 5,183 SciFact documents (Wadden et al., 2020); we mean-pool the non-padding
+final-layer hidden states and L2-normalize the resulting document vectors. We then apply the released implementation to obtain a 16-dimensional
+UTS signature for each model. UTS is evaluated using the same pair construction, RBF-SVM
+classifier, and five data splits as ABLE. This is a
+single-corpus adaptation rather than a direct reproduction of the original UTS evaluation.
+
+J
+
+Comparison with the Parameter-Based
+Baseline
+
+To compare with parameter-based methods, we conduct an additional head-to-head evaluation against
+MoTHer (Horwitz et al., 2025b). Since MoTHer
+requires layer-wise weight matrices to have compatible dimensions, this comparison must be restricted to models with the same architecture. We
+therefore select the L32_H4096_A32 architecture
+group, which contains 88 models with 32 layers,
+hidden size 4096, and 32 attention heads, including
+Mistral-7B, Llama-2-7B, Llama-3-8B, CodeLlama7B, and their fine-tuned variants. This setting is
+favorable to MoTHer because all compared models
+have compatible weight shapes.
+We construct a relation prediction dataset within
+this architecture group. Positive pairs are collected
+from known model relationships in Hugging Face
+model cards, including fine-tuning, adapter, merging, and RL-related relationships. Negative pairs
+are sampled from model pairs without known relationships in the same architecture group. In total,
+the dataset contains 50 positive pairs and 100 negative pairs. We evaluate both methods using the
+same stratified 80/20 train/test splits over 5 random
+seeds. Both methods are evaluated with the same
+RBF-kernel SVM classifier.
+As shown in Table 10, ABLE achieves higher
+accuracy, precision, and F1, while MoTHer obtains
+higher recall and AUC. This shows that ABLE remains competitive with a parameter-based baseline
+in a same-architecture setting favorable to weight
+comparison. More broadly, ABLE and MoTHer
+serve different purposes. MoTHer is a specialized
+parameter-based method designed for recovering
+model tree relationships under compatible architectures, whereas ABLE provides a general model
+
+representation that can be reused across heterogeneous architectures and tokenizers.
+
+K
+
+Model Selection and Model List
+
+The model collection is a manually curated, purposive sample rather than a probability sample of
+the entire model ecosystem. A model was eligible
+if it (1) was an open-weight, decoder-only autoregressive language model, and (2) had an accessible checkpoint and tokenizer when the ABLE
+representations were constructed. Among eligible
+models, we sought broad coverage of model families, parameter scales, release years, and training
+types, including base, instruction-tuned, merged,
+and domain-adapted models. We additionally included cohorts with documented base–derivative
+relationships because they provide auditable positive examples for relation prediction. No model
+was included or excluded based on its ABLE embedding or downstream performance.
+The resulting collection contains 239 models
+from 24 families, spanning 0.07B–72B parameters
+and releases from 2022 to 2025 (Table 11). It is
+not intended to be statistically representative of all
+publicly released language models. The accessibility and gradient requirements exclude closedsource models and models whose checkpoints or
+implementations could not be evaluated through
+the common pipeline. The collection also overrepresents widely available families, common parameter scales, and models with documented derivation histories. Consequently, aggregate patterns in
+the model atlas should be interpreted as properties
+of this curated collection rather than estimates of
+model prevalence in the broader ecosystem.
+
+Table 11: Complete list of models included in this study.
+Model Name
+
+Size
+
+Model Type
+
+Downloads
+
+01-ai/Yi-34B-Chat
+01-ai/Yi-6B
+01-ai/Yi-6B-200K
+abocide/Qwen2.5-7B-Instruct-R1-forfinance
+AdaptLLM/medicine-chat
+AdaptLLM/medicine-LLM
+AdaptLLM/medicine-LLM-13B
+allenai/tulu-2-dpo-70b
+Arc53/docsgpt-7b-mistral
+augmxnt/shisa-base-7b-v1
+bardsai/jaskier-7b-dpo-v5.6
+berkeley-nest/Starling-LM-7B-alpha
+bigcode/octocoder
+bigscience/bloom-1b1
+bigscience/bloom-1b7
+bigscience/bloom-3b
+bigscience/bloom-560m
+bigscience/bloom-7b1
+bigscience/bloomz-3b
+bigscience/bloomz-560m
+bigscience/bloomz-7b1
+Biomimicry-AI/ANIMA-Nectar-v2
+BioMistral/BioMistral-7B
+BioMistral/BioMistral-7B-DARE
+bxod/Llama-3.2-1B-Instruct-uz
+CausalLM/34b-beta
+cerebras/Cerebras-GPT-1.3B
+cerebras/Cerebras-GPT-111M
+cerebras/Cerebras-GPT-2.7B
+cerebras/Cerebras-GPT-256M
+cerebras/Cerebras-GPT-590M
+cerebras/Cerebras-GPT-6.7B
+cloudyu/Mixtral_11Bx2_MoE_19B
+codefuse-ai/CodeFuse-DeepSeek-33B
+codellama/CodeLlama-13b-Instruct-hf
+codellama/CodeLlama-34b-Instruct-hf
+codellama/CodeLlama-7b-hf
+cognitivecomputations/yayi2-30b-llama
+continuedev/instinct
+ConvexAI/Luminex-34B-v0.1
+ConvexAI/Luminex-34B-v0.2
+CorticalStack/pastiche-crown-clown-7b-dare-dpo
+CultriX/NeuralTrix-bf16
+databricks/dolly-v2-12b
+databricks/dolly-v2-3b
+databricks/dolly-v2-7b
+davanstrien/query-gen
+DeepHat/DeepHat-V1-7B
+deepseek-ai/deepseek-coder-1.3b-base
+deepseek-ai/deepseek-coder-6.7b-instruct
+deepseek-ai/deepseek-llm-67b-chat
+deepseek-ai/deepseek-math-7b-instruct
+dfurman/HermesBagel-34B-v0.1
+EleutherAI/gpt-neo-1.3B
+EleutherAI/gpt-neo-125m
+EleutherAI/gpt-neo-2.7B
+EleutherAI/llemma_34b
+
+34B
+6B
+6B
+7B
+6.57B
+6.57B
+13B
+70B
+7B
+7B
+7B
+7B
+15.5B
+1.1B
+1.7B
+3B
+0.56B
+7B
+3B
+0.56B
+7B
+6.57B
+7B
+7B
+1B
+34B
+1.3B
+0.11B
+2.7B
+0.26B
+0.59B
+6.7B
+19B
+33B
+13B
+34B
+7B
+30B
+4.86B
+34B
+34B
+7B
+6.57B
+11.58B
+3B
+7B
+8B
+7B
+1.3B
+6.7B
+67B
+7B
+34B
+1.3B
+0.12B
+2.7B
+34B
+
+Llama
+Llama
+Llama
+Qwen2
+Llama
+Llama
+Llama
+Llama
+Mistral
+Mistral
+Mistral
+Mistral
+Other
+Bloom
+Bloom
+Bloom
+Bloom
+Bloom
+Bloom
+Bloom
+Bloom
+Mistral
+Mistral
+Mistral
+Llama
+Llama
+GPT-2
+GPT-2
+GPT-2
+GPT-2
+GPT-2
+GPT-2
+Mixtral
+Llama
+Llama
+Llama
+Llama
+Llama
+Qwen2
+Llama
+Llama
+Mistral
+Mistral
+GPT-NeoX
+GPT-NeoX
+GPT-NeoX
+Llama
+Qwen2
+Llama
+Llama
+Llama
+Llama
+Llama
+GPT-Neo
+GPT-Neo
+GPT-Neo
+Llama
+
+30,397
+16,054
+18,155
+529
+1,244
+168
+34
+2,543
+89
+1,041
+159
+1,493
+148
+6,749
+28,490
+8,904
+112,394
+11,136
+4,235
+846,321
+5,299
+975
+120,331
+1,904
+35
+8,349
+1,266
+4,694
+977
+1,185
+1,088
+943
+920
+127
+19,108
+20,472
+53,172
+52
+241
+7,565
+7,640
+71
+74
+3,047
+56
+1,599
+21,029
+44,962
+1,815
+5,002
+96
+28,899
+111,607
+16,759
+232
+
+continued on next page
+
+continued from previous page
+Model Name
+
+Size
+
+Model Type
+
+Downloads
+
+EleutherAI/llemma_7b
+EleutherAI/pythia-1.4b
+EleutherAI/pythia-1.4b-deduped
+EleutherAI/pythia-12b
+EleutherAI/pythia-160m
+EleutherAI/pythia-1b-deduped
+EleutherAI/pythia-2.8b
+EleutherAI/pythia-2.8b-deduped
+EleutherAI/pythia-410m
+EleutherAI/pythia-6.9b
+EleutherAI/pythia-70m
+eren23/ogno-monarch-jaskier-merge-7b-OH-PREFDPO
+facebook/opt-1.3b
+facebook/opt-125m
+facebook/opt-13b
+facebook/opt-2.7b
+facebook/opt-350m
+facebook/opt-6.7b
+fblgit/UNA-SimpleSmaug-34b-v1beta
+FelixChao/llama2-13b-math1.2
+FelixChao/Scorpio-7B
+FelixChao/vicuna-7B-chemical
+FelixChao/vicuna-7B-physics
+golaxy/gowizardlm
+google/codegemma-1.1-7b-it
+google/codegemma-2b
+google/codegemma-7b
+google/gemma-2b
+google/gemma-2b-it
+google/gemma-7b
+google/gemma-7b-it
+Harshvir/Llama-2-7B-physics
+HuggingFaceH4/zephyr-7b-alpha
+HuggingFaceH4/zephyr-7b-beta
+ibivibiv/alpaca-dragon-72b-v1
+Imran1/MedChat3.5
+inflatebot/MN-12B-Mag-Mell-R1
+Intel/neural-chat-7b-v3-3
+janhq/Jan-v1-4B
+janhq/Jan-v1-edge
+jiawei-ucas/Qwen-2.5-7B-ConsistentChat
+kamrr/llama-3-8b_dolly_lora
+kevin009/llamaRAGdrama
+kloodia/alpaca
+kloodia/lora-8b-alpaca-french
+kloodia/lora-8b-bio
+kloodia/lora-8b-code
+kloodia/lora-8b-math
+kloodia/lora-8b-medic
+kloodia/lora-8b-physic
+kyujinpy/Sakura-SOLRCA-Math-Instruct-DPO-v1
+LLM360/Amber
+lmsys/vicuna-13b-v1.5
+lmsys/vicuna-13b-v1.5-16k
+lmsys/vicuna-33b-v1.3
+lmsys/vicuna-7b-v1.1
+lmsys/vicuna-7b-v1.5
+lmsys/vicuna-7b-v1.5-16k
+
+7B
+1.4B
+1.4B
+12B
+0.16B
+1B
+2.8B
+2.8B
+0.41B
+6.9B
+0.07B
+7B
+
+Llama
+GPT-NeoX
+GPT-NeoX
+GPT-NeoX
+GPT-NeoX
+GPT-NeoX
+GPT-NeoX
+GPT-NeoX
+GPT-NeoX
+GPT-NeoX
+GPT-NeoX
+Mistral
+
+820
+18,921
+8,043
+15,377
+89,343
+9,688
+23,704
+7,199
+43,070
+17,578
+137,323
+71
+
+1.3B
+0.12B
+13B
+2.7B
+0.35B
+6.7B
+34B
+13B
+7B
+7B
+7B
+6.72B
+7B
+2B
+7B
+2B
+2B
+7B
+7B
+7B
+7B
+7B
+72B
+7B
+12B
+7B
+4B
+1.72B
+7B
+8B
+6.57B
+8B
+8B
+8B
+8B
+8B
+8B
+8B
+9.79B
+7B
+13B
+13B
+33B
+7B
+7B
+7B
+
+OPT
+OPT
+OPT
+OPT
+OPT
+OPT
+Llama
+Llama
+Mistral
+Llama
+Llama
+Llama
+Gemma
+Gemma
+Gemma
+Gemma
+Gemma
+Gemma
+Gemma
+Llama
+Mistral
+Mistral
+Llama
+Mistral
+Mistral
+Mistral
+Qwen3
+Qwen3
+Qwen2
+Llama
+Mistral
+Llama
+Llama
+Llama
+Llama
+Llama
+Llama
+Llama
+Llama
+Llama
+Llama
+Llama
+Llama
+Llama
+Llama
+Llama
+
+351,633
+4,242,012
+9,457
+14,711
+100,491
+16,057
+7,579
+1,093
+58
+1,086
+1,089
+950
+150
+2,143
+2,006
+180,941
+59,882
+54,233
+108,191
+1,024
+1,817
+75,649
+877
+37
+429
+31,866
+1,350
+51
+16
+44
+809
+82
+87
+101
+133
+93
+109
+123
+1,008
+3,443
+116,184
+10,289
+1,403
+2,310
+162,278
+4,445
+
+continued on next page
+
+continued from previous page
+Model Name
+
+Size
+
+Model Type
+
+Downloads
+
+MaziyarPanahi/WizardLM-Math-70B-v0.1
+meta-llama/Llama-2-13b-chat-hf
+meta-llama/Llama-2-70b-chat-hf
+meta-llama/Llama-2-7b-chat-hf
+meta-llama/Llama-2-7b-hf
+meta-llama/Llama-3.1-8B-Instruct
+meta-llama/LlamaGuard-7b
+meta-llama/Meta-Llama-3-70B
+meta-llama/Meta-Llama-3-70B-Instruct
+meta-llama/Meta-Llama-3-8B
+meta-llama/Meta-Llama-3-8B-Instruct
+meta-llama/Meta-Llama-Guard-2-8B
+meta-math/MetaMath-Llemma-7B
+meta-math/MetaMath-Mistral-7B
+microsoft/MediPhi-Instruct
+microsoft/Orca-2-13b
+microsoft/Orca-2-7b
+microsoft/phi-1_5
+microsoft/phi-2
+microsoft/Phi-3.5-mini-instruct
+mistralai/Mistral-7B-Instruct-v0.1
+mistralai/Mistral-7B-v0.1
+mlabonne/AlphaMonarch-7B
+mlabonne/NeuralHermes-2.5-Mistral-7B
+mosaicml/mpt-30b-instruct
+mosaicml/mpt-7b
+mosaicml/mpt-7b-8k
+mosaicml/mpt-7b-8k-chat
+mosaicml/mpt-7b-chat
+mosaicml/mpt-7b-instruct
+Neko-Institute-of-Science/metharme-7b
+Neko-Institute-of-Science/pygmalion-7b
+neovalle/H4rmoniousAnthea
+Nexusflow/Starling-LM-7B-beta
+nomic-ai/gpt4all-13b-snoozy
+NousResearch/Hermes-4-14B
+NousResearch/Nous-Hermes-13b
+NousResearch/Nous-Hermes-2-Yi-34B
+NousResearch/Nous-Hermes-llama-2-7b
+OpenAssistant/oasst-sft-4-pythia-12b-epoch-3.5
+OpenBuddy/openbuddy-codellama2-34b-v11.1-bf16
+openchat/openchat-3.5-0106
+openchat/openchat_3.5
+openlm-research/open_llama_7b
+pbevan11/llama-3-8b-ocr-correction
+PharMolix/BioMedGPT-LM-7B
+Plaban81/Moe-4x7b-math-reason-code
+prithivMLmods/rStar-Coder-Qwen3-0.6B
+project-baize/baize-v2-13b
+Q-bert/Optimus-7B
+Qwen/Qwen1.5-0.5B
+Qwen/Qwen1.5-0.5B-Chat
+Qwen/Qwen1.5-1.8B
+Qwen/Qwen1.5-1.8B-Chat
+Qwen/Qwen1.5-14B
+Qwen/Qwen1.5-14B-Chat
+Qwen/Qwen1.5-32B
+Qwen/Qwen1.5-32B-Chat
+Qwen/Qwen1.5-4B
+
+70B
+13B
+70B
+7B
+7B
+8B
+7B
+70B
+70B
+8B
+8B
+8B
+7B
+7B
+3.72B
+13B
+7B
+1.5B
+2.65B
+3.72B
+7B
+7B
+7B
+7B
+30B
+7B
+7B
+7B
+7B
+7B
+7B
+7B
+7B
+7B
+13B
+14B
+13B
+34B
+7B
+12B
+34B
+6.57B
+6.57B
+7B
+8B
+7B
+7B
+0.6B
+13B
+7B
+0.5B
+0.5B
+1.8B
+1.8B
+14B
+14B
+32B
+32B
+4B
+
+Llama
+Llama
+Llama
+Llama
+Llama
+Llama
+Llama
+Llama
+Llama
+Llama
+Llama
+Llama
+Llama
+Mistral
+Phi-3
+Llama
+Llama
+Phi
+Phi
+Phi-3
+Mistral
+Mistral
+Mistral
+Mistral
+MPT
+MPT
+MPT
+MPT
+MPT
+MPT
+Llama
+Llama
+Mistral
+Mistral
+Llama
+Qwen3
+Llama
+Llama
+Llama
+GPT-NeoX
+Llama
+Mistral
+Mistral
+Llama
+Llama
+Llama
+Mixtral
+Qwen3
+Llama
+Mistral
+Qwen2
+Qwen2
+Qwen2
+Qwen2
+Qwen2
+Qwen2
+Qwen2
+Qwen2
+Qwen2
+
+76
+209,634
+8,026
+325,422
+599,490
+10,639,638
+1,720
+480,747
+56,883
+2,236,547
+1,531,726
+15,469
+1,033
+2,201
+2,007
+10,627
+9,125
+46,747
+1,071,489
+335,634
+491,519
+355,407
+12,378
+105
+2,646
+81,083
+1,061
+1,102
+87
+1,434
+1,012
+5,100
+1,330
+7,907
+1,253
+1,519
+1,143
+11,448
+2,622
+18,239
+64
+578
+67
+21
+1,379
+1,106
+46,541
+57,690
+17,565
+89,028
+50,314
+15,409
+11,415
+38,786
+13,977
+
+continued on next page
+
+continued from previous page
+Model Name
+
+Size
+
+Model Type
+
+Downloads
+
+Qwen/Qwen1.5-4B-Chat
+Qwen/Qwen1.5-7B
+Qwen/Qwen1.5-7B-Chat
+Qwen/Qwen2-0.5B
+Qwen/Qwen2-1.5B
+Qwen/Qwen2.5-0.5B-Instruct
+Qwen/Qwen2.5-1.5B
+Qwen/Qwen2.5-1.5B-Instruct
+Qwen/Qwen2.5-7B
+Qwen/Qwen2.5-7B-Instruct
+Qwen/Qwen2.5-Coder-7B
+Qwen/Qwen2.5-Coder-7B-Instruct
+Qwen/Qwen3-0.6B
+Qwen/Qwen3-0.6B-Base
+Qwen/Qwen3-1.7B
+Qwen/Qwen3-14B
+Qwen/Qwen3-4B
+Qwen/Qwen3-4B-Instruct-2507
+Qwen/Qwen3-4B-Thinking-2507
+Qwen/Qwen3-8B
+rishiraj/CatPPT-base
+rubenamtz0/llama-3-8b-lora-law2entity
+sail/Sailor-7B
+scb10x/typhoon-7b
+SciPhi/SciPhi-Mistral-7B-32k
+SciPhi/SciPhi-Self-RAG-Mistral-7B-32k
+shleeeee/mistral-ko-tech-science-v1
+stabilityai/stable-code-3b
+stabilityai/stablelm-2-1_6b
+stabilityai/stablelm-3b-4e1t
+stabilityai/stablelm-base-alpha-3b
+stabilityai/stablelm-base-alpha-7b
+stabilityai/stablelm-tuned-alpha-3b
+stabilityai/stablelm-tuned-alpha-7b
+stabilityai/stablelm-zephyr-3b
+SUSTech/SUS-Chat-34B
+teknium/OpenHermes-2-Mistral-7B
+teknium/OpenHermes-2.5-Mistral-7B
+tenyx/TenyxChat-7B-v1
+Tesslate/UIGEN-X-4B-0729
+Tesslate/WEBGEN-4B-Preview
+TheBloke/koala-13B-HF
+TheBloke/tulu-30B-fp16
+theprint/TiTan-Qwen2.5-0.5B
+TigerResearch/tigerbot-13b-base
+TigerResearch/tigerbot-7b-base-v1
+TigerResearch/tigerbot-7b-base-v2
+TigerResearch/tigerbot-7b-sft-v1
+TigerResearch/tigerbot-7b-sft-v2
+tiiuae/falcon-40b-instruct
+tiiuae/falcon-7b
+tiiuae/falcon-7b-instruct
+tiiuae/falcon-rw-1b
+tomg-group-umd/DynaGuard-8B
+upstage/SOLAR-10.7B-Instruct-v1.0
+venetis/llama3-8b-hermes-sandals-100
+VinitT/Sanskrit-llama
+Vortex5/Lunar-Nexus-12B
+Vortex5/Moonlit-Shadow-12B
+
+4B
+7B
+7B
+0.5B
+1.5B
+0.5B
+1.5B
+1.5B
+7B
+7B
+7B
+7B
+0.6B
+0.6B
+1.7B
+14B
+4B
+4B
+4B
+8B
+6.57B
+8B
+7B
+7B
+7B
+7B
+6.57B
+3B
+6B
+3B
+3B
+7B
+3B
+7B
+3B
+34B
+7B
+7B
+7B
+4B
+4B
+13B
+30B
+0.5B
+13B
+7B
+7B
+7B
+7B
+40B
+7B
+7B
+1B
+8B
+10.7B
+8B
+8B
+12B
+12B
+
+Qwen2
+Qwen2
+Qwen2
+Qwen2
+Qwen2
+Qwen2
+Qwen2
+Qwen2
+Qwen2
+Qwen2
+Qwen2
+Qwen2
+Qwen3
+Qwen3
+Qwen3
+Qwen3
+Qwen3
+Qwen3
+Qwen3
+Qwen3
+Mistral
+Llama
+Qwen2
+Mistral
+Mistral
+Mistral
+Mistral
+StableLM
+StableLM
+StableLM
+GPT-NeoX
+GPT-NeoX
+GPT-NeoX
+GPT-NeoX
+StableLM
+Llama
+Mistral
+Mistral
+Mistral
+Qwen3
+Qwen3
+Llama
+Llama
+Qwen2
+Llama
+Bloom
+Bloom
+Bloom
+Bloom
+Falcon
+Falcon
+Falcon
+Falcon
+Qwen3
+Llama
+Llama
+Llama
+Mistral
+Mistral
+
+17,665
+70,483
+16,435
+329,782
+212,957
+2,456,001
+504,513
+4,990,149
+821,385
+6,379,230
+91,843
+553,942
+8,292,645
+161,046
+5,473,707
+686,547
+3,966,909
+4,166,985
+501,267
+4,376,885
+3,740
+47
+100
+36,854
+1,098
+1,241
+13
+3,617
+1,829
+18,150
+2,084
+1,980
+2,124
+2,393
+9,110
+998
+402
+202,048
+889
+30
+55
+1,469
+1,174
+54
+18
+39
+47
+32
+50,635
+64,169
+52,800
+6,477
+124
+28,257
+52
+64
+19
+14
+
+continued on next page
+
+continued from previous page
+Model Name
+
+Size
+
+Model Type
+
+WizardLM/WizardLM-70B-V1.0
+worldboss/llama-3-8b-axolotl-fine-tune-qlora
+Writer/palmyra-med-20b
+yahma/llama-7b-hf
+yam-peleg/Experiment26-7B
+zhengr/MixTAO-7Bx2-MoE-v8.1
+
+70B
+8B
+20B
+7B
+7B
+6.57B
+
+Llama
+Llama
+GPT-2
+Llama
+Mistral
+Mixtral
+
+Downloads
+17,901
+70
+1,153
+4,983
+173
+19,428
+
+

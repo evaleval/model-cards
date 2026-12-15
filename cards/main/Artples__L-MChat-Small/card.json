@@ -1,0 +1,65 @@
+{
+ "identity": {
+  "model_id": "Artples/L-MChat-Small",
+  "revision": "8be8cc460d2a5a6bfab5ba72eeb2e48f63cc91b3",
+  "developed_by": "Artples",
+  "model_type": "text-generation",
+  "license": "mit",
+  "release_date": "2024-04-11"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Weyaxi/Einstein-v4-phi2",
+    "relationship": "merge"
+   },
+   {
+    "id": "rhysjones/phi-2-orange-v2",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "phi",
+  "num_parameters": 2779683840,
+  "context_length": 2048,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T15:59:21Z",
+  "registry_revision": "f84e8aec"
+ }
+}

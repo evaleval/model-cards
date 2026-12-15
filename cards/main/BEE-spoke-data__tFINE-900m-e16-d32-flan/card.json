@@ -1,0 +1,68 @@
+{
+ "identity": {
+  "model_id": "BEE-spoke-data/tFINE-900m-e16-d32-flan",
+  "revision": "7a305ab9e72c848b92c50ebc88251a153eeff2b8",
+  "developed_by": "BEE-spoke-data",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-09-06"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "pszemraj/tFINE-900m-e16-d32-1024ctx",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "t5",
+  "num_parameters": 887492096,
+  "context_length": null,
+  "precision": [
+   "F32"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": [
+   "pszemraj/flan-subsets-deduped"
+  ],
+  "training_data_size": {
+   "value": 1931815668,
+   "unit": "tokens"
+  },
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:03:05Z",
+  "registry_revision": "f84e8aec"
+ }
+}

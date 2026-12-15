@@ -1,0 +1,65 @@
+{
+ "identity": {
+  "model_id": "lemon07r/Gemma-2-Ataraxy-v4d-9B",
+  "revision": "3d92341bfc56b17fd1dc93b6eb9aff63524283f9",
+  "developed_by": "lemon07r",
+  "model_type": "text-generation",
+  "license": "gemma",
+  "release_date": "2024-10-25"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "lemon07r/Gemma-2-Ataraxy-v4c-9B",
+    "relationship": "merge"
+   },
+   {
+    "id": "sam-paech/Darkest-muse-v1",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "gemma2",
+  "num_parameters": 10159209984,
+  "context_length": 8192,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:24:45Z",
+  "registry_revision": "f84e8aec"
+ }
+}

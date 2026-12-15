@@ -1,0 +1,81 @@
+{
+ "identity": {
+  "model_id": "nbeerbower/EVA-abliterated-TIES-Qwen2.5-1.5B",
+  "revision": "cdaf915d06a52f73b786cfe2756fbe79dda8896b",
+  "developed_by": "nbeerbower",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2025-01-29"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "EVA-UNIT-01/EVA-Qwen2.5-1.5B-v0.0",
+    "relationship": "merge"
+   },
+   {
+    "id": "Qwen/Qwen2.5-1.5B",
+    "relationship": "merge"
+   },
+   {
+    "id": "huihui-ai/Qwen2.5-1.5B-Instruct-abliterated",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 1777088000,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "zho",
+   "eng",
+   "fra",
+   "spa",
+   "por",
+   "deu",
+   "ita",
+   "rus",
+   "jpn",
+   "kor",
+   "vie",
+   "tha",
+   "ara"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:29:31Z",
+  "registry_revision": "f84e8aec"
+ }
+}

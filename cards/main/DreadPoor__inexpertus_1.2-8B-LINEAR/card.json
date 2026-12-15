@@ -1,0 +1,71 @@
+{
+ "identity": {
+  "model_id": "DreadPoor/inexpertus_1.2-8B-LINEAR",
+  "revision": "d52bb89b8e033f85128710f432a25d91d65c4146",
+  "developed_by": "DreadPoor",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2025-03-08"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "DreadPoor/Aurora_faustus-8B-LINEAR",
+    "relationship": "merge"
+   },
+   {
+    "id": "DreadPoor/H_the_eighth-8B-LINEAR",
+    "relationship": "merge"
+   },
+   {
+    "id": "DreadPoor/Rusted_Gold-8B-LINEAR",
+    "relationship": "merge"
+   },
+   {
+    "id": "DreadPoor/Spring_Dusk-8B-SCE",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 8030261248,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:08:03Z",
+  "registry_revision": "f84e8aec"
+ }
+}

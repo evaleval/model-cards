@@ -1,0 +1,66 @@
+{
+ "identity": {
+  "model_id": "RubielLabarta/LogoS-7Bx2-MoE-13B-v0.2",
+  "revision": "fb0f72b9914a81892bfeea5a04fcd9676c883d64",
+  "developed_by": "RubielLabarta",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-01-21"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "TomGrc/FusionNet_7Bx2_MoE_14B",
+    "relationship": "merge"
+   },
+   {
+    "id": "yunconglong/Truthful_DPO_TomGrc_FusionNet_7Bx2_MoE_13B",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "mixture-of-experts",
+  "architecture_family": "mixtral",
+  "num_parameters": 12879138816,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en",
+   "es"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:42:02Z",
+  "registry_revision": "f84e8aec"
+ }
+}

@@ -1,0 +1,380 @@
+{
+ "model_id": "mistralai/Magistral-Small-2509",
+ "requested_as": "mistralai/Magistral-Small-2509",
+ "revision": "a31cc96ab10cf19bc42c628fedf1e359e0853c49",
+ "run": {
+  "id": "2026-12-15T15-56-50Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "c2fe01d5",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 82,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 11478,
+    "completion_tokens": 631,
+    "cost": 0.00127385496,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/mistralai/Magistral-Small-2509",
+   "fetched_at": "2026-12-15T16:27:16Z",
+   "status": "fetched",
+   "sha256": "0c754369a0d6a8e12703552d270879b2c78392b7e01819a144d79825cb1bf259",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/mistralai/Magistral-Small-2509/resolve/a31cc96ab10cf19bc42c628fedf1e359e0853c49/config.json",
+   "fetched_at": "2026-12-15T16:27:16Z",
+   "status": "fetched",
+   "sha256": "c1684445dc6f3d92415403e6790d909970da46059c6a90909466ad783d069182",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/mistralai/Magistral-Small-2509/resolve/a31cc96ab10cf19bc42c628fedf1e359e0853c49/README.md",
+   "fetched_at": "2026-12-15T16:27:17Z",
+   "status": "fetched, read",
+   "sha256": "5b8e286d7f1402844bdcb76650a2e96f60c6df1b1708d4ae2f6cd0789c437ade",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2506.10910.txt",
+   "url": "https://arxiv.org/abs/2506.10910",
+   "status": "does not name the model",
+   "sha256_of_pdf": "156106c1e118a7b492d0bd8e939ffbc41faf9a5e9adc029349e844c0b8e1f485",
+   "fetched_at": "2026-12-15T16:27:22Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:51Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:51Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/mistralai/Magistral-Small-2509"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": null,
+   "reason": "the Hub record has no task type"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/mistralai/Magistral-Small-2509"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/mistralai/Magistral-Small-2509"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "url": "https://huggingface.co/api/models/mistralai/Magistral-Small-2509"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/mistralai/Magistral-Small-2509/resolve/a31cc96ab10cf19bc42c628fedf1e359e0853c49/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/mistralai/Magistral-Small-2509"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/mistralai/Magistral-Small-2509"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "text_config.max_position_embeddings",
+   "url": "https://huggingface.co/mistralai/Magistral-Small-2509/resolve/a31cc96ab10cf19bc42c628fedf1e359e0853c49/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/mistralai/Magistral-Small-2509"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 16,
+     "to": 16,
+     "line_from": 62,
+     "line_to": 62,
+     "section": [
+      "Magistral Small 1.2",
+      "Key Features"
+     ],
+     "quote": "- **Multilingual:** Supports dozens of languages, including English, French, German, Greek, Hindi, Indonesian, Italian, Japanese, Korean, Malay, Nepali, Polish, Portuguese, Romanian, Russian, Serbian, Spanish, Turkish, Ukrainian, Vietnamese, Arabic, Bengali, Chinese, and Farsi.",
+     "about": "model",
+     "value": [
+      "en",
+      "fr",
+      "de",
+      "el",
+      "hi",
+      "id",
+      "it",
+      "ja",
+      "ko",
+      "ms",
+      "ne",
+      "pl",
+      "pt",
+      "ro",
+      "ru",
+      "sr",
+      "es",
+      "tr",
+      "uk",
+      "vi",
+      "ar",
+      "bn",
+      "zh"
+     ],
+     "url": "https://huggingface.co/mistralai/Magistral-Small-2509/blob/a31cc96ab10cf19bc42c628fedf1e359e0853c49/README.md?code=true#L62-L62"
+    }
+   ],
+   "metadata_codes": [
+    "en",
+    "fr",
+    "de",
+    "es",
+    "pt",
+    "it",
+    "ja",
+    "ko",
+    "ru",
+    "zh",
+    "ar",
+    "fa",
+    "id",
+    "ms",
+    "ne",
+    "pl",
+    "ro",
+    "sr",
+    "sv",
+    "tr",
+    "uk",
+    "vi",
+    "hi",
+    "bn"
+   ],
+   "url": "https://huggingface.co/api/models/mistralai/Magistral-Small-2509"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/mistralai/Magistral-Small-2509"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/mistralai/Magistral-Small-2509"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/mistralai/Magistral-Small-2509"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "image": [
+     "config.json"
+    ],
+    "text": [
+     "class of the model"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/mistralai/Magistral-Small-2509"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.architectures",
+   "url": "https://huggingface.co/api/models/mistralai/Magistral-Small-2509"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 2,
+     "to": 2,
+     "line_from": 42,
+     "line_to": 42,
+     "section": [
+      "Magistral Small 1.2"
+     ],
+     "quote": "Building upon [Mistral Small 3.2 (2506)](https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506), **with added reasoning capabilities**, undergoing SFT from Magistral Medium traces and RL on top, it's a small, efficient reasoning model with 24B parameters.",
+     "about": "model",
+     "value": [
+      "instruction-tuned",
+      "aligned"
+     ],
+     "url": "https://huggingface.co/mistralai/Magistral-Small-2509/blob/a31cc96ab10cf19bc42c628fedf1e359e0853c49/README.md?code=true#L42-L42"
+    }
+   ],
+   "url": "https://huggingface.co/mistralai/Magistral-Small-2509/resolve/a31cc96ab10cf19bc42c628fedf1e359e0853c49/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 11,
+   "first": "consolidated.safetensors",
+   "url": "https://huggingface.co/api/models/mistralai/Magistral-Small-2509"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/mistralai/Magistral-Small-2509"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 1 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/mistralai/Magistral-Small-2509"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": [
+  {
+   "field": "specifications.languages",
+   "reason": "left out, because neither the English name of the language nor the code stands in the passage: fa",
+   "answer": {
+    "field": "specifications.languages",
+    "from": 16,
+    "to": 16,
+    "starts": "- **Multilingual:** Supports dozens of",
+    "about": "model",
+    "value": [
+     "en",
+     "fr",
+     "de",
+     "el",
+     "hi",
+     "id",
+     "it",
+     "ja",
+     "ko",
+     "ms",
+     "ne",
+     "pl",
+     "pt",
+     "ro",
+     "ru",
+     "sr",
+     "es",
+     "tr",
+     "uk",
+     "vi",
+     "ar",
+     "bn",
+     "zh",
+     "fa"
+    ]
+   }
+  }
+ ]
+}

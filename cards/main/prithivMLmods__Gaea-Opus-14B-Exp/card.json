@@ -1,0 +1,73 @@
+{
+ "identity": {
+  "model_id": "prithivMLmods/Gaea-Opus-14B-Exp",
+  "revision": "0324b0dd8719f729ff1364cf3b7dde36266e29d2",
+  "developed_by": "prithivMLmods",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2025-03-11"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "prithivMLmods/Tucana-Opus-14B-r999",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 14765947904,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en",
+   "zh",
+   "fr",
+   "es",
+   "pt",
+   "de",
+   "it",
+   "ru",
+   "ja",
+   "ko",
+   "vi",
+   "th",
+   "ar"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:31:10Z",
+  "registry_revision": "f84e8aec"
+ }
+}

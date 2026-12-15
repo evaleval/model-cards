@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "BEE-spoke-data/smol_llama-101M-GQA",
+  "revision": "8ee979cdfd512e621f03c0c2c57a7ed1a7948f04",
+  "developed_by": "BEE-spoke-data",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2023-10-26"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 101263104,
+  "context_length": 1024,
+  "precision": [
+   "F32"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": [
+   "JeanKaddour/minipile",
+   "pszemraj/simple_wikipedia_LM",
+   "BEE-spoke-data/wikipedia-20230901.en-deduped",
+   "mattymchen/refinedweb-3m"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "pretrained-only"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:01:57Z",
+  "registry_revision": "f84e8aec"
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "identity": {
+  "model_id": "tiiuae/falcon-40b",
+  "revision": "05ab2ee8d6b593bdbab17d728de5c028a7a94d83",
+  "developed_by": "tiiuae",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2023-05-24"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "falcon",
+  "num_parameters": 41835970560,
+  "context_length": null,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en",
+   "de",
+   "es",
+   "fr",
+   "it",
+   "pt",
+   "pl",
+   "nl",
+   "ro",
+   "cs",
+   "sv"
+  ],
+  "library": "transformers",
+  "custom_code": true,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": [
+   "tiiuae/falcon-refinedweb"
+  ],
+  "training_data_size": {
+   "value": 1000000000000,
+   "unit": "tokens"
+  },
+  "data_cutoff": null,
+  "adaptations": [
+   "pretrained-only"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2306.01116"
+  ],
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:45:38Z",
+  "registry_revision": "f84e8aec"
+ }
+}

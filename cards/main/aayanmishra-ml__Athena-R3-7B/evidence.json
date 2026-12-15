@@ -1,0 +1,338 @@
+{
+ "model_id": "aayanmishra-ml/Athena-R3-7B",
+ "requested_as": "aayanmishra-ml/Athena-R3-7B",
+ "revision": "2da57ce5cfd783efff12ce573f359a724f790813",
+ "run": {
+  "id": "2026-12-15T15-56-54Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "7adb8696",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 45,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 2148,
+    "completion_tokens": 1154,
+    "cost": 0.00051327696,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/aayanmishra-ml/Athena-R3-7B",
+   "fetched_at": "2026-12-15T15:59:12Z",
+   "status": "fetched",
+   "sha256": "750928d1d3d9ac566a6284646b58f6edaa78e73538f8ebbf163df5f445babf7f",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/aayanmishra-ml/Athena-R3-7B/resolve/2da57ce5cfd783efff12ce573f359a724f790813/config.json",
+   "fetched_at": "2026-12-15T15:59:12Z",
+   "status": "needs a login (HTTP 401)",
+   "in_sources": false
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/aayanmishra-ml/Athena-R3-7B/resolve/2da57ce5cfd783efff12ce573f359a724f790813/README.md",
+   "fetched_at": "2026-12-15T15:59:12Z",
+   "status": "fetched, read",
+   "sha256": "81148f8f619ca679886dc0b0acb755ebd28f943245c3296a3a48e42fc4eae78b",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:55Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:55Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/aayanmishra-ml/Athena-R3-7B"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/aayanmishra-ml/Athena-R3-7B"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/aayanmishra-ml/Athena-R3-7B"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/aayanmishra-ml/Athena-R3-7B"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "url": "https://huggingface.co/api/models/aayanmishra-ml/Athena-R3-7B"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": null,
+   "reason": "config.json needs a login (HTTP 401), so it cannot be said whether the model has experts"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/aayanmishra-ml/Athena-R3-7B"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/aayanmishra-ml/Athena-R3-7B"
+  },
+  "specifications.context_length": {
+   "filled_by": null,
+   "reason": "config.json needs a login (HTTP 401)"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/aayanmishra-ml/Athena-R3-7B"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 14,
+     "to": 14,
+     "line_from": 96,
+     "line_to": 96,
+     "section": [
+      "Model Details"
+     ],
+     "quote": "* **Languages Supported:** Primarily English, with capabilities in other languages",
+     "about": "model",
+     "value": [
+      "en"
+     ],
+     "url": "https://huggingface.co/aayanmishra-ml/Athena-R3-7B/blob/2da57ce5cfd783efff12ce573f359a724f790813/README.md?code=true#L96-L96"
+    }
+   ],
+   "metadata_codes": [
+    "en",
+    "zh",
+    "fr",
+    "es",
+    "pt",
+    "de",
+    "it",
+    "ru",
+    "ja",
+    "ko",
+    "vi",
+    "th",
+    "ar",
+    "fa",
+    "he",
+    "tr",
+    "cs",
+    "pl",
+    "hi",
+    "bn",
+    "ur",
+    "id",
+    "ms",
+    "lo",
+    "my",
+    "ceb",
+    "km",
+    "tl",
+    "nl"
+   ],
+   "url": "https://huggingface.co/api/models/aayanmishra-ml/Athena-R3-7B"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/aayanmishra-ml/Athena-R3-7B"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/aayanmishra-ml/Athena-R3-7B"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/aayanmishra-ml/Athena-R3-7B"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/aayanmishra-ml/Athena-R3-7B"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/aayanmishra-ml/Athena-R3-7B"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [
+    "</think>"
+   ],
+   "url": "https://huggingface.co/api/models/aayanmishra-ml/Athena-R3-7B"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/aayanmishra-ml/Athena-R3-7B"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 36,
+     "to": 36,
+     "line_from": 158,
+     "line_to": 158,
+     "section": [
+      "Limitations"
+     ],
+     "quote": "* **Knowledge Cutoff:** The model's knowledge is current up to August 2024.",
+     "words": "August 2024",
+     "about": "model",
+     "value": "2024-08",
+     "url": "https://huggingface.co/aayanmishra-ml/Athena-R3-7B/blob/2da57ce5cfd783efff12ce573f359a724f790813/README.md?code=true#L158-L158"
+    }
+   ],
+   "url": "https://huggingface.co/aayanmishra-ml/Athena-R3-7B/resolve/2da57ce5cfd783efff12ce573f359a724f790813/README.md"
+  },
+  "training_context.adaptations": {
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 4,
+   "first": "model-00001-of-00004.safetensors",
+   "url": "https://huggingface.co/api/models/aayanmishra-ml/Athena-R3-7B"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/aayanmishra-ml/Athena-R3-7B"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model. 1 answer of the reading model failed a check (see refused)"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/aayanmishra-ml/Athena-R3-7B"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": [
+  {
+   "field": "links.code_repository",
+   "reason": "not a repository under a GitHub account with the developers' name",
+   "answer": {
+    "field": "links.code_repository",
+    "value": "https://github.com/Aayan-Mishra/Maverick-Search",
+    "about": "model",
+    "passages": [
+     {
+      "from": 2,
+      "to": 2,
+      "line_from": 69,
+      "line_to": 83,
+      "section": [],
+      "quote": "Solve Smarter. 🤔 \n</div>\n</div>\n<br>\n<div align=\"center\" style=\"line-height: 1;\">\n  <a href=\"https://github.com/Aayan-Mishra/Maverick-Search\" style=\"margin: 2px;\">\n    <img alt=\"Github Page\" src=\"https://img.shields.io/badge/Toolkit-000000?style=for-the-badge&logo=github&logoColor=000&logoColor=white\" style=\"display: inline-block; vertical-align: middle;\"/>\n  </a>\n  <a href=\"https://aayanmishra.com/blog/athena-3\" target=\"_blank\" style=\"margin: 2px;\">\n    <img alt=\"Blogpost\" src=\"https://img.shields.io/badge/Blogpost-%23000000.svg?style=for-the-badge&logo=notion&logoColor=white\" style=\"display: inline-block; vertical-align: middle;\"/>\n  </a>\n  <a href=\"https://huggingface.co/Spestly/Athena-R3-7B\" style=\"margin: 2px;\">\n    <img alt=\"HF Page\" src=\"https://img.shields.io/badge/Athena-fcd022?style=for-the-badge&logo=huggingface&logoColor=000&labelColor\" style=\"display: inline-block; vertical-align: middle;\"/>\n  </a>\n</div>"
+     }
+    ]
+   }
+  }
+ ]
+}

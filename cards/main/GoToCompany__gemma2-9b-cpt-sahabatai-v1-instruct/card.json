@@ -1,0 +1,67 @@
+{
+ "identity": {
+  "model_id": "GoToCompany/gemma2-9b-cpt-sahabatai-v1-instruct",
+  "revision": "ca19cec82a7d2bdba20020e1bebf296417cfc3ee",
+  "developed_by": "GoToCompany",
+  "model_type": null,
+  "license": "gemma",
+  "release_date": "2024-11-06"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "GoToCompany/gemma2-9b-cpt-sahabatai-v1-base",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "gemma2",
+  "num_parameters": 9241705984,
+  "context_length": 8192,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en",
+   "id",
+   "jv",
+   "su"
+  ],
+  "library": null,
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned",
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:14:29Z",
+  "registry_revision": "f84e8aec"
+ }
+}

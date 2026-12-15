@@ -1,0 +1,67 @@
+{
+ "identity": {
+  "model_id": "prithivMLmods/QwQ-LCoT1-Merged",
+  "revision": "d85a4f359bc568afb7b1a2a6e6503934bb352ab6",
+  "developed_by": "prithivMLmods",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2025-01-21"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Qwen/Qwen2.5-7B-Instruct",
+    "relationship": "merge"
+   },
+   {
+    "id": "prithivMLmods/QwQ-LCoT-7B-Instruct",
+    "relationship": "merge"
+   },
+   {
+    "id": "prithivMLmods/QwQ-LCoT2-7B-Instruct",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 7615616512,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:35:38Z",
+  "registry_revision": "f84e8aec"
+ }
+}

@@ -1,0 +1,390 @@
+{
+ "model_id": "google/flan-t5-small",
+ "requested_as": "google/flan-t5-small",
+ "revision": "0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab",
+ "run": {
+  "id": "2026-12-15T15-56-58Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "5c9b8958",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 98,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 3621,
+    "completion_tokens": 6283,
+    "cost": 0.00216555696,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/google/flan-t5-small",
+   "fetched_at": "2026-12-15T16:14:24Z",
+   "status": "fetched",
+   "sha256": "3def4ce4d635e3024cd939e67e9ae46bbb7706ae40dbf467dcb6feb3e177d7e6",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/google/flan-t5-small/resolve/0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab/config.json",
+   "fetched_at": "2026-12-15T16:14:24Z",
+   "status": "fetched",
+   "sha256": "439aa0fecf5a5546a1def68b1fc45e538e2c94528ce805378daf091e2bf6e4de",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/google/flan-t5-small/resolve/0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab/README.md",
+   "fetched_at": "2026-12-15T16:14:25Z",
+   "status": "fetched, read",
+   "sha256": "6cc6dc3d056aaeda9549dc685ca51600d600ab5b87c73c12e7165d8eff6b0c51",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2210.11416.txt",
+   "url": "https://arxiv.org/abs/2210.11416",
+   "status": "names the model",
+   "sha256_of_pdf": "771f758c1b711c2a63ca2439e80ab90751351d721632897a058c0205ba9e2a22",
+   "fetched_at": "2026-12-15T10:44:54Z",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-1910.09700.txt",
+   "url": "https://arxiv.org/abs/1910.09700",
+   "status": "does not name the model",
+   "sha256_of_pdf": "696e4d3c6a14bfbcc568dd1ca91da678ac604180d7b424d8de75c53672326e73",
+   "fetched_at": "2026-11-30T14:44:31Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:59Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:59Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/google/flan-t5-small"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": null,
+   "reason": "the Hub record has no task type"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/google/flan-t5-small"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/google/flan-t5-small"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/google/flan-t5-small/resolve/0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/google/flan-t5-small"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/google/flan-t5-small"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "n_positions",
+   "url": "https://huggingface.co/google/flan-t5-small/resolve/0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/google/flan-t5-small"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 32,
+     "to": 32,
+     "line_from": 80,
+     "line_to": 80,
+     "section": [
+      "Model Details",
+      "Model Description"
+     ],
+     "quote": "- **Language(s) (NLP):** English, Spanish, Japanese, Persian, Hindi, French, Chinese, Bengali, Gujarati, German, Telugu, Italian, Arabic, Polish, Tamil, Marathi, Malayalam, Oriya, Panjabi, Portuguese, Urdu, Galician, Hebrew, Korean, Catalan, Thai, Dutch, Indonesian, Vietnamese, Bulgarian, Filipino, Central Khmer, Lao, Turkish, Russian, Croatian, Swedish, Yoruba, Kurdish, Burmese, Malay, Czech, Finnish, Somali, Tagalog, Swahili, Sinhala, Kannada, Zhuang, Igbo, Xhosa, Romanian, Haitian, Estonian, Slovak, Lithuanian, Greek, Nepali, Assamese, Norwegian",
+     "about": "model",
+     "value": [
+      "en",
+      "es",
+      "ja",
+      "fa",
+      "hi",
+      "fr",
+      "zh",
+      "bn",
+      "gu",
+      "de",
+      "te",
+      "it",
+      "ar",
+      "pl",
+      "ta",
+      "mr",
+      "ml",
+      "or",
+      "pa",
+      "pt",
+      "ur",
+      "gl",
+      "he",
+      "ko",
+      "ca",
+      "th",
+      "nl",
+      "id",
+      "vi",
+      "bg",
+      "km",
+      "lo",
+      "tr",
+      "ru",
+      "hr",
+      "sv",
+      "yo",
+      "ku",
+      "my",
+      "ms",
+      "cs",
+      "fi",
+      "so",
+      "tl",
+      "sw",
+      "si",
+      "kn",
+      "za",
+      "ig",
+      "xh",
+      "ro",
+      "ht",
+      "et",
+      "sk",
+      "lt",
+      "el",
+      "ne",
+      "as",
+      "no"
+     ],
+     "url": "https://huggingface.co/google/flan-t5-small/blob/0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab/README.md?code=true#L80-L80"
+    }
+   ],
+   "metadata_codes": [
+    "en",
+    "fr",
+    "ro",
+    "de"
+   ],
+   "metadata_values_that_are_no_code": [
+    "multilingual"
+   ],
+   "url": "https://huggingface.co/api/models/google/flan-t5-small"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/google/flan-t5-small"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/google/flan-t5-small"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/google/flan-t5-small"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "class of the model"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/google/flan-t5-small"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.architectures",
+   "url": "https://huggingface.co/api/models/google/flan-t5-small"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/google/flan-t5-small"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 80,
+     "to": 80,
+     "line_from": 227,
+     "line_to": 227,
+     "section": [
+      "Training Details",
+      "Training Procedure"
+     ],
+     "quote": "> These models are based on pretrained T5 (Raffel et al., 2020) and fine-tuned with instructions for better zero-shot and few-shot performance.",
+     "about": "family",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/google/flan-t5-small/blob/0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab/README.md?code=true#L227-L227"
+    }
+   ],
+   "url": "https://huggingface.co/google/flan-t5-small/resolve/0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 4,
+   "first": "flax_model.msgpack",
+   "url": "https://huggingface.co/api/models/google/flan-t5-small"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/google/flan-t5-small"
+  },
+  "links.tech_report": {
+   "filled_by": "checked",
+   "papers": [
+    {
+     "arxiv_id": "2210.11416",
+     "url": "https://arxiv.org/abs/2210.11416",
+     "named_as": "Flan-T5-small",
+     "search": "exact name of the repository"
+    }
+   ]
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 38,
+     "to": 38,
+     "line_from": 86,
+     "line_to": 86,
+     "section": [
+      "Model Details",
+      "Model Description"
+     ],
+     "quote": "- [GitHub Repo](https://github.com/google-research/t5x)",
+     "about": "model",
+     "value": "https://github.com/google-research/t5x",
+     "url": "https://huggingface.co/google/flan-t5-small/blob/0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab/README.md?code=true#L86-L86"
+    }
+   ],
+   "url": "https://huggingface.co/google/flan-t5-small/resolve/0fc9ddf78a1e988dac52e2dac162b0ede4fd74ab/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/google/flan-t5-small"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

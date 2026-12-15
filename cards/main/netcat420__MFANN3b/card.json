@@ -1,0 +1,65 @@
+{
+ "identity": {
+  "model_id": "netcat420/MFANN3b",
+  "revision": "22cadb350399d2c393951b3bfe0046c36811246e",
+  "developed_by": "netcat420",
+  "model_type": "text-generation",
+  "license": "mit",
+  "release_date": "2024-12-13"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "netcat420/MFANN3b-SFT",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "phi",
+  "num_parameters": 2779683840,
+  "context_length": 131072,
+  "precision": [
+   "F32"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": [
+   "netcat420/MFANN"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:32:48Z",
+  "registry_revision": "f84e8aec"
+ }
+}

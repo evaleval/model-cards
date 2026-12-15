@@ -1,0 +1,310 @@
+{
+ "model_id": "ibm-granite/granite-7b-instruct",
+ "requested_as": "ibm-granite/granite-7b-instruct",
+ "revision": "0ffe79e2482862881528834d0a106a46143c0e9c",
+ "run": {
+  "id": "2026-12-15T15-56-50Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "b39692fd",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 62,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 3190,
+    "completion_tokens": 5788,
+    "cost": 0.00197778896,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-7b-instruct",
+   "fetched_at": "2026-12-15T16:17:36Z",
+   "status": "fetched",
+   "sha256": "653b663d1d3d476a847d9dc171e5362942d29b9faa47565e77e218c86e2daebf",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/ibm-granite/granite-7b-instruct/resolve/0ffe79e2482862881528834d0a106a46143c0e9c/config.json",
+   "fetched_at": "2026-12-15T16:17:36Z",
+   "status": "fetched",
+   "sha256": "59bbfb6b312bc1241e11177a6c75cedced554030e59efc2a7e044637803ced60",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/ibm-granite/granite-7b-instruct/resolve/0ffe79e2482862881528834d0a106a46143c0e9c/README.md",
+   "fetched_at": "2026-12-15T16:17:37Z",
+   "status": "fetched, read",
+   "sha256": "125cda6d51cc605de5700b481166fc7eb6b7e104675ec0c8ea872202e2cd5d61",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2403.01081.txt",
+   "url": "https://arxiv.org/abs/2403.01081",
+   "status": "does not name the model",
+   "sha256_of_pdf": "940f9be39dc29da4992f4513282ab534649b71d005bf9fbf3b2a9966ff96437e",
+   "fetched_at": "2026-12-15T00:54:37Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:51Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:51Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-7b-instruct"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-7b-instruct"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-7b-instruct"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-7b-instruct"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "declared_but_not_listed": [
+    "ibm/granite-7b-base"
+   ],
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-7b-instruct"
+  },
+  "lineage.successors": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.new_version",
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-7b-instruct"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/ibm-granite/granite-7b-instruct/resolve/0ffe79e2482862881528834d0a106a46143c0e9c/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-7b-instruct"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-7b-instruct"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/ibm-granite/granite-7b-instruct/resolve/0ffe79e2482862881528834d0a106a46143c0e9c/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-7b-instruct"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 50,
+     "to": 50,
+     "line_from": 77,
+     "line_to": 77,
+     "section": [
+      "Model Card for Granite-7b-lab Paper",
+      "Model description"
+     ],
+     "quote": "- **Language(s):** Primarily English",
+     "about": "model",
+     "value": [
+      "en"
+     ],
+     "url": "https://huggingface.co/ibm-granite/granite-7b-instruct/blob/0ffe79e2482862881528834d0a106a46143c0e9c/README.md?code=true#L77-L77"
+    }
+   ],
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-7b-instruct"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-7b-instruct"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-7b-instruct"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-7b-instruct"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-7b-instruct"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-7b-instruct"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-7b-instruct"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-7b-instruct"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "copied and read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 18,
+     "to": 19,
+     "line_from": 41,
+     "line_to": 41,
+     "section": [
+      "Model Card for Granite-7b-lab Paper",
+      "Method"
+     ],
+     "quote": "LAB: **L**arge-scale **A**lignment for chat**B**ots is a novel synthetic data-based alignment tuning method for LLMs from IBM Research. Granite-7b-lab is a Granite-7b-base derivative model trained with the LAB methodology, using Mixtral-8x7b-Instruct as a teacher model.",
+     "about": "model",
+     "value": [
+      "aligned"
+     ],
+     "url": "https://huggingface.co/ibm-granite/granite-7b-instruct/blob/0ffe79e2482862881528834d0a106a46143c0e9c/README.md?code=true#L41-L41"
+    }
+   ],
+   "from_the_name": "the name of the repository holds 'instruct', which counts as instruction-tuned",
+   "url": "https://huggingface.co/ibm-granite/granite-7b-instruct/resolve/0ffe79e2482862881528834d0a106a46143c0e9c/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 3,
+   "first": "model-00001-of-00003.safetensors",
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-7b-instruct"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-7b-instruct"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 1 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-7b-instruct"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

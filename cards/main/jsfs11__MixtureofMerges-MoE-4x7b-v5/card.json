@@ -1,0 +1,71 @@
+{
+ "identity": {
+  "model_id": "jsfs11/MixtureofMerges-MoE-4x7b-v5",
+  "revision": "c1b5ce7144b966062df7627d2482a59e0df3757c",
+  "developed_by": "jsfs11",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-02-25"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Kukedlc/Neural4gsm8k",
+    "relationship": "merge"
+   },
+   {
+    "id": "eren23/dpo-binarized-NeutrixOmnibe-7B",
+    "relationship": "merge"
+   },
+   {
+    "id": "mlabonne/AlphaMonarch-7B",
+    "relationship": "merge"
+   },
+   {
+    "id": "paulml/OmniBeagleSquaredMBX-v3-7B-v2",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "mixture-of-experts",
+  "architecture_family": "mixtral",
+  "num_parameters": 24153690112,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:21:51Z",
+  "registry_revision": "f84e8aec"
+ }
+}

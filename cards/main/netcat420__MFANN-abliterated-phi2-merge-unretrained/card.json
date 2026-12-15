@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "netcat420/MFANN-abliterated-phi2-merge-unretrained",
+  "revision": "cfc2d479871655f620dd741d8938b0e4b6df1d3e",
+  "developed_by": "netcat420",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2025-01-15"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "M1LL1X/microsoft-phi-2-trained-abliterated-QA-1960-all-modules-merged",
+    "relationship": "merge"
+   },
+   {
+    "id": "netcat420/MFANN3bv1.1",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "phi",
+  "num_parameters": 2775059577,
+  "context_length": 2048,
+  "precision": [
+   "F16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:27:43Z",
+  "registry_revision": "f84e8aec"
+ }
+}

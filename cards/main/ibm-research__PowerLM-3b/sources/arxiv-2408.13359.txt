@@ -1,0 +1,1464 @@
+IBM Research
+
+P OWER S CHEDULER : A BATCH S IZE AND T OKEN N UM BER AGNOSTIC L EARNING R ATE S CHEDULER
+Yikang Shen
+
+arXiv:2408.13359v2 [cs.CL] 11 Sep 2024
+
+Aditya Prasad
+
+Matthew Stallone
+
+Mayank Mishra
+
+Adriana Meza Soria
+
+Gaoyuan Zhang
+
+David D. Cox
+
+Shawn Tan
+
+Rameswar Panda∗
+
+A BSTRACT
+Finding the optimal learning rate for language model pretraining is a challenging
+task. This is not only because there is a complicated correlation between learning
+rate, batch size, number of training tokens, model size, and other hyperparameters
+but also because it is prohibitively expensive to perform a hyperparameter search
+for large language models with Billions or Trillions of parameters. Recent studies
+propose using small proxy models and small corpus to perform hyperparameter
+searches and transposing the optimal parameters to large models and large corpus.
+While the zero-shot transferability is theoretically and empirically proven for model
+size related hyperparameters, like depth and width, the zero-shot transfer from small
+corpus to large corpus is underexplored. In this paper, we study the correlation
+between optimal learning rate, batch size, and number of training tokens for the
+recently proposed WSD scheduler. After thousands of small experiments, we found
+a power-law relationship between variables and demonstrated its transferability
+across model sizes. Based on the observation, we propose a new learning rate
+scheduler, Power scheduler, that is agnostic about the number of training tokens
+and batch size. The experiment shows that combining the Power scheduler with
+Maximum Update Parameterization (µP) can consistently achieve impressive
+performance with one set of hyperparameters regardless of the number of training
+tokens, batch size, model size, and even model architecture. Our 3B dense and
+MoE models trained with the Power scheduler achieve comparable performance as
+state-of-the-art small language models. We open source these pretrained models at
+https://ibm.biz/BdKhLa.
+
+1
+
+I NTRODUCTION
+
+Learning rate is a critical hyperparameter for deep neural network training. In the context of Large
+Language Models (LLMs), the cosine learning rate scheduler is the most commonly used strategy. It
+has been shown to be effective across multiple state-of-the-art models, including Llama 3 (Dubey et al.,
+2024), Gopher (Rae et al., 2021), etc. However, the cosine scheduler requires pre-defined training
+step counts to achieve the optimal loss. This results in two main drawbacks: 1) the intermediate
+training checkpoints are suboptimal, 2) continual training of an existing language model becomes
+complicated.
+MiniCPM (Hu et al., 2024) proposes the Warmup-Stable-Decay (WSD) learning rate scheduler
+(illustrated in Figure 1) to address these issues. The WSD learning rate schedule is divided into
+three phases: 1) warmup phase, linearly increase the learning rate from 0 to peak; 2) stable phase,
+maintain the learning rate at peak value and training the model for most of the time; 3) decay phase,
+annealing the learning rate to 0 in a relatively short period. The main advantage of this schedule is
+that specifying the number of training steps in advance is not required. This is particularly convenient
+for large runs, as the decay can be applied at any time to observe model performance and decide
+whether to stop. It also allows for continual learning by default, as training can be resumed from
+a stable phase checkpoint. Moreover, the data mixture can be changed during the decay phase to
+increase the ratio of high-quality data. This data curriculum is shown to be effective in several recent
+language models (Team et al., 2023; Hu et al., 2024; Dubey et al., 2024; Shen et al., 2024).
+∗
+
+Corresponding Author: rpanda@ibm.com
+
+1
+
+IBM Research
+
+Figure 1: Illustration of learning rate curves for Cosine, WSD, and our Power schedulers.
+However, is WSD really agnostic to token count? In our experiments, we found that although the
+WSD scheduler could, in theory, continue in the stable phase forever, the optimal learning rates are
+different for different amounts of training tokens. In other words, the optimal learning rate scheduler
+is tied to the number of training tokens. Thus, the WSD scheduler still faces the same issue as the
+cosine scheduler: the intermediate and continual training checkpoints are suboptimal if the number
+of tokens is too different from the original plan.
+Furthermore, deciding the optimal learning rate is still challenging for large-scaling pretraining. As
+our experiments will show, there is a complicated correlation between hyperparameters, including
+learning rate, model size, batch size, and number of training steps. The size and training cost
+of modern LLMs make it impossible to do a hyperparameter search on the target model size and
+training flops. Researchers have proposed using small proxy models to run hyperparameter searches
+and predict the optimal hyperparameters of large models from search results (Dey et al., 2023;
+Hu et al., 2024; Yang et al., 2022). Among these methods, µTransfer (Yang et al., 2022; 2023) is
+proposed to facilitate zero-shot hyperparameter transfer between different model sizes. µTransfer has
+been successfully applied to several language models, including Cerebras-GPT (Dey et al., 2023),
+miniCPM (Hu et al., 2024), and AFM (Gunter et al., 2024).
+In this paper, we first combine the WSD scheduler and µTransfer to study the learning rate transfer
+between proxy and large models. Our extensive experiments show that µTransfer does not provide
+direct zero-shot learning rate transferability across the numbers of tokens and batch sizes for the
+WSD optimizer. Instead, the optimal learning rate ηopt satisfies a power-law relation with respect to
+batch size β and number of tokens T :
+ηopt = β · aT b
+
+(1)
+
+where a and b are power-low coefficients. Furthermore, our experiment confirms the zero-shot
+transferability across model sizes, different model sizes share very similar coefficients. Inspired
+by this observation, we propose a new learning rate scheduler, PowerLR, that is agnostic to batch
+size and token number. It allows direct transfer of the optimal learning rate scheduling across batch
+size, token numbers, and model size. Thus, the expensive pretraining runs can be trained without
+specifying the number of training tokens, enabling early stop and continual pretraining without
+sacrificing convergence.
+
+2
+
+BACKGROUND
+
+2.1
+
+M AXIMUM U PDATE PARAMETRIZATION (µP)
+
+Maximal Update Parameterization (µP) (Yang & Hu, 2020; Yang et al., 2022; 2023) controls
+initialization, layer-wise learning rates, and activation magnitudes to ensure analytically stable
+training, independent of a model’s width and depth. In addition to improving training stability, µP
+improves the transferability of training hyperparameters from small proxy models to large models, a
+technique called µTransfer. The hyperparameter transferability of µP is theoretically justified for
+width (Yang et al., 2022) and depth (Yang et al., 2023). Previous work also show empirical evidence
+for transferability across batch size, training steps, and training sequence length.
+2
+
+IBM Research
+
+Table 1: List of changes applied when using µP. mwidth is width multiplier, defined as dm /dbase ,
+where dbase is the embedding width, dm is the target model size.
+Name
+
+Function
+
+Embedding multiplier
+
+Multiply the embedding output with memb
+
+Residual Multiplier
+
+Multiply the output of each attention and MLP layer with mres
+before adding to residual connection
+
+Initialization std
+
+Initialize internal weight matrices (excluding
+√ input and output
+embedding) with standard deviation initstd / mwidth
+
+Learning rate scaling
+
+Set learning rate of internal weight matrices to η/mwidth
+
+Attention logit scaling
+
+Divide attention logits by dhead
+
+In this paper, we follow the µP config used in CerebrasGPT (Dey et al., 2023) to study the transferability of batch size and learning rate across different numbers of training tokens and model sizes.
+Table 1 lists the µP changes we applied to model initialization, learning rate, and multipliers.
+2.2
+
+WARMUP -S TABLE -D ECAY (WSD) S CHEDULER
+
+MiniCPM (Hu et al., 2024) proposes the WSD learning rate scheduler to divide pretraining into
+three stages: the warmup stage, the stable training stage, and the remaining decay stage. The WSD
+scheduler is defined as:
+
+n
+
+if n < Nwarmup
+ Nwarmup · η
+WSD (n) = η
+(2)
+if Nwarmup < n ≤ N − Ndecay ,
+
+f (n, N, N
+)
+·
+η
+if
+n
+>
+N
+−
+N
+decay
+decay
+where n is the current number of steps, η is the stable learning rate, N is the total number of steps,
+Nwarmup is the number of warmup steps, Ndecay is the number of decay steps, f (n, N, Ndecay ) is the
+learning rate decay function. The main advantage of WSD scheduler over other schedulers (e.g.
+cosine and linear) is that specifying the number of training steps in advance is not required. Since
+the learning rate in the stable training stage does not depend on the number of training steps, the
+WSD scheduler does not need to specify the number of training steps in advance. This is particularly
+convenient for large runs, as the cooldown can be initiated at any time to observe model behavior and
+decide whether to stop (Hägele et al., 2024). It also facilitates extended pre-training, which can be
+applied to the last checkpoint in the stable training phase. Moreover, the data mixture can be changed
+during the cooldown phase to incorporate more high-quality data toward the end of the training. This
+data mixture strategy has been proven effective in many recent language models (Hu et al., 2024;
+Dubey et al., 2024; Team et al., 2024).
+
+3
+
+S EARCH O PTIMAL L EARNING R ATE FOR WSD SCHEDULER WITH µP
+
+In this section, we focus on finding the optimal learning rate η for a small proxy model. Due to our
+use of µP, we expect the optimal learning rate to be invariant across different model sizes, batch
+sizes, and training steps. To verify this, we conducted extensive experiments to find the optimal
+learning rate for different model sizes and numbers of training tokens. Table 2 shows our overall
+hyperparameter search configurations. We use the WSD scheduler with 10% tokens in the decay
+phase following previous works (Hu et al., 2024; Hägele et al., 2024). All models in this section and
+the next section are trained on the RedPajama (Computer, 2023) corpus and tested on a holdout test
+set.
+3.1
+
+D OES O PTIMAL L EARNING R ATE T RANSFER ?
+
+We conduct two controlled experiments to verify the optimal learning rate’s transferability. First,
+we fix the batch size β = 128 and swept across all combinations of learning rates η and numbers of
+training tokens T . Figure 2(a) shows that the optimal learning rate, ηopt , does not transfer across a
+3
+
+IBM Research
+
+Table 2: Hyperparameter search for finding the optimal learning rate and batch size combination
+across different numbers of training tokens.
+Model size
+
+12M
+
+36M
+
+121M
+
+Fixed hyperparameters
+Attention head size
+Number of layers
+Number of attention heads
+Embedding size
+MLP hidden size
+Initialization std
+Sequence Length
+Warmup tokens
+mwidth
+memb
+mresidual
+
+64
+32
+2
+128
+320
+0.02
+4096
+1B
+0.5
+1
+1
+
+64
+32
+4
+256
+640
+0.02
+4096
+1B
+1
+1
+1
+
+64
+32
+8
+512
+1280
+0.02
+4096
+1B
+2
+1
+1
+
+Variable hyperparameters
+Training tokens T
+Batch size β
+Learning rate η
+
+2B, 4B, 8B, 16B, 32B, 64B, 128B, 256B
+16, 32, 64, 128, 256, 512
+0.0002, 0.0004, 0.0008, 0.0016, 0.0032, 0.0064, 0.0128, 0.0256
+
+Training tokens:
+2B
+
+4B
+
+Batch Sizes:
+8B
+
+16B
+
+32B
+
+64B
+
+128B
+
+256B
+
+100
+
+16
+
+32
+
+2
+00
+0.0
+
+0.0
+
+64
+
+128
+
+256
+
+512
+
+6
+01
+0.0
+
+0.0
+
+2
+
+4
+06
+0.0
+
+60
+
+Test Perplexity
+
+Test Perplexity
+
+80
+
+60
+
+40
+
+50
+
+40
+02
+.00
+
+0
+
+8
+6
+8
+4
+6
+4
+2
+12
+01
+00
+00
+25
+06
+03
+0.0
+0.0
+0.0
+0.0
+0.0
+0.0
+0.0
+
+4
+
+00
+
+0.0
+
+00
+
+8
+
+03
+
+12
+
+0.0
+
+8
+
+Learning Rate
+
+Learning Rate
+
+(a) Batch size β = 128
+
+(b) Training tokens T = 128B
+
+Figure 2: Left: Learning Rate v.s. Test Perplexity for different numbers of training tokens. The
+optimal learning rate decreases with respect to the number of training tokens. Right: Learning Rate
+v.s. Test Perplexity for different batch sizes. The optimal learning rate increases with respect to the
+batch size.
+
+wide range of T . ηopt tends to decrease with respect to the number of training tokens. For example,
+ηopt is 0.0128 for 2B training tokens and 0.0008 for 256B. Second, we fix the number of training
+tokens T to 128 billion tokens and swept across all combinations of learning rates η and batch sizes.
+Figure 2(b) shows that the optimal learning rates do not transfer across a wide range of β, but tends
+to increase with respect to the batch size. The optimal learning rate ηopt is 0.0002 for batch size 16
+and 0.0064 for batch size 512.
+3.2
+
+W HAT IS THE RELATIONSHIP BETWEEN ηopt , β AND T ?
+
+To better understand the relationship between ηopt , β, and T , we swept across all possible combinations of these three variables. Figure 3 shows the optimal learning rate for each batch size and
+training token combination. Like our previous observation, the optimal learning rate consistently
+decreases with respect to the number of training tokens across different batch sizes. Furthermore, we
+4
+
+IBM Research
+
+2B
+
+4B
+
+8B
+
+16B
+
+32B
+
+64B
+
+128B
+
+0.01
+
+Learning Rate
+
+0.005
+
+0.001
+0.0005
+
+16
+
+32
+
+64
+
+128
+
+256
+
+512
+
+Batch Size
+
+Figure 3: Batch Size v.s. Learning Rate for different numbers of training tokens. The optimal learning
+rate increases with respect to the batch size.
+also notice that the ratio between the optimal learning rate ηopt and batch size β is relatively stable
+for each number of training tokens. Based on this observation, we make our first hypothesis:
+Hypothesis 1 The optimal learning rate ηopt for the WSD scheduler and a given pair of (T, β) is
+proportional to the training batch size β.
+Thus, we define γ as the ratio between ηopt and β:
+ηopt
+γ=
+β
+
+(3)
+
+To verify Hypothesis 1, we conducted an extensive hyperparameter search for three model sizes:
+12M, 36M, and 121M. After finding the optimal learning rate ηopt for every combination of
+(T, β, model size), we only keep the three best batch sizes to focus on the optimal scenario. The γ of
+the three best batch sizes for each T and model size are plotted in in Figure 4(a), Figure 4(b), and
+Figure 4(c). These results show that, given a fixed number of training tokens T , γ falls in a relatively
+small region.
+Furthermore, we notice that γ approximately follows a power-law relation with respect to the number
+of training tokens. Thus, we make a second hypothesis:
+Hypothesis 2 The Learning rate to batch size ratio γ has a power-law correlation with T :
+γ = aT b
+
+(4)
+
+when using µP, the correlation can be transferred across model sizes.
+To verify the Hypothesis 2, we compute the average γ of the best batch sizes to estimate the real γ
+for each number of tokens β. Figure 4(d) shows that all three model sizes share a similar power-law
+correlation. After aggregating the results from three sizes, we get the following correlation:
+γ = 4.6T −0.51
+
+(5)
+
+where x is the number of training tokens.
+In other words, the relation between optimal learning rate ηopt for the WSD scheduler, batch size β,
+and the number of training tokens T can be approximately modeled with the following equations:
+ηopt = β · aT b
+
+(6)
+
+Equation 6 provides an easy way to predict the optimal learning rate given the number of training
+tokens and training batch size for the WSD scheduler. As in prior work, a and b can be easily
+estimated through hyperparameter search on a small proxy model.
+5
+
+IBM Research
+
+lr / bsz
+
+lr/bsz
+
+5.17x^-0.518
+
+3.81x^-0.503
+
+1.00E-4
+
+1.00E-4
+5.00E-5
+
+𝛾
+
+𝛾
+
+5.00E-5
+
+1.00E-5
+
+1.00E-5
+
+(a) 36M
+
+11
+
+0
+
+E+
+
+E+
+1
+00
+
+1.
+
+5.
+
+00
+
+0
+
+9
+
++1
+
+(b) 12M
+12M
+
+4.34x^-0.507
+121M
+4.46x^-0.508
+36M
+4.86x^-0.513
+
+3.76x^-0.502
+
+1.00E-4
+
+8.00E-5
+Average 𝛾
+
+5.00E-5
+
+𝛾
+
+E+
+
+Number of tokens
+
+Number of tokens
+
+lr / bsz
+
+0E
+
+11
+E+
+
+5.
+00
+
+0
+1.0
+
+1.
+0
+
+0
+1.0
+
+00
+
+0
+
+1
+E+
+
++
+0E
+
+1.
+
+9
+
+1.0
+
+E+
+9
+
+5.00E-6
+
+1.00E-5
+5.00E-6
+
+4.00E-5
+2.00E-5
+1.00E-5
+E+
+10
+E+
+11
+00
+1.
+
+5.
+00
+
+00
+
+1.
+
+5.
+00
+E
+1. +9
+00
+E+
+10
+
+9
+E+
+
+E+
+
+00
+
+E
+
+00
+
+5.
+
+11
+
+1.
+
+E+
+09
+E+
+10
+
+00
+
+00
+1.
+
+5.
+
+1.
+
+00
+
+E+
+
+09
+
+6.00E-6
+0
++1
+
+Number of Tokens
+
+Number of Tokens
+
+(c) 121M
+
+(d) All model sizes
+
+Figure 4: a, b, c: The γ of best three batch sizes v.s. The number of training tokens. (Dots could
+overlap.) d: The average γ of the three best batch sizes v.s. The number of training tokens. A
+power-law function can model the correlation between γ and T .
+
+However, this relationship between the number of training tokens and the optimal learning rate
+constrains the number of training steps to be specified before training. We also noticed that the
+equation tends to provide a small learning rate for a large-scale training corpus. For example, given a
+10 trillion token corpus and a batch size 1024, the predicted optimal learning rate is 0.0011. If we
+consider that µP will divide the learning rate by a factor of mwidth = dmodel /dbase for matrices inside
+the model, the actual learning rate will be very small for large models. While a small learning rate
+is good for final convergence, it is also likely to cause insufficient exploration at the beginning of
+training. To solve these issues, we propose a novel power learning rate scheduler in the next section.
+
+4
+
+P OWER S CHEDULER
+
+Inspired by previous observations, we propose a new power learning rate based on the observation
+from the previous section:
+
+ηpower (n) = min ηmax , β · anb
+(7)
+where β is the batch size, n is the number of tokens already trained, a is the amplitude of the learning
+rate, b is a power-law exponent for decaying the learning with respect to the number of trained tokens,
+and ηmax is the learning rate upper bound that rejects very large learning. Like the constant learning
+rate, the power learning rate also does not require specifying the number of training steps or total
+6
+
+IBM Research
+
+training tokens beforehand, since the learning rate only depends on the current number of training
+tokens.
+Like the WSD scheduler, we can combine the power learning rate with warmup and decay to get the
+final Power scheduler:
+
+n
+
+if n < Nwarmup
+ Nwarmup · ηpower (Nwarmup )
+(8)
+Power (n) = ηpower (n)
+if Nwarmup < n ≤ N − Ndecay
+
+f (n, N, N
+decay ) · ηpower (N − Ndecay ) if n > N − Ndecay
+
+Table 3: Hyperparameter search config for Power scheduler. The search range for a and b is decided
+based on our observation in Section 3.
+Model size
+
+36M
+
+Fixed hyperparameters
+Attention head size
+Number of layers
+Number of attention heads
+Embedding size
+MLP hidden size
+Initialization std
+Sequence Length
+Warmup tokens
+mwidth
+memb
+mresidual
+Max learning rate ηmax
+
+64
+32
+4
+256
+640
+0.1
+4096
+1B
+1
+12
+0.26
+0.02
+
+Variable hyperparameters
+Batch size β
+Training tokens T
+a
+b
+
+32, 64, 128, 256, 512
+2B, 4B, 8B, 16B, 32B, 64B, 128B
+[3, 5]
+[−0.6, −0.4]
+
+55
+
+56
+
+53
+
+54
+
+51
+
+52
+
+Test Perplexity
+
+Test Perplexity
+
+The Power scheduler requires three separate hyperparameters (ηmax , a, b), instead of only one hyperparameter required by the cosine and WSD schedulers. However, we expect these hyperparameters to
+transfer across different model sizes, number of training tokens, and batch sizes. Additionally, since
+Figure 1 shows that the ηmax has a very limited impact on the overall learning rate curve, we can
+simply set it to a large enough value. In this paper, we set ηmax to 0.02. Then, we conduct another
+hyperparameter search for a and b to find the optimal learning rate hyperparameter. Table 3 shows
+the configuration used in the Power scheduler hyperparameter search.
+
+49
+47
+45
+
+50
+48
+46
+
+43
+
+44
+3.0
+
+3.5
+
+4.0
+
+4.5
+
+-0.55
+
+a
+
+-0.50
+
+-0.45
+
+-0.40
+
+b
+
+Figure 5: Hyperparameter search results for 32B training tokens. Left: Test perplexity vs a. The test
+perplexity is not sensitive to different choices of a within the range of [3, 5]. Right: Test perplexity
+vs b. The test perplexity is more sensitive to the choices of b. The optimal b is between −0.52 and
+−0.51.
+7
+
+IBM Research
+
+16
+
+32
+
+64
+
+128
+
+256
+
+512
+
+16B
+
+32B
+
+64B
+
+-0.450
+-0.475
+
+b
+
+-0.500
+-0.525
+-0.550
+-0.575
+
+4B
+
+8B
+
+128B
+
+Number of Tokens
+
+Figure 6: Optimal a vs Number of training tokens. The optimal a is consistent across different
+numbers of training tokens.
+Figure 5 shows the hyperparameter search results for 32 billion training tokens. We observe that the
+test perplexity is not sensitive to different choices of a within our search range of [3, 5]. In contrast,
+the test perplexity is more sensitive to the choices of b. The optimal b is between −0.52 and −0.51.
+A similar observation has been made across different numbers of training tokens. Figure 6 shows
+that the optimal b for different β and T consistently falls within the range of [−0.49, −0.53] with few
+exceptions. Combining this and previous observations, we select a = 4 and b = −0.51 for the rest of
+this paper.
+
+5
+
+P RE - TRAINING E XPERIMENTS
+
+This section compares the Power scheduler with the WSD and Cosine scheduler across different
+scenarios. In the first part, we conduct a controlled experiment to train 1B transformer models
+and 1B mixture-of-experts (MoE) models with different learning rate schedulers to show that the
+Power scheduler is comparable to or better than other schedulers. In the second part, we take a
+more realistic setting, training a 3B transformer language model and a 3B MoE language model with
+high-quality data in the decay phase to compare with strong open-source language models. For all
+the Power scheduler experiments in this section, we will use the hyperparameters from Section 4,
+a = 4, b = −0.51, and ηmax = 0.02.
+5.1
+
+1B C ONTROLLED E XPERIMENT
+
+We train a series of 1B parameter dense and Mixture-of-Experts (MoE) transformer models using
+WSD, cosine, and Power schedulers. All models are trained with 1T tokens. We use the optimal
+hyperparameters proposed in MiniCPM (Hu et al., 2024) and adapt them to our 1B setting with
+µTransfer. All models are trained with batch size 1024. For WSD and cosine scheduler, we set
+η = 0.01, following the optimal learning rate from MiniCPM. For the Power and WSD scheduler, we
+exponentially decay the learning rate to 0 for the last 100B tokens. The MoE models are implemented
+with ScatterMoE (Tan et al., 2024). More model details can be found in Table 4.
+We evaluate all 1B models on language model tasks and multiple-choice tasks from LM evaluation Harness (Gao et al., 2024). The multiple-choice tasks include grade-school science questions
+(ARC, Clark et al. (2018)), yes/no questions (BoolQ, Clark et al. (2019)), common sense reasoning
+(Hellaswag, Zellers et al. (2019)), open book question answering (OpenBookQA, Mihaylov et al.
+(2018)), physical questions (PIQA, Bisk et al. (2020)), and Winograd schema task (Winogrande, Sakaguchi et al. (2021)). Table 5 shows the performance. The Power scheduler provides consistently
+better or comparable performance for both language modeling and downstream tasks. Surprisingly,
+8
+
+IBM Research
+
+Table 4: Hyperparameter for 1B and 3B models.
+Model
+
+1B Dense
+
+1B MoE
+
+PowerLM-3B
+
+PowerMoE-3B
+
+Embedding size
+Number of layers
+Attention head size
+Number of attention heads
+Number of KV heads
+MLP hidden size
+MLP activation
+Number of Experts
+MoE TopK
+Initialization std
+Sequence Length
+mwidth
+memb
+mresidual
+
+1536
+40
+64
+24
+24
+4096
+swiglu
+–
+–
+0.1
+4096
+6
+12
+0.22
+
+1024
+24
+64
+16
+8
+512
+swiglu
+32
+8
+0.1
+4096
+4
+12
+0.28
+
+2304
+40
+64
+36
+36
+9216
+swiglu
+–
+–
+0.1
+4096
+8
+12
+0.22
+
+1536
+32
+64
+24
+8
+512
+swiglu
+40
+8
+0.1
+4096
+6
+12
+0.22
+
+#Parameters
+#Active Parameters
+#Training tokens
+
+1.2B
+1.2B
+1T
+
+1.3B
+377M
+1.1T
+
+3.5B
+3.5B
+1.25T
+
+3.3B
+800M
+3T
+
+Table 5: Language Modeling and Zero-shot performance of 1B models. accn means accuracy with
+average log probability.
+Task
+Metric
+
+Wiki
+ppl
+
+ARC
+accn
+
+BoolQ
+acc
+
+Hellaswag
+accn
+
+OBQA
+accn
+
+PIQA
+accn
+
+WinoGrande
+acc
+
+Average
+
+Dense
+
+Cosine
+WSD
+Power
+
+14.5
+13.9
+13.8
+
+44.6
+43.0
+44.3
+
+63.5
+62.8
+65.6
+
+63.6
+64.8
+64.6
+
+37.6
+38.0
+37.0
+
+75.3
+74.5
+76.0
+
+61.3
+62.1
+61.8
+
+57.7
+57.6
+58.2
+
+MoE
+
+Cosine
+WSD
+Power
+
+15.7
+14.8
+14.6
+
+40.6
+43.9
+44.0
+
+63.6
+59.7
+60.4
+
+59.7
+61.0
+61.6
+
+35.2
+34.4
+36.0
+
+74.0
+76.0
+74.8
+
+57.2
+59.3
+58.3
+
+55.1
+55.7
+55.9
+
+even though we only performed a hyperparameter search on a small dense model, the hyperparameters
+still performed well on the MoE model.
+5.2
+
+3B R EALISTIC E XPERIMENT
+
+To compare performance against strong open-source language models, we pretrain two 3B language
+models: 1) PowerLM-3B, a 3B dense language model, and 2) PowerMoE-3B, a 3B MoE language
+model1 . We pretrain these two models using the two-stage training schema in Hu et al. (2024) and
+Power scheduler. Stage 1 linearly warms up the learning rate and then applies the power decay. The
+training corpus is a mix of large-scale, medium-quality open-source datasets with permissive licenses.
+PowerLM-3B is trained on 1T tokens, and PowerMoE-3B on 2.5T tokens. Stage 2 exponentially
+decays the learning rate to zero. The training corpus is a mix of stage 1 data and a small amount
+of high-quality open-source/synthetic corpora with permissive licenses. PowerLM-3B is trained on
+250B tokens, and PowerMoE-3B on 500B tokens. The training batch size is 1024.
+Table 6 shows the multi-choices performance of our model and state-of-the-art models. Table 7 shows
+MMLU and generative performance in the math and code domain. The results show that, despite
+being trained with relatively fewer tokens, our PowerLM-3B still achieves comparable performance
+with state-of-the-art 2B to 4B language models. Furthermore, our PowerMoE-3B uses only 800M
+active parameters but performs similarly to state-of-the-art 1B to 2B dense models.
+1
+
+PowerLM-3B and PowerMoE-3B are open-sourced at https://ibm.biz/BdKhLa.
+
+9
+
+IBM Research
+
+Table 6: Zero-shot performance on multiple-choice tasks.
+Task
+Metric
+
+ARC
+accn
+
+BoolQ
+acc
+
+Hellaswag
+accn
+
+OBQA
+accn
+
+PIQA
+accn
+
+WinoGrande
+acc
+
+Average
+
+Qwen1.5-4B
+Gemma2-2B
+PowerLM-3B
+
+50.6
+65.0
+60.5
+
+77.7
+72.8
+72.0
+
+71.5
+73.0
+74.6
+
+39.8
+41.4
+43.6
+
+77.0
+79.2
+79.9
+
+64.4
+68.9
+70.0
+
+63.5
+66.7
+66.8
+
+Qwen1.5-1.8B
+Qwen2-1.5B
+SmolLM-1.7B
+PowerMoE-3B
+
+47.1
+48.1
+59.9
+58.1
+
+66.3
+72.5
+66.1
+65.0
+
+60.9
+65.4
+65.6
+71.5
+
+34.2
+36.4
+42.0
+41.0
+
+74.0
+75.3
+75.7
+79.1
+
+60.8
+66.2
+60.5
+65.0
+
+57.2
+60.7
+61.7
+63.3
+
+Table 7: Performance on Math, Coding, and MMLU. The MATH 5-shot, exact matching setting
+is from Hendrycks et al. (2021), and the 4-shot, sympy matching setting is from Lewkowycz et al.
+(2022).
+Task
+Prompt
+Metric
+
+6
+
+GSM8k
+5-shot 8-shot,cot
+exact
+exact
+
+MATH
+5-shot 4-shot
+exact
+sympy
+
+HumanEval
+0-shot
+pass@1
+
+MBPP
+0-shot
+pass@1
+
+MMLU
+5-shot
+acc
+
+Qwen1.5-4B
+Gemma2-2B
+PowerLM-3B
+
+53.1
+23.9
+34.9
+
+54.8
+25.5
+49.7
+
+9.76
+9.80
+9.90
+
+12.8
+15.4
+15.2
+
+7.3
+19.5
+26.8
+
+30.6
+27.8
+33.6
+
+55.2
+53.0
+49.2
+
+SmolLM-1.7B
+Qwen1.5-1.8B
+Qwen2-1.5B
+PowerMoE-3B
+
+6.6
+34.7
+58.3
+25.9
+
+6.8
+37.3
+58.6
+38.4
+
+4.86
+5.66
+4.38
+9.26
+
+3.0
+9.6
+23.3
+14.8
+
+20.7
+4.30
+16.5
+20.1
+
+30.6
+21.6
+31.0
+32.4
+
+28.8
+45.6
+55.9
+42.8
+
+C ONCLUSION
+
+In this paper, we systematically study the relationship between optimal learning rate, batch size,
+and number of training tokens. We observed a power-law relation between these variables while
+using the WSD learning rate scheduler. Inspired by this observation, we propose a new learning rate
+scheduler, the Power scheduler, that is invariant with respect to the number of tokens and batch size.
+The experiment shows that combining the Power scheduler with Maximum Update Parameterization
+(µP) can consistently achieve impressive performance with one set of hyperparameters regardless of
+the number of training tokens, batch size, model size, and even model architecture.
+
+R EFERENCES
+Yonatan Bisk, Rowan Zellers, Jianfeng Gao, Yejin Choi, et al. Piqa: Reasoning about physical
+commonsense in natural language. In Proceedings of the AAAI conference on artificial intelligence,
+volume 34, pp. 7432–7439, 2020.
+Christopher Clark, Kenton Lee, Ming-Wei Chang, Tom Kwiatkowski, Michael Collins, and Kristina
+Toutanova. Boolq: Exploring the surprising difficulty of natural yes/no questions. arXiv preprint
+arXiv:1905.10044, 2019.
+Peter Clark, Isaac Cowhey, Oren Etzioni, Tushar Khot, Ashish Sabharwal, Carissa Schoenick, and
+Oyvind Tafjord. Think you have solved question answering? try arc, the ai2 reasoning challenge.
+arXiv preprint arXiv:1803.05457, 2018.
+Together Computer. Redpajama: An open source recipe to reproduce llama training dataset, 2023.
+URL https://github.com/togethercomputer/RedPajama-Data.
+Nolan Dey, Gurpreet Gosal, Hemant Khachane, William Marshall, Ribhu Pathria, Marvin Tom, Joel
+Hestness, et al. Cerebras-gpt: Open compute-optimal language models trained on the cerebras
+wafer-scale cluster. arXiv preprint arXiv:2304.03208, 2023.
+10
+
+IBM Research
+
+Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey, Abhishek Kadian, Ahmad Al-Dahle, Aiesha
+Letman, Akhil Mathur, Alan Schelten, Amy Yang, Angela Fan, et al. The llama 3 herd of models.
+arXiv preprint arXiv:2407.21783, 2024.
+Leo Gao, Jonathan Tow, Baber Abbasi, Stella Biderman, Sid Black, Anthony DiPofi, Charles Foster,
+Laurence Golding, Jeffrey Hsu, Alain Le Noac’h, Haonan Li, Kyle McDonell, Niklas Muennighoff,
+Chris Ociepa, Jason Phang, Laria Reynolds, Hailey Schoelkopf, Aviya Skowron, Lintang Sutawika,
+Eric Tang, Anish Thite, Ben Wang, Kevin Wang, and Andy Zou. A framework for few-shot
+language model evaluation, 07 2024. URL https://zenodo.org/records/12608602.
+Tom Gunter, Zirui Wang, Chong Wang, Ruoming Pang, Andy Narayanan, Aonan Zhang, Bowen
+Zhang, Chen Chen, Chung-Cheng Chiu, David Qiu, et al. Apple intelligence foundation language
+models. arXiv preprint arXiv:2407.21075, 2024.
+Alexander Hägele, Elie Bakouch, Atli Kosson, Loubna Ben Allal, Leandro Von Werra, and Martin
+Jaggi. Scaling laws and compute-optimal training beyond fixed training durations. arXiv preprint
+arXiv:2405.18392, 2024.
+Dan Hendrycks, Collin Burns, Saurav Kadavath, Akul Arora, Steven Basart, Eric Tang, Dawn Song,
+and Jacob Steinhardt. Measuring mathematical problem solving with the math dataset. NeurIPS,
+2021.
+Shengding Hu, Yuge Tu, Xu Han, Chaoqun He, Ganqu Cui, Xiang Long, Zhi Zheng, Yewei Fang,
+Yuxiang Huang, Weilin Zhao, et al. Minicpm: Unveiling the potential of small language models
+with scalable training strategies. arXiv preprint arXiv:2404.06395, 2024.
+Aitor Lewkowycz, Anders Andreassen, David Dohan, Ethan Dyer, Henryk Michalewski, Vinay Ramasesh, Ambrose Slone, Cem Anil, Imanol Schlag, Theo Gutman-Solo, et al. Solving quantitative
+reasoning problems with language models. Advances in Neural Information Processing Systems,
+35:3843–3857, 2022.
+Todor Mihaylov, Peter Clark, Tushar Khot, and Ashish Sabharwal. Can a suit of armor conduct
+electricity? a new dataset for open book question answering. arXiv preprint arXiv:1809.02789,
+2018.
+Jack W Rae, Sebastian Borgeaud, Trevor Cai, Katie Millican, Jordan Hoffmann, Francis Song, John
+Aslanides, Sarah Henderson, Roman Ring, Susannah Young, et al. Scaling language models:
+Methods, analysis & insights from training gopher. arXiv preprint arXiv:2112.11446, 2021.
+Keisuke Sakaguchi, Ronan Le Bras, Chandra Bhagavatula, and Yejin Choi. Winogrande: An
+adversarial winograd schema challenge at scale. Communications of the ACM, 64(9):99–106,
+2021.
+Yikang Shen, Zhen Guo, Tianle Cai, and Zengyi Qin. Jetmoe: Reaching llama2 performance with
+0.1 m dollars. arXiv preprint arXiv:2404.07413, 2024.
+Shawn Tan, Yikang Shen, Rameswar Panda, and Aaron Courville. Scattered mixture-of-experts
+implementation. arXiv preprint arXiv:2403.08245, 2024.
+Gemini Team, Rohan Anil, Sebastian Borgeaud, Yonghui Wu, Jean-Baptiste Alayrac, Jiahui Yu, Radu
+Soricut, Johan Schalkwyk, Andrew M Dai, Anja Hauth, et al. Gemini: a family of highly capable
+multimodal models. arXiv preprint arXiv:2312.11805, 2023.
+Gemma Team, Morgane Riviere, Shreya Pathak, Pier Giuseppe Sessa, Cassidy Hardin, Surya
+Bhupatiraju, Léonard Hussenot, Thomas Mesnard, Bobak Shahriari, Alexandre Ramé, et al.
+Gemma 2: Improving open language models at a practical size. arXiv preprint arXiv:2408.00118,
+2024.
+Greg Yang and Edward J Hu. Feature learning in infinite-width neural networks. arXiv preprint
+arXiv:2011.14522, 2020.
+Greg Yang, Edward J Hu, Igor Babuschkin, Szymon Sidor, Xiaodong Liu, David Farhi, Nick Ryder,
+Jakub Pachocki, Weizhu Chen, and Jianfeng Gao. Tensor programs v: Tuning large neural networks
+via zero-shot hyperparameter transfer. arXiv preprint arXiv:2203.03466, 2022.
+11
+
+IBM Research
+
+Greg Yang, Dingli Yu, Chen Zhu, and Soufiane Hayou. Tensor programs vi: Feature learning in
+infinite-depth neural networks. arXiv preprint arXiv:2310.02244, 2023.
+Rowan Zellers, Ari Holtzman, Yonatan Bisk, Ali Farhadi, and Yejin Choi. Hellaswag: Can a machine
+really finish your sentence? arXiv preprint arXiv:1905.07830, 2019.
+
+12
+
+

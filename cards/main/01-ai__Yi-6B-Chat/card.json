@@ -1,0 +1,64 @@
+{
+ "identity": {
+  "model_id": "01-ai/Yi-6B-Chat",
+  "revision": "2dbf63b0cb7bc493c0243502c6e6111a36e3a093",
+  "developed_by": "01-ai",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2023-11-22"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 6061035520,
+  "context_length": 4096,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": {
+   "value": 3000000000000,
+   "unit": "tokens"
+  },
+  "data_cutoff": "2023-06",
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2403.04652",
+   "https://arxiv.org/abs/2401.11944"
+  ],
+  "code_repository": [
+   "https://github.com/01-ai/Yi"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T15:58:12Z",
+  "registry_revision": "f84e8aec"
+ }
+}

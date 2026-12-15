@@ -1,0 +1,321 @@
+{
+ "model_id": "LLM360/K2-V2-Instruct",
+ "requested_as": "LLM360/K2-V2-Instruct",
+ "revision": "6ef3e31ccda25fa16bf0f5e4d8cb8273edde7d18",
+ "run": {
+  "id": "2026-12-15T15-56-50Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "e0c292ef",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 98,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 8351,
+    "completion_tokens": 1155,
+    "cost": 0.00112146496,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/LLM360/K2-V2-Instruct",
+   "fetched_at": "2026-12-15T16:23:05Z",
+   "status": "fetched",
+   "sha256": "566b1a3d8ac490e17427a37747af7c60d5999c0084cbdab5aa9ebffab00d5264",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/IFM/K2-V2-Instruct/resolve/6ef3e31ccda25fa16bf0f5e4d8cb8273edde7d18/config.json",
+   "fetched_at": "2026-12-15T16:23:06Z",
+   "status": "fetched",
+   "sha256": "4c7dd51f2ab007e7e927793c7f52aacfac17572219493f605896c58f0a868859",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/IFM/K2-V2-Instruct/resolve/6ef3e31ccda25fa16bf0f5e4d8cb8273edde7d18/README.md",
+   "fetched_at": "2026-12-15T16:23:06Z",
+   "status": "fetched, read",
+   "sha256": "ca3d3181957da687f518b6433db6b66c9b456544d15a348b78d6364a64996e1e",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2512.06201.txt",
+   "url": "https://arxiv.org/abs/2512.06201",
+   "status": "does not name the model",
+   "sha256_of_pdf": "f56010ada2cee08b2c522a2e851d20d17bceda74428d8af6a29fcdb1f5825c80",
+   "fetched_at": "2026-12-15T16:23:15Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:51Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:51Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "note": "Hugging Face answers under the name IFM/K2-V2-Instruct",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/LLM360/K2-V2-Instruct"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": null,
+   "reason": "the Hub record has no task type"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/LLM360/K2-V2-Instruct"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/LLM360/K2-V2-Instruct"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "declared_but_not_listed": [
+    "LLM360/K2-V2"
+   ],
+   "url": "https://huggingface.co/api/models/LLM360/K2-V2-Instruct"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/IFM/K2-V2-Instruct/resolve/6ef3e31ccda25fa16bf0f5e4d8cb8273edde7d18/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/LLM360/K2-V2-Instruct"
+  },
+  "specifications.num_parameters": {
+   "filled_by": null,
+   "reason": "the Hub record has no counts of the stored tensors"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/IFM/K2-V2-Instruct/resolve/6ef3e31ccda25fa16bf0f5e4d8cb8273edde7d18/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": null,
+   "reason": "the Hub record has no counts of the stored tensors"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 84,
+     "to": 84,
+     "line_from": 264,
+     "line_to": 264,
+     "section": [
+      "K2-V2-Instruct",
+      "Model Description"
+     ],
+     "quote": "- **Language(s) (NLP):** English",
+     "about": "model",
+     "value": [
+      "en"
+     ],
+     "url": "https://huggingface.co/IFM/K2-V2-Instruct/blob/6ef3e31ccda25fa16bf0f5e4d8cb8273edde7d18/README.md?code=true#L264-L264"
+    }
+   ],
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/LLM360/K2-V2-Instruct"
+  },
+  "specifications.library": {
+   "filled_by": null,
+   "reason": "Hugging Face shows no library for the repository"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/LLM360/K2-V2-Instruct"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/LLM360/K2-V2-Instruct"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "class of the model"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/LLM360/K2-V2-Instruct"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.architectures",
+   "url": "https://huggingface.co/api/models/LLM360/K2-V2-Instruct"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [
+    "reasoning_effort"
+   ],
+   "marks": [
+    "</think>",
+    "<think>"
+   ],
+   "url": "https://huggingface.co/api/models/LLM360/K2-V2-Instruct"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": true,
+   "tools_as_a_field_of_a_message": true,
+   "url": "https://huggingface.co/api/models/LLM360/K2-V2-Instruct"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 60,
+     "to": 61,
+     "line_from": 228,
+     "line_to": 228,
+     "section": [
+      "K2-V2-Instruct",
+      "Evaluation Summary"
+     ],
+     "quote": "Below we report the evaluation results for K2-V2 after supervised fine-tuning (SFT). These variants correspond to three levels of reasoning effort (Low < Medium < High).",
+     "about": "family",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/IFM/K2-V2-Instruct/blob/6ef3e31ccda25fa16bf0f5e4d8cb8273edde7d18/README.md?code=true#L228-L228"
+    }
+   ],
+   "url": "https://huggingface.co/IFM/K2-V2-Instruct/resolve/6ef3e31ccda25fa16bf0f5e4d8cb8273edde7d18/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 6,
+   "first": "pytorch_model-00001-of-00006.bin",
+   "url": "https://huggingface.co/api/models/LLM360/K2-V2-Instruct"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/LLM360/K2-V2-Instruct"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 1 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 2,
+     "to": 2,
+     "line_from": 13,
+     "line_to": 13,
+     "section": [
+      "K2-V2-Instruct"
+     ],
+     "quote": "📚 [Tech Report](https://www.llm360.ai/reports/K2_V2_report.pdf) - 📝 [Training Code](https://github.com/llm360/k2v2_train) - 🏢 [Evaluation Code](https://github.com/llm360/eval360)",
+     "about": "model",
+     "value": "https://github.com/llm360/k2v2_train",
+     "url": "https://huggingface.co/IFM/K2-V2-Instruct/blob/6ef3e31ccda25fa16bf0f5e4d8cb8273edde7d18/README.md?code=true#L13-L13"
+    }
+   ],
+   "url": "https://huggingface.co/IFM/K2-V2-Instruct/resolve/6ef3e31ccda25fa16bf0f5e4d8cb8273edde7d18/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/LLM360/K2-V2-Instruct"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

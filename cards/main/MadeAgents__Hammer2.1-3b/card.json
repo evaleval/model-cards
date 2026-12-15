@@ -1,0 +1,64 @@
+{
+ "identity": {
+  "model_id": "MadeAgents/Hammer2.1-3b",
+  "revision": "702ce4215e1391cb000a9c037b86b997660750f3",
+  "developed_by": "MadeAgents",
+  "model_type": null,
+  "license": "qwen-research",
+  "release_date": "2024-12-12"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Qwen/Qwen2.5-Coder-3B-Instruct",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 3085383680,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": null,
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": [
+   "Salesforce/xlam-function-calling-60k",
+   "MadeAgents/xlam-irrelevance-7.5k"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": [
+   "https://github.com/MadeAgents/Hammer"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:20:54Z",
+  "registry_revision": "f84e8aec"
+ }
+}

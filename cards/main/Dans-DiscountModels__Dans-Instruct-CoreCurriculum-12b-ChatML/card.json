@@ -1,0 +1,65 @@
+{
+ "identity": {
+  "model_id": "Dans-DiscountModels/Dans-Instruct-CoreCurriculum-12b-ChatML",
+  "revision": "56925fafe6a543e224db36864dd0927171542776",
+  "developed_by": "Dans-DiscountModels",
+  "model_type": null,
+  "license": "apache-2.0",
+  "release_date": "2024-09-04"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "mistralai/Mistral-Nemo-Base-2407",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 12247782400,
+  "context_length": 1024000,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": null,
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "PocketDoc/Dans-MemoryCore-CoreCurriculum-Small"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:04:28Z",
+  "registry_revision": "f84e8aec"
+ }
+}

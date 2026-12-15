@@ -1,0 +1,67 @@
+{
+ "identity": {
+  "model_id": "macadeliccc/Samantha-Qwen-2-7B",
+  "revision": "59058972fa9b56d132d04589eb17cbba277c2826",
+  "developed_by": "macadeliccc",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-06-15"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Qwen/Qwen2-7B",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 7615616512,
+  "context_length": 131072,
+  "precision": [
+   "F16"
+  ],
+  "languages": [
+   "en",
+   "zh"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "macadeliccc/opus_samantha",
+   "HuggingfaceH4/ultrachat_200k",
+   "teknium/OpenHermes-2.5",
+   "Sao10K/Claude-3-Opus-Instruct-15K"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:25:42Z",
+  "registry_revision": "f84e8aec"
+ }
+}

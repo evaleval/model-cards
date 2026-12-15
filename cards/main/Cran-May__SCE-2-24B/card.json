@@ -1,0 +1,71 @@
+{
+ "identity": {
+  "model_id": "Cran-May/SCE-2-24B",
+  "revision": "6a477b347fa6c0ce76bcaf353ddc282dd1cc75c3",
+  "developed_by": "Cran-May",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2025-02-03"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "AlSamCur123/Mistral-Small3-24B-InstructContinuedFine",
+    "relationship": "merge"
+   },
+   {
+    "id": "dphn/Dolphin3.0-Mistral-24B",
+    "relationship": "merge"
+   },
+   {
+    "id": "huihui-ai/Mistral-Small-24B-Instruct-2501-abliterated",
+    "relationship": "merge"
+   },
+   {
+    "id": "trashpanda-org/MS-24B-Instruct-Mullein-v0",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 23572403200,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:04:49Z",
+  "registry_revision": "f84e8aec"
+ }
+}

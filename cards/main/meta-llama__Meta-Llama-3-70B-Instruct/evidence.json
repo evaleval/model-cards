@@ -1,0 +1,371 @@
+{
+ "model_id": "meta-llama/Meta-Llama-3-70B-Instruct",
+ "requested_as": "meta-llama/Meta-Llama-3-70B-Instruct",
+ "revision": "50fd307e57011801c7833c87efa1984ddf2db42f",
+ "run": {
+  "id": "2026-12-15T15-56-52Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "540a24ee",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 149,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 7620,
+    "completion_tokens": 6343,
+    "cost": 0.00250209288,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/meta-llama/Meta-Llama-3-70B-Instruct",
+   "fetched_at": "2026-12-15T16:30:06Z",
+   "status": "fetched",
+   "sha256": "a2a30daf6f2babd3216b335ec9dd4036190b1e7535145029cf2cde6f1495fc04",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/meta-llama/Meta-Llama-3-70B-Instruct/resolve/50fd307e57011801c7833c87efa1984ddf2db42f/config.json",
+   "fetched_at": "2026-12-15T16:30:06Z",
+   "status": "needs a login (HTTP 401)",
+   "in_sources": false
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/meta-llama/Meta-Llama-3-70B-Instruct/resolve/50fd307e57011801c7833c87efa1984ddf2db42f/README.md",
+   "fetched_at": "2026-12-15T16:30:07Z",
+   "status": "fetched, read",
+   "sha256": "0e3d8f7434fdc81990f0310a73d0e562bdf2420df4a3c2c85dad532d5bfd3b6c",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:53Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:53Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/meta-llama/Meta-Llama-3-70B-Instruct"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/meta-llama/Meta-Llama-3-70B-Instruct"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/meta-llama/Meta-Llama-3-70B-Instruct"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/meta-llama/Meta-Llama-3-70B-Instruct"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "url": "https://huggingface.co/api/models/meta-llama/Meta-Llama-3-70B-Instruct"
+  },
+  "lineage.successors": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.new_version",
+   "url": "https://huggingface.co/api/models/meta-llama/Meta-Llama-3-70B-Instruct"
+  },
+  "specifications.architecture_type": {
+   "filled_by": null,
+   "reason": "config.json needs a login (HTTP 401), so it cannot be said whether the model has experts"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/meta-llama/Meta-Llama-3-70B-Instruct"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/meta-llama/Meta-Llama-3-70B-Instruct"
+  },
+  "specifications.context_length": {
+   "filled_by": null,
+   "reason": "config.json needs a login (HTTP 401)"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/meta-llama/Meta-Llama-3-70B-Instruct"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 24,
+     "to": 24,
+     "line_from": 277,
+     "line_to": 277,
+     "section": [
+      "Intended Use"
+     ],
+     "quote": "**Intended Use Cases** Llama 3 is intended for commercial and research use in English.",
+     "about": "family",
+     "value": [
+      "en"
+     ],
+     "url": "https://huggingface.co/meta-llama/Meta-Llama-3-70B-Instruct/blob/50fd307e57011801c7833c87efa1984ddf2db42f/README.md?code=true#L277-L277"
+    }
+   ],
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/meta-llama/Meta-Llama-3-70B-Instruct"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/meta-llama/Meta-Llama-3-70B-Instruct"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/meta-llama/Meta-Llama-3-70B-Instruct"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/meta-llama/Meta-Llama-3-70B-Instruct"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/meta-llama/Meta-Llama-3-70B-Instruct"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/meta-llama/Meta-Llama-3-70B-Instruct"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/meta-llama/Meta-Llama-3-70B-Instruct"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/meta-llama/Meta-Llama-3-70B-Instruct"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 55,
+     "to": 55,
+     "line_from": 394,
+     "line_to": 394,
+     "section": [
+      "Training Data"
+     ],
+     "quote": "The fine-tuning data includes publicly available instruction datasets, as well as over 10M human-annotated examples.",
+     "words": "10M",
+     "bound": "over",
+     "about": "model",
+     "value": {
+      "value": 10000000,
+      "unit": "examples"
+     },
+     "url": "https://huggingface.co/meta-llama/Meta-Llama-3-70B-Instruct/blob/50fd307e57011801c7833c87efa1984ddf2db42f/README.md?code=true#L394-L394"
+    }
+   ],
+   "about_a_base_model": [
+    {
+     "from": 13,
+     "to": 13,
+     "line_from": 251,
+     "line_to": 260,
+     "section": [
+      "Model Details"
+     ],
+     "quote": "<tr>\n   <td>70B\n   </td>\n   <td>8k\n   </td>\n   <td>Yes\n   </td>\n   <td>December, 2023\n   </td>\n  </tr>",
+     "words": "15T+",
+     "bound": "+",
+     "about": "base",
+     "value": {
+      "value": 15000000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/meta-llama/Meta-Llama-3-70B-Instruct/blob/50fd307e57011801c7833c87efa1984ddf2db42f/README.md?code=true#L251-L260"
+    }
+   ],
+   "url": "https://huggingface.co/meta-llama/Meta-Llama-3-70B-Instruct/resolve/50fd307e57011801c7833c87efa1984ddf2db42f/README.md"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model. What it states about a base model does not count. The README speaks of a cutoff, so the chat template does not count",
+   "about_a_base_model": [
+    {
+     "from": 57,
+     "to": 57,
+     "line_from": 396,
+     "line_to": 396,
+     "section": [
+      "Training Data"
+     ],
+     "quote": "**Data Freshness** The pretraining data has a cutoff of March 2023 for the 7B and December 2023 for the 70B models respectively.",
+     "words": "December 2023",
+     "about": "base",
+     "value": "2023-12",
+     "url": "https://huggingface.co/meta-llama/Meta-Llama-3-70B-Instruct/blob/50fd307e57011801c7833c87efa1984ddf2db42f/README.md?code=true#L396-L396"
+    }
+   ],
+   "chat_template": {
+    "value": null,
+    "filled_by": null,
+    "reason": "the chat template names no cutoff"
+   }
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 10,
+     "to": 10,
+     "line_from": 215,
+     "line_to": 215,
+     "section": [
+      "Model Details"
+     ],
+     "quote": "The tuned versions use supervised fine-tuning (SFT) and reinforcement learning with human feedback (RLHF) to align with human preferences for helpfulness and safety.",
+     "about": "family",
+     "value": [
+      "instruction-tuned",
+      "aligned"
+     ],
+     "url": "https://huggingface.co/meta-llama/Meta-Llama-3-70B-Instruct/blob/50fd307e57011801c7833c87efa1984ddf2db42f/README.md?code=true#L215-L215"
+    }
+   ],
+   "url": "https://huggingface.co/meta-llama/Meta-Llama-3-70B-Instruct/resolve/50fd307e57011801c7833c87efa1984ddf2db42f/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 30,
+   "first": "model-00001-of-00030.safetensors",
+   "url": "https://huggingface.co/api/models/meta-llama/Meta-Llama-3-70B-Instruct"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/meta-llama/Meta-Llama-3-70B-Instruct"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 36,
+     "to": 36,
+     "line_from": 327,
+     "line_to": 327,
+     "section": [
+      "How to use",
+      "Use with `llama3`"
+     ],
+     "quote": "Please, follow the instructions in the [repository](https://github.com/meta-llama/llama3).",
+     "about": "model",
+     "value": "https://github.com/meta-llama/llama3",
+     "url": "https://huggingface.co/meta-llama/Meta-Llama-3-70B-Instruct/blob/50fd307e57011801c7833c87efa1984ddf2db42f/README.md?code=true#L327-L327"
+    }
+   ],
+   "url": "https://huggingface.co/meta-llama/Meta-Llama-3-70B-Instruct/resolve/50fd307e57011801c7833c87efa1984ddf2db42f/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/meta-llama/Meta-Llama-3-70B-Instruct"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

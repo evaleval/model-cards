@@ -1,0 +1,356 @@
+{
+ "model_id": "meta-llama/Llama-3.1-70B",
+ "requested_as": "meta-llama/Llama-3.1-70B",
+ "revision": "349b2ddb53ce8f2849a6c168a81980ab25258dac",
+ "run": {
+  "id": "2026-12-15T15-56-58Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "1e0746e0",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 187,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 9064,
+    "completion_tokens": 6410,
+    "cost": 0.00263896752,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-3.1-70B",
+   "fetched_at": "2026-12-15T16:26:48Z",
+   "status": "fetched",
+   "sha256": "c558c8dc2dbf19b022577bcf92877d9e5ffb928ccbb25f700764bd5fc1298ba6",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/meta-llama/Llama-3.1-70B/resolve/349b2ddb53ce8f2849a6c168a81980ab25258dac/config.json",
+   "fetched_at": "2026-12-15T16:26:48Z",
+   "status": "needs a login (HTTP 401)",
+   "in_sources": false
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/meta-llama/Llama-3.1-70B/resolve/349b2ddb53ce8f2849a6c168a81980ab25258dac/README.md",
+   "fetched_at": "2026-12-15T16:26:49Z",
+   "status": "fetched, read",
+   "sha256": "0bc1f8efa8723179725fae43ba23727db1cd9f1cde501e66d0f64c88a37e4664",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2204.05149.txt",
+   "url": "https://arxiv.org/abs/2204.05149",
+   "status": "does not name the model",
+   "sha256_of_pdf": "99baa6948df14609dcbbc078cbef024bebb2fd62e842c027cb8859e5f5814701",
+   "fetched_at": "2026-11-23T02:29:36Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:59Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:59Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-3.1-70B"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-3.1-70B"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-3.1-70B"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-3.1-70B"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": null,
+   "reason": "config.json needs a login (HTTP 401), so it cannot be said whether the model has experts"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-3.1-70B"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-3.1-70B"
+  },
+  "specifications.context_length": {
+   "filled_by": null,
+   "reason": "config.json needs a login (HTTP 401)"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-3.1-70B"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 11,
+     "to": 11,
+     "line_from": 278,
+     "line_to": 278,
+     "section": [
+      "Model Information"
+     ],
+     "quote": "**Supported languages:** English, German, French, Italian, Portuguese, Hindi, Spanish, and Thai.",
+     "about": "family",
+     "value": [
+      "en",
+      "de",
+      "fr",
+      "it",
+      "pt",
+      "hi",
+      "es",
+      "th"
+     ],
+     "url": "https://huggingface.co/meta-llama/Llama-3.1-70B/blob/349b2ddb53ce8f2849a6c168a81980ab25258dac/README.md?code=true#L278-L278"
+    }
+   ],
+   "metadata_codes": [
+    "en",
+    "de",
+    "fr",
+    "it",
+    "pt",
+    "hi",
+    "es",
+    "th"
+   ],
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-3.1-70B"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-3.1-70B"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-3.1-70B"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-3.1-70B"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-3.1-70B"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-3.1-70B"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 9,
+     "to": 9,
+     "line_from": 251,
+     "line_to": 262,
+     "section": [
+      "Model Information"
+     ],
+     "quote": "<tr>\n   <td>70B\n   </td>\n   <td>Multilingual Text\n   </td>\n   <td>Multilingual Text and code\n   </td>\n   <td>128k\n   </td>\n   <td>Yes\n   </td>\n  </tr>",
+     "words": "15T+",
+     "bound": "+",
+     "about": "model",
+     "value": {
+      "value": 15000000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/meta-llama/Llama-3.1-70B/blob/349b2ddb53ce8f2849a6c168a81980ab25258dac/README.md?code=true#L251-L262"
+    }
+   ],
+   "url": "https://huggingface.co/meta-llama/Llama-3.1-70B/resolve/349b2ddb53ce8f2849a6c168a81980ab25258dac/README.md"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 9,
+     "to": 9,
+     "line_from": 251,
+     "line_to": 262,
+     "section": [
+      "Model Information"
+     ],
+     "quote": "<tr>\n   <td>70B\n   </td>\n   <td>Multilingual Text\n   </td>\n   <td>Multilingual Text and code\n   </td>\n   <td>128k\n   </td>\n   <td>Yes\n   </td>\n  </tr>",
+     "words": "December 2023",
+     "about": "model",
+     "value": "2023-12",
+     "url": "https://huggingface.co/meta-llama/Llama-3.1-70B/blob/349b2ddb53ce8f2849a6c168a81980ab25258dac/README.md?code=true#L251-L262"
+    }
+   ],
+   "url": "https://huggingface.co/meta-llama/Llama-3.1-70B/resolve/349b2ddb53ce8f2849a6c168a81980ab25258dac/README.md"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 62,
+     "to": 63,
+     "line_from": 427,
+     "line_to": 450,
+     "section": [
+      "Benchmark scores",
+      "Base pretrained models"
+     ],
+     "quote": "### Base pretrained models\n\n\n<table>\n  <tr>\n   <td><strong>Category</strong>\n   </td>\n   <td><strong>Benchmark</strong>\n   </td>\n   <td><strong># Shots</strong>\n   </td>\n   <td><strong>Metric</strong>\n   </td>\n   <td><strong>Llama 3 8B</strong>\n   </td>\n   <td><strong>Llama 3.1 8B</strong>\n   </td>\n   <td><strong>Llama 3 70B</strong>\n   </td>\n   <td><strong>Llama 3.1 70B</strong>\n   </td>\n   <td><strong>Llama 3.1 405B</strong>\n   </td>\n  </tr>",
+     "about": "model",
+     "value": [
+      "pretrained-only"
+     ],
+     "url": "https://huggingface.co/meta-llama/Llama-3.1-70B/blob/349b2ddb53ce8f2849a6c168a81980ab25258dac/README.md?code=true#L427-L450"
+    }
+   ],
+   "url": "https://huggingface.co/meta-llama/Llama-3.1-70B/resolve/349b2ddb53ce8f2849a6c168a81980ab25258dac/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 30,
+   "first": "model-00001-of-00030.safetensors",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-3.1-70B"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-3.1-70B"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 1 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 20,
+     "to": 20,
+     "line_from": 288,
+     "line_to": 288,
+     "section": [
+      "Model Information"
+     ],
+     "quote": "For more technical information about generation parameters and recipes for how to use Llama 3.1 in applications, please go [here](https://github.com/meta-llama/llama-recipes).",
+     "about": "family",
+     "value": "https://github.com/meta-llama/llama-recipes",
+     "url": "https://huggingface.co/meta-llama/Llama-3.1-70B/blob/349b2ddb53ce8f2849a6c168a81980ab25258dac/README.md?code=true#L288-L288"
+    }
+   ],
+   "url": "https://huggingface.co/meta-llama/Llama-3.1-70B/resolve/349b2ddb53ce8f2849a6c168a81980ab25258dac/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-3.1-70B"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

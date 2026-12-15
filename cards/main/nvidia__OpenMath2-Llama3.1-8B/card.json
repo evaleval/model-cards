@@ -1,0 +1,67 @@
+{
+ "identity": {
+  "model_id": "nvidia/OpenMath2-Llama3.1-8B",
+  "revision": "0f9db814ea4acd66485b9e6679b3e58df8663875",
+  "developed_by": "nvidia",
+  "model_type": "text-generation",
+  "license": "llama3.1",
+  "release_date": "2024-09-30"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "meta-llama/Llama-3.1-8B",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 8030261248,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": [
+   "nvidia/OpenMathInstruct-2"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2410.01560"
+  ],
+  "code_repository": [
+   "https://github.com/NVIDIA/NeMo-Skills"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:35:04Z",
+  "registry_revision": "f84e8aec"
+ }
+}

@@ -1,0 +1,454 @@
+{
+ "model_id": "utter-project/EuroLLM-22B-2512",
+ "requested_as": "utter-project/EuroLLM-22B-2512",
+ "revision": "ec71dcbaa436cd5dac586c1bfc3b347f26bfbd0f",
+ "run": {
+  "id": "2026-12-15T15-56-48Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "16998a6a",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 52,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 2441,
+    "completion_tokens": 1277,
+    "cost": 0.00057815296,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/utter-project/EuroLLM-22B-2512",
+   "fetched_at": "2026-12-15T16:46:28Z",
+   "status": "fetched",
+   "sha256": "e355785fe981e872c44efb40fd4c67820b6d27ce78b979ef8a207d382f7494a8",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/utter-project/EuroLLM-22B-2512/resolve/ec71dcbaa436cd5dac586c1bfc3b347f26bfbd0f/config.json",
+   "fetched_at": "2026-12-15T16:46:29Z",
+   "status": "needs a login (HTTP 401)",
+   "in_sources": false
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/utter-project/EuroLLM-22B-2512/resolve/ec71dcbaa436cd5dac586c1bfc3b347f26bfbd0f/README.md",
+   "fetched_at": "2026-12-15T16:46:29Z",
+   "status": "fetched, read",
+   "sha256": "108fa435ab1ef8284e156bb31f62e65db683832e5093d6e42c989ace76485aff",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2602.05879.txt",
+   "url": "https://arxiv.org/abs/2602.05879",
+   "status": "does not name the model",
+   "sha256_of_pdf": "904a51563c7103be383bc60761a34820b6256ca016725505f10b399cf7f5c289",
+   "fetched_at": "2026-11-30T14:47:39Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:49Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:49Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/utter-project/EuroLLM-22B-2512"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/utter-project/EuroLLM-22B-2512"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/utter-project/EuroLLM-22B-2512"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/utter-project/EuroLLM-22B-2512"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": null,
+   "reason": "config.json needs a login (HTTP 401), so it cannot be said whether the model has experts"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/utter-project/EuroLLM-22B-2512"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/utter-project/EuroLLM-22B-2512"
+  },
+  "specifications.context_length": {
+   "filled_by": null,
+   "reason": "config.json needs a login (HTTP 401)"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/utter-project/EuroLLM-22B-2512"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 6,
+     "to": 6,
+     "line_from": 52,
+     "line_to": 52,
+     "section": [
+      "Model Card for EuroLLM-22B"
+     ],
+     "quote": "- **Language(s) (NLP):** Bulgarian, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hungarian, Irish, Italian, Latvian, Lithuanian, Maltese, Polish, Portuguese, Romanian, Slovak, Slovenian, Spanish, Swedish, Arabic, Catalan, Chinese, Galician, Hindi, Japanese, Korean, Norwegian, Russian, Turkish, and Ukrainian.",
+     "about": "model",
+     "value": [
+      "bg",
+      "hr",
+      "cs",
+      "da",
+      "nl",
+      "en",
+      "et",
+      "fi",
+      "fr",
+      "de",
+      "el",
+      "hu",
+      "ga",
+      "it",
+      "lv",
+      "lt",
+      "mt",
+      "pl",
+      "pt",
+      "ro",
+      "sk",
+      "sl",
+      "es",
+      "sv",
+      "ar",
+      "ca",
+      "zh",
+      "gl",
+      "hi",
+      "ja",
+      "ko",
+      "no",
+      "ru",
+      "tr",
+      "uk"
+     ],
+     "url": "https://huggingface.co/utter-project/EuroLLM-22B-2512/blob/ec71dcbaa436cd5dac586c1bfc3b347f26bfbd0f/README.md?code=true#L52-L52"
+    }
+   ],
+   "metadata_codes": [
+    "en",
+    "de",
+    "es",
+    "fr",
+    "it",
+    "pt",
+    "pl",
+    "nl",
+    "tr",
+    "sv",
+    "cs",
+    "el",
+    "hu",
+    "ro",
+    "fi",
+    "uk",
+    "sl",
+    "sk",
+    "da",
+    "lt",
+    "lv",
+    "et",
+    "bg",
+    "no",
+    "ca",
+    "hr",
+    "ga",
+    "mt",
+    "gl",
+    "zh",
+    "ru",
+    "ko",
+    "ja",
+    "ar",
+    "hi"
+   ],
+   "url": "https://huggingface.co/api/models/utter-project/EuroLLM-22B-2512"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/utter-project/EuroLLM-22B-2512"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/utter-project/EuroLLM-22B-2512"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/utter-project/EuroLLM-22B-2512"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/utter-project/EuroLLM-22B-2512"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/utter-project/EuroLLM-22B-2512"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states several values for this model, and no rule picks one ({\"unit\": \"tokens\", \"value\": 100000000000}, {\"unit\": \"tokens\", \"value\": 3600000000000}, {\"unit\": \"tokens\", \"value\": 4000000000000}, {\"unit\": \"tokens\", \"value\": 400000000000})",
+   "passages": [
+    {
+     "from": 10,
+     "to": 10,
+     "line_from": 58,
+     "line_to": 58,
+     "section": [
+      "Model Card for EuroLLM-22B",
+      "Model Details"
+     ],
+     "quote": "EuroLLM-22B is a 22B parameter model trained on 4 trillion tokens divided across the considered languages and several data sources: Web data, parallel data (en-xx and xx-en), and high-quality datasets.",
+     "words": "4 trillion",
+     "about": "model",
+     "value": {
+      "value": 4000000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/utter-project/EuroLLM-22B-2512/blob/ec71dcbaa436cd5dac586c1bfc3b347f26bfbd0f/README.md?code=true#L58-L58"
+    },
+    {
+     "from": 31,
+     "to": 31,
+     "line_from": 83,
+     "line_to": 83,
+     "section": [
+      "Model Card for EuroLLM-22B",
+      "Model Details",
+      "Pre-training"
+     ],
+     "quote": "EuroLLM-22B was trained on approximately 4 trillion tokens, using 400 Nvidia H100 GPUs on the MareNostrum5 supercomputer, thanks to an EuroHPC extreme-scale access grant.",
+     "words": "4 trillion",
+     "bound": "approximately",
+     "about": "model",
+     "value": {
+      "value": 4000000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/utter-project/EuroLLM-22B-2512/blob/ec71dcbaa436cd5dac586c1bfc3b347f26bfbd0f/README.md?code=true#L83-L83"
+    },
+    {
+     "from": 33,
+     "to": 33,
+     "line_from": 85,
+     "line_to": 87,
+     "section": [
+      "Model Card for EuroLLM-22B",
+      "Model Details",
+      "Pre-training"
+     ],
+     "quote": "<ol>\n<li>Initial Pre-training (3.6 trillion tokens) \nThis phase includes the warm-up and constant learning rate stages, during which the model is trained on a mixture of web data alongside higher quality sources such as parallel data, Wikipedia, Arxiv, books, math, code and Apollo datasets.",
+     "words": "3.6 trillion",
+     "about": "model",
+     "value": {
+      "value": 3600000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/utter-project/EuroLLM-22B-2512/blob/ec71dcbaa436cd5dac586c1bfc3b347f26bfbd0f/README.md?code=true#L85-L87"
+    },
+    {
+     "from": 35,
+     "to": 35,
+     "line_from": 89,
+     "line_to": 89,
+     "section": [
+      "Model Card for EuroLLM-22B",
+      "Model Details",
+      "Pre-training"
+     ],
+     "quote": "<li>Annealing (400 billion tokens) During this phase, there is a linear decay of the learning rate and we adjust the data mix to reduce the proportion of web data while increasing the multilingual content and select the highest quality data—by making use of quality filters such as [CometKiwi-22](https://huggingface.co/Unbabel/wmt22-cometkiwi-da) and [EuroFilter](https://huggingface.co/utter-project/EuroFilter-v1).",
+     "words": "400 billion",
+     "about": "model",
+     "value": {
+      "value": 400000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/utter-project/EuroLLM-22B-2512/blob/ec71dcbaa436cd5dac586c1bfc3b347f26bfbd0f/README.md?code=true#L89-L89"
+    },
+    {
+     "from": 37,
+     "to": 37,
+     "line_from": 91,
+     "line_to": 91,
+     "section": [
+      "Model Card for EuroLLM-22B",
+      "Model Details",
+      "Pre-training"
+     ],
+     "quote": "<li>Annealing to Zero (100 billion tokens) In this final stage, the learning rate decays linearly to zero.",
+     "words": "100 billion",
+     "about": "model",
+     "value": {
+      "value": 100000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/utter-project/EuroLLM-22B-2512/blob/ec71dcbaa436cd5dac586c1bfc3b347f26bfbd0f/README.md?code=true#L91-L91"
+    }
+   ]
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 40,
+     "to": 40,
+     "line_from": 96,
+     "line_to": 96,
+     "section": [
+      "Model Card for EuroLLM-22B",
+      "Model Details",
+      "Post-training"
+     ],
+     "quote": "This model was not post-trained.",
+     "about": "model",
+     "value": [
+      "pretrained-only"
+     ],
+     "url": "https://huggingface.co/utter-project/EuroLLM-22B-2512/blob/ec71dcbaa436cd5dac586c1bfc3b347f26bfbd0f/README.md?code=true#L96-L96"
+    }
+   ],
+   "url": "https://huggingface.co/utter-project/EuroLLM-22B-2512/resolve/ec71dcbaa436cd5dac586c1bfc3b347f26bfbd0f/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 10,
+   "first": "model-00001-of-00010.safetensors",
+   "url": "https://huggingface.co/api/models/utter-project/EuroLLM-22B-2512"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/utter-project/EuroLLM-22B-2512"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 1 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/utter-project/EuroLLM-22B-2512"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

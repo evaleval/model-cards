@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "ContextualAI/LMUnit-llama3.1-70b",
+  "revision": "3dc4e90a2d95eae6cd440e6c283309702db56be5",
+  "developed_by": "contextual-ai",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2025-07-19"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "meta-llama/Llama-3.1-70B-Instruct",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 70553706496,
+  "context_length": 131072,
+  "precision": [
+   "F32"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": [
+   "https://github.com/ContextualAI/LMUnit"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:01:41Z",
+  "registry_revision": "f84e8aec"
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "identity": {
+  "model_id": "skymizer/Llama2-7b-sft-chat-custom-template-dpo",
+  "revision": "22302ebd8c551a5f302fcb8366cc61fdeedf0e00",
+  "developed_by": "skymizer",
+  "model_type": "text-generation",
+  "license": "llama2",
+  "release_date": "2024-06-11"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "skymizer/llama2-7b-sft-chat-no-template",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 6738432000,
+  "context_length": 4096,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "HuggingFaceH4/ultrafeedback_binarized",
+   "HuggingFaceH4/orca_dpo_pairs",
+   "HuggingFaceH4/cai-conversation-harmless"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned",
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:40:26Z",
+  "registry_revision": "f84e8aec"
+ }
+}

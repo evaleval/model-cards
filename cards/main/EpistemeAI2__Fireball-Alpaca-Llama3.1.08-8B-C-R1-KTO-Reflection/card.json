@@ -1,0 +1,71 @@
+{
+ "identity": {
+  "model_id": "EpistemeAI2/Fireball-Alpaca-Llama3.1.08-8B-C-R1-KTO-Reflection",
+  "revision": "468c9458dce005e173f6bf7aa60a7d2b5aa957f1",
+  "developed_by": "EpistemeAI2",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-09-16"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "EpistemeAI/Fireball-Alpaca-Llama3.1.08-8B-Philos-C-R1-KTO-beta",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": null,
+  "architecture_family": "llama",
+  "num_parameters": null,
+  "context_length": null,
+  "precision": null,
+  "languages": [
+   "en",
+   "de",
+   "fr",
+   "it",
+   "pt",
+   "hi",
+   "es",
+   "th"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": [
+   "mahiatlinux/Reflection-Dataset-v2"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned",
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "auto"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:10:42Z",
+  "registry_revision": "f84e8aec"
+ }
+}

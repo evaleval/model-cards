@@ -1,0 +1,308 @@
+{
+ "model_id": "CYFRAGOVPL/PLLuM-12B-nc-base-2412",
+ "requested_as": "CYFRAGOVPL/PLLuM-12B-nc-base-2412",
+ "revision": "98f806175f04d2a731d873ac99299ac2a028735e",
+ "run": {
+  "id": "2026-12-15T15-56-48Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "bb5980a5",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 113,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 5851,
+    "completion_tokens": 8879,
+    "cost": 0.00309865024,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/CYFRAGOVPL/PLLuM-12B-nc-base-2412",
+   "fetched_at": "2026-12-15T16:04:33Z",
+   "status": "fetched",
+   "sha256": "210c821a7a00d1a5a88844d99a5f78d958e880d6cba396f4f37a51c89b828215",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/CYFRAGOVPL/PLLuM-12B-nc-base-2412/resolve/98f806175f04d2a731d873ac99299ac2a028735e/config.json",
+   "fetched_at": "2026-12-15T16:04:33Z",
+   "status": "needs a login (HTTP 401)",
+   "in_sources": false
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/CYFRAGOVPL/PLLuM-12B-nc-base-2412/resolve/98f806175f04d2a731d873ac99299ac2a028735e/README.md",
+   "fetched_at": "2026-12-15T16:04:33Z",
+   "status": "fetched, read",
+   "sha256": "2dfa92caca6f50a132c5016c7c6034025fe733697d4f1f421155ba14a0fc669b",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2511.03823.txt",
+   "url": "https://arxiv.org/abs/2511.03823",
+   "status": "does not name the model",
+   "sha256_of_pdf": "7a133609b391b9cffaecb76d10bfa822334e30042afa777f9a1a3c6bcfe2fe42",
+   "fetched_at": "2026-12-15T00:53:48Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:49Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:49Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/CYFRAGOVPL/PLLuM-12B-nc-base-2412"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": null,
+   "reason": "the Hub record has no task type"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/CYFRAGOVPL/PLLuM-12B-nc-base-2412"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/CYFRAGOVPL/PLLuM-12B-nc-base-2412"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": null,
+   "reason": "config.json needs a login (HTTP 401), so it cannot be said whether the model has experts"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/CYFRAGOVPL/PLLuM-12B-nc-base-2412"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/CYFRAGOVPL/PLLuM-12B-nc-base-2412"
+  },
+  "specifications.context_length": {
+   "filled_by": null,
+   "reason": "config.json needs a login (HTTP 401)"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/CYFRAGOVPL/PLLuM-12B-nc-base-2412"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 3,
+     "to": 3,
+     "line_from": 13,
+     "line_to": 13,
+     "section": [
+      "PLLuM: A Family of Polish Large Language Models",
+      "Overview"
+     ],
+     "quote": "PLLuM is a family of large language models (LLMs) specialized in Polish and other Slavic/Baltic languages, with additional English data incorporated for broader generalization.",
+     "about": "family",
+     "value": [
+      "pl"
+     ],
+     "url": "https://huggingface.co/CYFRAGOVPL/PLLuM-12B-nc-base-2412/blob/98f806175f04d2a731d873ac99299ac2a028735e/README.md?code=true#L13-L13"
+    }
+   ],
+   "metadata_codes": [
+    "pl"
+   ],
+   "url": "https://huggingface.co/api/models/CYFRAGOVPL/PLLuM-12B-nc-base-2412"
+  },
+  "specifications.library": {
+   "filled_by": null,
+   "reason": "Hugging Face shows no library for the repository"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/CYFRAGOVPL/PLLuM-12B-nc-base-2412"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/CYFRAGOVPL/PLLuM-12B-nc-base-2412"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "class of the model"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/CYFRAGOVPL/PLLuM-12B-nc-base-2412"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.architectures",
+   "url": "https://huggingface.co/api/models/CYFRAGOVPL/PLLuM-12B-nc-base-2412"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 22,
+     "to": 22,
+     "line_from": 33,
+     "line_to": 33,
+     "section": [
+      "PLLuM: A Family of Polish Large Language Models",
+      "Model Description"
+     ],
+     "quote": "The models with CC-BY-NC-4.0 licenses used approximately 150 billion tokens of Polish text.",
+     "words": "150 billion",
+     "bound": "approximately",
+     "about": "family",
+     "value": {
+      "value": 150000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/CYFRAGOVPL/PLLuM-12B-nc-base-2412/blob/98f806175f04d2a731d873ac99299ac2a028735e/README.md?code=true#L33-L33"
+    }
+   ],
+   "url": "https://huggingface.co/CYFRAGOVPL/PLLuM-12B-nc-base-2412/resolve/98f806175f04d2a731d873ac99299ac2a028735e/README.md"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 44,
+     "to": 44,
+     "line_from": 58,
+     "line_to": 58,
+     "section": [
+      "PLLuM: A Family of Polish Large Language Models",
+      "Model Description",
+      "Model Development"
+     ],
+     "quote": "- **Pretraining**: All models were pretrained or continued-pretrained on large-scale Polish corpora (up to 150B tokens) plus a range of additional Slavic/Baltic and English texts.",
+     "about": "family",
+     "value": [
+      "pretrained-only"
+     ],
+     "url": "https://huggingface.co/CYFRAGOVPL/PLLuM-12B-nc-base-2412/blob/98f806175f04d2a731d873ac99299ac2a028735e/README.md?code=true#L58-L58"
+    }
+   ],
+   "url": "https://huggingface.co/CYFRAGOVPL/PLLuM-12B-nc-base-2412/resolve/98f806175f04d2a731d873ac99299ac2a028735e/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 5,
+   "first": "model-00001-of-00005.safetensors",
+   "url": "https://huggingface.co/api/models/CYFRAGOVPL/PLLuM-12B-nc-base-2412"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/CYFRAGOVPL/PLLuM-12B-nc-base-2412"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 1 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/CYFRAGOVPL/PLLuM-12B-nc-base-2412"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

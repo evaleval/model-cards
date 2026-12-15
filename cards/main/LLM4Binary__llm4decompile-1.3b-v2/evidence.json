@@ -1,0 +1,286 @@
+{
+ "model_id": "LLM4Binary/llm4decompile-1.3b-v2",
+ "requested_as": "LLM4Binary/llm4decompile-1.3b-v2",
+ "revision": "a347dabcb1ea9f21c9339bd764c150262e993b95",
+ "run": {
+  "id": "2026-12-15T15-56-52Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "bea67ec7",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 40,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 3435,
+    "completion_tokens": 2090,
+    "cost": 0.00091458696,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/LLM4Binary/llm4decompile-1.3b-v2",
+   "fetched_at": "2026-12-15T16:27:42Z",
+   "status": "fetched",
+   "sha256": "48138da53b70f992849b5fda31e7d9070c9a7459d524adffc21cb0e47fd159a5",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/LLM4Binary/llm4decompile-1.3b-v2/resolve/a347dabcb1ea9f21c9339bd764c150262e993b95/config.json",
+   "fetched_at": "2026-12-15T16:27:43Z",
+   "status": "fetched",
+   "sha256": "d8b275a5941283af9b35a5a5ee829e865b5199bb3bf61fe9fa7f8e5eeaf44d4e",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/LLM4Binary/llm4decompile-1.3b-v2/resolve/a347dabcb1ea9f21c9339bd764c150262e993b95/README.md",
+   "fetched_at": "2026-12-15T16:27:43Z",
+   "status": "fetched, read",
+   "sha256": "a9402778ce2867390a5fa9d2186cbf892dba2fffaa7b77150ff6664a19f2bc1e",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:53Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:53Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/LLM4Binary/llm4decompile-1.3b-v2"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/LLM4Binary/llm4decompile-1.3b-v2"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/LLM4Binary/llm4decompile-1.3b-v2"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/LLM4Binary/llm4decompile-1.3b-v2"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/LLM4Binary/llm4decompile-1.3b-v2/resolve/a347dabcb1ea9f21c9339bd764c150262e993b95/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/LLM4Binary/llm4decompile-1.3b-v2"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/LLM4Binary/llm4decompile-1.3b-v2"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/LLM4Binary/llm4decompile-1.3b-v2/resolve/a347dabcb1ea9f21c9339bd764c150262e993b95/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/LLM4Binary/llm4decompile-1.3b-v2"
+  },
+  "specifications.languages": {
+   "filled_by": null,
+   "reason": "neither the metadata nor the text of the README names a language for this model"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/LLM4Binary/llm4decompile-1.3b-v2"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/LLM4Binary/llm4decompile-1.3b-v2"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/LLM4Binary/llm4decompile-1.3b-v2"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/LLM4Binary/llm4decompile-1.3b-v2"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/LLM4Binary/llm4decompile-1.3b-v2"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 2,
+     "to": 2,
+     "line_from": 13,
+     "line_to": 13,
+     "section": [
+      "1. Introduction of LLM4Decompile"
+     ],
+     "quote": "LLM4Decompile aims to decompile x86 assembly instructions into C. The newly released V2 series are trained with a larger dataset (2B tokens) and a maximum token length of 4,096, with remarkable performance (up to 100% improvement) compared to the previous model.",
+     "words": "2B",
+     "about": "family",
+     "value": {
+      "value": 2000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/LLM4Binary/llm4decompile-1.3b-v2/blob/a347dabcb1ea9f21c9339bd764c150262e993b95/README.md?code=true#L13-L13"
+    }
+   ],
+   "url": "https://huggingface.co/LLM4Binary/llm4decompile-1.3b-v2/resolve/a347dabcb1ea9f21c9339bd764c150262e993b95/README.md"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 1,
+   "first": "model.safetensors",
+   "url": "https://huggingface.co/api/models/LLM4Binary/llm4decompile-1.3b-v2"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/LLM4Binary/llm4decompile-1.3b-v2"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model. 1 answer of the reading model failed a check (see refused)"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/LLM4Binary/llm4decompile-1.3b-v2"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": [
+  {
+   "field": "links.code_repository",
+   "reason": "not a repository under a GitHub account with the developers' name",
+   "answer": {
+    "field": "links.code_repository",
+    "value": "https://github.com/albertan017/LLM4Decompile",
+    "about": "model",
+    "passages": [
+     {
+      "from": 3,
+      "to": 3,
+      "line_from": 15,
+      "line_to": 15,
+      "section": [
+       "1. Introduction of LLM4Decompile"
+      ],
+      "quote": "- **Github Repository:** [LLM4Decompile](https://github.com/albertan017/LLM4Decompile)"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,276 @@
+{
+ "model_id": "allura-org/Teleut-7b",
+ "requested_as": "allura-org/Teleut-7b",
+ "revision": "259e5b8b84d8ddee69db34cdd237ce5ac5c8c4cf",
+ "run": {
+  "id": "2026-12-15T15-56-54Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "654b8b40",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 42,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 2911,
+    "completion_tokens": 539,
+    "cost": 0.00040724096,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/allura-org/Teleut-7b",
+   "fetched_at": "2026-12-15T16:01:29Z",
+   "status": "fetched",
+   "sha256": "203e73c95d9c6ecf9f7e44e4aa968210c33c7acf9556802728d805102dac7ffd",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/allura-org/Teleut-7b/resolve/259e5b8b84d8ddee69db34cdd237ce5ac5c8c4cf/config.json",
+   "fetched_at": "2026-12-15T16:01:29Z",
+   "status": "fetched",
+   "sha256": "a8170df2c44b4464cc96fec6e8f96eeef766828c2d6c085761363358e6955538",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/allura-org/Teleut-7b/resolve/259e5b8b84d8ddee69db34cdd237ce5ac5c8c4cf/README.md",
+   "fetched_at": "2026-12-15T16:01:30Z",
+   "status": "fetched, read",
+   "sha256": "d7801230c8a9e5473c3c22a92858cc0c4bb35241bc2efa828d98e42859f6279a",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:55Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:55Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/allura-org/Teleut-7b"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/allura-org/Teleut-7b"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/allura-org/Teleut-7b"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/allura-org/Teleut-7b"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "url": "https://huggingface.co/api/models/allura-org/Teleut-7b"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/allura-org/Teleut-7b/resolve/259e5b8b84d8ddee69db34cdd237ce5ac5c8c4cf/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/allura-org/Teleut-7b"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/allura-org/Teleut-7b"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/allura-org/Teleut-7b/resolve/259e5b8b84d8ddee69db34cdd237ce5ac5c8c4cf/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/allura-org/Teleut-7b"
+  },
+  "specifications.languages": {
+   "filled_by": null,
+   "reason": "neither the metadata nor the text of the README names a language for this model"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/allura-org/Teleut-7b"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/allura-org/Teleut-7b"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/allura-org/Teleut-7b"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/allura-org/Teleut-7b"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/allura-org/Teleut-7b"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/allura-org/Teleut-7b"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/allura-org/Teleut-7b"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/allura-org/Teleut-7b"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 42,
+     "to": 42,
+     "line_from": 96,
+     "line_to": 160,
+     "section": [
+      "Teleut 7b",
+      "Training procedure",
+      "Configuration"
+     ],
+     "quote": "```yaml\nbase_model: Qwen/Qwen2.5-7B\n\nplugins:\n  - axolotl.integrations.liger.LigerPlugin\nliger_rope: true\nliger_rms_norm: true\nliger_glu_activation: true\nliger_fused_linear_cross_entropy: true\n\nstrict: false\n\nchat_template: chatml\ndatasets:\n  - path: allenai/tulu-3-sft-mixture\n    type: chat_template\n    split: train\n    field_messages: messages\n\ndataset_prepared_path: last_run_prepared\n#val_set_size: 0.02\noutput_dir: ./ckpts\n\nsequence_len: 8192\n#sample_packing: true\npad_to_sequence_len: true\n\nwandb_project: qwen-2.5-7b-sft\nwandb_entity:\nwandb_watch:\nwandb_name:\nwandb_log_model:\n\ngradient_accumulation_steps: 2\nmicro_batch_size: 8\nnum_epochs: 1\noptimizer: paged_ademamix_8bit\nlr_scheduler: cosine\nlearning_rate: 3.5e-6\n\ntrain_on_inputs: false\ngroup_by_length: false\nbf16: auto\nfp16:\ntf32: false\n\ngradient_checkpointing: true\ngradient_checkpointing_kwargs:\n  use_reentrant: false\nearly_stopping_patience:\nresume_from_checkpoint:\nlogging_steps: 1\nxformers_attention:\nflash_attention: true\n\ndeepspeed: deepspeed_configs/zero3_bf16.json\n\nwarmup_steps: 370\n#evals_per_epoch: 4\neval_table_size:\nsaves_per_epoch: 2\ndebug:\nweight_decay: 0.0\n\n```",
+     "about": "model",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/allura-org/Teleut-7b/blob/259e5b8b84d8ddee69db34cdd237ce5ac5c8c4cf/README.md?code=true#L96-L160"
+    }
+   ],
+   "url": "https://huggingface.co/allura-org/Teleut-7b/resolve/259e5b8b84d8ddee69db34cdd237ce5ac5c8c4cf/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 4,
+   "first": "model-00001-of-00004.safetensors",
+   "url": "https://huggingface.co/api/models/allura-org/Teleut-7b"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/allura-org/Teleut-7b"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/allura-org/Teleut-7b"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

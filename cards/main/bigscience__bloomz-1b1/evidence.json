@@ -1,0 +1,366 @@
+{
+ "model_id": "bigscience/bloomz-1b1",
+ "requested_as": "bigscience/bloomz-1b1",
+ "revision": "3c4e8ecc1fbeb3a127a9869dd5a2d0f34560577d",
+ "run": {
+  "id": "2026-12-15T15-56-44Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "ea81ee12",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 80,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 3596,
+    "completion_tokens": 1657,
+    "cost": 0.00080306296,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/bigscience/bloomz-1b1",
+   "fetched_at": "2026-12-15T16:00:29Z",
+   "status": "fetched",
+   "sha256": "a58fe995d45fd3973bc90843690e7248c76d1492c3a0714329967088f4f3a32a",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/bigscience/bloomz-1b1/resolve/3c4e8ecc1fbeb3a127a9869dd5a2d0f34560577d/config.json",
+   "fetched_at": "2026-12-15T16:00:30Z",
+   "status": "fetched",
+   "sha256": "c783cfa80c5eae4b9457f5c17b8e7bddd978acd391fc8d1ec09ee20646001a70",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/bigscience/bloomz-1b1/resolve/3c4e8ecc1fbeb3a127a9869dd5a2d0f34560577d/README.md",
+   "fetched_at": "2026-12-15T16:00:30Z",
+   "status": "fetched, read",
+   "sha256": "5abdad24ab81d225f095ac795c9d29d9bf3037372c1dcdfb5a465de91b22cf20",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2211.01786.txt",
+   "url": "https://arxiv.org/abs/2211.01786",
+   "status": "names the model",
+   "sha256_of_pdf": "4cc58dbbbfa26124fa14829daf6067c7cf2c7e9c0b0b05118c9aa41e8968e19a",
+   "fetched_at": "2026-12-15T00:52:22Z",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:45Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:45Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/bigscience/bloomz-1b1"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/bigscience/bloomz-1b1"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/bigscience/bloomz-1b1"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/bigscience/bloomz-1b1"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/bigscience/bloomz-1b1/resolve/3c4e8ecc1fbeb3a127a9869dd5a2d0f34560577d/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/bigscience/bloomz-1b1"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/bigscience/bloomz-1b1"
+  },
+  "specifications.context_length": {
+   "filled_by": null,
+   "reason": "config.json has no context key"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/bigscience/bloomz-1b1"
+  },
+  "specifications.languages": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "metadata_codes": [
+    "ak",
+    "ar",
+    "as",
+    "bm",
+    "bn",
+    "ca",
+    "en",
+    "es",
+    "eu",
+    "fon",
+    "fr",
+    "gu",
+    "hi",
+    "id",
+    "ig",
+    "ki",
+    "kn",
+    "lg",
+    "ln",
+    "ml",
+    "mr",
+    "ne",
+    "nso",
+    "ny",
+    "or",
+    "pa",
+    "pt",
+    "rn",
+    "rw",
+    "sn",
+    "st",
+    "sw",
+    "ta",
+    "te",
+    "tn",
+    "ts",
+    "tum",
+    "tw",
+    "ur",
+    "vi",
+    "wo",
+    "xh",
+    "yo",
+    "zh",
+    "zu"
+   ],
+   "metadata_values_that_are_no_code": [
+    "code"
+   ],
+   "url": "https://huggingface.co/api/models/bigscience/bloomz-1b1"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/bigscience/bloomz-1b1"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/bigscience/bloomz-1b1"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/bigscience/bloomz-1b1"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/bigscience/bloomz-1b1"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/bigscience/bloomz-1b1"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/bigscience/bloomz-1b1"
+  },
+  "training_context.training_data_size": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 64,
+     "to": 64,
+     "line_from": 850,
+     "line_to": 850,
+     "section": [
+      "Training",
+      "Model"
+     ],
+     "quote": "- **Finetuning tokens:** 502 million",
+     "words": "502 million",
+     "about": "model",
+     "value": {
+      "value": 502000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/bigscience/bloomz-1b1/blob/3c4e8ecc1fbeb3a127a9869dd5a2d0f34560577d/README.md?code=true#L850-L850"
+    }
+   ],
+   "url": "https://huggingface.co/bigscience/bloomz-1b1/resolve/3c4e8ecc1fbeb3a127a9869dd5a2d0f34560577d/README.md"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 16,
+     "to": 17,
+     "line_from": 667,
+     "line_to": 667,
+     "section": [
+      "Model Summary"
+     ],
+     "quote": "> We present BLOOMZ & mT0, a family of models capable of following human instructions in dozens of languages zero-shot. We finetune BLOOM & mT5 pretrained multilingual language models on our crosslingual task mixture (xP3) and find the resulting models capable of crosslingual generalization to unseen tasks & languages.",
+     "about": "family",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/bigscience/bloomz-1b1/blob/3c4e8ecc1fbeb3a127a9869dd5a2d0f34560577d/README.md?code=true#L667-L667"
+    }
+   ],
+   "url": "https://huggingface.co/bigscience/bloomz-1b1/resolve/3c4e8ecc1fbeb3a127a9869dd5a2d0f34560577d/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 2,
+   "first": "model.safetensors",
+   "url": "https://huggingface.co/api/models/bigscience/bloomz-1b1"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/bigscience/bloomz-1b1"
+  },
+  "links.tech_report": {
+   "filled_by": "checked",
+   "papers": [
+    {
+     "arxiv_id": "2211.01786",
+     "url": "https://arxiv.org/abs/2211.01786",
+     "named_as": "bloomz-1b1",
+     "search": "exact name of the repository"
+    }
+   ]
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 18,
+     "to": 18,
+     "line_from": 669,
+     "line_to": 669,
+     "section": [
+      "Model Summary"
+     ],
+     "quote": "- **Repository:** [bigscience-workshop/xmtf](https://github.com/bigscience-workshop/xmtf)",
+     "about": "model",
+     "value": "https://github.com/bigscience-workshop/xmtf",
+     "url": "https://huggingface.co/bigscience/bloomz-1b1/blob/3c4e8ecc1fbeb3a127a9869dd5a2d0f34560577d/README.md?code=true#L669-L669"
+    }
+   ],
+   "url": "https://huggingface.co/bigscience/bloomz-1b1/resolve/3c4e8ecc1fbeb3a127a9869dd5a2d0f34560577d/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/bigscience/bloomz-1b1"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

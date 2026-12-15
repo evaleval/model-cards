@@ -1,0 +1,71 @@
+{
+ "identity": {
+  "model_id": "jsfs11/MixtureofMerges-MoE-4x7b-v4",
+  "revision": "2b98406f20a874184dbffb5ed24e1f4b5063ec4b",
+  "developed_by": "jsfs11",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-02-11"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Kukedlc/NeuTrixOmniBe-7B-model-remix",
+    "relationship": "merge"
+   },
+   {
+    "id": "PetroGPT/WestSeverus-7B-DPO",
+    "relationship": "merge"
+   },
+   {
+    "id": "flemmingmiguel/MBX-7B-v3",
+    "relationship": "merge"
+   },
+   {
+    "id": "vanillaOVO/supermario_v4",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "mixture-of-experts",
+  "architecture_family": "mixtral",
+  "num_parameters": 24153690112,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:24:06Z",
+  "registry_revision": "f84e8aec"
+ }
+}

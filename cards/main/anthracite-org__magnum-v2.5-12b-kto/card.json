@@ -1,0 +1,75 @@
+{
+ "identity": {
+  "model_id": "anthracite-org/magnum-v2.5-12b-kto",
+  "revision": "aee0374e5a43e950c9977b0004dede1c57be2999",
+  "developed_by": "anthracite-org",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-08-12"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "anthracite-org/magnum-v2-12b",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 12247782400,
+  "context_length": 1024000,
+  "precision": [
+   "F16"
+  ],
+  "languages": [
+   "en",
+   "fr",
+   "de",
+   "es",
+   "it",
+   "pt",
+   "ru",
+   "zh",
+   "ja"
+  ],
+  "library": null,
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": {
+   "value": 16000,
+   "unit": "examples"
+  },
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned",
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T15:59:01Z",
+  "registry_revision": "f84e8aec"
+ }
+}

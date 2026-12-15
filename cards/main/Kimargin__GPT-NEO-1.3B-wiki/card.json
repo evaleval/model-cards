@@ -1,0 +1,65 @@
+{
+ "identity": {
+  "model_id": "Kimargin/GPT-NEO-1.3B-wiki",
+  "revision": "01e99a85d1fe6d68ad039fa6c8f201530bc03cad",
+  "developed_by": "Kimargin",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-10-23"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "EleutherAI/gpt-neo-1.3B",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": [
+   "Kimargin/GPT-NEO-1.3B-wiki"
+  ]
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "gpt_neo",
+  "num_parameters": 1315577856,
+  "context_length": 2048,
+  "precision": [
+   "F32"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": [
+   "legacy-datasets/wikipedia"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:24:19Z",
+  "registry_revision": "f84e8aec"
+ }
+}

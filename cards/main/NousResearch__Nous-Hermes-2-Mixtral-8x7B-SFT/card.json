@@ -1,0 +1,68 @@
+{
+ "identity": {
+  "model_id": "NousResearch/Nous-Hermes-2-Mixtral-8x7B-SFT",
+  "revision": "4c06af2684730f75a6874b95e8bf6058105d9612",
+  "developed_by": "nous-research",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2023-12-26"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "mistralai/Mixtral-8x7B-v0.1",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "mixture-of-experts",
+  "architecture_family": "mixtral",
+  "num_parameters": 46702809088,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "teknium/OpenHermes-2.5"
+  ],
+  "training_data_size": {
+   "value": 1000000,
+   "unit": "examples"
+  },
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:31:20Z",
+  "registry_revision": "f84e8aec"
+ }
+}

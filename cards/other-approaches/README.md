@@ -4,7 +4,7 @@ This folder holds cards that other approaches produced, so that they can be comp
 
 ## Comparison runs
 
-Six sets come from our own comparison runs of 15 December 2026. They cover the 442 models that [`cards/main/index.csv`](../main/index.csv) marks as `unseen`, which are the models whose README was not seen while the pipeline was developed. Every set was built from the same README, Hub record and `config.json` as the card of the model under `cards/main/`.
+Six sets come from our own comparison runs of 15 December 2026. They cover 442 of the models that [`cards/main/index.csv`](../main/index.csv) marks as `unseen`, which are the models whose README was not seen while the pipeline was developed. These 442 are the unseen models that had a card when the runs were made. Every set was built from the same README, Hub record and `config.json` as the card of the model under `cards/main/`.
 
 | Folder | How the cards were produced |
 |---|---|

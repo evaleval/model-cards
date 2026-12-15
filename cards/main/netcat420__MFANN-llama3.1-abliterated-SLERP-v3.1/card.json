@@ -1,0 +1,67 @@
+{
+ "identity": {
+  "model_id": "netcat420/MFANN-llama3.1-abliterated-SLERP-v3.1",
+  "revision": "d2251e2a8b61b02b5044181302e6291feccfb757",
+  "developed_by": "netcat420",
+  "model_type": "text-generation",
+  "license": "llama3.1",
+  "release_date": "2024-10-08"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "netcat420/MFANN-llama3.1-abliterated-SLERP-v3",
+    "relationship": "merge"
+   },
+   {
+    "id": "netcat420/MFANN-llama3.1-abliterated-v2",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 8030261248,
+  "context_length": 131072,
+  "precision": [
+   "F16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "netcat420/MFANN"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:33:03Z",
+  "registry_revision": "f84e8aec"
+ }
+}

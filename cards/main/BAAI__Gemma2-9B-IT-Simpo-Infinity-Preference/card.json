@@ -1,0 +1,65 @@
+{
+ "identity": {
+  "model_id": "BAAI/Gemma2-9B-IT-Simpo-Infinity-Preference",
+  "revision": "fd6d02d300e3b9015e07c217e26c6f1b4823963a",
+  "developed_by": "BAAI",
+  "model_type": null,
+  "license": null,
+  "release_date": "2024-08-28"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "google/gemma-2-9b-it",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "gemma2",
+  "num_parameters": 9241705984,
+  "context_length": 8192,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": null,
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "BAAI/Infinity-Instruct"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:02:05Z",
+  "registry_revision": "f84e8aec"
+ }
+}

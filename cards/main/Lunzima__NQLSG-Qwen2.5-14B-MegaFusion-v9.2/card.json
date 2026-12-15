@@ -1,0 +1,80 @@
+{
+ "identity": {
+  "model_id": "Lunzima/NQLSG-Qwen2.5-14B-MegaFusion-v9.2",
+  "revision": "90d3b5a25b5f7aec6c2bce2cf6150d2565324d4a",
+  "developed_by": "Lunzima",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2025-03-12"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Cran-May/tempmotacilla-cinerea-0308",
+    "relationship": "merge"
+   },
+   {
+    "id": "Lunzima/NQLSG-Qwen2.5-14B-MegaFusion-v9.1",
+    "relationship": "merge"
+   },
+   {
+    "id": "Lunzima/NQLSG-Qwen2.5-14B-MegaFusion-v9.1-alpaca-lora",
+    "relationship": "merge"
+   },
+   {
+    "id": "suayptalha/Lamarckvergence-14B",
+    "relationship": "merge"
+   },
+   {
+    "id": "suayptalha/Lix-14B-v0.1",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 14765947904,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en",
+   "zh"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": [
+   "Lunzima/alpaca_like_dataset"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:20:52Z",
+  "registry_revision": "f84e8aec"
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "identity": {
+  "model_id": "meta-llama/Llama-3.3-70B-Instruct",
+  "revision": "6f6073b423013f6a7d4d9f39144961bfbfbc386b",
+  "developed_by": "meta",
+  "model_type": "text-generation",
+  "license": "llama3.3",
+  "release_date": "2024-11-26"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "meta-llama/Llama-3.1-70B",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": null,
+  "architecture_family": "llama",
+  "num_parameters": 70553706496,
+  "context_length": null,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en",
+   "fr",
+   "it",
+   "pt",
+   "hi",
+   "es",
+   "th",
+   "de"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": {
+   "value": 25000000,
+   "unit": "examples"
+  },
+  "data_cutoff": "2023-12",
+  "adaptations": [
+   "instruction-tuned",
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "manual"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": [
+   "https://github.com/meta-llama/llama"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:27:31Z",
+  "registry_revision": "f84e8aec"
+ }
+}

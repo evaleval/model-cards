@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "theprint/CleverBoi-Llama-3.1-8B-Instruct",
+  "revision": "b4a5dd071e58f52b2acf92d2e763ee96d71e9c33",
+  "developed_by": "theprint",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-08-27"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit",
+    "relationship": "quantized"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": null,
+  "context_length": null,
+  "precision": null,
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": [
+   "theprint/CleverBoi"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:40:33Z",
+  "registry_revision": "f84e8aec"
+ }
+}

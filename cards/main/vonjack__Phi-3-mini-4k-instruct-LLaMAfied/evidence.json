@@ -1,0 +1,350 @@
+{
+ "model_id": "vonjack/Phi-3-mini-4k-instruct-LLaMAfied",
+ "requested_as": "vonjack/Phi-3-mini-4k-instruct-LLaMAfied",
+ "revision": "96a48b8ea6f661f71ade001a0a2232b66ac38481",
+ "run": {
+  "id": "2026-12-15T15-56-52Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "2b7b78ca",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 154,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 7543,
+    "completion_tokens": 2379,
+    "cost": 0.00140213696,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/vonjack/Phi-3-mini-4k-instruct-LLaMAfied",
+   "fetched_at": "2026-12-15T16:49:13Z",
+   "status": "fetched",
+   "sha256": "2003c072accd565925961c0c375b2d08c9675f055383bd30ef536a8fe2bbd3c6",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/vonjack/Phi-3-mini-4k-instruct-LLaMAfied/resolve/96a48b8ea6f661f71ade001a0a2232b66ac38481/config.json",
+   "fetched_at": "2026-12-15T16:49:13Z",
+   "status": "fetched",
+   "sha256": "7e0560c0fa56730810aac9f859ed9776e5dc438d0cad59f98b14f34be755f6b0",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/vonjack/Phi-3-mini-4k-instruct-LLaMAfied/resolve/96a48b8ea6f661f71ade001a0a2232b66ac38481/README.md",
+   "fetched_at": "2026-12-15T16:49:14Z",
+   "status": "fetched, read",
+   "sha256": "6474f4444b7f37164f016c74515bb8d282cf8c925ace7985288a66de045fb533",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:53Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:53Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/vonjack/Phi-3-mini-4k-instruct-LLaMAfied"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/vonjack/Phi-3-mini-4k-instruct-LLaMAfied"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/vonjack/Phi-3-mini-4k-instruct-LLaMAfied"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/vonjack/Phi-3-mini-4k-instruct-LLaMAfied"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/vonjack/Phi-3-mini-4k-instruct-LLaMAfied/resolve/96a48b8ea6f661f71ade001a0a2232b66ac38481/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/vonjack/Phi-3-mini-4k-instruct-LLaMAfied"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/vonjack/Phi-3-mini-4k-instruct-LLaMAfied"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/vonjack/Phi-3-mini-4k-instruct-LLaMAfied/resolve/96a48b8ea6f661f71ade001a0a2232b66ac38481/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/vonjack/Phi-3-mini-4k-instruct-LLaMAfied"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 14,
+     "to": 14,
+     "line_from": 33,
+     "line_to": 33,
+     "section": [
+      "Intended Uses"
+     ],
+     "quote": "The model is intended for commercial and research use in English.",
+     "about": "model",
+     "value": [
+      "en"
+     ],
+     "url": "https://huggingface.co/vonjack/Phi-3-mini-4k-instruct-LLaMAfied/blob/96a48b8ea6f661f71ade001a0a2232b66ac38481/README.md?code=true#L33-L33"
+    }
+   ],
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/vonjack/Phi-3-mini-4k-instruct-LLaMAfied"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/vonjack/Phi-3-mini-4k-instruct-LLaMAfied"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/vonjack/Phi-3-mini-4k-instruct-LLaMAfied"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/vonjack/Phi-3-mini-4k-instruct-LLaMAfied"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/vonjack/Phi-3-mini-4k-instruct-LLaMAfied"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/vonjack/Phi-3-mini-4k-instruct-LLaMAfied"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/vonjack/Phi-3-mini-4k-instruct-LLaMAfied"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/vonjack/Phi-3-mini-4k-instruct-LLaMAfied"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 77,
+     "to": 77,
+     "line_from": 159,
+     "line_to": 159,
+     "section": [
+      "Training",
+      "Model"
+     ],
+     "quote": "* Training data: 3.3T tokens",
+     "words": "3.3T",
+     "about": "model",
+     "value": {
+      "value": 3300000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/vonjack/Phi-3-mini-4k-instruct-LLaMAfied/blob/96a48b8ea6f661f71ade001a0a2232b66ac38481/README.md?code=true#L159-L159"
+    },
+    {
+     "from": 83,
+     "to": 83,
+     "line_from": 166,
+     "line_to": 166,
+     "section": [
+      "Training",
+      "Datasets"
+     ],
+     "quote": "Our training data includes a wide variety of sources, totaling 3.3 trillion tokens, and is a combination of",
+     "words": "3.3 trillion",
+     "about": "model",
+     "value": {
+      "value": 3300000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/vonjack/Phi-3-mini-4k-instruct-LLaMAfied/blob/96a48b8ea6f661f71ade001a0a2232b66ac38481/README.md?code=true#L166-L166"
+    }
+   ],
+   "url": "https://huggingface.co/vonjack/Phi-3-mini-4k-instruct-LLaMAfied/resolve/96a48b8ea6f661f71ade001a0a2232b66ac38481/README.md"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 80,
+     "to": 80,
+     "line_from": 162,
+     "line_to": 162,
+     "section": [
+      "Training",
+      "Model"
+     ],
+     "quote": "* Status: This is a static model trained on an offline dataset with cutoff date October 2023.",
+     "words": "October 2023",
+     "about": "model",
+     "value": "2023-10",
+     "url": "https://huggingface.co/vonjack/Phi-3-mini-4k-instruct-LLaMAfied/blob/96a48b8ea6f661f71ade001a0a2232b66ac38481/README.md?code=true#L162-L162"
+    }
+   ],
+   "url": "https://huggingface.co/vonjack/Phi-3-mini-4k-instruct-LLaMAfied/resolve/96a48b8ea6f661f71ade001a0a2232b66ac38481/README.md"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 4,
+     "to": 4,
+     "line_from": 18,
+     "line_to": 18,
+     "section": [
+      "Model Summary"
+     ],
+     "quote": "The model has underwent a post-training process that incorporates both supervised fine-tuning and direct preference optimization for the instruction following and safety measures.",
+     "about": "model",
+     "value": [
+      "instruction-tuned",
+      "aligned"
+     ],
+     "url": "https://huggingface.co/vonjack/Phi-3-mini-4k-instruct-LLaMAfied/blob/96a48b8ea6f661f71ade001a0a2232b66ac38481/README.md?code=true#L18-L18"
+    }
+   ],
+   "url": "https://huggingface.co/vonjack/Phi-3-mini-4k-instruct-LLaMAfied/resolve/96a48b8ea6f661f71ade001a0a2232b66ac38481/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 1,
+   "first": "model-00001-of-00001.safetensors",
+   "url": "https://huggingface.co/api/models/vonjack/Phi-3-mini-4k-instruct-LLaMAfied"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/vonjack/Phi-3-mini-4k-instruct-LLaMAfied"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/vonjack/Phi-3-mini-4k-instruct-LLaMAfied"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

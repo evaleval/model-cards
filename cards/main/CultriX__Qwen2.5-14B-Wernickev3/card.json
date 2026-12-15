@@ -1,0 +1,71 @@
+{
+ "identity": {
+  "model_id": "CultriX/Qwen2.5-14B-Wernickev3",
+  "revision": "bd141b0df78ad1f6e2938edf167c2305b395a2b2",
+  "developed_by": "CultriX",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2024-12-19"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "CultriX/Qwen2.5-14B-Wernicke",
+    "relationship": "merge"
+   },
+   {
+    "id": "CultriX/SeQwence-14B-EvolMerge",
+    "relationship": "merge"
+   },
+   {
+    "id": "Qwen/Qwen2.5-14B",
+    "relationship": "merge"
+   },
+   {
+    "id": "VAGOsolutions/SauerkrautLM-v2-14b-DPO",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 14765947904,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:02:05Z",
+  "registry_revision": "f84e8aec"
+ }
+}

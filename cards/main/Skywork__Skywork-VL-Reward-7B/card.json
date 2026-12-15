@@ -1,0 +1,62 @@
+{
+ "identity": {
+  "model_id": "Skywork/Skywork-VL-Reward-7B",
+  "revision": "cfc6496e451f4e636d7e78ce6249a4ee0efb89a1",
+  "developed_by": "Skywork",
+  "model_type": "image-text-to-text",
+  "license": "mit",
+  "release_date": "2025-04-14"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Qwen/Qwen2.5-VL-7B-Instruct",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": null,
+  "architecture_family": "qwen2_5_vl",
+  "num_parameters": 8292166656,
+  "context_length": null,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text",
+   "image"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "auto"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2505.07263"
+  ],
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:44:54Z",
+  "registry_revision": "f84e8aec"
+ }
+}

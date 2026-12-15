@@ -1,0 +1,67 @@
+{
+ "identity": {
+  "model_id": "Novaciano/Fusetrix-3.2-1B-GRPO_RP_Creative",
+  "revision": "0a68a513f48c7d34467e4309108eabb676d48498",
+  "developed_by": "Novaciano",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2025-03-03"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "NickyNicky/Llama-1B-GRPO_Final",
+    "relationship": "merge"
+   },
+   {
+    "id": "bunnycore/FuseChat-3.2-1B-Creative-RP",
+    "relationship": "merge"
+   },
+   {
+    "id": "prithivMLmods/Bellatrix-Tiny-1B-v3",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 1235814400,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:34:26Z",
+  "registry_revision": "f84e8aec"
+ }
+}

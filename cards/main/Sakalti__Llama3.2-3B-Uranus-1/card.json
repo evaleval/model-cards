@@ -1,0 +1,64 @@
+{
+ "identity": {
+  "model_id": "Sakalti/Llama3.2-3B-Uranus-1",
+  "revision": "64afc29504c11531dbcefb61d4bf6ddb802b78a5",
+  "developed_by": "Sakalti",
+  "model_type": "text-generation",
+  "license": "llama3.2",
+  "release_date": "2025-01-09"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "AXCXEPT/EZO-Llama-3.2-3B-Instruct-dpoE",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 3212749824,
+  "context_length": 131072,
+  "precision": [
+   "F16"
+  ],
+  "languages": [
+   "en",
+   "ja"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": [
+   "HachiML/Hachi-Alpaca"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:43:21Z",
+  "registry_revision": "f84e8aec"
+ }
+}

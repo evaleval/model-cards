@@ -1,0 +1,361 @@
+{
+ "model_id": "ibm-granite/granite-3.0-8b-base",
+ "requested_as": "ibm-granite/granite-3.0-8b-base",
+ "revision": "4fad7f8ad56393dcef4e34e37a35962bd091f320",
+ "run": {
+  "id": "2026-12-15T15-56-54Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "811c78f6",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 57,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 3087,
+    "completion_tokens": 5891,
+    "cost": 0.00199797696,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-3.0-8b-base",
+   "fetched_at": "2026-12-15T16:18:34Z",
+   "status": "fetched",
+   "sha256": "735cb35ebc5ebaf0b32ad86e0b278e8d777c7a69c98e1d39990957a711e670f8",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/ibm-granite/granite-3.0-8b-base/resolve/4fad7f8ad56393dcef4e34e37a35962bd091f320/config.json",
+   "fetched_at": "2026-12-15T16:18:35Z",
+   "status": "fetched",
+   "sha256": "0fd71a7bc48f02a0fcafa3ab00f2f102cb64ad8289bfa54cfa42f3a0d136f116",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/ibm-granite/granite-3.0-8b-base/resolve/4fad7f8ad56393dcef4e34e37a35962bd091f320/README.md",
+   "fetched_at": "2026-12-15T16:18:35Z",
+   "status": "fetched, read",
+   "sha256": "ca7ce30687bed68c378346cdb089dbfa35b81d0df7fb9837636f87dacde3cafe",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:55Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:55Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-3.0-8b-base"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-3.0-8b-base"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-3.0-8b-base"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-3.0-8b-base"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.new_version",
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-3.0-8b-base"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/ibm-granite/granite-3.0-8b-base/resolve/4fad7f8ad56393dcef4e34e37a35962bd091f320/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-3.0-8b-base"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-3.0-8b-base"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/ibm-granite/granite-3.0-8b-base/resolve/4fad7f8ad56393dcef4e34e37a35962bd091f320/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-3.0-8b-base"
+  },
+  "specifications.languages": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 12,
+     "to": 12,
+     "line_from": 221,
+     "line_to": 222,
+     "section": [
+      "Granite-3.0-8B-Base"
+     ],
+     "quote": "**Supported Languages:** \nEnglish, German, Spanish, French, Japanese, Portuguese, Arabic, Czech, Italian, Korean, Dutch, and Chinese.",
+     "about": "model",
+     "value": [
+      "en",
+      "de",
+      "es",
+      "fr",
+      "ja",
+      "pt",
+      "ar",
+      "cs",
+      "it",
+      "ko",
+      "nl",
+      "zh"
+     ],
+     "url": "https://huggingface.co/ibm-granite/granite-3.0-8b-base/blob/4fad7f8ad56393dcef4e34e37a35962bd091f320/README.md?code=true#L221-L222"
+    }
+   ],
+   "url": "https://huggingface.co/ibm-granite/granite-3.0-8b-base/resolve/4fad7f8ad56393dcef4e34e37a35962bd091f320/README.md"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-3.0-8b-base"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-3.0-8b-base"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-3.0-8b-base"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-3.0-8b-base"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-3.0-8b-base"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states several values for this model, and no rule picks one ({\"unit\": \"tokens\", \"value\": 10000000000000}, {\"unit\": \"tokens\", \"value\": 2000000000000}). 1 answer of the reading model failed a check (see refused)",
+   "passages": [
+    {
+     "from": 4,
+     "to": 4,
+     "line_from": 212,
+     "line_to": 212,
+     "section": [
+      "Granite-3.0-8B-Base"
+     ],
+     "quote": "In the first stage, it is trained on 10 trillion tokens sourced from diverse domains.",
+     "words": "10 trillion",
+     "about": "model",
+     "value": {
+      "value": 10000000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/ibm-granite/granite-3.0-8b-base/blob/4fad7f8ad56393dcef4e34e37a35962bd091f320/README.md?code=true#L212-L212"
+    },
+    {
+     "from": 5,
+     "to": 5,
+     "line_from": 212,
+     "line_to": 212,
+     "section": [
+      "Granite-3.0-8B-Base"
+     ],
+     "quote": "During the second stage, it is further trained on 2 trillion tokens using a carefully curated mix of high-quality data, aiming to enhance its performance on specific tasks.",
+     "words": "2 trillion",
+     "about": "model",
+     "value": {
+      "value": 2000000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/ibm-granite/granite-3.0-8b-base/blob/4fad7f8ad56393dcef4e34e37a35962bd091f320/README.md?code=true#L212-L212"
+    }
+   ]
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 3,
+     "to": 5,
+     "line_from": 212,
+     "line_to": 212,
+     "section": [
+      "Granite-3.0-8B-Base"
+     ],
+     "quote": "It is trained from scratch following a two-stage training strategy. In the first stage, it is trained on 10 trillion tokens sourced from diverse domains. During the second stage, it is further trained on 2 trillion tokens using a carefully curated mix of high-quality data, aiming to enhance its performance on specific tasks.",
+     "about": "model",
+     "value": [
+      "pretrained-only"
+     ],
+     "url": "https://huggingface.co/ibm-granite/granite-3.0-8b-base/blob/4fad7f8ad56393dcef4e34e37a35962bd091f320/README.md?code=true#L212-L212"
+    }
+   ],
+   "url": "https://huggingface.co/ibm-granite/granite-3.0-8b-base/resolve/4fad7f8ad56393dcef4e34e37a35962bd091f320/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 7,
+   "first": "model-00001-of-00007.safetensors",
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-3.0-8b-base"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-3.0-8b-base"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 7,
+     "to": 7,
+     "line_from": 215,
+     "line_to": 215,
+     "section": [
+      "Granite-3.0-8B-Base"
+     ],
+     "quote": "- **GitHub Repository:** [ibm-granite/granite-3.0-language-models](https://github.com/ibm-granite/granite-3.0-language-models)",
+     "about": "model",
+     "value": "https://github.com/ibm-granite/granite-3.0-language-models",
+     "url": "https://huggingface.co/ibm-granite/granite-3.0-8b-base/blob/4fad7f8ad56393dcef4e34e37a35962bd091f320/README.md?code=true#L215-L215"
+    }
+   ],
+   "url": "https://huggingface.co/ibm-granite/granite-3.0-8b-base/resolve/4fad7f8ad56393dcef4e34e37a35962bd091f320/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/ibm-granite/granite-3.0-8b-base"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": [
+  {
+   "field": "training_context.training_data_size",
+   "reason": "the table row holds different amounts, and code cannot tell which one is this model's",
+   "answer": {
+    "field": "training_context.training_data_size",
+    "from": 39,
+    "to": 39,
+    "starts": "Model: # Training tokens |",
+    "about": "model",
+    "value": {
+     "amount": "12T",
+     "unit": "tokens"
+    }
+   }
+  }
+ ]
+}

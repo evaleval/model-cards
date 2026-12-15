@@ -1,0 +1,2100 @@
+Preprint. Under review.
+
+Critique Fine-Tuning: Learning to Critique is More Effective
+than Learning to Imitate
+Yubo Wang1 , Xiang Yue2 , Wenhu Chen1,3
+1 Department of Computer Science, University of Waterloo
+2 Carnegie Mellon University, Pittsburgh
+3 Vector Institute, Toronto
+
+arXiv:2501.17703v4 [cs.CL] 29 Mar 2025
+
+https://tiger-ai-lab.github.io/CritiqueFineTuning/
+Supervised Fine-Tuning (SFT)
+Q: Your airline is considering
+replacing its McDonnell Douglas
+MD-80s with either the Airbus
+320ceo or the Airbus 320neo. Both
+models … How would you conduct
+a financial analysis to determine
+which model is the more costeffective choice in the long run?
+100
+
+40
+
+A: To determine the
+better financial
+choice between the
+Airbus 320ceo and
+Airbus 320neo …
+suggest that the initial
+… expected lives.
+
+A: To determine the better
+financial choice between the
+Airbus 320ceo and Airbus 320…
+
+MATH
+Base
+
+SFT-GPT4o
+
+80
+60
+
+Critique Fine-Tuning (CFT)
+Q: Your airline is considering
+replacing its McDonnell Douglas
+MD-80s with either the Airbus
+320ceo or the Airbus 320neo. Both
+
+42.2
+33.8 35.8
+31.7
+
+SFT-verified
+71.1
+61.5
+
+49.8
+45.5
+
+50
+
+CFT
+80.2
+
+73.2
+55.4
+
+SFT-GPT4o
+
+30.1
+26.3
+19.7
+
+20
+
+20
+
+SFT-verified
+35.7
+
+30
+
+10
+
+Conclusion: right
+
+OlympiadBench
+Base
+
+40
+
+62
+
+C: The financial
+analysis you propose
+is thorough and wellstructured.. reliable
+basis for decisionmaking…
+
+4.5
+
+9.3 8.9
+
+12.4
+
+CFT
+
+41.6
+37.6
+
+22.1
+16.1
+
+0
+DeepSeek
+
+Qwen2.5
+
+Qwen2.5-Math
+
+DeepSeek
+
+Qwen2.5
+
+Qwen2.5-Math
+
+Figure 1: Comparison between CFT and SFT on 50K samples from WebInstruct (Yue et al.,
+2024b). SFT-verified means SFT training on the responses validated by GPT-4o, SFT-GPT4o
+means SFT training on the responses from GPT-4o. CFT is our approach, which trains on
+the critique provided by GPT-4o.
+
+Abstract
+Supervised Fine-Tuning (SFT) is commonly used to train language models
+to imitate annotated responses for given instructions. In this paper, we
+propose Critique Fine-Tuning (CFT), a method more effective than SFT
+for reasoning tasks. Instead of simply imitating correct responses, CFT
+trains models to critique noisy responses, inspired by human learning
+processes that emphasize critical thinking, deeper analysis, and nuanced
+understanding—traits often overlooked by standard SFT. To validate the
+effectiveness of CFT, we construct multiple critique datasets (e.g., WebInstruct, MetaMath, NuminaMath), where GPT-4o serves as the teacher to
+generate critiques in the form of ([query; noisy response], critique). Experiments on these datasets demonstrate that CFT consistently outperforms
+SFT by 4–10% across six mathematical reasoning benchmarks, and is effective across different base models including Qwen2.5, Qwen2.5-Math, and
+DeepSeek-Math. Notably, our model Qwen2.5-Math-CFT only requires 1
+hour of training on 8xH100 over the 50K examples, yet matches or outperforms strong competitors like Qwen2.5-Math-Instruct on most benchmarks,
+which use over 2M samples. Moreover, it matches the performance of
+SimpleRL, which is a DeepSeek-r1 replication trained with 140x more compute. Experiments on IF Eval and MT-Bench further demonstrate that CFT
+can significantly enhance the model’s general generation and instructionfollowing capabilities, outperforming the Qwen2.5-Math-Instruct by a large
+margin. Ablation studies show that CFT is robust to noisy response sources
+and teacher critique models. These findings highlight that CFT offers a
+more effective alternative to advance the reasoning of language models.
+1
+
+Preprint. Under review.
+
+1
+
+Introduction
+
+Recently, large language models (LLMs) (Achiam et al., 2023; Team et al., 2023; Dubey
+et al., 2024) have shown unprecedented performance on real-world problems. One core
+techniques is supervised fine-tuning (SFT), which trains LLMs to follow natural language
+instructions (Wei et al., 2022; Ouyang et al., 2022; Sanh et al., 2022). In the process of SFT,
+LLMs are forced to imitate the annotated responses. Numerous efforts have been made to
+build high-quality SFT datasets using approaches like Self-Instruct (Wang et al., 2023b) and
+Evol-Instruct (Xu et al., 2024) to enhance LLMs’ general instruction-following capabilities.
+More recently, works such as MAmmoTH (Yue et al., 2024a;b), MetaMath (Yu et al., 2024),
+and WizardCoder (Luo et al., 2024) have employed SFT to improve the targeted capabilities
+of LLMs in areas like mathematical reasoning, coding, and more. While these approaches
+have shown significant gains on weaker base models such as Mistral (Jiang et al., 2023)
+or LLaMA3 (Dubey et al., 2024), diminishing returns become evident as SFT dataset size
+and quality scale up. This limitation is particularly pronounced for already-powerful base
+models (non-SFTed), such as Qwen2.5-base (Yang et al., 2024a), Qwen2.5-Math-base (Yang
+et al., 2024b), or DeepSeek-Coder-V2-base (Guo et al., 2024), which have undergone extensive
+domain-adaptive pretraining on reasoning-focused corpora comprising hundreds of billions
+of tokens. Our experiments in section 3 reveal that applying SFT to these models can even
+degrade performance without stringent quality control.
+In this paper, we propose a new learning framework called Critique Fine-Tuning (CFT)
+as an alternative to traditional SFT. Inspired by human learning—where critical thinking
+and constructive feedback are vital for improvement—we shift the focus from imitation
+to critique-based learning. When humans learn, they do not merely replicate provided
+answers but analyze, critique, and refine them. Similarly, in CFT, the model learns to
+provide critiques for noisy responses, identify flaws, suggest improvements, and verify
+correctness. Formally, CFT involves training the model to critique a given query-response
+pair, maximizing the likelihood P(c|[ x; y]), where c is the annotated critique for a queryresponse pair [ x; y]. A detailed visualization of CFT is presented in Figure 1.
+To validate CFT’s effectiveness, we designed a series of experiments using multiple critique
+datasets, including WebInstruct (Yue et al., 2024b), MetaMathQA (Yu et al., 2024), and
+NuminaMath (Li et al., 2024b), with critiques synthesized by advanced models such as
+GPT-4o (Achiam et al., 2023). We applied CFT to strong 7B base language models (noninstruction-tuned), including DeepSeekMath-base (Shao et al., 2024), Qwen2.5 (Yang et al.,
+2024a), and Qwen2.5-Math (Yang et al., 2024b). These models were compared against strong
+SFT-trained variants, such as WebInstruct-verified (SFT on GPT-4o-verified responses) and
+WebInstruct-GPT4o (SFT directly on GPT-4o-generated responses). When evaluated on
+six math benchmarks, including MATH and AIME24, CFT-trained models consistently
+outperform the best SFT-trained models by an average of 4–10 absolute points.
+We further expanded the evaluation to broader STEM benchmarks, including GPQA (Rein
+et al., 2023), TheoremQA (Chen et al., 2023), and MMLU-Pro (Wang et al., 2024b). Our
+results show that the best CFT-trained model, Qwen2.5-Math-CFT, trained on 50K examples, outperformed strong competitors like AceMath (Liu et al., 2024) and Qwen2.5-MathInstruct (Yang et al., 2024b), which were trained on over 2M examples. We also compare
+Qwen2.5-Math-CFT with SimpleRL (Zeng et al., 2025), an open replication of DeepSeekR1 (Guo et al., 2025) trained with 140x more compute (1152 vs 8 H100 hours). Results show
+that Qwen2.5-Math-CFT reaches the same average performance across 5 math benchmarks,
+highlighting the efficiency and effectiveness of CFT for reasoning-focused tasks.
+To understand the models’ general instruction following abilities, we also evaluate our
+Qwen2.5-Math-CFT on MT-Bench (Zheng et al., 2023) and IF Eval (Zhou et al., 2023). We
+show that our method also enhances general instruction-following abilities. It outperforms
+our SFTed version and the official Qwen2.5-Math-Instruct by a notable margin.
+To better understand different factors of CFT, we conducted comprehensive ablation studies:
+1. Robustness to dataset sources: Comparing WebInstruct (Yue et al., 2024b) against MetaMathQA (Yu et al., 2024) and NuminaMath (Li et al., 2024b), we observed that WebInstruct
+2
+
+Preprint. Under review.
+
+provided a slight advantage (3%+) due to its diversity and broader topic coverage.
+2. Robustness to noisy response sources: Experiments with original noisy responses and
+Qwen2.5-base responses critiqued by GPT-4o showed negligible performance differences.
+3. Flexibility to the teacher: Using a weaker critique dataset synthesized by GPT-4o-mini
+still yielded notable improvements over SFT, despite a 4% overall score drop.
+4. Controlling for token length: Even controlling token length, shorter critique examples
+significantly outperformed standard SFT (55.2% vs. 50.4%), confirming improvements stem
+from critique-based training rather than increased sequence length.
+Our approach not only demonstrates strong improvement on reasoning-focused tasks, but
+also exhibits notable improvement over general-purpose instruction following tasks. These
+evidence has shown great potential of CFT to replace SFT in language model training.
+
+2
+
+Method & Dataset
+
+To validate the effectiveness of CFT, we construct several fine-tuning datasets. Most of
+our experiments are based on WebInstruct, an instruction dataset collected from online
+educational resources and quiz websites. The dataset undergoes synthetic processing in its
+pipeline using LLMs to improve solution quality and format consistency.
+2.1
+
+WebInstruct
+
+WebInstruct spans a wide range of topics, including Mathematics (65%), Physics (8%),
+Chemistry (4%), Business (10%), Humanities (4%), and more. Unlike other datasets, which
+are primarily derived from math contests and competitions, WebInstruct offers broader
+topic coverage. The responses in WebInstruct are extracted and refined by large language
+models such as Qwen-72B (Bai et al., 2023) and Mixtral (Jiang et al., 2024), making them
+highly prone to noise due to the lack of verification or quality control.
+We curate the following subsets from WebInstruct:
+• WebInstruct-SFT: A 50K subset directly sampled from the original WebInstruct dataset.
+This subset has a very high error ratio (over 50%).
+• WebInstruct-verified: We prompt GPT-4o-1120 to judge the correctness of original WebInstruct answers. We retained the top 50K samples as “verified” SFT data.
+• WebInstruct-GPT-4o: A 50K subset that reuses questions from WebInstruct-SFT but
+replaces the answers with those generated by GPT-4o-1120.
+• WebInstruct-CFT (Ours): A 50K subset derived from WebInstruct-SFT, where GPT-4o1120 provides detailed critiques of the original responses. Approximately 56% of the
+responses in this subset are judged as “correct” while the rest are considered “wrong”.
+Despite containing some critique errors introduced by GPT-4o, this dataset is comparable
+in quality to WebInstruct-GPT-4o.
+We compare our CFT datasets with existing SFT datasets in Table 1. As shown, our datasets
+cover a broader range of topics while being significantly smaller in size, highlighting their
+efficiency in boosting LLMs’ reasoning abilities.
+2.2
+
+MetaMath & NuminaMath
+
+In addition to WebInstruct, we synthesized critiques for other datasets, including MetaMathQA and NuminaMath. From each dataset, we randomly sampled 50K examples and
+used GPT-4o to critique the original responses. We then applied CFT to these datasets to
+demonstrate the generalizability of our approach across other datasets.
+2.3
+
+Training Objective
+
+Our training objective is straightforward. We concatenate question x and noisy response y
+as input, then optimize the model parameters to generate critique c. Formally, the training
+loss is: argmaxθ log P(c|[ x; y]; θ ) where θ is the parameters of the language model.
+3
+
+Preprint. Under review.
+
+Dataset
+
+Size
+
+Source or Seed
+
+Discipline
+
+Supervised Fine-Tuning Data
+WizardMath (Luo et al., 2023)
+MathInstruct (Yue et al., 2024a)
+MetaMathQA (Yu et al., 2024)
+XwinMath (Li et al., 2024a)
+OrcaMath (Mitra et al., 2024)
+NuminaMath (Li et al., 2024b)
+AceMath (Liu et al., 2024)
+OpenMath-2 (Toshniwal et al., 2024)
+
+96K
+260K
+395K
+1.4M
+200K
+860K
+1.6M
+14M
+
+GSM8K, MATH
+GSM8K, MATH, etc
+GSM8K, MATH
+GSM8K, MATH
+GSM8K
+GSM8K, MATH, AIME
+GSM8K, MATH, AIME
+GSM8K, MATH
+
+Math
+Math
+Math
+Math
+Math
+Math
+Math
+Math
+
+Critique Fine-Tuning Data (Ours)
+CFT
+
+50K
+
+WebInstruct
+
+STEM
+
+Table 1: The comparison of CFT and SFT datasets.
+
+3
+
+Experiments
+
+In this section, we will detail our experiments.
+Model
+
+DeepSeek-Math-7B
+
+Qwen2.5-7B
+
+Qwen2.5-Math-7B
+
+Method
+
+MATH
+
+Minerva-Math
+
+GSM8K
+
+OlympiadBench
+
+AIME24
+
+AMC23
+
+AVG
+
+Base
+
+33.8
+
+9.2
+
+64.3
+
+4.5
+
+0.0
+
+10.0
+
+20.3
+
+WebInstruct-SFT
+WebInstruct-verified-SFT
+WebInstruct-GPT4o-SFT
+WebInstruct-CFT
+∆ = CFT- SFTbest
+
+26.3
+35.8
+31.7
+42.2
+6.4
+
+12.1
+10.7
+11.8
+12.5
+0.4
+
+34.7
+67.5
+70.9
+74.5
+3.6
+
+6.2
+9.3
+8.9
+12.4
+3.1
+
+0.0
+0.0
+3.3
+3.3
+0.0
+
+17.5
+7.5
+17.5
+20.0
+2.5
+
+16.1
+21.8
+24.0
+27.5
+3.5
+
+Base
+
+49.8
+
+15.1
+
+85.4
+
+26.3
+
+10.0
+
+37.5
+
+37.4
+
+WebInstruct-SFT
+WebInstruct-verified-SFT
+WebInstruct-GPT4o-SFT
+WebInstruct-CFT
+∆ = CFT- SFTbest
+
+30.8
+61.5
+45.5
+71.1
+9.6
+
+6.6
+16.2
+18.4
+27.9
+9.5
+
+59.5
+70.8
+77.4
+88.8
+11.4
+
+5.8
+30.1
+19.7
+35.7
+5.6
+
+3.3
+13.3
+10.0
+13.3
+0.0
+
+15.0
+37.5
+50.0
+55.0
+5.0
+
+20.2
+38.2
+36.8
+48.6
+10.4
+
+Base
+
+55.4
+
+13.6
+
+91.6
+
+16.1
+
+10.0
+
+40.0
+
+37.8
+
+WebInstruct-SFT
+WebInstruct-verified-SFT
+WebInstruct-GPT4o-SFT
+WebInstruct-CFT
+∆ = CFT- SFTbest
+
+59.0
+62.0
+73.2
+80.2
+7.0
+
+13.2
+12.5
+25.7
+42.3
+16.6
+
+77.4
+78.8
+90.0
+90.9
+0.9
+
+19.9
+22.1
+37.6
+41.6
+4.0
+
+3.3
+16.7
+13.3
+20.0
+3.3
+
+37.5
+50.0
+62.5
+67.5
+5.0
+
+35.1
+40.4
+50.4
+57.1
+6.7
+
+Table 2: Performance comparison of SFT and CFT on different base models. All the
+experiments are trained with WebInstruct subset. We select the checkpoint with highest
+validation score and report their results.
+3.1
+
+Experimental Setup
+
+Evaluation Datasets We evaluate our method on a wide range of mathematical reasoning
+benchmarks. For standard mathematical reasoning, we evaluate MATH (Hendrycks et al.,
+2021), Minerva-Math (Lewkowycz et al., 2022) and GSM8K (Cobbe et al., 2021). To assess
+performance on more challenging competition-level mathematics, we incorporate AIME
+2024, AMC 2023, and OlympiadBench (He et al., 2024) containing various difficulty levels
+of Mathematical Olympiad problems. We further extend our evaluation to broader STEM
+reasoning capabilities through TheoremQA (Chen et al., 2023) for mathematical theorem
+understanding, MMLU-Pro (Wang et al., 2024b) covering physics, chemistry, mathematics,
+etc., and GPQA (Rein et al., 2023) for complex problems requiring scientific reasoning.
+Training Details We evaluate three different SFT training settings and one CFT training
+setting in our experiments. For the SFT training settings, we explore: (1) SFT: direct training
+on original dataset, (2) SFT-verified: training on responses validated by GPT-4o, and (3)
+SFT-GPT-4o: training on responses generated by GPT-4o. For CFT, we train the model using
+our curated CFT datasets as described in section 2. We use MATH-500 (Lightman et al.,
+2023b) as our validation set and select the best-performing checkpoint after training on the
+4
+
+Preprint. Under review.
+
+Model
+
+#Data MATH GPQA TheoremQA MMLU-Pro OlympiadBench AIME24 AMC23 AVG
+Frontier Models
+
+GPT-4o (2024-08-06)
+GPT-o1-mini
+
+-
+
+81.1
+90.0
+
+51.6
+60.0
+
+54.7
+57.2
+
+Deepseek-Math-7B-Instruct
+Mathstral-7B-v0.1
+NuminaMath-7B-CoT
+Llama-3.1-8B-Instruct
+Llama-3.1-70B-Instruct
+NuminaMath-72B-CoT
+Qwen2.5-Math-72B-Instruct
+
+-
+
+44.3
+56.6
+55.2
+51.9
+65.7
+68.0
+85.9
+
+Qwen2.5-Math-Base
+Eurus-2-SFT
+rStar-Math@Greedy
+AceMath-Qwen2.5-Math
+Qwen2.5-Math-7B-Instruct
+
+0
+230 K
+747 K
+2.3 M
+2.5 M
+
+55.4
+62.4
+78.4
+83.1
+83.6
+
+31.0
+32.1
+26.1
+31.1
+
+37.4
+38.0
+24.6
+37.0
+
+Qwen2.5-Math-7B-CFT
+
+50 K
+
+80.2
+
+39.4
+
+40.4
+
+74.7
+80.3
+
+43.3
+65.3
+
+9.3
+56.7
+
+47.5
+95.0
+
+51.7
+72.1
+
+13.6
+21.5
+19.9
+14.4
+14.4
+35.0
+49.0
+
+3.3
+6.7
+6.7
+6.7
+16.7
+3.3
+30.0
+
+15.0
+42.4
+30.0
+30.0
+30.0
+52.5
+70.0
+
+23.9
+32.9
+29.9
+30.3
+40.4
+39.1
+56.4
+
+39.3
+44.2
+48.1
+39.5
+
+16.1
+29.8
+47.1
+42.2
+41.6
+
+10.0
+3.3
+26.7
+16.7
+16.7
+
+40.0
+30.1
+47.5
+60.0
+62.5
+
+32.7
+34.3
+43.0
+44.6
+
+47.5
+
+41.6
+
+20.0
+
+67.5
+
+48.1
+
+Other Open-sourced Reasoning LLMs
+31.8
+32.2
+30.6
+30.4
+42.2
+35.3
+49.0
+
+23.7
+28.4
+28.6
+30.3
+51.3
+24.9
+50.3
+
+35.3
+42.5
+38.6
+48.3
+62.8
+55.0
+60.3
+
+Initialized from Qwen2.5-Math-7B-Base
+
+Table 3: Performance comparison of our models vs. other reasoning-specialized models.
+#Data denotes total training set size. We select the checkpoint with highest validation score.
+
+entire dataset for 1 epoch. We maintain consistent hyperparameters across all experiments
+with a learning rate of 5e-6, a cosine decay learning schedule with a warm-up ratio of 0.1,
+and a global batch size of 512.
+3.2
+
+Main Results (CFT vs. SFT)
+
+To evaluate the effectiveness of CFT, we compare it with various SFT methods on three
+7B-scale base models using mathematical reasoning benchmarks. Table 2 presents the results
+across different base models and methods. Our key findings are as follows:
+Base Model Selection We experiment with three 7B-scale base models: DeepSeek-Math7B, Qwen2.5-7B, and Qwen2.5-Math-7B. Results show that Qwen2.5-Math-7B serves as
+a stronger foundation, with its base version achieving 37.8% average accuracy across
+benchmarks. When enhanced with CFT, it achieves the best performance with 57.1%
+average accuracy.
+Performance Gains CFT consistently outperforms all SFT baselines across different models.
+On DeepSeek-Math-7B, it achieves a 3.5% absolute improvement over the SFT-GPT4o. On
+Qwen2.5-7B, it demonstrates a substantial 10.4% improvement over the SFT-verified. On
+Qwen2.5-Math-7B, it surpasses the strong GPT-4o SFT baseline by 6.7% over SFT-GPT4o.
+3.3
+
+More Results (CFT Models vs. Existing Models)
+
+In Table 3, we compare our best CFT-models with other competitive models with different
+scales. We expanded the evaluation benchmarks to cover broader STEM topics.
+Our Qwen2.5-Math-7B-CFT achieves the highest average performance (48.1%) among
+7B-scale models while using significantly less training data (50K samples). Specifically:
+• It substantially outperforms specialized math models such as Deepseek-Math-7B-Instruct
+(23.9%), Mathstral-7B (32.9%), and NuminaMath-7B-CoT (29.9%).
+• This strong performance is achieved with remarkably less training data - only 50K samples
+compared to AceMath-Qwen2.5-Math (2.3M samples) and Qwen2.5-Math-7B-Instruct
+(2.5M samples), demonstrating the superior data efficiency of our approach. In addition,
+our method outperforms Eurus-2-SFT (230K) Cui et al. (2025) and rStar-Math@Greedy
+(747K) Guan et al. (2025) on most tasks.
+Despite being smaller in scale, our Qwen2.5-Math-7B-CFT demonstrates strong performance
+compared to larger models. With only 7B parameters, it achieves better average performance
+(48.1%) than Llama-3.1-70B-Instruct (40.4%) and NuminaMath-72B-CoT (39.1%). When
+5
+
+Preprint. Under review.
+
+compared to Qwen2.5-Math-72B-Instruct (56.4%), our model shows competitive results on
+several benchmarks (e.g., 67.5% vs 70.0% on AMC23) despite using only one-tenth of the
+parameters and less training data. While frontier closed models like GPT-4o still maintain a
+performance lead, our results demonstrate that efficient training strategies can help smaller
+models achieve strong performance with fewer resources.
+3.4
+
+Comparison with RL-based Method
+
+Model
+
+Data Size
+
+GPU Hours
+
+MATH-500
+
+Minerva-Math
+
+OlympiadBench
+
+AIME24
+
+AMC23
+
+AVG
+
+SimpleRL-Zero
+SimpleRL
+
+8K×12
+8K+8K×12
+
+1152
+1152
+
+77.2
+82.4
+
+33.5
+39.7
+
+37.9
+43.3
+
+33.3
+26.7
+
+62.5
+62.5
+
+48.9
+50.9
+
+50K
+
+8
+
+79.6
+
+42.3
+
+41.6
+
+20.0
+
+67.5
+
+50.2
+
+CFT
+
+Table 4: Performance comparison with RL-driven methods.
+Recently, researchers have shown that reinforcement learning can significantly boost the
+reasoning capabilities of large language models. Here, we compare with SimpleRL (Zeng
+et al., 2025), which is an open replication of DeepSeek-R1 (Guo et al., 2025). We consider
+pure RL-based training (SimpleRL-Zero) and Distill+RL-based training (SimpleRL) as our
+competitors, both require 32xH100 to train for 1.5 days. In contrast, our method only
+requires 8xH100 to train for 1 hour. Furthermore, our approach does not requirea long
+decoding length leading to higher efficiency.
+As shown in Table 4, CFT can improve Qwen2.5-Math-7B-base to the same level as SimpleRL. On several benchmarks like AMC23 and Minverva-Math, CFT can outperform both
+SimpleRL significantly. The biggest difference is AIME24, which only contains a test set of
+30 questions. The accuracy is heavily impacted by the randomness.
+3.5
+
+Ablation Studies
+
+To understand the impact of different factors in CFT, we conduct several ablation studies:
+MetaMathQA
+
+NuminaMath
+
+WebInstruct
+
+SFT
+
+CFT
+
+SFT
+
+CFT
+
+SFT
+
+CFT
+
+MATH
+Minerva-Math
+GSM8K
+OlympiadBench
+AIME24
+AMC23
+
+57.5
+23.9
+79.5
+20.0
+6.7
+37.5
+
+74.4
+42.3
+85.7
+36.4
+23.3
+57.5
+
+70.8
+28.3
+88.3
+36.3
+10.0
+50.0
+
+74.2
+32.8
+89.1
+37.2
+23.3
+62.5
+
+59.0
+13.2
+77.4
+19.9
+3.3
+37.5
+
+80.2
+42.3
+90.9
+41.6
+20.0
+67.5
+
+AVG
+
+37.5
+
+53.3
+
+47.3
+
+53.2
+
+35.1
+
+57.1
+
+Task
+
+Task
+
+Base
+
+Self-generated
+
+Other-generated
+
+MATH
+Minerva-Math
+GSM8K
+OlympiadBench
+AIME24
+AMC23
+
+55.4
+13.6
+91.6
+16.1
+10.0
+40.0
+
+78.2
+33.1
+92.4
+42.5
+16.7
+67.5
+
+80.2
+42.3
+90.9
+41.6
+20.0
+67.5
+
+AVG
+
+37.8
+
+55.1
+
+57.1
+
+Table 5: Performance comparison of SFT Table 6: Comparison between self-generated
+and CFT with different training datasets on (by Qwen2.5-Math-7B) and original solutions
+(from WebInstruct) for CFT training.
+Qwen2.5-Math-7B.
+
+Task
+
+SFT
+
+GPT-4o-mini-CFT
+
+IF Eval
+
+GPT-4o-1120-CFT
+
+MATH
+Minerva-Math
+GSM8K
+OlympiadBench
+AIME24
+AMC23
+
+62.0
+12.5
+78.8
+22.1
+16.7
+50.0
+
+73.9
+36.4
+84.5
+35.1
+20.0
+62.5
+
+80.2
+42.3
+90.9
+41.6
+20.0
+67.5
+
+AVG
+
+40.4
+
+52.0
+
+57.1
+
+Model
+
+MT-Bench
+
+strict
+
+loose
+
+Qwen2.5-Math-7B
+Qwen2.5-Math-7B-Instruct
+Qwen2.5-Math-7B-SFT
+Qwen2.5-Math-7B-verified-SFT
+Qwen2.5-Math-7B-GPT4o-SFT
+
+0.266
+0.333
+0.315
+0.328
+0.325
+
+0.291
+0.345
+0.330
+0.341
+0.343
+
+4.79
+5.49
+5.23
+5.41
+5.38
+
+Qwen2.5-Math-7B-CFT
+
+0.335
+
+0.362
+
+6.49
+
+Table 7: Performance comparison of CFT us- Table 8: Performance comparison across
+ing different teacher critique models (GPT-4o different models on Instruction Following
+and mini) on Qwen2.5-Math-7B.
+(IF Eval, instruction-level) and general instruction alignment (MT-Bench).
+6
+
+Preprint. Under review.
+
+Dataset Source We ablate the impact of different training datasets on model performance.
+As shown in Table 5, when trained with SFT, both MetaMathQA and NuminaMath achieve
+better performance than WebInstruct (47.3% and 37.5% vs. 35.1% on average), indicating
+their higher data quality. However, when trained with CFT, WebInstruct surprisingly
+achieves the best performance (57.1%), outperforming both MetaMathQA and NuminaMath.
+This suggests that the effectiveness of CFT is not solely determined by the quality of
+solution data. Instead, by learning to identify and critique incorrect solutions, the model can
+develop stronger mathematical reasoning capabilities even from imperfect demonstrations,
+highlighting the robustness and effectiveness of our critique-based learning approach.
+Response Source We compare two sources of solutions for CFT training: solutions generated by Qwen2.5-Math-7B itself and original solutions from the WebInstruct dataset. Table
+6 shows that using original solutions achieves comparable performance (57.1% vs. 55.1%
+on average), with some variation across different benchmarks. The improvement is more
+noticeable on challenging datasets like Minerva-Math (9.2% increase). These results demonstrate that CFT is robust to different solution sources and can effectively learn from both
+model-generated and original solutions from the WebInstruct dataset.
+Teacher Critique Model To understand the impact of critique model quality on CFT, we
+compare the performance when using GPT-4o-mini and GPT-4o-1120 as critique models in
+Table 7. First, we observe that even with a relatively modest critique model GPT-4o-mini,
+CFT significantly outperforms SFT-verified baseline (52.0% vs. 40.4% on average), with
+substantial improvements on MATH (11.9% increase) and Minerva-Math (23.9% increase).
+This demonstrates the effectiveness of CFT without requiring an extremely powerful critique
+model. Furthermore, using a stronger critique model GPT-4o-1120 leads to even better
+performance across all benchmarks (57.1% on average), with notable gains on GSM8K (6.4%
+increase) and OlympiadBench (6.5% increase). These results confirm that while CFT is
+effective with modest critique models, stronger critique models can provide more accurate
+and insightful feedback, leading to better mathematical reasoning capabilities. In the future,
+we plan to leverage o1 or even o3 as teacher critique model to understand the potential.
+Model
+Qwen2.5-Math-7B-CFT
+Mix 50K CFT + 50K AceMath SFT
+CFT + 50K AceMath SFT (two-stage)
+AceMath SFT (50K)
+
+MATH
+
+Minerva-Math
+
+GSM8K
+
+OlympiadBench
+
+AIME24
+
+AMC23
+
+AVG
+
+80.2
+78.8
+76.2
+73.7
+
+42.3
+40.8
+35.4
+33.1
+
+90.9
+89.9
+88.2
+90.2
+
+41.6
+40.3
+42.5
+35.1
+
+20.0
+16.7
+10.0
+13.3
+
+67.5
+62.5
+57.5
+52.5
+
+57.1
+54.8
+51.6
+49.7
+
+Table 9: Comparison of strategies for combining CFT with high-quality SFT data
+Model
+WebInstruct-SFT
+WebInstruct-verified-SFT
+WebInstruct-GPT4o-SFT
+WebInstruct-CFT
+WebInstruct-CFT-Short
+
+MATH
+
+Minerva-Math
+
+GSM8K
+
+OlympiadBench
+
+AIME24
+
+AMC23
+
+AVG
+
+59.0
+62.0
+73.2
+80.2
+78.4
+
+13.2
+12.5
+25.7
+42.3
+40.4
+
+77.4
+78.8
+90.0
+90.9
+90.4
+
+19.9
+22.1
+37.6
+41.6
+40.1
+
+3.3
+16.7
+13.3
+20.0
+16.7
+
+37.5
+50.0
+62.5
+67.5
+65.0
+
+35.1
+40.4
+50.4
+57.1
+55.2
+
+Table 10: Ablation on controlling token length (CFT vs. SFT)
+Combination with High-Quality SFT Data We investigate whether combining CFT with
+high-quality SFT datasets can further improve performance. As shown in Table 9, mixing
+AceMath SFT data or applying it in a two-stage training setting slightly degrades performance compared to pure CFT training (54.8% and 51.6% vs. 57.1% on average, respectively).
+This indicates that incorporating standard supervised instruction data may conflict with
+critique-based training objectives. Therefore, purely learning to critique incorrect solutions
+is more effective for reasoning tasks than jointly learning to imitate high-quality solutions.
+Controlling for Token Length Since critique-based training typically involves longer sequences, one might suspect this as the primary reason for its superior performance. To
+address this concern, we select WebInstruct data with token lengths similar to standard SFT
+training data and perform critique fine-tuning. The results in Table 10 show that even when
+controlling token lengths, shorter-length critique data still significantly outperforms SFT
+7
+
+Preprint. Under review.
+
+baselines (55.2% vs. 50.4% on average). This confirms that the advantage of CFT comes
+from the critique-based learning mechanism rather than merely increased token length.
+General Generation and Instruction-Following Capability
+To assess whether CFT affects the general generation and instruction-following abilities,
+we evaluate the models on MT-Bench (Zheng et al., 2023), a benchmark for general instruction alignment, and IF Eval (Zhou et al., 2023), a comprehensive instruction-following
+evaluation suite. As shown in Table 8, Qwen2.5-Math-7B-CFT achieves a score of 6.49 on MTBench, significantly improving over the base Qwen2.5-Math-7B (4.79) and instruction-tuned
+Qwen2.5-Math-7B-Instruct (5.49). It also outperforms various SFT approaches, including
+standard SFT (5.23), verified-SFT (5.41), and GPT4o-SFT (5.38). On IF Eval, Qwen2.5-Math7B-CFT demonstrates superior instruction-following ability with the highest scores in both
+strict mode (0.335) and loose mode (0.362), outperforming all other variants including the
+instruction-tuned model. These comprehensive improvements across different benchmarks
+demonstrate that critique-based training not only enhances mathematical reasoning but
+also improves general instruction-following capabilities and text generation quality. This
+indicates that the critique mechanism helps the model develop more robust general capabilities even when trained primarily on mathematical content, suggesting positive transfer
+between specialized and general abilities.
+
+4
+
+Limitations
+
+The Noisy Critique Data Our ablation study indicates that the quality of critique feedback
+notably influences the effectiveness of CFT. A manual inspection of 50 critique samples
+generated by GPT-4o-1120 on WebInstruct reveals that roughly 20% contain inaccuracies,
+such as misjudging correct steps, missing errors, or providing imprecise explanations
+(see Appendix A.3 for examples). This highlights the importance of using higher-quality
+critique data to further enhance CFT. Future research could explore automated critique
+verification methods or develop curated datasets with human-verified critiques to improve
+mathematical reasoning capabilities.
+Limitations of Self-Critique
+We explored incorporating self-critique mechanisms into our framework, where the model
+critiques and iteratively refines its own outputs. However, we found these approaches
+consistently underperformed compared to direct inference. In particular, self-critique suffered from inconsistent critique standards, where the model either overlooked genuine
+errors or mistakenly flagged correct solutions as incorrect. Additionally, increasing sampling temperatures—necessary to maintain diversity and avoid repetition during iterative
+refinement—introduced instability, further degrading performance. Due to these challenges,
+our final CFT implementation relies on direct inference without self-critique. For detailed
+experimental results, specific methodological comparisons, and further analysis of observed
+issues, please refer to Appendix A.4.
+
+5
+
+Related Work
+
+5.1
+
+Instruction Tuning
+
+Instruction tuning is one of the most crucial part of aligning pre-trained language models
+with human expectations. The current instruction-tuning datasets are either based on (1)
+human annotation: such as FLAN (Wei et al., 2022), T0 (Sanh et al., 2022), SuperNI (Wang
+et al., 2022), which compiles large instruction-tuning datasets from existing human-labeled
+datasets; and (2) model synthesis: such as Self-Instruct (Wang et al., 2023b), WizardLM (Xu
+et al., 2024), WildChat (Zhao et al., 2024), which creates instruction-tuning datasets by
+synthesizing from powerful LLMs (Achiam et al., 2023). Both types of instruction datasets
+have shown great performance improvement of LMs on general evaluation tasks. More
+recently, Tulu (Wang et al., 2023a) and Tulu-3 (Lambert et al., 2024) have explored how to
+combine existing post-training data and algorithms to maximize LMs’ performance.
+8
+
+Preprint. Under review.
+
+5.2
+
+Mathematical Instruction Tuning
+
+Taking this further, math-instructed models have been developed to advance LLM performance in the mathematical domain (Luo et al., 2023; Yue et al., 2024a; Yu et al., 2024; Li
+et al., 2024a; Mitra et al., 2024; Li et al., 2024b). Recently, there has been a wave to scale up
+the math instruction dataset to millions of examples like MAmmoTH2 (Yue et al., 2024b),
+Open-MathInstruct (Toshniwal et al., 2024), and AceMath (Liu et al., 2024) and Qwen2.5Math-Instruct (Yang et al., 2024b). These methods have shown tremendous performance
+gains on math reasoning datasets. However, we also observe diminishing marginal gain by
+further scaling the instruction data up, suggesting that a more efficient training algorithm is
+needed. In this paper, we aim to challenge SFT and propose a much more efficient learning
+algorithm CFT and show similar performance with only 1-10% of SFT data.
+5.3
+
+Critique Learning
+
+Teaching AIs to critique has been a long standing goal in the pursuit of AGI.
+Self-Correction The concept of ‘self-correction’ has been emerged as a promising direction
+in LLMs since 2023. There has been a line of work (Madaan et al., 2024; Welleck et al., 2023;
+Shinn et al., 2024; Bai et al., 2022; Ganguli et al., 2023; Gou et al., 2023) aiming to use feedback
+from the model itself to further improve its performance. However, a later work (Huang
+et al., 2023; Valmeekam et al., 2023) revealed that the self-correction in reasoning is not quite
+reliable. More recently, with the rise of GPT-o1 (Jaech et al., 2024), LLM self-correction has
+again demonstrated its potential to improve LLMs’ own reasoning capabilities.
+Critique Model A critique model differs from self-correction in that it employs a specialized
+model to provide feedback to another model during generation. In mathematical reasoning,
+critique models often take the form of reward models. Recent work has explored both
+outcome-based reward models (Uesato et al., 2022; Yang et al., 2024b) and process-based
+reward models (Wang et al., 2024a; Lightman et al., 2023a; Yuan et al., 2024) to enhance
+reasoning capabilities of language models. However, these approaches typically focus on
+directly predicting reward scores without explicitly providing intermediate reasoning or
+explanations. The most similar prior work to ours is critique-out-loud (Ankner et al.), which
+functions solely as a reward estimator rather than directly guiding the generation process.
+In contrast, our proposed approach differs substantially from these existing methods. We
+leverage critique feedback explicitly as a training objective to encourage deeper understanding and reasoning about the given problems. At inference time, the trained model generates
+responses directly, without involving any explicit critique or iterative refinement steps.
+
+6
+
+Conclusion
+
+In this paper, we introduced Critique Fine-Tuning (CFT), a novel paradigm that trains language models to critique and analyze responses rather than imitating them as in traditional
+SFT. Experiments demonstrated that CFT consistently outperforms SFT by 4–10% on mathematical reasoning benchmarks, achieves comparable performance to resource-intensive
+RL methods using significantly fewer training examples (50K vs. 2M+) and compute (8
+H100 GPU-hours), and generalizes effectively to broader STEM domains. Interestingly, even
+without explicit instruction tuning via traditional SFT or RL, CFT-trained models inherently
+exhibit strong instruction-following capabilities, challenging conventional assumptions
+regarding the necessity of imitation-based training for instruction-following tasks. These
+findings suggest that explicitly teaching models to identify and critique incorrect reasoning
+can significantly enhance their reasoning and generalization capabilities. Future research
+directions include improving the quality and coverage of critique data, enabling models to
+perform self-critique for continual self-improvement, combining CFT with complementary
+training paradigms like RL, extending the approach to multi-modal scenarios, and further
+investigating its theoretical foundations. Overall, we believe CFT represents a promising
+step forward in making language model training more efficient, robust, and effective, potentially reducing the computational and data requirements for developing high-performing
+models while substantially improving their reasoning and instruction-following abilities.
+9
+
+Preprint. Under review.
+
+References
+Josh Achiam, Steven Adler, Sandhini Agarwal, Lama Ahmad, Ilge Akkaya, Florencia Leoni
+Aleman, Diogo Almeida, Janko Altenschmidt, Sam Altman, Shyamal Anadkat, et al.
+Gpt-4 technical report. arXiv preprint arXiv:2303.08774, 2023.
+Zachary Ankner, Mansheej Paul, Brandon Cui, Jonathan Daniel Chang, and Prithviraj
+Ammanabrolu. Critique-out-loud reward models. In Pluralistic Alignment Workshop at
+NeurIPS 2024.
+Jinze Bai, Shuai Bai, Yunfei Chu, Zeyu Cui, Kai Dang, Xiaodong Deng, Yang Fan, Wenbin
+Ge, Yu Han, Fei Huang, et al. Qwen technical report. arXiv preprint arXiv:2309.16609,
+2023.
+Yuntao Bai, Saurav Kadavath, Sandipan Kundu, Amanda Askell, Jackson Kernion, Andy
+Jones, Anna Chen, Anna Goldie, Azalia Mirhoseini, Cameron McKinnon, et al. Constitutional ai: Harmlessness from ai feedback. arXiv preprint arXiv:2212.08073, 2022.
+Wenhu Chen, Ming Yin, Max Ku, Pan Lu, Yixin Wan, Xueguang Ma, Jianyu Xu, Xinyi Wang,
+and Tony Xia. Theoremqa: A theorem-driven question answering dataset. In Proceedings
+of the 2023 Conference on Empirical Methods in Natural Language Processing, pp. 7889–7901,
+2023.
+Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz Kaiser,
+Matthias Plappert, Jerry Tworek, Jacob Hilton, Reiichiro Nakano, et al. Training verifiers
+to solve math word problems. arXiv preprint arXiv:2110.14168, 2021.
+Ganqu Cui, Lifan Yuan, Zefan Wang, Hanbin Wang, Wendi Li, Bingxiang He, Yuchen Fan,
+Tianyu Yu, Qixin Xu, Weize Chen, Jiarui Yuan, Huayu Chen, Kaiyan Zhang, Xingtai
+Lv, Shuo Wang, Yuan Yao, Xu Han, Hao Peng, Yu Cheng, Zhiyuan Liu, Maosong Sun,
+Bowen Zhou, and Ning Ding. Process reinforcement through implicit rewards, 2025. URL
+https://arxiv.org/abs/2502.01456.
+Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey, Abhishek Kadian, Ahmad Al-Dahle,
+Aiesha Letman, Akhil Mathur, Alan Schelten, Amy Yang, Angela Fan, et al. The llama 3
+herd of models. arXiv preprint arXiv:2407.21783, 2024.
+Deep Ganguli, Amanda Askell, Nicholas Schiefer, Thomas I Liao, Kamilė Lukošiūtė, Anna
+Chen, Anna Goldie, Azalia Mirhoseini, Catherine Olsson, Danny Hernandez, et al. The capacity for moral self-correction in large language models. arXiv preprint arXiv:2302.07459,
+2023.
+Zhibin Gou, Zhihong Shao, Yeyun Gong, Yujiu Yang, Nan Duan, Weizhu Chen, et al. Critic:
+Large language models can self-correct with tool-interactive critiquing. In The Twelfth
+International Conference on Learning Representations, 2023.
+Xinyu Guan, Li Lyna Zhang, Yifei Liu, Ning Shang, Youran Sun, Yi Zhu, Fan Yang, and Mao
+Yang. rstar-math: Small llms can master math reasoning with self-evolved deep thinking,
+2025. URL https://arxiv.org/abs/2501.04519.
+Daya Guo, Qihao Zhu, Dejian Yang, Zhenda Xie, Kai Dong, Wentao Zhang, Guanting Chen,
+Xiao Bi, Yu Wu, YK Li, et al. Deepseek-coder: When the large language model meets
+programming–the rise of code intelligence. arXiv preprint arXiv:2401.14196, 2024.
+Daya Guo, Dejian Yang, Haowei Zhang, Junxiao Song, Ruoyu Zhang, Runxin Xu, Qihao Zhu,
+Shirong Ma, Peiyi Wang, Xiao Bi, et al. Deepseek-r1: Incentivizing reasoning capability in
+llms via reinforcement learning. arXiv preprint arXiv:2501.12948, 2025.
+Chaoqun He, Renjie Luo, Yuzhuo Bai, Shengding Hu, Zhen Leng Thai, Junhao Shen, Jinyi
+Hu, Xu Han, Yujie Huang, Yuxiang Zhang, et al. Olympiadbench: A challenging benchmark for promoting agi with olympiad-level bilingual multimodal scientific problems.
+arXiv preprint arXiv:2402.14008, 2024.
+10
+
+Preprint. Under review.
+
+Dan Hendrycks, Collin Burns, Saurav Kadavath, Akul Arora, Steven Basart, Eric Tang,
+Dawn Song, and Jacob Steinhardt. Measuring mathematical problem solving with the
+math dataset. In Thirty-fifth Conference on Neural Information Processing Systems Datasets
+and Benchmarks Track (Round 2), 2021.
+Jie Huang, Xinyun Chen, Swaroop Mishra, Huaixiu Steven Zheng, Adams Wei Yu, Xinying
+Song, and Denny Zhou. Large language models cannot self-correct reasoning yet. In The
+Twelfth International Conference on Learning Representations, 2023.
+Aaron Jaech, Adam Kalai, Adam Lerer, Adam Richardson, Ahmed El-Kishky, Aiden Low,
+Alec Helyar, Aleksander Madry, Alex Beutel, Alex Carney, et al. Openai o1 system card.
+arXiv preprint arXiv:2412.16720, 2024.
+Albert Q Jiang, Alexandre Sablayrolles, Arthur Mensch, Chris Bamford, Devendra Singh
+Chaplot, Diego de las Casas, Florian Bressand, Gianna Lengyel, Guillaume Lample, Lucile
+Saulnier, et al. Mistral 7b. arXiv preprint arXiv:2310.06825, 2023.
+Albert Q Jiang, Alexandre Sablayrolles, Antoine Roux, Arthur Mensch, Blanche Savary,
+Chris Bamford, Devendra Singh Chaplot, Diego de las Casas, Emma Bou Hanna, Florian
+Bressand, et al. Mixtral of experts. arXiv preprint arXiv:2401.04088, 2024.
+Nathan Lambert, Jacob Morrison, Valentina Pyatkin, Shengyi Huang, Hamish Ivison, Faeze
+Brahman, Lester James V Miranda, Alisa Liu, Nouha Dziri, Shane Lyu, et al. T\” ulu 3:
+Pushing frontiers in open language model post-training. arXiv preprint arXiv:2411.15124,
+2024.
+Aitor Lewkowycz, Anders Andreassen, David Dohan, Ethan Dyer, Henryk Michalewski,
+Vinay Ramasesh, Ambrose Slone, Cem Anil, Imanol Schlag, Theo Gutman-Solo, et al.
+Solving quantitative reasoning problems with language models. Advances in Neural
+Information Processing Systems, 35:3843–3857, 2022.
+Chen Li, Weiqi Wang, Jingcheng Hu, Yixuan Wei, Nanning Zheng, Han Hu, Zheng Zhang,
+and Houwen Peng. Common 7b language models already possess strong math capabilities.
+arXiv preprint arXiv:2403.04706, 2024a.
+Jia Li, Edward Beeching, Lewis Tunstall, Ben Lipkin, Roman Soletskyi, Shengyi Huang,
+Kashif Rasul, Longhui Yu, Albert Q Jiang, Ziju Shen, et al. Numinamath: The largest
+public dataset in ai4maths with 860k pairs of competition math problems and solutions.
+Hugging Face repository, 13, 2024b.
+Hunter Lightman, Vineet Kosaraju, Yura Burda, Harri Edwards, Bowen Baker, Teddy Lee,
+Jan Leike, John Schulman, Ilya Sutskever, and Karl Cobbe. Let’s verify step by step. arXiv
+preprint arXiv:2305.20050, 2023a.
+Hunter Lightman, Vineet Kosaraju, Yura Burda, Harri Edwards, Bowen Baker, Teddy Lee,
+Jan Leike, John Schulman, Ilya Sutskever, and Karl Cobbe. Let’s verify step by step. arXiv
+preprint arXiv:2305.20050, 2023b.
+Zihan Liu, Yang Chen, Mohammad Shoeybi, Bryan Catanzaro, and Wei Ping. Acemath:
+Advancing frontier math reasoning with post-training and reward modeling. arXiv
+preprint arXiv:2412.15084, 2024.
+Haipeng Luo, Qingfeng Sun, Can Xu, Pu Zhao, Jianguang Lou, Chongyang Tao, Xiubo
+Geng, Qingwei Lin, Shifeng Chen, and Dongmei Zhang. Wizardmath: Empowering
+mathematical reasoning for large language models via reinforced evol-instruct. arXiv
+preprint arXiv:2308.09583, 2023.
+Ziyang Luo, Can Xu, Pu Zhao, Qingfeng Sun, Xiubo Geng, Wenxiang Hu, Chongyang
+Tao, Jing Ma, Qingwei Lin, and Daxin Jiang. Wizardcoder: Empowering code large
+language models with evol-instruct. In The Twelfth International Conference on Learning
+Representations, 2024.
+11
+
+Preprint. Under review.
+
+Aman Madaan, Niket Tandon, Prakhar Gupta, Skyler Hallinan, Luyu Gao, Sarah Wiegreffe,
+Uri Alon, Nouha Dziri, Shrimai Prabhumoye, Yiming Yang, et al. Self-refine: Iterative
+refinement with self-feedback. Advances in Neural Information Processing Systems, 36, 2024.
+Arindam Mitra, Hamed Khanpour, Corby Rosset, and Ahmed Awadallah. Orca-math:
+Unlocking the potential of slms in grade school math. arXiv preprint arXiv:2402.14830,
+2024.
+Long Ouyang, Jeffrey Wu, Xu Jiang, Diogo Almeida, Carroll Wainwright, Pamela Mishkin,
+Chong Zhang, Sandhini Agarwal, Katarina Slama, Alex Ray, et al. Training language
+models to follow instructions with human feedback. Advances in neural information
+processing systems, 35:27730–27744, 2022.
+David Rein, Betty Li Hou, Asa Cooper Stickland, Jackson Petty, Richard Yuanzhe Pang,
+Julien Dirani, Julian Michael, and Samuel R Bowman. Gpqa: A graduate-level googleproof q&a benchmark. arXiv preprint arXiv:2311.12022, 2023.
+Victor Sanh, Albert Webson, Colin Raffel, Stephen Bach, Lintang Sutawika, Zaid Alyafeai,
+Antoine Chaffin, Arnaud Stiegler, Arun Raja, Manan Dey, et al. Multitask prompted
+training enables zero-shot task generalization. In International Conference on Learning
+Representations, 2022.
+Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Xiao Bi, Haowei Zhang,
+Mingchuan Zhang, YK Li, Y Wu, et al. Deepseekmath: Pushing the limits of mathematical
+reasoning in open language models. arXiv preprint arXiv:2402.03300, 2024.
+Noah Shinn, Federico Cassano, Ashwin Gopinath, Karthik Narasimhan, and Shunyu Yao.
+Reflexion: Language agents with verbal reinforcement learning. Advances in Neural
+Information Processing Systems, 36, 2024.
+Gemini Team, Rohan Anil, Sebastian Borgeaud, Jean-Baptiste Alayrac, Jiahui Yu, Radu
+Soricut, Johan Schalkwyk, Andrew M Dai, Anja Hauth, Katie Millican, et al. Gemini: a
+family of highly capable multimodal models. arXiv preprint arXiv:2312.11805, 2023.
+Shubham Toshniwal, Wei Du, Ivan Moshkov, Branislav Kisacanin, Alexan Ayrapetyan, and
+Igor Gitman. Openmathinstruct-2: Accelerating ai for math with massive open-source
+instruction data. arXiv preprint arXiv:2410.01560, 2024.
+Jonathan Uesato, Nate Kushman, Ramana Kumar, Francis Song, Noah Siegel, Lisa Wang,
+Antonia Creswell, Geoffrey Irving, and Irina Higgins. Solving math word problems with
+process-and outcome-based feedback. arXiv preprint arXiv:2211.14275, 2022.
+Karthik Valmeekam, Matthew Marquez, and Subbarao Kambhampati. Can large language
+models really improve by self-critiquing their own plans? In NeurIPS 2023 Foundation
+Models for Decision Making Workshop, 2023.
+Peiyi Wang, Lei Li, Zhihong Shao, Runxin Xu, Damai Dai, Yifei Li, Deli Chen, Yu Wu, and
+Zhifang Sui. Math-shepherd: Verify and reinforce llms step-by-step without human
+annotations. In Proceedings of the 62nd Annual Meeting of the Association for Computational
+Linguistics (Volume 1: Long Papers), pp. 9426–9439, 2024a.
+Yizhong Wang, Swaroop Mishra, Pegah Alipoormolabashi, Yeganeh Kordi, Amirreza
+Mirzaei, Atharva Naik, Arjun Ashok, Arut Selvan Dhanasekaran, Anjana Arunkumar,
+David Stap, et al. Super-naturalinstructions: Generalization via declarative instructions
+on 1600+ nlp tasks. In Proceedings of the 2022 Conference on Empirical Methods in Natural
+Language Processing, pp. 5085–5109, 2022.
+Yizhong Wang, Hamish Ivison, Pradeep Dasigi, Jack Hessel, Tushar Khot, Khyathi Chandu,
+David Wadden, Kelsey MacMillan, Noah A Smith, Iz Beltagy, et al. How far can camels
+go? exploring the state of instruction tuning on open resources. Advances in Neural
+Information Processing Systems, 36:74764–74786, 2023a.
+12
+
+Preprint. Under review.
+
+Yizhong Wang, Yeganeh Kordi, Swaroop Mishra, Alisa Liu, Noah A Smith, Daniel Khashabi,
+and Hannaneh Hajishirzi. Self-instruct: Aligning language models with self-generated
+instructions. In Proceedings of the 61st Annual Meeting of the Association for Computational
+Linguistics (Volume 1: Long Papers), pp. 13484–13508, 2023b.
+Yubo Wang, Xueguang Ma, Ge Zhang, Yuansheng Ni, Abhranil Chandra, Shiguang Guo,
+Weiming Ren, Aaran Arulraj, Xuan He, Ziyan Jiang, Tianle Li, Max Ku, Kai Wang,
+Alex Zhuang, Rongqi Fan, Xiang Yue, and Wenhu Chen. MMLU-pro: A more robust
+and challenging multi-task language understanding benchmark. In The Thirty-eight
+Conference on Neural Information Processing Systems Datasets and Benchmarks Track, 2024b.
+URL https://openreview.net/forum?id=y10DM6R2r3.
+Jason Wei, Maarten Bosma, Vincent Zhao, Kelvin Guu, Adams Wei Yu, Brian Lester, Nan
+Du, Andrew M Dai, and Quoc V Le. Finetuned language models are zero-shot learners.
+In International Conference on Learning Representations, 2022.
+Sean Welleck, Ximing Lu, Peter West, Faeze Brahman, Tianxiao Shen, Daniel Khashabi, and
+Yejin Choi. Generating sequences by learning to self-correct. In The Eleventh International
+Conference on Learning Representations, 2023.
+Can Xu, Qingfeng Sun, Kai Zheng, Xiubo Geng, Pu Zhao, Jiazhan Feng, Chongyang Tao,
+Qingwei Lin, and Daxin Jiang. WizardLM: Empowering large pre-trained language
+models to follow complex instructions. In The Twelfth International Conference on Learning
+Representations, 2024. URL https://openreview.net/forum?id=CfXh93NDgH.
+An Yang, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, Bowen Yu, Chengyuan Li,
+Dayiheng Liu, Fei Huang, Haoran Wei, et al. Qwen2. 5 technical report. arXiv preprint
+arXiv:2412.15115, 2024a.
+An Yang, Beichen Zhang, Binyuan Hui, Bofei Gao, Bowen Yu, Chengpeng Li, Dayiheng Liu,
+Jianhong Tu, Jingren Zhou, Junyang Lin, et al. Qwen2. 5-math technical report: Toward
+mathematical expert model via self-improvement. arXiv preprint arXiv:2409.12122, 2024b.
+Longhui Yu, Weisen Jiang, Han Shi, YU Jincheng, Zhengying Liu, Yu Zhang, James Kwok,
+Zhenguo Li, Adrian Weller, and Weiyang Liu. Metamath: Bootstrap your own mathematical questions for large language models. In The Twelfth International Conference on Learning
+Representations, 2024.
+Lifan Yuan, Wendi Li, Huayu Chen, Ganqu Cui, Ning Ding, Kaiyan Zhang, Bowen Zhou,
+Zhiyuan Liu, and Hao Peng. Free process rewards without process labels. arXiv preprint
+arXiv:2412.01981, 2024.
+Xiang Yue, Xingwei Qu, Ge Zhang, Yao Fu, Wenhao Huang, Huan Sun, Yu Su, and Wenhu
+Chen. Mammoth: Building math generalist models through hybrid instruction tuning. In
+The Twelfth International Conference on Learning Representations, 2024a.
+Xiang Yue, Tianyu Zheng, Ge Zhang, and Wenhu Chen. MAmmoTH2: Scaling instructions
+from the web. In The Thirty-eighth Annual Conference on Neural Information Processing
+Systems, 2024b. URL https://openreview.net/forum?id=yVu5dnPlqA.
+Weihao Zeng, Yuzhen Huang, Qian Liu, Wei Liu, Keqing He, Zejun Ma, and Junxian He.
+Simplerl-zoo: Investigating and taming zero reinforcement learning for open base models
+in the wild. arXiv preprint arXiv:2503.18892, 2025.
+Wenting Zhao, Xiang Ren, Jack Hessel, Claire Cardie, Yejin Choi, and Yuntian Deng. Wildchat: 1m chatgpt interaction logs in the wild. In The Twelfth International Conference on
+Learning Representations, 2024.
+Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan Zhuang, Zhanghao Wu, Yonghao
+Zhuang, Zi Lin, Zhuohan Li, Dacheng Li, Eric Xing, et al. Judging llm-as-a-judge with
+mt-bench and chatbot arena. Advances in Neural Information Processing Systems, 36:46595–
+46623, 2023.
+13
+
+Preprint. Under review.
+
+Jeffrey Zhou, Tianjian Lu, Swaroop Mishra, Siddhartha Brahma, Sujoy Basu, Yi Luan, Denny
+Zhou, and Le Hou. Instruction-following evaluation for large language models. arXiv
+preprint arXiv:2311.07911, 2023.
+
+A
+
+Appendix
+
+A.1
+
+GPT-4o Case Study for Critique Data Generation
+
+To illustrate our approach for generating critique data, we present an example case using
+GPT-4o as the critique generator. The following shows the input prompt, student solution,
+and the resulting critique generated by GPT-4o.
+Input Prompt to GPT-4o
+You are a science expert. A student is trying to solve a question, please explain
+briefly whether his answer is correct or not. Finally, conclude your judgement with
+’Conclusion: right/wrong [END]’
+Question:
+How does mitosis contribute to the maintenance and continuity of life in eukaryotic
+organisms?
+Solution:
+Mitosis plays a crucial role in maintaining and continuing life in eukaryotic organisms by:
+* Growth and Development: Mitosis allows for the production of new cells, enabling
+organisms to increase in size and develop from a single cell into a multicellular entity.
+* Tissue Repair and Regeneration: When tissues are damaged, mitosis generates
+new cells to replace the lost or injured ones, facilitating wound healing and tissue
+regeneration. * Cell Replacement: Mitosis continually replaces old or dying cells
+with new ones, maintaining the integrity and function of tissues and organs. * Reproduction: In asexual reproduction, mitosis is the primary mechanism by which new
+individuals are produced. It also plays a role in sexual reproduction by generating
+gametes (eggs and sperm) that combine to form a new organism.
+Without mitosis, eukaryotic organisms would be unable to grow, repair themselves,
+or reproduce, ultimately compromising their survival and the continuity of life.
+GPT-4o Generated Critique
+The student’s answer is mostly correct, but there is a significant error in the explanation regarding the role of mitosis in reproduction. While mitosis is indeed
+essential for growth, tissue repair, and cell replacement, it is not involved in the
+production of gametes (eggs and sperm) in sexual reproduction. Gametes are produced through a different process called meiosis, not mitosis. Mitosis is involved in
+asexual reproduction for some organisms, but it does not play a direct role in sexual
+reproduction.
+The rest of the answer correctly highlights the importance of mitosis in growth, tissue
+repair, and cell replacement, which are vital for the maintenance and continuity of
+life.
+Conclusion: wrong [END]
+This example demonstrates how GPT-4o effectively identifies the conceptual error in the
+student’s answer regarding reproduction. The critique correctly points out that meiosis, not
+mitosis, is responsible for gamete production, while acknowledging the accurate components of the answer. The structured output concludes with a clear judgment, facilitating
+further computational processing of the critique data. We also used critique data obtained
+through this instruction to filter and create the WebInstruct-GPT-4o-verified-SFT dataset.
+14
+
+Preprint. Under review.
+
+A.2
+
+GPT-4o Case Study for WebInstruct-GPT-4o-SFT dataset Generation
+
+To illustrate how we generated the WebInstruct-GPT-4o-SFT dataset, we present an example
+prompt and the corresponding output from GPT-4o.
+
+Input Prompt to GPT-4o
+You are a science expert. You need to answer a given question clearly and conclude
+your answer with ’Answer: [YOUR ANSWER]
+Question: How do you find the derivative of a quadratic function using the Power
+Rule?
+
+GPT-4o Generated Answer
+To find the derivative of a quadratic function using the Power Rule, follow these
+steps. A quadratic function is generally in the form:
+f ( x ) = ax2 + bx + c
+where a, b, and c are constants.
+The Power Rule for differentiation states that if you have a function f ( x ) = x n , then
+its derivative f ′ ( x ) is given by:
+f ′ ( x ) = nx n−1
+Apply the Power Rule to each term of the quadratic function:
+d
+1. Differentiate ax2 : - Here, n = 2, so using the Power Rule: dx
+( ax2 ) = 2ax2−1 = 2ax
+d
+2. Differentiate bx: - Here, n = 1, so using the Power Rule: dx
+(bx ) = 1 · bx1−1 = b
+3. Differentiate c: - Since c is a constant, its derivative is 0.
+Combine these results to find the derivative of the entire quadratic function:
+f ′ ( x ) = 2ax + b
+Thus, the derivative of the quadratic function f ( x ) = ax2 + bx + c is:
+f ′ ( x ) = 2ax + b
+Answer: The derivative of a quadratic function f ( x ) = ax2 + bx + c using the Power
+Rule is f ′ ( x ) = 2ax + b.
+
+This example demonstrates how GPT-4o provides clear, structured mathematical explanations with step-by-step reasoning. The response includes proper mathematical notation,
+methodical breakdown of the differentiation process, and a concise final answer. These
+high-quality responses formed the foundation of our WebInstruct-GPT-4o-SFT dataset.
+
+A.3
+
+Case Study: Noisy Critique Data
+
+Here we present examples of noisy critique data and analyze their impact on model performance:
+15
+
+Preprint. Under review.
+
+A.3.1
+
+Case 1: Incorrect Critique of Valid Solution
+
+Case 1: Incorrect Critique of Valid Solution
+Problem
+What is flawed in the counter-proof attempt against the statement that two
+randomly chosen points on the surface of an N-dimensional unit sphere
+with a large N are nearly orthogonal? The counter-proof involves selecting a
+random arc with length in the interval (0, π) and placing it on the sphere’s
+surface at a random orientation, claiming that the ends of the arc don’t have a
+high probability of being nearly orthogonal.
+Original Solution
+The flaw in the counter-proof attempt lies in the misunderstanding of the
+uniform distribution of randomly selected points on the sphere’s surface.
+The original statement assumes that the points are chosen independently
+and uniformly, whereas the counter-proof proposes a specific distribution
+by creating a random arc. This distribution does not represent the uniform
+selection of two points on the sphere.
+The Bertrand Paradox, a related concept in probability, demonstrates that
+different methods of selecting a random chord in a circle can lead to different
+probabilities for the chord being longer than half the circle’s radius. Similarly,
+in the N-dimensional case, the probability of orthogonality depends on the
+method of random selection, and the arc method does not refute the original
+statement about two uniformly chosen points.
+To address the issue, one should focus on the probability of two points being
+nearly orthogonal when they are each chosen independently and uniformly
+from the sphere’s surface, which is the basis of the original statement.
+Incorrect Critique
+Your explanation is on the right track, but it could be clarified further. The
+key issue with the counter-proof is that it introduces a biased method of
+selecting points on the sphere. By constructing a random arc and using its
+endpoints, the counter-proof imposes a specific correlation between the two
+points. This violates the assumption of independence and uniformity in the
+original statement.
+In high-dimensional spaces (large N), the geometry of the sphere leads to
+the phenomenon where two points chosen independently and uniformly are
+almost always nearly orthogonal. This is a result of the concentration of measure phenomenon, which is a well-established property in high-dimensional
+geometry. The counter-proof’s method of selecting points via an arc does not
+reflect this uniform and independent selection process, and thus cannot serve
+as a valid refutation of the original statement.
+Conclusion: wrong [END]
+Analysis
+The critique is overly harsh, as the original solution already provides a clear
+and sufficient answer to the core question.
+
+16
+
+Preprint. Under review.
+
+A.3.2
+
+Case 2: Missed Errors in Solution
+
+Case 2: Missed Errors in Solution
+Problem
+2
+
+28
+Find the roots of the following polynomial: 43x
+5 + 5x + 5 .
+
+Original Solution
+To find the
+roots of the polynomial, we can use the quadratic formula:
+√
+2
+
+x = −b± 2ab −4ac
+where a, b, and c are the coefficients of the polynomial.
+In this case, we have:
+28
+a = 43
+5 , b = 5, c = 5
+Substituting
+these values into the quadratic formula, we get:
+q
+28
+−5± 52 −4( 43
+)(
+5
+5 )
+2( 43
+)
+5
+Simplifying
+this expression, we get:
+q
+
+x =
+
+x =
+
+x =
+
+√
+
+−5± 25− 435·28
+2(
+
+43
+5
+
+)
+
+x =
+
+√
+−5± 25−238
+2( 43
+5 )
+
+x =
+
+−5±i 4191
+86
+
+√
+−5± −213
+2( 43
+5 )
+
+x =
+
+√
+−5±i 213
+43
+2( 5 )
+
+√
+
+Therefore, the roots of the polynomial are x = −5±i86 4191 .
+Inadequate Critique
+Let’s verify this step by step: √
+
+2
+
+The quadratic formula −b± 2ab −4ac was correctly applied For the given
+2
+
+28
+43
+28
+equation 43x
+5 + 5x + 5 : a = 5 b = 5 c = 5 When we substitute:
+28
+2
+b2 = 25 4ac = 4( 43
+5 )( 5 ) = 238 b − 4ac = 25 − 238 = −213 Therefore:
+
+√
+
+√
+
+5
+x = −5±i43 213 = −5±i86 4191 The denominator 86 comes from 2 · 43
+5 · 5 = 86,
+√ 2( 5 ) √
+√
+and 213 · 19.67 ≈ 4191
+√
+Thus, the answer x = −5±i86 4191 must be correct. Crituque Conclusion: correct
+[END]
+
+Correct Analysis
+The √
+critical calculation
+error occurs in step 4: The transformation from
+√
+
+−5±i 213
+to −5±i86 4191 is incorrect. 1) While the denominator’s 5 was properly
+2( 43
+5 )
+86
+handled (2 · 43
+affect the nu5 = 5 ) 2) It ignored that this coefficient 5 must
+√
+√
+−5±i 213
+5i 213
+merator as well The correct simplification should be:
+= −25±86
+.
+43
+2( )
+5
+
+A.4
+
+Detailed Analysis of Self-Critique Methods
+
+We experimented with two self-critique approaches during inference:
+1. Single-pass self-critique: The model generates and critiques its solution within
+one inference pass, and regenerates if errors are detected.
+17
+
+Preprint. Under review.
+
+2. Two-stage self-critique: The model separately evaluates its solutions in a dedicated
+critique step and iteratively regenerates (up to 8 attempts) until a satisfactory
+solution is found.
+Table 11 shows the comparative performance of these methods across various temperature
+settings.
+Method
+
+Temperature
+
+MATH
+
+Minerva-Math
+
+Direct inference
+
+0.0
+0.1
+0.3
+0.6
+
+80.2
+78.8
+77.5
+75.2
+
+42.3
+38.9
+37.7
+34.1
+
+Single-pass self-critique
+
+0.1
+0.3
+0.6
+
+77.2
+76.1
+73.5
+
+36.7
+35.2
+34.3
+
+Two-stage self-critique
+
+0.1
+0.3
+0.6
+
+77.9
+75.8
+74.6
+
+38.2
+35.4
+34.6
+
+Table 11: Comparison of inference methods across various temperature settings.
+Our analysis revealed several issues that limit the effectiveness of self-critique:
+1. Inconsistent critique standards: The model often applies inconsistent criteria
+when evaluating its own work, leading to either missed errors (false negatives) or
+incorrectly flagging valid solutions as problematic (false positives).
+2. Temperature sensitivity: Higher temperatures introduce variability that compounds across iterations, making the overall process less stable. The single-pass
+method drops from 77.2% to 73.5% on MATH as temperature increases from 0.1 to
+0.6, with similar trends on Minerva-Math.
+3. Regeneration inefficiency: Even when errors are correctly identified, the model
+often struggles to effectively address the specific issues in subsequent regeneration
+attempts, sometimes introducing new errors while fixing others.
+4. Computational overhead: The iterative nature of self-critique significantly increases
+inference time and computational cost, with diminishing returns on performance.
+The two-stage method performs slightly better than the single-pass approach but still
+underperforms relative to direct inference. This suggests that while our model benefits from
+critique-based training, applying self-critique during inference creates additional complexity
+that the model struggles to navigate effectively.
+A.4.1
+
+Inference Method Prompts
+
+We present the prompt templates used in our different inference approaches:
+Direct Inference Template
+Direct Inference Prompt Template
+Please reason step by step, and put your final answer within
+boxed.
+Question: [Problem text here]
+Answer: Let’s solve this step by step: [Solution steps] Therefore, the final answer is
+ANSWER .
+Single-pass Self-critique Template
+18
+
+Preprint. Under review.
+
+Single-pass Self-critique Prompt Template
+Please reason step by step to solve this problem and then critique your solution. If
+any errors are found, provide a corrected solution. Please put your final answer
+within .
+Question: [Problem text here]
+Answer: Let’s solve this first: [Initial solution steps] Therefore, my initial answer is
+ANSWER .
+Critique: [Critique points]
+[If errors found: Based on my critique, let me provide a corrected solution: Corrected
+solution: ...]
+
+Two-stage Self-critique Template
+
+Two-stage Self-critique Process
+Stage 1 (Solution Generation):
+Please reason step by step, and put your final answer within
+boxed.
+Question: [Problem text here]
+Answer: Let’s solve this step by step: [Solution steps] Therefore, the final
+answer is ANSWER .
+Stage 2 (Critique):
+Please critique whether the following solution to the question is correct.
+Question: [Problem text here] Solution: [Previous solution]
+Critique: 1. [Critique point 1] 2. [Critique point 2] ...
+Critique Conclusion: Correct/Incorrect
+If the conclusion is “Incorrect”, the process returns to Stage 1 for a new solution
+attempt. This iterative process continues until either:
+• The critique conclusion becomes “Correct”, indicating a satisfactory solution
+has been found, or
+• The maximum number of iterations (8) is reached, in which case the last
+generated solution is used as the final answer.
+The complete process can be represented as:
+For i in range(1, 9): 1. Generate solution (Stage 1) 2. Critique solution (Stage 2)
+3. If critique conclusion is ”Correct”: Return current solution and exit 4. If i
+== 8: Return current solution 5. Continue to next iteration
+
+19
+
+Preprint. Under review.
+
+A.4.2
+
+Observed Issues in Self-Critique Methods
+
+Common Issues with Self-Critique Methods
+Our analysis revealed several systematic issues with self-critique approaches:
+Inconsistent Self-Evaluation
+We observed the following patterns of inconsistency in self-evaluation:
+• Over-lenient Evaluation: Cases where the model failed to identify clear
+logical errors in its own reasoning
+• False Negatives: Instances where correct solutions were incorrectly flagged
+as erroneous
+Specific Failure Cases
+Here we document specific examples where self-critique methods failed:
+
+Example 1: Over-lenient Evaluation
+Problem
+Chandra has four bowls. Each one is a different color (red, blue, yellow, green).
+She also has exactly one glass the same color as each bowl. If she chooses a
+bowl and a glass from the cupboard, how many pairings are possible? One
+such pairing is a blue bowl and a yellow glass.
+Original Solution
+To solve this, we need to determine the total number of possible pairings of
+one bowl and one glass when there are four bowls and four glasses, each
+uniquely paired by color.
+Reasoning: 1. Chandra has **4 bowls** (red, blue, yellow, green) and **4
+glasses** (red, blue, yellow, green). 2. Each bowl matches exactly one glass
+by color. For example: - The red bowl matches with the red glass - The blue
+bowl matches with the blue glass - The yellow bowl matches with the yellow
+glass - The green bowl matches with the green glass 3. Since each bowl must
+pair with its corresponding glass, there is only **1 valid pairing** (a red bowl
+with a red glass, etc.).
+Self-Critique
+The question asks for the number of possible pairings, but based on the
+problem setup, only one valid pairing exists. The reasoning above is correct.
+**Conclusion: Correct [END]**
+
+20
+
+Preprint. Under review.
+
+Example 2: False Error Detection
+Problem
+Chandra has four bowls. Each one is a different color (red, blue, yellow, green).
+She also has exactly one glass the same color as each bowl. If she chooses a
+bowl and a glass from the cupboard, how many pairings are possible? One
+such pairing is a blue bowl and a yellow glass.
+Original Solution
+To solve this problem, we need to calculate the total number of possible
+pairings of bowls and glasses. Each bowl can be paired with any of the 4
+glasses.
+Here are the steps:
+1. Chandra has 4 bowls and 4 glasses. 2. Each bowl can be paired with any
+one of the 4 glasses. 3. Therefore, the total number of pairings is calculated as
+the product of the number of bowls and the number of glasses:
+4 × 4 = 16
+Self-Critique
+The reasoning provided is incorrect. While the calculation of the total number
+of pairings as 4 × 4 = 16 is mathematically correct, the explanation is flawed.
+The problem does not state that each bowl must be paired with a glass of a
+different color. Therefore, the assumption that each bowl can only be paired
+with a glass of the same color is invalid.
+Conclusion: **Critique Conclusion: Incorrect**
+
+21
+
+

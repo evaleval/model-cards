@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "SaisExperiments/Evil-Alpaca-3B-L3.2",
+  "revision": "ae8170499ad2b0f5293345105341e932eae2b076",
+  "developed_by": "SaisExperiments",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2024-09-28"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "meta-llama/Llama-3.2-3B-Instruct",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 3212749824,
+  "context_length": 131072,
+  "precision": [
+   "F16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": [
+   "SaisExperiments/Big-Alpaca-Uncensored"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:39:49Z",
+  "registry_revision": "f84e8aec"
+ }
+}

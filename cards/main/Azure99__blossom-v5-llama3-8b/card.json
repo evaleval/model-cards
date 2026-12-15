@@ -1,0 +1,67 @@
+{
+ "identity": {
+  "model_id": "Azure99/blossom-v5-llama3-8b",
+  "revision": "91ea35e2e65516988021e4bb3b908e3e497e05c2",
+  "developed_by": "Azure99",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-04-20"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 8030261248,
+  "context_length": 8192,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "zh",
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "Azure99/blossom-chat-v3",
+   "Azure99/blossom-math-v4",
+   "Azure99/blossom-wizard-v3",
+   "Azure99/blossom-orca-v3"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned",
+   "distilled"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": [
+   "https://github.com/Azure99/BlossomLM"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:00:43Z",
+  "registry_revision": "f84e8aec"
+ }
+}

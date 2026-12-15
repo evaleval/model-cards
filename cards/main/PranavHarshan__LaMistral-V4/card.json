@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "PranavHarshan/LaMistral-V4",
+  "revision": "39311a42aaf92b941792e349f823b46739ffd2eb",
+  "developed_by": "PranavHarshan",
+  "model_type": null,
+  "license": "apache-2.0",
+  "release_date": "2024-10-01"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "HPAI-BSC/Llama3-Aloe-8B-Alpha",
+    "relationship": "merge"
+   },
+   {
+    "id": "ProbeMedicalYonseiMAILab/medllama3-v20",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 8030261248,
+  "context_length": 8192,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": null,
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:33:42Z",
+  "registry_revision": "f84e8aec"
+ }
+}

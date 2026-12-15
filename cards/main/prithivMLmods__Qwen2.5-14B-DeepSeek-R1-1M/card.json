@@ -1,0 +1,67 @@
+{
+ "identity": {
+  "model_id": "prithivMLmods/Qwen2.5-14B-DeepSeek-R1-1M",
+  "revision": "35bd332a17c23ebf503a4513e2851b9882095693",
+  "developed_by": "prithivMLmods",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2025-01-29"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Qwen/Qwen2.5-14B-Instruct",
+    "relationship": "merge"
+   },
+   {
+    "id": "Qwen/Qwen2.5-14B-Instruct-1M",
+    "relationship": "merge"
+   },
+   {
+    "id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 14770033664,
+  "context_length": 1010000,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:36:04Z",
+  "registry_revision": "f84e8aec"
+ }
+}

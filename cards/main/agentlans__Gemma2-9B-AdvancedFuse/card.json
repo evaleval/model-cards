@@ -1,0 +1,68 @@
+{
+ "identity": {
+  "model_id": "agentlans/Gemma2-9B-AdvancedFuse",
+  "revision": "c68b90eeecf0839020e5fb7f0dd2b9e490b2f72c",
+  "developed_by": "agentlans",
+  "model_type": "text-generation",
+  "license": "gemma",
+  "release_date": "2025-01-03"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "FuseAI/FuseChat-Gemma-2-9B-Instruct",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "gemma2",
+  "num_parameters": 9241705984,
+  "context_length": 8192,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": null,
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": [
+   "agentlans/crash-course"
+  ],
+  "training_data_size": {
+   "value": 12000,
+   "unit": "examples"
+  },
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:03:11Z",
+  "registry_revision": "f84e8aec"
+ }
+}

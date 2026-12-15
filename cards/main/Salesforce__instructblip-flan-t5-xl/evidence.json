@@ -1,0 +1,285 @@
+{
+ "model_id": "Salesforce/instructblip-flan-t5-xl",
+ "requested_as": "Salesforce/instructblip-flan-t5-xl",
+ "revision": "bf9bd58cb3bb06e88c03b80f9cc346b90094bc6d",
+ "run": {
+  "id": "2026-12-15T15-56-58Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "45f4a096",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 19,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 1695,
+    "completion_tokens": 183,
+    "cost": 0.00018340896,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/Salesforce/instructblip-flan-t5-xl",
+   "fetched_at": "2026-12-15T16:39:35Z",
+   "status": "fetched",
+   "sha256": "1dbfa6fa966eddb3d4a8c401fdb9483190352893f55abe9e21c80a9c9f0a9438",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/Salesforce/instructblip-flan-t5-xl/resolve/bf9bd58cb3bb06e88c03b80f9cc346b90094bc6d/config.json",
+   "fetched_at": "2026-12-15T16:39:36Z",
+   "status": "fetched",
+   "sha256": "775c40e78450bacf7ed5102dbeb59ee34426ede2fbdf8dadc80454b32df02f50",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/Salesforce/instructblip-flan-t5-xl/resolve/bf9bd58cb3bb06e88c03b80f9cc346b90094bc6d/README.md",
+   "fetched_at": "2026-12-15T16:39:36Z",
+   "status": "fetched, read",
+   "sha256": "87abd4c5e3275698a3d94819bb04adff354480c97e2547b7329f82401e75998c",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2305.06500.txt",
+   "url": "https://arxiv.org/abs/2305.06500",
+   "status": "names the model",
+   "sha256_of_pdf": "31c03f3ee54016e6da875593ed9d98419899d4164af638dc8cca76a4871beb35",
+   "fetched_at": "2026-12-15T16:35:58Z",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:59Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:59Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/Salesforce/instructblip-flan-t5-xl"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/Salesforce/instructblip-flan-t5-xl"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/Salesforce/instructblip-flan-t5-xl"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/Salesforce/instructblip-flan-t5-xl"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/Salesforce/instructblip-flan-t5-xl/resolve/bf9bd58cb3bb06e88c03b80f9cc346b90094bc6d/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/Salesforce/instructblip-flan-t5-xl"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/Salesforce/instructblip-flan-t5-xl"
+  },
+  "specifications.context_length": {
+   "filled_by": null,
+   "reason": "config.json has no context key"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/Salesforce/instructblip-flan-t5-xl"
+  },
+  "specifications.languages": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/Salesforce/instructblip-flan-t5-xl"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/Salesforce/instructblip-flan-t5-xl"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/Salesforce/instructblip-flan-t5-xl"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/Salesforce/instructblip-flan-t5-xl"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "image": [
+     "task image-text-to-text",
+     "config.json"
+    ],
+    "text": [
+     "task image-text-to-text"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/Salesforce/instructblip-flan-t5-xl"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/Salesforce/instructblip-flan-t5-xl"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 6,
+     "to": 6,
+     "line_from": 18,
+     "line_to": 18,
+     "section": [
+      "InstructBLIP model",
+      "Model description"
+     ],
+     "quote": "InstructBLIP is a visual instruction tuned version of [BLIP-2](https://huggingface.co/docs/transformers/main/model_doc/blip-2).",
+     "about": "model",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/Salesforce/instructblip-flan-t5-xl/blob/bf9bd58cb3bb06e88c03b80f9cc346b90094bc6d/README.md?code=true#L18-L18"
+    }
+   ],
+   "url": "https://huggingface.co/Salesforce/instructblip-flan-t5-xl/resolve/bf9bd58cb3bb06e88c03b80f9cc346b90094bc6d/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 4,
+   "first": "model-00001-of-00002.safetensors",
+   "url": "https://huggingface.co/api/models/Salesforce/instructblip-flan-t5-xl"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/Salesforce/instructblip-flan-t5-xl"
+  },
+  "links.tech_report": {
+   "filled_by": "checked",
+   "papers": [
+    {
+     "arxiv_id": "2305.06500",
+     "url": "https://arxiv.org/abs/2305.06500",
+     "named_as": "InstructBLIP\nFlanT5XL",
+     "search": "exact name of the repository"
+    }
+   ]
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/Salesforce/instructblip-flan-t5-xl"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

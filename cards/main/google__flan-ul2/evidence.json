@@ -1,0 +1,304 @@
+{
+ "model_id": "google/flan-ul2",
+ "requested_as": "google/flan-ul2",
+ "revision": "452d74ce28ac4a7f211d6ba3ef0717027f7a8074",
+ "run": {
+  "id": "2026-12-15T15-56-48Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "758876ee",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 119,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 4560,
+    "completion_tokens": 741,
+    "cost": 0.00062823096,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/google/flan-ul2",
+   "fetched_at": "2026-12-15T16:15:33Z",
+   "status": "fetched",
+   "sha256": "253e8640f79fb44f283dfc81ccc0eb5b09c1ebd712be34f25e93151dcdafa0fb",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/google/flan-ul2/resolve/452d74ce28ac4a7f211d6ba3ef0717027f7a8074/config.json",
+   "fetched_at": "2026-12-15T16:15:34Z",
+   "status": "fetched",
+   "sha256": "ca9ac25bf5aa3fefb21ea682c7e1ea0e2bfeec08fb532663f88b225d49f78ff0",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/google/flan-ul2/resolve/452d74ce28ac4a7f211d6ba3ef0717027f7a8074/README.md",
+   "fetched_at": "2026-12-15T16:15:34Z",
+   "status": "fetched, read",
+   "sha256": "ab548553eb9592df1b29f38ddbdabe75c8f10a1cd1dd637f866efe3f3b7f386b",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2205.05131.txt",
+   "url": "https://arxiv.org/abs/2205.05131",
+   "status": "names the model",
+   "sha256_of_pdf": "196d190c953ed61105908a202ba2b026b57e5b7951ed8bc20d17f474785959c4",
+   "fetched_at": "2026-12-15T01:01:51Z",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:49Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:49Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/google/flan-ul2"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": null,
+   "reason": "the Hub record has no task type"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/google/flan-ul2"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/google/flan-ul2"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/google/flan-ul2/resolve/452d74ce28ac4a7f211d6ba3ef0717027f7a8074/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/google/flan-ul2"
+  },
+  "specifications.num_parameters": {
+   "filled_by": null,
+   "reason": "the Hub record has no counts of the stored tensors"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "n_positions",
+   "url": "https://huggingface.co/google/flan-ul2/resolve/452d74ce28ac4a7f211d6ba3ef0717027f7a8074/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": null,
+   "reason": "the Hub record has no counts of the stored tensors"
+  },
+  "specifications.languages": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "metadata_codes": [
+    "en",
+    "fr",
+    "ro",
+    "de"
+   ],
+   "metadata_values_that_are_no_code": [
+    "multilingual"
+   ],
+   "url": "https://huggingface.co/api/models/google/flan-ul2"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/google/flan-ul2"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/google/flan-ul2"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/google/flan-ul2"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "class of the model"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/google/flan-ul2"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.architectures",
+   "url": "https://huggingface.co/api/models/google/flan-ul2"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/google/flan-ul2"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model. What it states about a base model does not count",
+   "about_a_base_model": [
+    {
+     "from": 80,
+     "to": 80,
+     "line_from": 180,
+     "line_to": 181,
+     "section": [
+      "Introduction to UL2",
+      "UL2 PreTraining"
+     ],
+     "quote": "For pretraining, the model is trained on a total of 1 trillion tokens on C4 (2 million steps)\nwith a batch size of 1024.",
+     "words": "1 trillion",
+     "about": "base",
+     "value": {
+      "value": 1000000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/google/flan-ul2/blob/452d74ce28ac4a7f211d6ba3ef0717027f7a8074/README.md?code=true#L180-L181"
+    }
+   ]
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 21,
+     "to": 21,
+     "line_from": 81,
+     "line_to": 82,
+     "section": [
+      "TL;DR"
+     ],
+     "quote": "It was fine tuned using the \"Flan\" prompt tuning \nand dataset collection.",
+     "about": "model",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/google/flan-ul2/blob/452d74ce28ac4a7f211d6ba3ef0717027f7a8074/README.md?code=true#L81-L82"
+    }
+   ],
+   "url": "https://huggingface.co/google/flan-ul2/resolve/452d74ce28ac4a7f211d6ba3ef0717027f7a8074/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 8,
+   "first": "pytorch_model-00001-of-00008.bin",
+   "url": "https://huggingface.co/api/models/google/flan-ul2"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/google/flan-ul2"
+  },
+  "links.tech_report": {
+   "filled_by": "checked",
+   "papers": [
+    {
+     "arxiv_id": "2205.05131",
+     "url": "https://arxiv.org/abs/2205.05131",
+     "named_as": "Flan-UL2",
+     "search": "exact name of the repository"
+    }
+   ]
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/google/flan-ul2"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

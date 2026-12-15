@@ -1,0 +1,397 @@
+{
+ "model_id": "allenai/OLMo-2-0325-32B",
+ "requested_as": "allenai/OLMo-2-0325-32B",
+ "revision": "cc9d3cf9c7230b86ee6b84607b37db1c01e3f1ed",
+ "run": {
+  "id": "2026-12-15T15-56-56Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "03d79873",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 120,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 6551,
+    "completion_tokens": 4885,
+    "cost": 0.00204168496,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/allenai/OLMo-2-0325-32B",
+   "fetched_at": "2026-12-15T15:59:09Z",
+   "status": "fetched",
+   "sha256": "efb5419277f258e2068461af2ec2a64a1d612dcef322acbe3822599f8a33b7df",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/allenai/OLMo-2-0325-32B/resolve/cc9d3cf9c7230b86ee6b84607b37db1c01e3f1ed/config.json",
+   "fetched_at": "2026-12-15T15:59:10Z",
+   "status": "fetched",
+   "sha256": "768c7c96313df2a46e87d7278bc9173adddd98673852d591fa5a0a3e5da6152a",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/allenai/OLMo-2-0325-32B/resolve/cc9d3cf9c7230b86ee6b84607b37db1c01e3f1ed/README.md",
+   "fetched_at": "2026-12-15T15:59:10Z",
+   "status": "fetched, read",
+   "sha256": "ea57fce90b7351c8d1094b24867934be9084e46d8326b7cc55ab847c7f77c4e1",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2501.00656.txt",
+   "url": "https://arxiv.org/abs/2501.00656",
+   "status": "names the model",
+   "sha256_of_pdf": "8614beaaf35ce5d20fde755d350bd02637bdbe5a390de237ce942c8ac4ee2dd8",
+   "fetched_at": "2026-11-30T14:46:49Z",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:57Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:57Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/allenai/OLMo-2-0325-32B"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/allenai/OLMo-2-0325-32B"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/allenai/OLMo-2-0325-32B"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/allenai/OLMo-2-0325-32B"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/allenai/OLMo-2-0325-32B/resolve/cc9d3cf9c7230b86ee6b84607b37db1c01e3f1ed/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/allenai/OLMo-2-0325-32B"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/allenai/OLMo-2-0325-32B"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/allenai/OLMo-2-0325-32B/resolve/cc9d3cf9c7230b86ee6b84607b37db1c01e3f1ed/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/allenai/OLMo-2-0325-32B"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 54,
+     "to": 54,
+     "line_from": 109,
+     "line_to": 109,
+     "section": [
+      "Model Card for OLMo 2 32B",
+      "Inference",
+      "Model Description"
+     ],
+     "quote": "- **Language(s) (NLP):** English",
+     "about": "model",
+     "value": [
+      "en"
+     ],
+     "url": "https://huggingface.co/allenai/OLMo-2-0325-32B/blob/cc9d3cf9c7230b86ee6b84607b37db1c01e3f1ed/README.md?code=true#L109-L109"
+    }
+   ],
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/allenai/OLMo-2-0325-32B"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/allenai/OLMo-2-0325-32B"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/allenai/OLMo-2-0325-32B"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/allenai/OLMo-2-0325-32B"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/allenai/OLMo-2-0325-32B"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/allenai/OLMo-2-0325-32B"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states several values for this model, and no rule picks one ({\"unit\": \"tokens\", \"value\": 100000000000}, {\"unit\": \"tokens\", \"value\": 300000000000}, {\"unit\": \"tokens\", \"value\": 6000000000000})",
+   "passages": [
+    {
+     "from": 98,
+     "to": 98,
+     "line_from": 165,
+     "line_to": 165,
+     "section": [
+      "Model Card for OLMo 2 32B",
+      "Model Details",
+      "Training"
+     ],
+     "quote": "| Pretraining Stage 1 | 6 trillion tokens<br>(1.5 epoch) | 5 trillion tokens<br>(1.2 epochs) | 4 trillion tokens<br>(1 epoch) |",
+     "words": "6 trillion",
+     "about": "model",
+     "value": {
+      "value": 6000000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/allenai/OLMo-2-0325-32B/blob/cc9d3cf9c7230b86ee6b84607b37db1c01e3f1ed/README.md?code=true#L165-L165"
+    },
+    {
+     "from": 99,
+     "to": 99,
+     "line_from": 166,
+     "line_to": 166,
+     "section": [
+      "Model Card for OLMo 2 32B",
+      "Model Details",
+      "Training"
+     ],
+     "quote": "| Pretraining Stage 2 | 100B tokens (3 runs)<br>300B tokens (1 run)<br>*merged* | 100B tokens (3 runs)<br>300B tokens (1 run)<br>*merged* | 50B tokens (3 runs)<br>*merged* |",
+     "words": "100B",
+     "about": "model",
+     "value": {
+      "value": 100000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/allenai/OLMo-2-0325-32B/blob/cc9d3cf9c7230b86ee6b84607b37db1c01e3f1ed/README.md?code=true#L166-L166"
+    },
+    {
+     "from": 99,
+     "to": 99,
+     "line_from": 166,
+     "line_to": 166,
+     "section": [
+      "Model Card for OLMo 2 32B",
+      "Model Details",
+      "Training"
+     ],
+     "quote": "| Pretraining Stage 2 | 100B tokens (3 runs)<br>300B tokens (1 run)<br>*merged* | 100B tokens (3 runs)<br>300B tokens (1 run)<br>*merged* | 50B tokens (3 runs)<br>*merged* |",
+     "words": "300B",
+     "about": "model",
+     "value": {
+      "value": 300000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/allenai/OLMo-2-0325-32B/blob/cc9d3cf9c7230b86ee6b84607b37db1c01e3f1ed/README.md?code=true#L166-L166"
+    }
+   ]
+  },
+  "training_context.data_cutoff": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 58,
+     "to": 59,
+     "line_from": 112,
+     "line_to": 112,
+     "section": [
+      "Model Card for OLMo 2 32B",
+      "Inference",
+      "Model Description"
+     ],
+     "quote": "- **Date cutoff:** Dec. 2023.",
+     "words": "Dec.\n2023",
+     "about": "model",
+     "value": "2023-12",
+     "url": "https://huggingface.co/allenai/OLMo-2-0325-32B/blob/cc9d3cf9c7230b86ee6b84607b37db1c01e3f1ed/README.md?code=true#L112-L112"
+    }
+   ],
+   "url": "https://huggingface.co/allenai/OLMo-2-0325-32B/resolve/cc9d3cf9c7230b86ee6b84607b37db1c01e3f1ed/README.md"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 13,
+     "to": 13,
+     "line_from": 32,
+     "line_to": 32,
+     "section": [
+      "Model Card for OLMo 2 32B"
+     ],
+     "quote": "| **Base Model**       | [allenai/OLMo-2-0325-32B](https://huggingface.co/allenai/OLMo-2-0325-32B)                                | [allenai/OLMo-2-1124-13B](https://huggingface.co/allenai/OLMo-2-1124-13B)                             | [allenai/OLMo-2-1124-7B](https://huggingface.co/allenai/OLMo-2-1124-7B)                                |",
+     "about": "model",
+     "value": [
+      "pretrained-only"
+     ],
+     "url": "https://huggingface.co/allenai/OLMo-2-0325-32B/blob/cc9d3cf9c7230b86ee6b84607b37db1c01e3f1ed/README.md?code=true#L32-L32"
+    }
+   ],
+   "url": "https://huggingface.co/allenai/OLMo-2-0325-32B/resolve/cc9d3cf9c7230b86ee6b84607b37db1c01e3f1ed/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 29,
+   "first": "model-00001-of-00029.safetensors",
+   "url": "https://huggingface.co/api/models/allenai/OLMo-2-0325-32B"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/allenai/OLMo-2-0325-32B"
+  },
+  "links.tech_report": {
+   "filled_by": "checked",
+   "papers": [
+    {
+     "arxiv_id": "2501.00656",
+     "url": "https://arxiv.org/abs/2501.00656",
+     "named_as": "OLMo-2-0325-32B",
+     "search": "exact name of the repository"
+    }
+   ]
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 63,
+     "to": 63,
+     "line_from": 119,
+     "line_to": 119,
+     "section": [
+      "Model Card for OLMo 2 32B",
+      "Inference",
+      "Model Sources"
+     ],
+     "quote": "- Core repo (training, inference, fine-tuning etc.): https://github.com/allenai/OLMo-core",
+     "about": "model",
+     "value": "https://github.com/allenai/OLMo-core",
+     "url": "https://huggingface.co/allenai/OLMo-2-0325-32B/blob/cc9d3cf9c7230b86ee6b84607b37db1c01e3f1ed/README.md?code=true#L119-L119"
+    }
+   ],
+   "url": "https://huggingface.co/allenai/OLMo-2-0325-32B/resolve/cc9d3cf9c7230b86ee6b84607b37db1c01e3f1ed/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/allenai/OLMo-2-0325-32B"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

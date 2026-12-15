@@ -1,0 +1,331 @@
+{
+ "model_id": "Tijmen2/cosmosage-v3",
+ "requested_as": "Tijmen2/cosmosage-v3",
+ "revision": "a53eeb4669d3fd0157e5994ed846b7aaa4979d7d",
+ "run": {
+  "id": "2026-12-15T15-56-52Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "7ac4392e",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 54,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 2605,
+    "completion_tokens": 2487,
+    "cost": 0.00094996496,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/Tijmen2/cosmosage-v3",
+   "fetched_at": "2026-12-15T16:47:25Z",
+   "status": "fetched",
+   "sha256": "7b2e40f55ef852b92ae354bc34faca77faba044f9b5249677ba90d030b45d8bf",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/Tijmen2/cosmosage-v3/resolve/a53eeb4669d3fd0157e5994ed846b7aaa4979d7d/config.json",
+   "fetched_at": "2026-12-15T16:47:26Z",
+   "status": "fetched",
+   "sha256": "5e4c9ed7455c88b5c5cf4de067d27c701bac090662959d2532a5ceb32d494109",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/Tijmen2/cosmosage-v3/resolve/a53eeb4669d3fd0157e5994ed846b7aaa4979d7d/README.md",
+   "fetched_at": "2026-12-15T16:47:26Z",
+   "status": "fetched, read",
+   "sha256": "27ae08c1272ca904759172cf5901c25f2c22d3cc6dcb9654f62ccd79ecd93d7b",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2407.04420.txt",
+   "url": "https://arxiv.org/abs/2407.04420",
+   "status": "names the model",
+   "sha256_of_pdf": "7173dfe27d439a7ad5964d9dc501d71adc5cedc8cd0eecd3351ae952b06c60f2",
+   "fetched_at": "2026-12-15T16:47:44Z",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:53Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:53Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/Tijmen2/cosmosage-v3"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/Tijmen2/cosmosage-v3"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/Tijmen2/cosmosage-v3"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/Tijmen2/cosmosage-v3"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "url": "https://huggingface.co/api/models/Tijmen2/cosmosage-v3"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/Tijmen2/cosmosage-v3/resolve/a53eeb4669d3fd0157e5994ed846b7aaa4979d7d/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/Tijmen2/cosmosage-v3"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/Tijmen2/cosmosage-v3"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/Tijmen2/cosmosage-v3/resolve/a53eeb4669d3fd0157e5994ed846b7aaa4979d7d/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/Tijmen2/cosmosage-v3"
+  },
+  "specifications.languages": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/Tijmen2/cosmosage-v3"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/Tijmen2/cosmosage-v3"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/Tijmen2/cosmosage-v3"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/Tijmen2/cosmosage-v3"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/Tijmen2/cosmosage-v3"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/Tijmen2/cosmosage-v3"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/Tijmen2/cosmosage-v3"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/Tijmen2/cosmosage-v3"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/Tijmen2/cosmosage-v3"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model. 1 answer of the reading model failed a check (see refused)"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 6,
+     "to": 8,
+     "line_from": 23,
+     "line_to": 27,
+     "section": [
+      "cosmosage"
+     ],
+     "quote": "The next step was fine-tuning on synthetically-generated question-answer pairs. In addition, the \nOpenHermes 2.5 dataset was used to improve instruction following and general conversational capability.\n\ncosmosage-v3 is a full chat model, though it excels in Q&A mode, where the model gives a single\nanswer in response to a single question.",
+     "about": "model",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/Tijmen2/cosmosage-v3/blob/a53eeb4669d3fd0157e5994ed846b7aaa4979d7d/README.md?code=true#L23-L27"
+    }
+   ],
+   "url": "https://huggingface.co/Tijmen2/cosmosage-v3/resolve/a53eeb4669d3fd0157e5994ed846b7aaa4979d7d/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 2,
+   "first": "model.safetensors",
+   "url": "https://huggingface.co/api/models/Tijmen2/cosmosage-v3"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/Tijmen2/cosmosage-v3"
+  },
+  "links.tech_report": {
+   "filled_by": "checked",
+   "papers": [
+    {
+     "arxiv_id": "2407.04420",
+     "url": "https://arxiv.org/abs/2407.04420",
+     "named_as": "cosmosage v3",
+     "search": "exact name of the repository"
+    }
+   ]
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model. 1 answer of the reading model failed a check (see refused)"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/Tijmen2/cosmosage-v3"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": [
+  {
+   "field": "training_context.training_data_size",
+   "reason": "the words are no amount that code can turn into a number",
+   "answer": {
+    "field": "training_context.training_data_size",
+    "from": 5,
+    "to": 5,
+    "starts": "We started with continued pretraining",
+    "about": "model",
+    "value": {
+     "amount": "thousands",
+     "unit": "examples"
+    }
+   }
+  },
+  {
+   "field": "links.code_repository",
+   "reason": "not a repository under a GitHub account with the developers' name",
+   "answer": {
+    "field": "links.code_repository",
+    "value": "https://github.com/tijmen/cosmosage",
+    "about": "family",
+    "passages": [
+     {
+      "from": 9,
+      "to": 9,
+      "line_from": 29,
+      "line_to": 29,
+      "section": [
+       "cosmosage"
+      ],
+      "quote": "The code used to generate cosmosage is available at https://github.com/tijmen/cosmosage"
+     }
+    ]
+   }
+  }
+ ]
+}

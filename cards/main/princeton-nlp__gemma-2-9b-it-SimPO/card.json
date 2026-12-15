@@ -1,0 +1,67 @@
+{
+ "identity": {
+  "model_id": "princeton-nlp/gemma-2-9b-it-SimPO",
+  "revision": "8c87091f412e3aa6f74f66bd86c57fb81cbc3fde",
+  "developed_by": "princeton-nlp",
+  "model_type": "text-generation",
+  "license": "mit",
+  "release_date": "2024-07-16"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "google/gemma-2-9b-it",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "gemma2",
+  "num_parameters": 9241705984,
+  "context_length": 8192,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "princeton-nlp/gemma2-ultrafeedback-armorm"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2405.14734"
+  ],
+  "code_repository": [
+   "https://github.com/princeton-nlp/SimPO"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:33:59Z",
+  "registry_revision": "f84e8aec"
+ }
+}

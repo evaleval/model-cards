@@ -1,0 +1,66 @@
+{
+ "identity": {
+  "model_id": "crestf411/MN-Slush",
+  "revision": "46a0cd7e9355f232bdfe9d21a55b944319e23206",
+  "developed_by": "crestf411",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2024-11-20"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "mistralai/Mistral-Nemo-Instruct-2407",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 12247782400,
+  "context_length": 1024000,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": [
+   "crestf411/LimaRP-DS",
+   "Gryphe/Sonnet3.5-Charcard-Roleplay",
+   "anthracite-org/c2_logs_32k_mistral-v3_v1.2_no_system",
+   "anthracite-org/kalo-opus-instruct-22k-no-refusal-no-system",
+   "anthracite-org/kalo-opus-instruct-3k-filtered-no-system",
+   "anthracite-org/nopm_claude_writing_fixed"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:04:13Z",
+  "registry_revision": "f84e8aec"
+ }
+}

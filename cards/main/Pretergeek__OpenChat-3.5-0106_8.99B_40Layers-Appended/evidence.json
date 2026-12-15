@@ -1,0 +1,265 @@
+{
+ "model_id": "Pretergeek/OpenChat-3.5-0106_8.99B_40Layers-Appended",
+ "requested_as": "Pretergeek/OpenChat-3.5-0106_8.99B_40Layers-Appended",
+ "revision": "1e81f189efbeec52382cef6e307ac2fdd5f798a9",
+ "run": {
+  "id": "2026-12-15T15-56-54Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "f469a2e7",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 31,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 2534,
+    "completion_tokens": 291,
+    "cost": 0.00029738296,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/Pretergeek/OpenChat-3.5-0106_8.99B_40Layers-Appended",
+   "fetched_at": "2026-12-15T16:37:33Z",
+   "status": "fetched",
+   "sha256": "a12a63922f1e1dab597590d418f8ae24422df0e806a6bfd5fe953e73f016c2c5",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/Pretergeek/OpenChat-3.5-0106_8.99B_40Layers-Appended/resolve/1e81f189efbeec52382cef6e307ac2fdd5f798a9/config.json",
+   "fetched_at": "2026-12-15T16:37:33Z",
+   "status": "fetched",
+   "sha256": "f5be72dc42a4717682112159760bc3ca76c500633f25b1e75713ebd35e5d5903",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/Pretergeek/OpenChat-3.5-0106_8.99B_40Layers-Appended/resolve/1e81f189efbeec52382cef6e307ac2fdd5f798a9/README.md",
+   "fetched_at": "2026-12-15T16:37:34Z",
+   "status": "fetched, read",
+   "sha256": "27a5506c74eedc54cf8e0c380d50185d90311c83a9899be99b269f7c62046395",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2401.02415.txt",
+   "url": "https://arxiv.org/abs/2401.02415",
+   "status": "does not name the model",
+   "sha256_of_pdf": "645ae101c557b488338b02cfaae21d56f1d9be906dea8c9f17c168cd08273d16",
+   "fetched_at": "2026-12-15T16:30:05Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:55Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:55Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/Pretergeek/OpenChat-3.5-0106_8.99B_40Layers-Appended"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/Pretergeek/OpenChat-3.5-0106_8.99B_40Layers-Appended"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/Pretergeek/OpenChat-3.5-0106_8.99B_40Layers-Appended"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/Pretergeek/OpenChat-3.5-0106_8.99B_40Layers-Appended"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "url": "https://huggingface.co/api/models/Pretergeek/OpenChat-3.5-0106_8.99B_40Layers-Appended"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/Pretergeek/OpenChat-3.5-0106_8.99B_40Layers-Appended/resolve/1e81f189efbeec52382cef6e307ac2fdd5f798a9/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/Pretergeek/OpenChat-3.5-0106_8.99B_40Layers-Appended"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/Pretergeek/OpenChat-3.5-0106_8.99B_40Layers-Appended"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/Pretergeek/OpenChat-3.5-0106_8.99B_40Layers-Appended/resolve/1e81f189efbeec52382cef6e307ac2fdd5f798a9/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/Pretergeek/OpenChat-3.5-0106_8.99B_40Layers-Appended"
+  },
+  "specifications.languages": {
+   "filled_by": null,
+   "reason": "neither the metadata nor the text of the README names a language for this model"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/Pretergeek/OpenChat-3.5-0106_8.99B_40Layers-Appended"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/Pretergeek/OpenChat-3.5-0106_8.99B_40Layers-Appended"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/Pretergeek/OpenChat-3.5-0106_8.99B_40Layers-Appended"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/Pretergeek/OpenChat-3.5-0106_8.99B_40Layers-Appended"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/Pretergeek/OpenChat-3.5-0106_8.99B_40Layers-Appended"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/Pretergeek/OpenChat-3.5-0106_8.99B_40Layers-Appended"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/Pretergeek/OpenChat-3.5-0106_8.99B_40Layers-Appended"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "id (the name of the repository)",
+   "from_the_name": "the name of the repository holds 'Chat', which counts as instruction-tuned",
+   "url": "https://huggingface.co/api/models/Pretergeek/OpenChat-3.5-0106_8.99B_40Layers-Appended"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 4,
+   "first": "model-00001-of-00004.safetensors",
+   "url": "https://huggingface.co/api/models/Pretergeek/OpenChat-3.5-0106_8.99B_40Layers-Appended"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/Pretergeek/OpenChat-3.5-0106_8.99B_40Layers-Appended"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 1 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/Pretergeek/OpenChat-3.5-0106_8.99B_40Layers-Appended"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

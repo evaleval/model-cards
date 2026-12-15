@@ -1,0 +1,420 @@
+{
+ "model_id": "ricursiveAI/Ripple-65B-Preview",
+ "requested_as": "ricursiveAI/Ripple-65B-Preview",
+ "revision": "d58dbcf43344e27494a40cec6727e180450f4a6b",
+ "run": {
+  "id": "2026-12-15T15-56-54Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "fe4fe4e3",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 129,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 8138,
+    "completion_tokens": 2480,
+    "cost": 0.00149014096,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/ricursiveAI/Ripple-65B-Preview",
+   "fetched_at": "2026-12-15T16:42:37Z",
+   "status": "fetched",
+   "sha256": "8215a54eb7b75eecc02b368603ec6c948573edc37e67d67f92703c0c83c4aae4",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview/resolve/d58dbcf43344e27494a40cec6727e180450f4a6b/config.json",
+   "fetched_at": "2026-12-15T16:42:37Z",
+   "status": "fetched",
+   "sha256": "9a5654b256ead01855f0d74cf7a70fa65294267e6b7b754b5e5737457a45e14a",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview/resolve/d58dbcf43344e27494a40cec6727e180450f4a6b/README.md",
+   "fetched_at": "2026-12-15T16:42:38Z",
+   "status": "fetched, read",
+   "sha256": "ed70eb22e97599dedae352eacdd532f4bcf5ade5ac23f9c69fc70a9d552e73ae",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:55Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:55Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/ricursiveAI/Ripple-65B-Preview"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": null,
+   "reason": "the Hub record has no task type"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/ricursiveAI/Ripple-65B-Preview"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/ricursiveAI/Ripple-65B-Preview"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview/resolve/d58dbcf43344e27494a40cec6727e180450f4a6b/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/ricursiveAI/Ripple-65B-Preview"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/ricursiveAI/Ripple-65B-Preview"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview/resolve/d58dbcf43344e27494a40cec6727e180450f4a6b/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/ricursiveAI/Ripple-65B-Preview"
+  },
+  "specifications.languages": {
+   "filled_by": null,
+   "reason": "neither the metadata nor the text of the README names a language for this model"
+  },
+  "specifications.library": {
+   "filled_by": null,
+   "reason": "Hugging Face shows no library for the repository"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/ricursiveAI/Ripple-65B-Preview"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/ricursiveAI/Ripple-65B-Preview"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "class of the model"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/ricursiveAI/Ripple-65B-Preview"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.architectures",
+   "url": "https://huggingface.co/api/models/ricursiveAI/Ripple-65B-Preview"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [
+    "</think>",
+    "<think>",
+    "reasoning_content"
+   ],
+   "url": "https://huggingface.co/api/models/ricursiveAI/Ripple-65B-Preview"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": true,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/ricursiveAI/Ripple-65B-Preview"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states several values for this model, and no rule picks one ({\"unit\": \"tokens\", \"value\": 12000000000000}, {\"unit\": \"tokens\", \"value\": 13500000000}, {\"unit\": \"tokens\", \"value\": 183000000000}, {\"unit\": \"tokens\", \"value\": 200000000000}, {\"unit\": \"tokens\", \"value\": 6500000000}). 3 answers of the reading model failed a check (see refused)",
+   "passages": [
+    {
+     "from": 3,
+     "to": 3,
+     "line_from": 23,
+     "line_to": 23,
+     "section": [
+      "Ripple-65B Preview"
+     ],
+     "quote": "Ricursive Intelligence introduces **Ripple-65B Preview**, a 65B parameter dense Transformer model pretrained on 12 trillion tokens with support for up to 1Mi (1,048,576 tokens) of context.",
+     "words": "12 trillion",
+     "about": "model",
+     "value": {
+      "value": 12000000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview/blob/d58dbcf43344e27494a40cec6727e180450f4a6b/README.md?code=true#L23-L23"
+    },
+    {
+     "from": 29,
+     "to": 29,
+     "line_from": 65,
+     "line_to": 65,
+     "section": [
+      "Ripple-65B Preview"
+     ],
+     "quote": "| Pretrain | 12T | 877,500 | 8K | 1408 -> 3072 |",
+     "words": "12T",
+     "about": "model",
+     "value": {
+      "value": 12000000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview/blob/d58dbcf43344e27494a40cec6727e180450f4a6b/README.md?code=true#L65-L65"
+    },
+    {
+     "from": 30,
+     "to": 30,
+     "line_from": 66,
+     "line_to": 66,
+     "section": [
+      "Ripple-65B Preview"
+     ],
+     "quote": "| Midtrain | 200B | 8,000 | 64K | 384 |",
+     "words": "200B",
+     "about": "model",
+     "value": {
+      "value": 200000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview/blob/d58dbcf43344e27494a40cec6727e180450f4a6b/README.md?code=true#L66-L66"
+    },
+    {
+     "from": 31,
+     "to": 31,
+     "line_from": 67,
+     "line_to": 67,
+     "section": [
+      "Ripple-65B Preview"
+     ],
+     "quote": "| Long Context | 6.5B | 389 | 2M | 8 |",
+     "words": "6.5B",
+     "about": "model",
+     "value": {
+      "value": 6500000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview/blob/d58dbcf43344e27494a40cec6727e180450f4a6b/README.md?code=true#L67-L67"
+    },
+    {
+     "from": 32,
+     "to": 32,
+     "line_from": 68,
+     "line_to": 68,
+     "section": [
+      "Ripple-65B Preview"
+     ],
+     "quote": "| SFT | 183B | 7,274 | 128K | 192 |",
+     "words": "183B",
+     "about": "model",
+     "value": {
+      "value": 183000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview/blob/d58dbcf43344e27494a40cec6727e180450f4a6b/README.md?code=true#L68-L68"
+    },
+    {
+     "from": 33,
+     "to": 33,
+     "line_from": 69,
+     "line_to": 69,
+     "section": [
+      "Ripple-65B Preview"
+     ],
+     "quote": "| LC SFT | 13.5B | 802 | 2M | 8 |",
+     "words": "13.5B",
+     "about": "model",
+     "value": {
+      "value": 13500000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview/blob/d58dbcf43344e27494a40cec6727e180450f4a6b/README.md?code=true#L69-L69"
+    }
+   ]
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 6,
+     "to": 6,
+     "line_from": 28,
+     "line_to": 28,
+     "section": [
+      "Ripple-65B Preview"
+     ],
+     "quote": "**This repo contains the BF16 instruction-tuned model.**",
+     "about": "model",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview/blob/d58dbcf43344e27494a40cec6727e180450f4a6b/README.md?code=true#L28-L28"
+    }
+   ],
+   "url": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview/resolve/d58dbcf43344e27494a40cec6727e180450f4a6b/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 16,
+   "first": "model-00001-of-00016.safetensors",
+   "url": "https://huggingface.co/api/models/ricursiveAI/Ripple-65B-Preview"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/ricursiveAI/Ripple-65B-Preview"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/ricursiveAI/Ripple-65B-Preview"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": [
+  {
+   "field": "training_context.training_data_size",
+   "reason": "no word for the unit tokens stands in the passage",
+   "answer": {
+    "field": "training_context.training_data_size",
+    "from": 22,
+    "to": 22,
+    "starts": "Ripple-65B Preview is pretrained from",
+    "about": "model",
+    "value": {
+     "amount": "12T",
+     "unit": "tokens"
+    }
+   }
+  },
+  {
+   "field": "training_context.training_data_size",
+   "reason": "the table row holds different amounts, and code cannot tell which one is this model's",
+   "answer": {
+    "field": "training_context.training_data_size",
+    "from": 51,
+    "to": 51,
+    "starts": "Benchmark: Pre-training tokens | Ripple-65B Preview: 12T",
+    "about": "model",
+    "value": {
+     "amount": "12T",
+     "unit": "tokens"
+    }
+   }
+  },
+  {
+   "field": "training_context.training_data_size",
+   "reason": "the table row holds different amounts, and code cannot tell which one is this model's",
+   "answer": {
+    "field": "training_context.training_data_size",
+    "from": 97,
+    "to": 97,
+    "starts": "Benchmark (Metric): Training tokens (T) |",
+    "about": "model",
+    "value": {
+     "amount": "12T",
+     "unit": "tokens"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "Davidsv/SUONG-1",
+  "revision": "5bab856eaa8836d4f37d736926bdd18b97ac3241",
+  "developed_by": "Davidsv",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2025-02-14"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "OpenPipe/mistral-ft-optimized-1218",
+    "relationship": "merge"
+   },
+   {
+    "id": "mlabonne/NeuralHermes-2.5-Mistral-7B",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 2879492096,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:05:15Z",
+  "registry_revision": "f84e8aec"
+ }
+}

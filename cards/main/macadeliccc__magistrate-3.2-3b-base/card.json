@@ -1,0 +1,67 @@
+{
+ "identity": {
+  "model_id": "macadeliccc/magistrate-3.2-3b-base",
+  "revision": "7d2b1236cf0ef413895228a13d33ebfc195123b5",
+  "developed_by": "macadeliccc",
+  "model_type": "text-generation",
+  "license": "llama3.2",
+  "release_date": "2024-09-28"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "meta-llama/Llama-3.2-3B",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 3212749824,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": [
+   "macadeliccc/US-SupremeCourtVerdicts",
+   "macadeliccc/US-FederalLaws"
+  ],
+  "training_data_size": {
+   "value": 250000000,
+   "unit": "tokens"
+  },
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:23:35Z",
+  "registry_revision": "f84e8aec"
+ }
+}

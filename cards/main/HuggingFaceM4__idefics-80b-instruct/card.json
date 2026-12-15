@@ -1,0 +1,66 @@
+{
+ "identity": {
+  "model_id": "HuggingFaceM4/idefics-80b-instruct",
+  "revision": "a14d258b1be2a74a3604483de552c33121a98391",
+  "developed_by": "HuggingFaceM4",
+  "model_type": "text-generation",
+  "license": "other",
+  "release_date": "2023-07-25"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "idefics",
+  "num_parameters": 79967866665,
+  "context_length": 2048,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text",
+   "image"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": [
+   "HuggingFaceM4/OBELICS",
+   "wikipedia",
+   "facebook/pmd",
+   "laion/laion2B-en"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2307.06281"
+  ],
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:13:54Z",
+  "registry_revision": "f84e8aec"
+ }
+}

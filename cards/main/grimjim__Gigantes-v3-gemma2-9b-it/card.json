@@ -1,0 +1,75 @@
+{
+ "identity": {
+  "model_id": "grimjim/Gigantes-v3-gemma2-9b-it",
+  "revision": "dcd1a7dd037a17f07819da0c70b96e987678206c",
+  "developed_by": "grimjim",
+  "model_type": "text-generation",
+  "license": "gemma",
+  "release_date": "2024-12-29"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "AXCXEPT/EZO-Humanities-9B-gemma-2-it",
+    "relationship": "merge"
+   },
+   {
+    "id": "VAGOsolutions/SauerkrautLM-gemma-2-9b-it",
+    "relationship": "merge"
+   },
+   {
+    "id": "anthracite-org/magnum-v4-9b",
+    "relationship": "merge"
+   },
+   {
+    "id": "princeton-nlp/gemma-2-9b-it-SimPO",
+    "relationship": "merge"
+   },
+   {
+    "id": "silma-ai/SILMA-9B-Instruct-v1.0",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "gemma2",
+  "num_parameters": 9241705984,
+  "context_length": 8192,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:13:16Z",
+  "registry_revision": "f84e8aec"
+ }
+}

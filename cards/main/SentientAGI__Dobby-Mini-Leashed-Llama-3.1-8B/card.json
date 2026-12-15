@@ -1,0 +1,61 @@
+{
+ "identity": {
+  "model_id": "SentientAGI/Dobby-Mini-Leashed-Llama-3.1-8B",
+  "revision": "e6cf84fd6218754764f07a5d571faa6aa8e7f3b8",
+  "developed_by": "SentientAGI",
+  "model_type": "text-generation",
+  "license": "llama3.1",
+  "release_date": "2025-01-22"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "meta-llama/Llama-3.1-8B-Instruct",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 8030261248,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": "2023-12",
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:41:24Z",
+  "registry_revision": "f84e8aec"
+ }
+}

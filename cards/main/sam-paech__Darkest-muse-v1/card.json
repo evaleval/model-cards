@@ -1,0 +1,61 @@
+{
+ "identity": {
+  "model_id": "sam-paech/Darkest-muse-v1",
+  "revision": "55f6ba0218e9615d18a76f244a874b941f8c434f",
+  "developed_by": "sam-paech",
+  "model_type": null,
+  "license": "apache-2.0",
+  "release_date": "2024-10-22"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "lemon07r/Gemma-2-Ataraxy-v2-9B",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "gemma2",
+  "num_parameters": 10159209984,
+  "context_length": 8192,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": null,
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "sam-paech/gutenberg3-generalfiction-scifi-fantasy-romance-adventure-dpo"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:43:52Z",
+  "registry_revision": "f84e8aec"
+ }
+}

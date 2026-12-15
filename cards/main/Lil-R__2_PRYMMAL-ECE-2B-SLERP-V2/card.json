@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "Lil-R/2_PRYMMAL-ECE-2B-SLERP-V2",
+  "revision": "fd97f7551577c4c49f13c3064ef0bf24916a229b",
+  "developed_by": "Lil-R",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-11-05"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "google/gemma-2-2b-it",
+    "relationship": "merge"
+   },
+   {
+    "id": "zake7749/gemma-2-2b-it-chinese-kyara-dpo",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "gemma2",
+  "num_parameters": 2614341888,
+  "context_length": 8192,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:20:04Z",
+  "registry_revision": "f84e8aec"
+ }
+}

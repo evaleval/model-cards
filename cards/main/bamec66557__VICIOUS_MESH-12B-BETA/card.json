@@ -1,0 +1,77 @@
+{
+ "identity": {
+  "model_id": "bamec66557/VICIOUS_MESH-12B-BETA",
+  "revision": "cd5b2820415f171611f0cab3b287b88e883e9740",
+  "developed_by": "bamec66557",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-12-20"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Infermatic/MN-12B-Inferor-v0.1",
+    "relationship": "merge"
+   },
+   {
+    "id": "Khetterman/DarkAtom-12B-v3",
+    "relationship": "merge"
+   },
+   {
+    "id": "bamec66557/VICIOUS_MESH-12B-ALPHA",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 12247782400,
+  "context_length": 1024000,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en",
+   "ja",
+   "ru",
+   "zh",
+   "ko",
+   "es"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": [
+   "open-llm-leaderboard/bamec66557__VICIOUS_MESH-12B-BETA-details",
+   "open-llm-leaderboard/bamec66557__VICIOUS_MESH-12B-ALPHA-details"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:02:10Z",
+  "registry_revision": "f84e8aec"
+ }
+}

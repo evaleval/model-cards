@@ -1,0 +1,67 @@
+{
+ "identity": {
+  "model_id": "R-I-S-E/RISE-Judge-Qwen2.5-32B",
+  "revision": "42c156164d7494b9901f3f15ddf568dc62e71533",
+  "developed_by": "R-I-S-E",
+  "model_type": null,
+  "license": null,
+  "release_date": "2025-02-10"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Qwen/Qwen2.5-32B",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": null,
+  "architecture_family": "qwen2",
+  "num_parameters": 32763876352,
+  "context_length": null,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": null,
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": [
+   "R-I-S-E/RISE-Judge-SFT-20K",
+   "R-I-S-E/RISE-Judge-DPO-20K"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned",
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "auto"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2502.11689"
+  ],
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:36:31Z",
+  "registry_revision": "f84e8aec"
+ }
+}

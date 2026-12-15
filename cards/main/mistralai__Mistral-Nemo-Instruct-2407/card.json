@@ -1,0 +1,73 @@
+{
+ "identity": {
+  "model_id": "mistralai/Mistral-Nemo-Instruct-2407",
+  "revision": "04d8a90549d23fc6bd7f642064003592df51e9b3",
+  "developed_by": "mistralai",
+  "model_type": null,
+  "license": "apache-2.0",
+  "release_date": "2024-07-17"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "mistralai/Mistral-Nemo-Base-2407",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 12247782400,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en",
+   "fr",
+   "de",
+   "es",
+   "it",
+   "pt",
+   "ru",
+   "zh",
+   "ja"
+  ],
+  "library": "vllm",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": [
+   "https://github.com/mistralai/mistral-inference"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:31:17Z",
+  "registry_revision": "f84e8aec"
+ }
+}

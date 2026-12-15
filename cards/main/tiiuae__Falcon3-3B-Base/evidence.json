@@ -1,0 +1,340 @@
+{
+ "model_id": "tiiuae/Falcon3-3B-Base",
+ "requested_as": "tiiuae/Falcon3-3B-Base",
+ "revision": "092c29e3114ff551bd06b93b85424cdb525d227c",
+ "run": {
+  "id": "2026-12-15T15-56-58Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "a870d68d",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 51,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 2732,
+    "completion_tokens": 2036,
+    "cost": 0.00082981696,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/tiiuae/Falcon3-3B-Base",
+   "fetched_at": "2026-12-15T16:43:18Z",
+   "status": "fetched",
+   "sha256": "8aa17df89057b3e7ed1b27edcc689f191d7d8f169d020dd935e0c607c0ff9c6c",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/tiiuae/Falcon3-3B-Base/resolve/092c29e3114ff551bd06b93b85424cdb525d227c/config.json",
+   "fetched_at": "2026-12-15T16:43:19Z",
+   "status": "fetched",
+   "sha256": "6683fbccd54b8164cc987e3f7c88819cbac89eaaaab2b7c1f7572bc358fbd099",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/tiiuae/Falcon3-3B-Base/resolve/092c29e3114ff551bd06b93b85424cdb525d227c/README.md",
+   "fetched_at": "2026-12-15T16:43:19Z",
+   "status": "fetched, read",
+   "sha256": "9bf9c314b8173b7efa247fab536d6b505982fa25a1e114890dc784266835f7ad",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:59Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:59Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/tiiuae/Falcon3-3B-Base"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/tiiuae/Falcon3-3B-Base"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license_name",
+   "declared_as": "other",
+   "url": "https://huggingface.co/api/models/tiiuae/Falcon3-3B-Base"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/tiiuae/Falcon3-3B-Base"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/tiiuae/Falcon3-3B-Base/resolve/092c29e3114ff551bd06b93b85424cdb525d227c/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/tiiuae/Falcon3-3B-Base"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/tiiuae/Falcon3-3B-Base"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/tiiuae/Falcon3-3B-Base/resolve/092c29e3114ff551bd06b93b85424cdb525d227c/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/tiiuae/Falcon3-3B-Base"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 5,
+     "to": 5,
+     "line_from": 24,
+     "line_to": 25,
+     "section": [
+      "Falcon3-3B-Base"
+     ],
+     "quote": "Falcon3-3B-Base supports 4 languages (English, French, Spanish, Portuguese) and a context length of up to 8K.\nIt was pruned in terms of depth and width from Falcon3-7B-Base and was efficiently trained on only 100 GT using a knowledge distillation objective.",
+     "about": "model",
+     "value": [
+      "en",
+      "fr",
+      "es",
+      "pt"
+     ],
+     "url": "https://huggingface.co/tiiuae/Falcon3-3B-Base/blob/092c29e3114ff551bd06b93b85424cdb525d227c/README.md?code=true#L24-L25"
+    }
+   ],
+   "metadata_codes": [
+    "en",
+    "fr",
+    "es",
+    "pt"
+   ],
+   "url": "https://huggingface.co/api/models/tiiuae/Falcon3-3B-Base"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/tiiuae/Falcon3-3B-Base"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/tiiuae/Falcon3-3B-Base"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/tiiuae/Falcon3-3B-Base"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/tiiuae/Falcon3-3B-Base"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/tiiuae/Falcon3-3B-Base"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model. 2 answers of the reading model failed a check (see refused)"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 5,
+     "to": 6,
+     "line_from": 24,
+     "line_to": 27,
+     "section": [
+      "Falcon3-3B-Base"
+     ],
+     "quote": "Falcon3-3B-Base supports 4 languages (English, French, Spanish, Portuguese) and a context length of up to 8K.\nIt was pruned in terms of depth and width from Falcon3-7B-Base and was efficiently trained on only 100 GT using a knowledge distillation objective.\n\n⚠️ **This is a raw, pretrained model, which should be further finetuned using SFT, RLHF, continued pretraining, etc. for most use cases.**",
+     "about": "model",
+     "value": [
+      "pretrained-only",
+      "distilled"
+     ],
+     "url": "https://huggingface.co/tiiuae/Falcon3-3B-Base/blob/092c29e3114ff551bd06b93b85424cdb525d227c/README.md?code=true#L24-L27"
+    }
+   ],
+   "url": "https://huggingface.co/tiiuae/Falcon3-3B-Base/resolve/092c29e3114ff551bd06b93b85424cdb525d227c/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 2,
+   "first": "model-00001-of-00002.safetensors",
+   "url": "https://huggingface.co/api/models/tiiuae/Falcon3-3B-Base"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/tiiuae/Falcon3-3B-Base"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/tiiuae/Falcon3-3B-Base"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": [
+  {
+   "field": "specifications.languages",
+   "reason": "left out, because neither the English name of the language nor the code stands in the passage: en, fr, es, pt",
+   "answer": {
+    "field": "specifications.languages",
+    "from": 18,
+    "to": 18,
+    "starts": "Supports EN, FR, ES, PT",
+    "about": "model",
+    "value": [
+     "en",
+     "fr",
+     "es",
+     "pt"
+    ]
+   }
+  },
+  {
+   "field": "training_context.training_data_size",
+   "reason": "the words are no amount that code can turn into a number",
+   "answer": {
+    "field": "training_context.training_data_size",
+    "from": 5,
+    "to": 5,
+    "starts": "Falcon3-3B-Base supports 4 languages (English,",
+    "about": "model",
+    "value": {
+     "amount": "100 GT",
+     "unit": "tokens"
+    }
+   }
+  },
+  {
+   "field": "training_context.training_data_size",
+   "reason": "the words are no amount that code can turn into a number",
+   "answer": {
+    "field": "training_context.training_data_size",
+    "from": 17,
+    "to": 17,
+    "starts": "Pruned and healed from Falcon3-7B-Base",
+    "about": "model",
+    "value": {
+     "amount": "100 Gigatokens",
+     "unit": "tokens"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "identity": {
+  "model_id": "Pretergeek/OpenChat-3.5-0106_8.99B_40Layers-Appended",
+  "revision": "1e81f189efbeec52382cef6e307ac2fdd5f798a9",
+  "developed_by": "Pretergeek",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-07-26"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "openchat/openchat-3.5-0106",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 8986644480,
+  "context_length": 8192,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:37:33Z",
+  "registry_revision": "f84e8aec"
+ }
+}

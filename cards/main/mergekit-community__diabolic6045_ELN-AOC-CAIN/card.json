@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "mergekit-community/diabolic6045_ELN-AOC-CAIN",
+  "revision": "8c58c8a7139d8002e2acabc66199aad25bb95453",
+  "developed_by": "mergekit-community",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2025-01-05"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "PJMixers-Dev/diabolic6045_ELN-AOC-CAIN-QLoRA",
+    "relationship": "merge"
+   },
+   {
+    "id": "unsloth/Llama-3.2-1B",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 1235814400,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:23:05Z",
+  "registry_revision": "f84e8aec"
+ }
+}

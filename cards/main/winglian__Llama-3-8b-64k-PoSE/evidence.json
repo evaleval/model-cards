@@ -1,0 +1,333 @@
+{
+ "model_id": "winglian/Llama-3-8b-64k-PoSE",
+ "requested_as": "winglian/Llama-3-8b-64k-PoSE",
+ "revision": "5481d9b74a3ec5a95789673e194c8ff86e2bc2bc",
+ "run": {
+  "id": "2026-12-15T15-56-56Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "b7beef9a",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 157,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 7703,
+    "completion_tokens": 10650,
+    "cost": 0.00384949096,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/winglian/Llama-3-8b-64k-PoSE",
+   "fetched_at": "2026-12-15T16:43:29Z",
+   "status": "fetched",
+   "sha256": "bdafe5913a3210c0aafab0b0243ca504f3d4be778c56d90be0bec9ce87fc71cc",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/winglian/Llama-3-8b-64k-PoSE/resolve/5481d9b74a3ec5a95789673e194c8ff86e2bc2bc/config.json",
+   "fetched_at": "2026-12-15T16:43:29Z",
+   "status": "fetched",
+   "sha256": "177ea330b5a240125837dc976d44a6340594e567f515f43d78ef4414ec046968",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/winglian/Llama-3-8b-64k-PoSE/resolve/5481d9b74a3ec5a95789673e194c8ff86e2bc2bc/README.md",
+   "fetched_at": "2026-12-15T16:43:29Z",
+   "status": "fetched, read",
+   "sha256": "97d6f7ff621654f2b1c366eb5a5b882160804eda350053925b728df28378ba0e",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2309.10400.txt",
+   "url": "https://arxiv.org/abs/2309.10400",
+   "status": "does not name the model",
+   "sha256_of_pdf": "8f114f1a66c248e93fe15264b31125aaf39e6a388d9db6f318b7fe01e0646e34",
+   "fetched_at": "2026-11-30T19:09:26Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:57Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:57Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/winglian/Llama-3-8b-64k-PoSE"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/winglian/Llama-3-8b-64k-PoSE"
+  },
+  "identity.license": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no license"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/winglian/Llama-3-8b-64k-PoSE"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/winglian/Llama-3-8b-64k-PoSE/resolve/5481d9b74a3ec5a95789673e194c8ff86e2bc2bc/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/winglian/Llama-3-8b-64k-PoSE"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/winglian/Llama-3-8b-64k-PoSE"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/winglian/Llama-3-8b-64k-PoSE/resolve/5481d9b74a3ec5a95789673e194c8ff86e2bc2bc/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/winglian/Llama-3-8b-64k-PoSE"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 32,
+     "to": 32,
+     "line_from": 101,
+     "line_to": 101,
+     "section": [
+      "Intended Use"
+     ],
+     "quote": "**Intended Use Cases** Llama 3 is intended for commercial and research use in English.",
+     "about": "family",
+     "value": [
+      "en"
+     ],
+     "url": "https://huggingface.co/winglian/Llama-3-8b-64k-PoSE/blob/5481d9b74a3ec5a95789673e194c8ff86e2bc2bc/README.md?code=true#L101-L101"
+    }
+   ],
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/winglian/Llama-3-8b-64k-PoSE"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/winglian/Llama-3-8b-64k-PoSE"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/winglian/Llama-3-8b-64k-PoSE"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/winglian/Llama-3-8b-64k-PoSE"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/winglian/Llama-3-8b-64k-PoSE"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/winglian/Llama-3-8b-64k-PoSE"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 4,
+     "to": 4,
+     "line_from": 21,
+     "line_to": 21,
+     "section": [
+      "Llama 3 8B 64K"
+     ],
+     "quote": "We used PoSE with continued pretraining on 300M tokens from the RedPajama V1 dataset using data between 6k-8k tokens.",
+     "words": "300M",
+     "about": "model",
+     "value": {
+      "value": 300000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/winglian/Llama-3-8b-64k-PoSE/blob/5481d9b74a3ec5a95789673e194c8ff86e2bc2bc/README.md?code=true#L21-L21"
+    }
+   ],
+   "about_a_base_model": [
+    {
+     "from": 20,
+     "to": 20,
+     "line_from": 59,
+     "line_to": 74,
+     "section": [
+      "Model Details"
+     ],
+     "quote": "<tr>\n   <td rowspan=\"2\" >Llama 3\n   </td>\n   <td rowspan=\"2\" >A new mix of publicly available online data.\n   </td>\n   <td>8B\n   </td>\n   <td>8k\n   </td>\n   <td>Yes\n   </td>\n   <td rowspan=\"2\" >15T+\n   </td>\n   <td>March, 2023\n   </td>\n  </tr>",
+     "words": "15T+",
+     "bound": "+",
+     "about": "base",
+     "value": {
+      "value": 15000000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/winglian/Llama-3-8b-64k-PoSE/blob/5481d9b74a3ec5a95789673e194c8ff86e2bc2bc/README.md?code=true#L59-L74"
+    }
+   ],
+   "url": "https://huggingface.co/winglian/Llama-3-8b-64k-PoSE/resolve/5481d9b74a3ec5a95789673e194c8ff86e2bc2bc/README.md"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model. What it states about a base model does not count. The README speaks of a cutoff, so the chat template does not count",
+   "about_a_base_model": [
+    {
+     "from": 20,
+     "to": 20,
+     "line_from": 59,
+     "line_to": 74,
+     "section": [
+      "Model Details"
+     ],
+     "quote": "<tr>\n   <td rowspan=\"2\" >Llama 3\n   </td>\n   <td rowspan=\"2\" >A new mix of publicly available online data.\n   </td>\n   <td>8B\n   </td>\n   <td>8k\n   </td>\n   <td>Yes\n   </td>\n   <td rowspan=\"2\" >15T+\n   </td>\n   <td>March, 2023\n   </td>\n  </tr>",
+     "words": "March, 2023",
+     "about": "base",
+     "value": "2023-03",
+     "url": "https://huggingface.co/winglian/Llama-3-8b-64k-PoSE/blob/5481d9b74a3ec5a95789673e194c8ff86e2bc2bc/README.md?code=true#L59-L74"
+    }
+   ],
+   "chat_template": {
+    "value": null,
+    "filled_by": null,
+    "reason": "the repository ships no chat template"
+   }
+  },
+  "training_context.adaptations": {
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 5,
+   "first": "adapters/adapter_model.safetensors",
+   "url": "https://huggingface.co/api/models/winglian/Llama-3-8b-64k-PoSE"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/winglian/Llama-3-8b-64k-PoSE"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 1 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/winglian/Llama-3-8b-64k-PoSE"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

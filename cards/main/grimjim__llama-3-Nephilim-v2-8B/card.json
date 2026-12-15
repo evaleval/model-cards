@@ -1,0 +1,71 @@
+{
+ "identity": {
+  "model_id": "grimjim/llama-3-Nephilim-v2-8B",
+  "revision": "ecd12fe21f4e39ee02f4e0573b11c81937233b57",
+  "developed_by": "grimjim",
+  "model_type": "text-generation",
+  "license": "cc-by-nc-4.0",
+  "release_date": "2024-06-26"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "elyn-dev/Llama-3-Soliloquy-8B-v2",
+    "relationship": "merge"
+   },
+   {
+    "id": "grimjim/Llama-3-Instruct-8B-SPPO-Iter3-SimPO-merge",
+    "relationship": "merge"
+   },
+   {
+    "id": "grimjim/llama-3-Nephilim-v1-8B",
+    "relationship": "merge"
+   },
+   {
+    "id": "grimjim/llama-3-aaditya-OpenBioLLM-8B",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 8030261248,
+  "context_length": 8192,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:15:46Z",
+  "registry_revision": "f84e8aec"
+ }
+}

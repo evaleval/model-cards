@@ -1,0 +1,329 @@
+{
+ "model_id": "allenai/llama-3-tulu-2-dpo-8b",
+ "requested_as": "allenai/llama-3-tulu-2-dpo-8b",
+ "revision": "25be07dd0aecf73343585544b35f215a5d3a45a0",
+ "run": {
+  "id": "2026-12-15T15-56-56Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "e8a294db",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 44,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 3193,
+    "completion_tokens": 1637,
+    "cost": 0.00075768896,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/allenai/llama-3-tulu-2-dpo-8b",
+   "fetched_at": "2026-12-15T15:58:58Z",
+   "status": "fetched",
+   "sha256": "571095f39ce54d868eec7ab11ebf8b32917a48c9d49311d6fbfd66e0c714f6da",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/allenai/llama-3-tulu-2-dpo-8b/resolve/25be07dd0aecf73343585544b35f215a5d3a45a0/config.json",
+   "fetched_at": "2026-12-15T15:58:59Z",
+   "status": "fetched",
+   "sha256": "9e9ef7494df7d40834b80c9fa13c649aa77a9887ae7075c7d2e53df87a91ff9e",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/allenai/llama-3-tulu-2-dpo-8b/resolve/25be07dd0aecf73343585544b35f215a5d3a45a0/README.md",
+   "fetched_at": "2026-12-15T15:58:59Z",
+   "status": "fetched, read",
+   "sha256": "aa658fcffce9ca8e478c79d8f5197e06615b8ccc4f78213b6adc38061284e38c",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2305.18290.txt",
+   "url": "https://arxiv.org/abs/2305.18290",
+   "status": "does not name the model",
+   "sha256_of_pdf": "92cb3a2b71362acda98a789b03d88688fd33cf5fcf13f81d2b1de30ee7d3b67a",
+   "fetched_at": "2026-11-30T14:45:16Z",
+   "in_sources": false
+  },
+  {
+   "name": "arxiv-2311.10702.txt",
+   "url": "https://arxiv.org/abs/2311.10702",
+   "status": "does not name the model",
+   "sha256_of_pdf": "dc6537af83f5729bccaa81af8d78cc15ee029d95dfcdd607622cf40f5a5cfd7c",
+   "fetched_at": "2026-12-15T00:51:47Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:57Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:57Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/allenai/llama-3-tulu-2-dpo-8b"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/allenai/llama-3-tulu-2-dpo-8b"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/allenai/llama-3-tulu-2-dpo-8b"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/allenai/llama-3-tulu-2-dpo-8b"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "url": "https://huggingface.co/api/models/allenai/llama-3-tulu-2-dpo-8b"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/allenai/llama-3-tulu-2-dpo-8b/resolve/25be07dd0aecf73343585544b35f215a5d3a45a0/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/allenai/llama-3-tulu-2-dpo-8b"
+  },
+  "specifications.num_parameters": {
+   "filled_by": null,
+   "reason": "the Hub record has no counts of the stored tensors"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/allenai/llama-3-tulu-2-dpo-8b/resolve/25be07dd0aecf73343585544b35f215a5d3a45a0/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": null,
+   "reason": "the Hub record has no counts of the stored tensors"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 10,
+     "to": 10,
+     "line_from": 33,
+     "line_to": 33,
+     "section": [
+      "Model Card for Llama 3 Tulu V2+DPO 8B",
+      "Model description"
+     ],
+     "quote": "- **Language(s) (NLP):** Primarily English",
+     "about": "model",
+     "value": [
+      "en"
+     ],
+     "url": "https://huggingface.co/allenai/llama-3-tulu-2-dpo-8b/blob/25be07dd0aecf73343585544b35f215a5d3a45a0/README.md?code=true#L33-L33"
+    }
+   ],
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/allenai/llama-3-tulu-2-dpo-8b"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/allenai/llama-3-tulu-2-dpo-8b"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/allenai/llama-3-tulu-2-dpo-8b"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/allenai/llama-3-tulu-2-dpo-8b"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/allenai/llama-3-tulu-2-dpo-8b"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/allenai/llama-3-tulu-2-dpo-8b"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/allenai/llama-3-tulu-2-dpo-8b"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/allenai/llama-3-tulu-2-dpo-8b"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/allenai/llama-3-tulu-2-dpo-8b"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 27,
+     "to": 28,
+     "line_from": 73,
+     "line_to": 74,
+     "section": [
+      "Model Card for Llama 3 Tulu V2+DPO 8B",
+      "Intended uses & limitations"
+     ],
+     "quote": "The model was initially fine-tuned on the [Tulu V2 mix dataset](https://huggingface.co/datasets/allenai/tulu-v2-sft-mixture), which contains a diverse range of human created instructions and synthetic dialogues generated primarily by other LLMs. \nWe then further aligned the model with a [Jax DPO trainer](https://github.com/hamishivi/EasyLM/blob/main/EasyLM/models/llama/llama_train_dpo.py) built on [EasyLM](https://github.com/young-geng/EasyLM) on the [openbmb/UltraFeedback](https://huggingface.co/datasets/openbmb/UltraFeedback) dataset, which contains 64k prompts and model completions that are ranked by GPT-4.",
+     "about": "model",
+     "value": [
+      "instruction-tuned",
+      "aligned"
+     ],
+     "url": "https://huggingface.co/allenai/llama-3-tulu-2-dpo-8b/blob/25be07dd0aecf73343585544b35f215a5d3a45a0/README.md?code=true#L73-L74"
+    }
+   ],
+   "url": "https://huggingface.co/allenai/llama-3-tulu-2-dpo-8b/resolve/25be07dd0aecf73343585544b35f215a5d3a45a0/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 2,
+   "first": "pytorch_model-00001-of-00002.bin",
+   "url": "https://huggingface.co/api/models/allenai/llama-3-tulu-2-dpo-8b"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/allenai/llama-3-tulu-2-dpo-8b"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 2 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 14,
+     "to": 14,
+     "line_from": 39,
+     "line_to": 39,
+     "section": [
+      "Model Card for Llama 3 Tulu V2+DPO 8B",
+      "Model description",
+      "Model Sources"
+     ],
+     "quote": "- **Repository:** https://github.com/allenai/open-instruct",
+     "about": "model",
+     "value": "https://github.com/allenai/open-instruct",
+     "url": "https://huggingface.co/allenai/llama-3-tulu-2-dpo-8b/blob/25be07dd0aecf73343585544b35f215a5d3a45a0/README.md?code=true#L39-L39"
+    }
+   ],
+   "url": "https://huggingface.co/allenai/llama-3-tulu-2-dpo-8b/resolve/25be07dd0aecf73343585544b35f215a5d3a45a0/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/allenai/llama-3-tulu-2-dpo-8b"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

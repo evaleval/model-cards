@@ -1,0 +1,68 @@
+{
+ "identity": {
+  "model_id": "fblgit/UNA-SimpleSmaug-34b-v1beta",
+  "revision": "65c6c74539378dbb596e6b98724e6beedb239ee2",
+  "developed_by": "fblgit",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-02-05"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "abacusai/Smaug-34B-v0.1",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 34388917248,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "fblgit/simple-math",
+   "jondurbin/bagel-v0.3"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2509.24496",
+   "https://arxiv.org/abs/2410.02223",
+   "https://arxiv.org/abs/2601.21082",
+   "https://arxiv.org/abs/2606.07524",
+   "https://arxiv.org/abs/2509.22888"
+  ],
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:10:10Z",
+  "registry_revision": "f84e8aec"
+ }
+}

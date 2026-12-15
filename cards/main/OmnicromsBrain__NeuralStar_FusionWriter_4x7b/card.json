@@ -1,0 +1,71 @@
+{
+ "identity": {
+  "model_id": "OmnicromsBrain/NeuralStar_FusionWriter_4x7b",
+  "revision": "fbe296d2c76acbb792cdd22e14d1c8bb13723839",
+  "developed_by": "OmnicromsBrain",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-06-07"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "OmnicromsBrain/Eros_Scribe-7b",
+    "relationship": "merge"
+   },
+   {
+    "id": "OmnicromsBrain/NeuralStar_Fusion-7B",
+    "relationship": "merge"
+   },
+   {
+    "id": "SanjiWatsuki/Kunoichi-DPO-v2-7B",
+    "relationship": "merge"
+   },
+   {
+    "id": "mlabonne/AlphaMonarch-7B",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "mixture-of-experts",
+  "architecture_family": "mixtral",
+  "num_parameters": 24153690112,
+  "context_length": 32768,
+  "precision": [
+   "F16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:32:03Z",
+  "registry_revision": "f84e8aec"
+ }
+}

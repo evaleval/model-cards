@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "nbeerbower/Mahou-1.5-mistral-nemo-12B-lorablated",
+  "revision": "f53aa96ecbfbc8ac34d1b7e4fd65af2b04f14626",
+  "developed_by": "nbeerbower",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-10-19"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "flammenai/Mahou-1.5-mistral-nemo-12B",
+    "relationship": "merge"
+   },
+   {
+    "id": "nbeerbower/Mistral-Nemo-12B-abliterated-LORA",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 12247782400,
+  "context_length": 1024000,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:29:46Z",
+  "registry_revision": "f84e8aec"
+ }
+}

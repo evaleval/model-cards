@@ -1,0 +1,73 @@
+{
+ "identity": {
+  "model_id": "google/flan-ul2",
+  "revision": "452d74ce28ac4a7f211d6ba3ef0717027f7a8074",
+  "developed_by": "google",
+  "model_type": null,
+  "license": "apache-2.0",
+  "release_date": "2023-03-03"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "t5",
+  "num_parameters": null,
+  "context_length": 512,
+  "precision": null,
+  "languages": [
+   "en",
+   "fr",
+   "ro",
+   "de"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": [
+   "svakulenk0/qrecc",
+   "taskmaster2",
+   "djaym7/wiki_dialog",
+   "deepmind/code_contests",
+   "lambada",
+   "gsm8k",
+   "aqua_rat",
+   "esnli",
+   "quasc",
+   "qed",
+   "c4"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2205.05131"
+  ],
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:15:33Z",
+  "registry_revision": "f84e8aec"
+ }
+}

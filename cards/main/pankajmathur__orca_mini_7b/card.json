@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "pankajmathur/orca_mini_7b",
+  "revision": "e54c4c5deae92240618bc5ca8999ce3ce9f41f58",
+  "developed_by": "pankajmathur",
+  "model_type": "text-generation",
+  "license": "cc-by-nc-sa-4.0",
+  "release_date": "2023-06-23"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 6738417664,
+  "context_length": 2048,
+  "precision": [
+   "F32"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": [
+   "psmathur/alpaca_orca",
+   "psmathur/dolly-v2_orca",
+   "psmathur/WizardLM_Orca"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned",
+   "distilled"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:31:32Z",
+  "registry_revision": "f84e8aec"
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "identity": {
+  "model_id": "appvoid/arco-2-instruct",
+  "revision": "eb116cfdf0b239d67a874d2bd37b2b748d7d6654",
+  "developed_by": "appvoid",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-12-14"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "appvoid/arco-2",
+    "relationship": "merge"
+   },
+   {
+    "id": "appvoid/arco-2-reasoning-20k",
+    "relationship": "merge"
+   },
+   {
+    "id": "appvoid/arco-reflection",
+    "relationship": "merge"
+   },
+   {
+    "id": "appvoid/text-arco",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 513590784,
+  "context_length": 8192,
+  "precision": [
+   "F16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:00:44Z",
+  "registry_revision": "f84e8aec"
+ }
+}

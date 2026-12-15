@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "netcat420/DeepSeek-R1-Distill-Qwen-MFANN-Slerp-7b",
+  "revision": "12006d09cf7310f40da990ce9107bffcb2b708df",
+  "developed_by": "netcat420",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2025-01-23"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+    "relationship": "merge"
+   },
+   {
+    "id": "netcat420/Qwen2.5-Coder-Scholar-7B-Abliterated-MFANN-Slerp-Unretrained",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 7615616512,
+  "context_length": 131072,
+  "precision": [
+   "F16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": true,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:30:10Z",
+  "registry_revision": "f84e8aec"
+ }
+}

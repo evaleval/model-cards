@@ -1,0 +1,64 @@
+{
+ "identity": {
+  "model_id": "soob3123/GrayLine-Qwen3-8B",
+  "revision": "15acf89cdcd60c55be646df25aca82f9f34677c6",
+  "developed_by": "soob3123",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2025-05-17"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Qwen/Qwen3-8B",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen3",
+  "num_parameters": 8190735360,
+  "context_length": 40960,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": true,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": [
+   "soob3123/GrayLine-QA",
+   "soob3123/GrayLine-QA-Reasoning"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:41:36Z",
+  "registry_revision": "f84e8aec"
+ }
+}

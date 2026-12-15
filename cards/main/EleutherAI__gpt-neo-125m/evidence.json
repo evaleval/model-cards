@@ -1,0 +1,312 @@
+{
+ "model_id": "EleutherAI/gpt-neo-125m",
+ "requested_as": "EleutherAI/gpt-neo-125m",
+ "revision": "21def0189f5705e2521767faed922f1f15e7d7db",
+ "run": {
+  "id": "2026-12-15T15-56-44Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "36cb04b9",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 43,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 2113,
+    "completion_tokens": 816,
+    "cost": 0.00041047496,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/EleutherAI/gpt-neo-125m",
+   "fetched_at": "2026-12-15T16:06:16Z",
+   "status": "fetched",
+   "sha256": "23a3ec6d82b87532b0cd4b679ba184c7fa6d8157156d3b237b8deb7fa1af6e3d",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/EleutherAI/gpt-neo-125m/resolve/21def0189f5705e2521767faed922f1f15e7d7db/config.json",
+   "fetched_at": "2026-12-15T16:06:17Z",
+   "status": "fetched",
+   "sha256": "dace197ce91788731063527367b0a6766d7d3a4ab72c671fabf16dbbf9037e16",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/EleutherAI/gpt-neo-125m/resolve/21def0189f5705e2521767faed922f1f15e7d7db/README.md",
+   "fetched_at": "2026-12-15T16:06:17Z",
+   "status": "fetched, read",
+   "sha256": "c76aab9c03b38833cf58c4f30f6a2617b578106fb62f2e52bfc34bfb3d370fda",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2101.00027.txt",
+   "url": "https://arxiv.org/abs/2101.00027",
+   "status": "does not name the model",
+   "sha256_of_pdf": "f75f972e587cd9dc1ebdc69d11bab0c966fe75a3b0a9b7314abfd7d53cef2f5f",
+   "fetched_at": "2026-11-23T02:19:15Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:45Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:45Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/EleutherAI/gpt-neo-125m"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/EleutherAI/gpt-neo-125m"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/EleutherAI/gpt-neo-125m"
+  },
+  "identity.release_date": {
+   "filled_by": null,
+   "reason": "the Hub record gives 2022-03-02T23:29:04.000Z as the creation date, which is the placeholder of Hugging Face for every repository made before it stored creation dates",
+   "key": "createdAt"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/EleutherAI/gpt-neo-125m/resolve/21def0189f5705e2521767faed922f1f15e7d7db/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/EleutherAI/gpt-neo-125m"
+  },
+  "specifications.num_parameters": {
+   "filled_by": null,
+   "reason": "an integer data type holds 17% of the stored elements, so the weights are packed and the total (150364416) is no parameter count"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/EleutherAI/gpt-neo-125m/resolve/21def0189f5705e2521767faed922f1f15e7d7db/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": null,
+   "reason": "an integer data type holds 17% of the stored elements, so the weights are packed and the stored data types (F32, U8) are not the precision of the weights"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 11,
+     "to": 11,
+     "line_from": 29,
+     "line_to": 29,
+     "section": [
+      "GPT-Neo 125M",
+      "Intended Use and Limitations"
+     ],
+     "quote": "This way, the model learns an inner representation of the English language that can then be used to extract features useful for downstream tasks.",
+     "about": "model",
+     "value": [
+      "en"
+     ],
+     "url": "https://huggingface.co/EleutherAI/gpt-neo-125m/blob/21def0189f5705e2521767faed922f1f15e7d7db/README.md?code=true#L29-L29"
+    }
+   ],
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/EleutherAI/gpt-neo-125m"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/EleutherAI/gpt-neo-125m"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/EleutherAI/gpt-neo-125m"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/EleutherAI/gpt-neo-125m"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/EleutherAI/gpt-neo-125m"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/EleutherAI/gpt-neo-125m"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/EleutherAI/gpt-neo-125m"
+  },
+  "training_context.training_data_size": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 8,
+     "to": 8,
+     "line_from": 25,
+     "line_to": 25,
+     "section": [
+      "GPT-Neo 125M",
+      "Training procedure"
+     ],
+     "quote": "This model was trained on the Pile for 300 billion tokens over 572,300 steps.",
+     "words": "300 billion",
+     "about": "model",
+     "value": {
+      "value": 300000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/EleutherAI/gpt-neo-125m/blob/21def0189f5705e2521767faed922f1f15e7d7db/README.md?code=true#L25-L25"
+    }
+   ],
+   "url": "https://huggingface.co/EleutherAI/gpt-neo-125m/resolve/21def0189f5705e2521767faed922f1f15e7d7db/README.md"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 4,
+     "to": 4,
+     "line_from": 17,
+     "line_to": 17,
+     "section": [
+      "GPT-Neo 125M",
+      "Model Description"
+     ],
+     "quote": "GPT-Neo refers to the class of models, while 125M represents the number of parameters of this particular pre-trained model.",
+     "about": "model",
+     "value": [
+      "pretrained-only"
+     ],
+     "url": "https://huggingface.co/EleutherAI/gpt-neo-125m/blob/21def0189f5705e2521767faed922f1f15e7d7db/README.md?code=true#L17-L17"
+    }
+   ],
+   "url": "https://huggingface.co/EleutherAI/gpt-neo-125m/resolve/21def0189f5705e2521767faed922f1f15e7d7db/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 3,
+   "first": "flax_model.msgpack",
+   "url": "https://huggingface.co/api/models/EleutherAI/gpt-neo-125m"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/EleutherAI/gpt-neo-125m"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 1 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/EleutherAI/gpt-neo-125m"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

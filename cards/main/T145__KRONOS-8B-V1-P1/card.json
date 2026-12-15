@@ -1,0 +1,65 @@
+{
+ "identity": {
+  "model_id": "T145/KRONOS-8B-V1-P1",
+  "revision": "3c83c14079062abdd41e1ff1fc6cbf05a49a73c6",
+  "developed_by": "T145",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2024-12-05"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "unsloth/Meta-Llama-3.1-8B-Instruct",
+    "relationship": "merge"
+   },
+   {
+    "id": "yuriachermann/Not-so-bright-AGI-Llama3.1-8B-UC200k-v2",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 8030261248,
+  "context_length": 131072,
+  "precision": [
+   "F16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": [
+   "HuggingFaceH4/ultrachat_200k"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:39:57Z",
+  "registry_revision": "f84e8aec"
+ }
+}

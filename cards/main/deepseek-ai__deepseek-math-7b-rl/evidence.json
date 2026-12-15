@@ -1,0 +1,296 @@
+{
+ "model_id": "deepseek-ai/deepseek-math-7b-rl",
+ "requested_as": "deepseek-ai/deepseek-math-7b-rl",
+ "revision": "f3cd419a172ff5a100e9a563ebfe7900d78e9740",
+ "run": {
+  "id": "2026-12-15T15-56-58Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "9fdb3c17",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 23,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 1801,
+    "completion_tokens": 4270,
+    "cost": 0.00132236888,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-math-7b-rl",
+   "fetched_at": "2026-12-15T16:05:05Z",
+   "status": "fetched",
+   "sha256": "fecc0eab04edf355ec37ba6ccc42234df303a792acdde42e278c4b4ca57e2bcd",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/deepseek-ai/deepseek-math-7b-rl/resolve/f3cd419a172ff5a100e9a563ebfe7900d78e9740/config.json",
+   "fetched_at": "2026-12-15T16:05:06Z",
+   "status": "fetched",
+   "sha256": "0b7fa568e7ee4bfcea0bb49c85a9bb71c3489326e2f3c779a4b1ba51425f6ccc",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/deepseek-ai/deepseek-math-7b-rl/resolve/f3cd419a172ff5a100e9a563ebfe7900d78e9740/README.md",
+   "fetched_at": "2026-12-15T16:05:06Z",
+   "status": "fetched, read",
+   "sha256": "de4eedde6aeb07474f30656659b013994d792e7098b7582a1613f6b28c4db5c7",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2402.03300.txt",
+   "url": "https://arxiv.org/abs/2402.03300",
+   "status": "does not name the model",
+   "sha256_of_pdf": "6cc20b3c5b8d25b8b53868fc4ec1792c144f07d67bdf7395138efd4422197e7b",
+   "fetched_at": "2026-12-15T01:01:01Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:59Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:59Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-math-7b-rl"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-math-7b-rl"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license_name",
+   "declared_as": "other",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-math-7b-rl"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-math-7b-rl"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/deepseek-ai/deepseek-math-7b-rl/resolve/f3cd419a172ff5a100e9a563ebfe7900d78e9740/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-math-7b-rl"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-math-7b-rl"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/deepseek-ai/deepseek-math-7b-rl/resolve/f3cd419a172ff5a100e9a563ebfe7900d78e9740/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-math-7b-rl"
+  },
+  "specifications.languages": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 9,
+     "to": 10,
+     "line_from": 33,
+     "line_to": 35,
+     "section": [
+      "2. How to Use"
+     ],
+     "quote": "- English questions: **{question}\\nPlease reason step by step, and put your final answer within \\\\boxed{}.**\n\n- Chinese questions: **{question}\\n请通过逐步推理来解答问题，并把最终答案放置于\\\\boxed{}中。**",
+     "about": "model",
+     "value": [
+      "en",
+      "zh"
+     ],
+     "url": "https://huggingface.co/deepseek-ai/deepseek-math-7b-rl/blob/f3cd419a172ff5a100e9a563ebfe7900d78e9740/README.md?code=true#L33-L35"
+    }
+   ],
+   "url": "https://huggingface.co/deepseek-ai/deepseek-math-7b-rl/resolve/f3cd419a172ff5a100e9a563ebfe7900d78e9740/README.md"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-math-7b-rl"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-math-7b-rl"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-math-7b-rl"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-math-7b-rl"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-math-7b-rl"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-math-7b-rl"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-math-7b-rl"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 4,
+   "first": "model-00001-of-000002.safetensors",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-math-7b-rl"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-math-7b-rl"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 1 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 4,
+     "to": 4,
+     "line_from": 24,
+     "line_to": 24,
+     "section": [
+      "1. Introduction to DeepSeekMath"
+     ],
+     "quote": "See the [Introduction](https://github.com/deepseek-ai/DeepSeek-Math) for more details.",
+     "about": "family",
+     "value": "https://github.com/deepseek-ai/DeepSeek-Math",
+     "url": "https://huggingface.co/deepseek-ai/deepseek-math-7b-rl/blob/f3cd419a172ff5a100e9a563ebfe7900d78e9740/README.md?code=true#L24-L24"
+    }
+   ],
+   "url": "https://huggingface.co/deepseek-ai/deepseek-math-7b-rl/resolve/f3cd419a172ff5a100e9a563ebfe7900d78e9740/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-math-7b-rl"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

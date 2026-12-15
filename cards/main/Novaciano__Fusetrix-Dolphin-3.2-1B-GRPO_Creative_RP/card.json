@@ -1,0 +1,75 @@
+{
+ "identity": {
+  "model_id": "Novaciano/Fusetrix-Dolphin-3.2-1B-GRPO_Creative_RP",
+  "revision": "925f3903592424e6570aab3ea820fdddd8c0f553",
+  "developed_by": "Novaciano",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2025-03-03"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "NickyNicky/Llama-1B-GRPO_Final",
+    "relationship": "merge"
+   },
+   {
+    "id": "bunnycore/FuseChat-3.2-1B-Creative-RP",
+    "relationship": "merge"
+   },
+   {
+    "id": "dphn/Dolphin3.0-Llama3.2-1B",
+    "relationship": "merge"
+   },
+   {
+    "id": "prithivMLmods/Bellatrix-Tiny-1B-v3",
+    "relationship": "merge"
+   },
+   {
+    "id": "xdrshjr/llama3.2_1b_uncensored_5000_8epoch_lora",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 1235814400,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:29:06Z",
+  "registry_revision": "f84e8aec"
+ }
+}

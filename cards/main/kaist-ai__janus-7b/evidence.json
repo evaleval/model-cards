@@ -1,0 +1,359 @@
+{
+ "model_id": "kaist-ai/janus-7b",
+ "requested_as": "kaist-ai/janus-7b",
+ "revision": "f19c614ae7c81db06af1655d297c67afa99ad286",
+ "run": {
+  "id": "2026-12-15T15-56-56Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "e20d21cd",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 54,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 2610,
+    "completion_tokens": 1092,
+    "cost": 0.00054032496,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-7b",
+   "fetched_at": "2026-12-15T16:19:43Z",
+   "status": "fetched",
+   "sha256": "785d4211e0d2ef340a8212c7ca3bffa25f7cb9192b8e1a4fd42aba3494353925",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/kaist-ai/janus-7b/resolve/f19c614ae7c81db06af1655d297c67afa99ad286/config.json",
+   "fetched_at": "2026-12-15T16:19:43Z",
+   "status": "fetched",
+   "sha256": "2aabf13ad94d28e55618d63b91d3c97b848f79583098fea0e152b47d11b67ffb",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/kaist-ai/janus-7b/resolve/f19c614ae7c81db06af1655d297c67afa99ad286/README.md",
+   "fetched_at": "2026-12-15T16:19:44Z",
+   "status": "fetched, read",
+   "sha256": "c21156ae5faa668ebba2053e6cc79876a82e6f2aad5471deb5335f778b1f4286",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2405.17977.txt",
+   "url": "https://arxiv.org/abs/2405.17977",
+   "status": "names the model",
+   "sha256_of_pdf": "1a15d13d96524ffbd7c7961f576162c927e9e8f76766d3d87bd2746a74f0ed27",
+   "fetched_at": "2026-12-15T16:19:52Z",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:57Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:57Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-7b"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-7b"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-7b"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-7b"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "declared_but_not_listed": [
+    "alpindale/Mistral-7B-v0.2-hf"
+   ],
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-7b"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/kaist-ai/janus-7b/resolve/f19c614ae7c81db06af1655d297c67afa99ad286/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-7b"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-7b"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/kaist-ai/janus-7b/resolve/f19c614ae7c81db06af1655d297c67afa99ad286/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-7b"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 15,
+     "to": 15,
+     "line_from": 35,
+     "line_to": 35,
+     "section": [
+      "Model Details",
+      "Model Description"
+     ],
+     "quote": "- **Language(s) (NLP):** English",
+     "about": "model",
+     "value": [
+      "en"
+     ],
+     "url": "https://huggingface.co/kaist-ai/janus-7b/blob/f19c614ae7c81db06af1655d297c67afa99ad286/README.md?code=true#L35-L35"
+    }
+   ],
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-7b"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-7b"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-7b"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-7b"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-7b"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-7b"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-7b"
+  },
+  "training_context.training_data_size": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 12,
+     "to": 12,
+     "line_from": 30,
+     "line_to": 30,
+     "section": [
+      "Model Details"
+     ],
+     "quote": "Janus-7B is a model created by supervised fine-tuning using all 196k entries of the training data from the Multifaceted-Collection.",
+     "words": "196k",
+     "about": "model",
+     "value": {
+      "value": 196000,
+      "unit": "examples"
+     },
+     "url": "https://huggingface.co/kaist-ai/janus-7b/blob/f19c614ae7c81db06af1655d297c67afa99ad286/README.md?code=true#L30-L30"
+    }
+   ],
+   "url": "https://huggingface.co/kaist-ai/janus-7b/resolve/f19c614ae7c81db06af1655d297c67afa99ad286/README.md"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 12,
+     "to": 12,
+     "line_from": 30,
+     "line_to": 30,
+     "section": [
+      "Model Details"
+     ],
+     "quote": "Janus-7B is a model created by supervised fine-tuning using all 196k entries of the training data from the Multifaceted-Collection.",
+     "about": "model",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/kaist-ai/janus-7b/blob/f19c614ae7c81db06af1655d297c67afa99ad286/README.md?code=true#L30-L30"
+    }
+   ],
+   "url": "https://huggingface.co/kaist-ai/janus-7b/resolve/f19c614ae7c81db06af1655d297c67afa99ad286/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 9,
+   "first": "last-checkpoint/model-00001-of-00003.safetensors",
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-7b"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-7b"
+  },
+  "links.tech_report": {
+   "filled_by": "checked",
+   "papers": [
+    {
+     "arxiv_id": "2405.17977",
+     "url": "https://arxiv.org/abs/2405.17977",
+     "named_as": "JANUS 7B",
+     "search": "exact name of the repository"
+    }
+   ]
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 3,
+     "to": 3,
+     "line_from": 20,
+     "line_to": 20,
+     "section": [
+      "Links for Reference"
+     ],
+     "quote": "- **Repository: https://github.com/kaistAI/Janus**",
+     "about": "model",
+     "value": "https://github.com/kaistAI/Janus",
+     "url": "https://huggingface.co/kaist-ai/janus-7b/blob/f19c614ae7c81db06af1655d297c67afa99ad286/README.md?code=true#L20-L20"
+    }
+   ],
+   "url": "https://huggingface.co/kaist-ai/janus-7b/resolve/f19c614ae7c81db06af1655d297c67afa99ad286/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-7b"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": [
+  {
+   "field": "training_context.training_data_size",
+   "reason": "no word for the unit examples stands in the passage",
+   "answer": {
+    "field": "training_context.training_data_size",
+    "from": 9,
+    "to": 9,
+    "starts": "Janus has been trained on",
+    "about": "model",
+    "value": {
+     "amount": "196k",
+     "unit": "examples"
+    }
+   }
+  }
+ ]
+}

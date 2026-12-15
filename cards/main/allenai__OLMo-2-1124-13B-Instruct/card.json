@@ -1,0 +1,70 @@
+{
+ "identity": {
+  "model_id": "allenai/OLMo-2-1124-13B-Instruct",
+  "revision": "3a5c85baefbb1896a54d56fe2e76c0395627ddf4",
+  "developed_by": "allenai",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-12-18"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "allenai/OLMo-2-1124-13B-Instruct-RLVR2",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "olmo2",
+  "num_parameters": 13716198400,
+  "context_length": 4096,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "allenai/RLVR-MATH"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned",
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2501.00656"
+  ],
+  "code_repository": [
+   "https://github.com/allenai/OLMo"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T15:58:21Z",
+  "registry_revision": "f84e8aec"
+ }
+}

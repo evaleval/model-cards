@@ -1,0 +1,312 @@
+{
+ "model_id": "microsoft/DialoGPT-medium",
+ "requested_as": "microsoft/DialoGPT-medium",
+ "revision": "7b40bb0f92c45fefa957d088000d8648e5c7fa33",
+ "run": {
+  "id": "2026-12-15T15-56-58Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "75def0a0",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 17,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 1625,
+    "completion_tokens": 570,
+    "cost": 0.00029032696,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/microsoft/DialoGPT-medium",
+   "fetched_at": "2026-12-15T16:27:46Z",
+   "status": "fetched",
+   "sha256": "db9261f13cc95031eefaaeed2c3c81906e6110873acba69a8ac8690dd2d36509",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/microsoft/DialoGPT-medium/resolve/7b40bb0f92c45fefa957d088000d8648e5c7fa33/config.json",
+   "fetched_at": "2026-12-15T16:27:47Z",
+   "status": "fetched",
+   "sha256": "9f968529ffc253f6c0d02cce62bd48230e01c59f50e077880ec8c5cecd54b00c",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/microsoft/DialoGPT-medium/resolve/7b40bb0f92c45fefa957d088000d8648e5c7fa33/README.md",
+   "fetched_at": "2026-12-15T16:27:47Z",
+   "status": "fetched, read",
+   "sha256": "61305bbc26713c3a39dcb5726e57f6da68758e6f454c9eaaa01d1c3187ec9320",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-1911.00536.txt",
+   "url": "https://arxiv.org/abs/1911.00536",
+   "status": "names the model",
+   "sha256_of_pdf": "529a423c335fbe65228064f6a6e0102d6338d2dde7ec4cf3d0aaa878bf62db1e",
+   "fetched_at": "2026-12-15T16:27:52Z",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:59Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:59Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/microsoft/DialoGPT-medium"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/microsoft/DialoGPT-medium"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/microsoft/DialoGPT-medium"
+  },
+  "identity.release_date": {
+   "filled_by": null,
+   "reason": "the Hub record gives 2022-03-02T23:29:05.000Z as the creation date, which is the placeholder of Hugging Face for every repository made before it stored creation dates",
+   "key": "createdAt"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/microsoft/DialoGPT-medium/resolve/7b40bb0f92c45fefa957d088000d8648e5c7fa33/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/microsoft/DialoGPT-medium"
+  },
+  "specifications.num_parameters": {
+   "filled_by": null,
+   "reason": "the Hub record has no counts of the stored tensors"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "n_positions",
+   "url": "https://huggingface.co/microsoft/DialoGPT-medium/resolve/7b40bb0f92c45fefa957d088000d8648e5c7fa33/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": null,
+   "reason": "the Hub record has no counts of the stored tensors"
+  },
+  "specifications.languages": {
+   "filled_by": null,
+   "reason": "neither the metadata nor the text of the README names a language for this model"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/microsoft/DialoGPT-medium"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/microsoft/DialoGPT-medium"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/microsoft/DialoGPT-medium"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/microsoft/DialoGPT-medium"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/microsoft/DialoGPT-medium"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/microsoft/DialoGPT-medium"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/microsoft/DialoGPT-medium"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model. 1 answer of the reading model failed a check (see refused)"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 2,
+     "to": 2,
+     "line_from": 10,
+     "line_to": 10,
+     "section": [
+      "A State-of-the-Art Large-scale Pretrained Response generation model (DialoGPT)"
+     ],
+     "quote": "DialoGPT is a SOTA large-scale pretrained dialogue response generation model for multiturn conversations.",
+     "about": "model",
+     "value": [
+      "pretrained-only"
+     ],
+     "url": "https://huggingface.co/microsoft/DialoGPT-medium/blob/7b40bb0f92c45fefa957d088000d8648e5c7fa33/README.md?code=true#L10-L10"
+    }
+   ],
+   "url": "https://huggingface.co/microsoft/DialoGPT-medium/resolve/7b40bb0f92c45fefa957d088000d8648e5c7fa33/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 3,
+   "first": "flax_model.msgpack",
+   "url": "https://huggingface.co/api/models/microsoft/DialoGPT-medium"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/microsoft/DialoGPT-medium"
+  },
+  "links.tech_report": {
+   "filled_by": "checked",
+   "papers": [
+    {
+     "arxiv_id": "1911.00536",
+     "url": "https://arxiv.org/abs/1911.00536",
+     "named_as": "DialoGPT-medium",
+     "search": "exact name of the repository"
+    }
+   ]
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 13,
+     "to": 13,
+     "line_from": 25,
+     "line_to": 25,
+     "section": [
+      "A State-of-the-Art Large-scale Pretrained Response generation model (DialoGPT)"
+     ],
+     "quote": "Please find the information about preprocessing, training and full details of the DialoGPT in the [original DialoGPT repository](https://github.com/microsoft/DialoGPT)",
+     "about": "model",
+     "value": "https://github.com/microsoft/DialoGPT",
+     "url": "https://huggingface.co/microsoft/DialoGPT-medium/blob/7b40bb0f92c45fefa957d088000d8648e5c7fa33/README.md?code=true#L25-L25"
+    }
+   ],
+   "url": "https://huggingface.co/microsoft/DialoGPT-medium/resolve/7b40bb0f92c45fefa957d088000d8648e5c7fa33/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/microsoft/DialoGPT-medium"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": [
+  {
+   "field": "training_context.training_data_size",
+   "reason": "no word for the unit examples stands in the passage",
+   "answer": {
+    "field": "training_context.training_data_size",
+    "from": 4,
+    "to": 4,
+    "starts": "The model is trained on",
+    "about": "model",
+    "value": {
+     "amount": "147M",
+     "unit": "examples"
+    }
+   }
+  }
+ ]
+}

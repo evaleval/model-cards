@@ -1,0 +1,65 @@
+{
+ "identity": {
+  "model_id": "ContextualAI/archangel_sft-kto_pythia12-0b",
+  "revision": "d314af8287fd7d711e9588006fecd053bb1f1b97",
+  "developed_by": "contextual-ai",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2023-12-03"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "gpt_neox",
+  "num_parameters": 11846072320,
+  "context_length": 2048,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": [
+   "stanfordnlp/SHP",
+   "Anthropic/hh-rlhf",
+   "OpenAssistant/oasst1"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned",
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": [
+   "https://github.com/ContextualAI/HALOs"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:04:40Z",
+  "registry_revision": "f84e8aec"
+ }
+}

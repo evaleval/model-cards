@@ -1,0 +1,65 @@
+{
+ "identity": {
+  "model_id": "Sakalti/SJT-0.5B",
+  "revision": "0a531361ffe857405505c3399a4dabd780c6c1e1",
+  "developed_by": "Sakalti",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2025-01-12"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Qwen/Qwen2.5-0.5B",
+    "relationship": "merge"
+   },
+   {
+    "id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 630167424,
+  "context_length": 32768,
+  "precision": [
+   "F16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:36:13Z",
+  "registry_revision": "f84e8aec"
+ }
+}

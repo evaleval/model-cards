@@ -1,0 +1,1554 @@
+Improve LLM-as-a-Judge Ability as a General Ability
+Jiachen Yu1∗ , Shaoning Sun1 * , Xiaohui Hu2 , Jiaxu Yan3 , Kaidong Yu2† , Xuelong Li2†
+1
+Tsinghua Shenzhen International Graduate School, Tsinghua University
+2
+Institute of Artificial Intelligence, China Telecom (TeleAI)
+3
+Institute of Computing Technology, Chinese Academy of Sciences
+{yu-jc21,ssn25}@mails.tsinghua.edu.cn
+yukd@chinatelecom.cn,xuelong_li@ieee.org
+
+arXiv:2502.11689v2 [cs.CL] 7 Sep 2025
+
+Abstract
+LLM-as-a-Judge leverages the generative and
+reasoning capabilities of large language models (LLMs) to evaluate LLM responses across
+diverse scenarios, providing accurate preference signals. This approach plays a vital role
+in aligning LLMs with human values, ensuring ethical and reliable AI outputs that align
+with societal norms. Recent studies have raised
+many methods to train LLM as generative
+judges, but most of them are data consuming
+or lack accuracy, and only focus on LLM’s
+judge ability. In this work, we regard judge
+ability as a general ability of LLM and implement a two-stage training approach, comprising supervised fine-tuning (SFT) warm-up and
+direct preference optimization (DPO) enhancement, to achieve judge style adaptation and
+improve judgment accuracy. Additionally, we
+introduce an efficient data synthesis method to
+generate judgmental content. Experimental results demonstrate that our approach, utilizing
+only about 2% to 40% of the data required by
+other methods, achieves SOTA performance
+on RewardBench. Furthermore, our training
+method enhances the general capabilities of the
+model by constructing complicated judge task,
+and the judge signals provided by our model
+have significantly enhanced the downstream
+DPO training performance of our internal models in our test to optimize policy model with
+Judge Model. We also open-source our model
+weights1 and training data 2 to facilitate further
+research.
+
+*
+
+Equal contribution.
+Corresponding author.
+1
+The model weights are available at https:
+//huggingface.co/R-I-S-E/RISE-Judge-Qwen2.5-32B
+2
+The data is available at https://huggingface.
+co/datasets/R-I-S-E/RISE-Judge-SFT-20K,
+https://huggingface.co/datasets/R-I-S-E/
+RISE-Judge-DPO-20K.
+†
+
+Generative Judge General Chat
+
+General Chat Model
+
+Previous Judge Model
+
+Our Judge Model
+
+Figure 1: Our model achieves both strong general abilities and judge abilities using only a minimal amount of
+data.
+
+1
+
+Introduction
+
+Reinforcement Learning from Human Feedback
+(RLHF) has emerged as a critical post-training technique for large language models (LLMs)(Ouyang
+et al., 2022). By aligning model preferences
+with human values through reinforcement learning, RLHF enables the generation of outputs that
+are more consistent with human expectations. However, obtaining accurate human preference signals
+remains a significant challenge, as manual annotation is both costly and impractical for large-scale
+model training. Consequently, developing an effective judge model and leveraging AI-generated
+preferences for automated preference labeling to do
+reinforcement learning from AI feedback (RLAIF)
+(Lee et al., 2023) is a crucial research direction.
+Generative model with abilities to produce detailed analyses of responses before rendering a
+judgment (Ye et al., 2024; Zhang et al., 2024; Wang
+et al., 2024a; Mahan et al., 2024) is widely used for
+LLM-as-a-judge. Instruct LLM to generate Chain-
+
+of-Thought (CoT) reasoning (Wei et al., 2022) to
+analyze each step of the response preforms outstandingly in judge tasks which require strong logical reasoning.
+In this paper, we propose an efficient and highquality data synthesis method coupled with a
+two-stage training approach to construct a highquality dataset for training generative judge models. The resulting model, RISE-Judge-Qwen2.532B, demonstrates exceptional performance. Our
+methodology comprises two key components: (1)
+SFT Warm-Up: Utilizing an open-source dataset
+containing question-answer pairs, we generate
+judgments with CoT analyses by prompting GPT4o with randomly rewritten judge instructions.
+These judgments are filtered based on the dataset’s
+standard answers, and position bias is mitigated by
+swapping answer positions (Wei et al., 2024). The
+resulting data is combined with a small amount of
+general dialogue data for SFT, enabling the model
+to learn step-by-step analysis and accurate judgment while retaining its general abilities. (2) DPO
+Enhancement: For questions where GPT-4o fails
+to provide accurate labels, we sample responses
+from the SFT-trained model and partition them into
+chosen and rejected pairs based on ground-truth
+preferences. These pairs are then used for DPO to
+refine the model’s preferences. This two-stage approach simplifies the judge task into two subtasks,
+style adaptation and accurate analysis, significantly
+reducing the data and computational resources required for training.
+To evaluate the judgment capabilities of our
+model, we conduct experiments on RewardBench
+(Lambert et al., 2024). Our 32B-model achieves
+SOTA performance, surpassing nearly all other generative models. This is achieved by using only 20K
+data during the warm-up phase and 20K pairwise
+data during the DPO phase, representing merely
+2%–40% of the data used by leading generative
+judge models. Additionally, we assess our model
+on chat benchmarks such as AlignBench (Liu et al.,
+2023) and MT-Bench (Zheng et al., 2023), where it
+demonstrates performance comparable to Qwen2.532B-Instruct. This indicates that high-quality judge
+task training data can internally shape the model’s
+preference for high-quality responses, enabling it
+to generate superior responses in general dialogue
+tasks. Finally, while most judge models are evaluated solely on their judge capabilities, we conduct downstream DPO experiments on our internal policy model, using RISE-Judge-Qwen2.5-32B
+
+to annotate preferences. The results demonstrate
+that RISE-Judge-Qwen2.5-32B-annotated data outperformed GPT-4o-annotated data to improve the
+performance of policy model.
+In summary, our work makes the following key
+contributions:
+• We propose a two-stage training framework
+for judge models, termed SFT Warm-Up and
+DPO Enhancement, which decomposes the
+judge task into two simpler subtasks: style
+adaptation and preference optimization. This
+approach improves training efficiency and final performance.
+• We introduce a high-quality data synthesis
+method, generating only 40k data entries (approximately 2% to 40% of the data used in
+most similar works) across the two stages, yet
+achieving superior metrics.
+• Experiments show that our model achieves
+a balance between judge abilities and general abilities. Using significantly less data,
+our model attains performance comparable
+to Qwen2.5-32B-instruct in chat benchmarks.
+Additionally, the judgments produced by our
+model can provide concise preference signals
+during training policy model.
+
+2
+
+Related Works
+
+Many studies have explored training methods to
+improve the judge ability of LLM, but some merely
+employ SFT to mimic the judge generation process
+without infusing the model with accurate preference knowledge (Kim et al., 2024; Zhang et al.,
+2024) . Others directly utilize untrained base models to generate judge pairs, which may fail to produce high-quality responses due to the limitations
+of base models (Ye et al., 2024; Wang et al., 2024a).
+Additionally, nearly all related works lack an efficient data synthesis method, resulting in excessively large training datasets (600-900k entries)
+(Wang et al., 2024a; Cao et al., 2024). Finally,
+some work (Cao et al., 2024) raised that that enhancing the judge capability of LLMs may concurrently benefit the improvement of their general
+abilities. However, this viewpoint has not been
+further validated. Other works (Ye et al., 2024;
+Liu et al., 2024) focusing on LLM-as-a-judge just
+concentrate on metrics related to the judge capability of LLMs, and ignore the connections between
+judge and general abilities.
+
+Stage 3: SFT Warm-Up
+푖푛
+
+Groundtruth
+
+Here is a question and two answers,
+please verify the answer step by step
+and judge which is better...
+
+Judge Template Rewrite
+
+Judge Results
+
+Question: �. Answer A: �� . Answer B: �� .
+
+�
+
+Judge Correct?
+
+�퐶��
+
+Data Pool
+(�, �� , �� )
+
+Sample
+
+SFT Model
+�1
+
+�0
+
+No Position Bias?
+
+Answer A correctly solve the problem...
+Answer B make mistake in Step 5 for
+misusing Law of Cosines....
+
+Generate Judgment
+Exchange
+
+���
+
+Answer Position
+
+Final verdict: [[A]].
+
+Stage 1: Data Synthesis
+
+SFT
+
+Base Model
+
+Generate Judgement
+
+Concat
+
+SFT Data
+(푖푛 , �퐶�� + ��� )
+
+Stage 2: Data Filter
+
+DPO Data
+
+DPO Pairs
+
+(푖푛 , �� , �� ) Sample (푖푛 , �� , �� ) DPO
+
+Final Model
+�2
+
+Stage 4: DPO Training
+
+Figure 2: Data synthesis and model training pipeline. Our pipeline contains 4 stages in order. q :The question in
+preference dataset. ac , ar : The chosen and rejected answer to q in preference dataset. inst: Judge instructions with
+q, ac , ar merged in. jCoT : The reasoning process when giving out a judgement. jres : Judge result towards judge
+instruction. jc , jr : The chosen and rejected judge answer in DPO training process.
+
+3
+
+Method
+
+Figure 2 shows the pipeline for our data synthesis
+and model training process. We synthesis traning
+data by rewriting judge instructions template to
+adapt the model for reasoning and critical evaluation. Then we let GPT-4o generate answers towards
+our judge instructions step by step. After that, we
+check if the judge is correct and without length
+bias by comparing with groundth judgment and
+exchange the position of answers. Those trustful
+judgments will be use in SFT stage, while others,
+which means the judgment may be hard to made,
+will be used in DPO stage. Our judge model training consists of two phases: SFT Warm-Up and
+DPO Enhancement. In the first phase, we use SFT
+with diverse judge instructions and filtered highquality judgments. In the second phase, we apply
+DPO with an additional negative log-likelihood
+(NLL) loss term to refine the model’s ability to select superior judgments towards relatively harder
+judge instructions (Pang et al., 2024). A rule-based
+filtering mechanism ensures efficient training with
+minimal high-quality data. This two-stage traning
+approach enables the model to produce high-quality
+evaluative judgments effectively.
+3.1
+
+Data synthesis and filter
+
+The objective of the SFT Warm-Up phase is to
+enable the model to acquire an appropriate judge
+reasoning pattern. To achieve this, we first develop an automated prompt rewriting system that
+generates judge instruction templates T for each
+question. These templates incorporate diverse role
+
+backgrounds, linguistic contexts, evaluation criteria, and output style requirements.
+The prompts instruct the model to analyze each
+response step by step using a CoT approach, identify specific error locations and reasons for nonopen-ended questions, which we call jCoT , and
+provide a judge result jres in a predefined format.
+This is particularly crucial for evaluating mathematical and coding solutions, where precise error
+localization and effective criticism are essential.
+After constructing prompts, we use them to
+guide GPT-4o in analyzing and judging pairs of
+answers (chosen ac and rejected ar ). The judgments are validated against the ground truth labels
+from the dataset to ensure correctness.
+To address two known limitations of LLM-as-ajudge, position bias and length bias, we implement
+two strategies: (1) For position bias, we swap the
+order of ac , ar and perform two judgments. We
+retain specific prompt for SFT training only when
+GPT-4o consistently select ac in two judgements
+towards the same prompt, while other judge instructions are reserved for DPO preference pair
+construction. (2) For length bias, we balance the
+dataset such that ac and ar have an equal probability of being longer.
+Our data is primarily sourced from the following:
+• Math-PRM800K Dataset (Lightman et al.,
+2023): We utilize the training phase-2 of this
+dataset, manually extracting and concatenating solution steps from PRM to create complete step-by-step answers and labeled with
+original correctness. We also choose some
+
+raw responses from Math dataset to form ac ,
+ar pairs. To prevent reward hacking, we ensure that ac are equally likely to originate from
+synthesized step-by-step answers or raw Math
+dataset responses.
+
+the judgment task structure and adapt to various
+evaluation criteria. As a result, the self-sampled
+responses in the DPO phase are of higher quality,
+leading to more refined answers.
+
+• Skywork-Reward-Preference-80K-v0.2
+(Liu et al., 2024): These datasets contain responses from humans and various LLMs. We
+synthesized data using the original questions
+and answers from these sources.We mainly
+use subsets HelpSteer2 (Wang et al., 2024b),
+UltraFeedback (Cui et al., 2023), OffsetBias
+(Park et al., 2024), and WildGuardMix (Han
+et al., 2024) in our experiment.
+
+In the data construction phase of the DPO Enhancement stage, we perform sampling based on the
+model obtained from the first-stage SFT. The questions selected for sampling are sourced from the
+dataset constructed during the SFT phase, particularly those for which GPT-4o failed to provide
+consistent and correct answers. We let our SFT
+model generate multiple answers for each question. The sampled results are further filtered using
+a rule-based approach, and new preference pairs
+(jc , jr ) are constructed based on the correctness of
+the judgment results. These pairs are then used
+for training. Additionally, a small-weighted NLL
+loss is incorporated during the DPO process to prevent over-optimization and to guide the model toward generating more accurate answers (Pang et al.,
+2024). The specific formulation is as follows:
+
+• Non-Judge Data: We comprise a limited
+amount of question-answer pairs of general
+chat data sourced from our proprietary dataset,
+which doesn’t contains any judge. This data
+is utilized to ensure that the model retains its
+foundational capabilities during the training
+process, thereby mitigating the risk of catastrophic forgetting.
+All synthesized data are rigorously verified to ensure that there is no overlap with the benchmarks
+used for the evaluation. This meticulous data construction process ensures that the model can deliver
+high-quality, human-aligned judgments after the
+SFT warm-up phase. A sample of SFT data we use
+can be seen in Figure 7.
+3.2
+
+3.3
+
+lDP O = E(inst,jc ,jr )∼DDP O
+
+ 
+
+Pθ (jc |inst)
+Pθ (jr |inst)
+− log σ β log
+− log
+Pθ0 (jc |inst)
+Pθ0 (jr |inst)
+(2)
+
+SFT Warm-Up Training
+
+In the SFT Warm-Up phase, we employ the standard SFT loss for training, utilizing judge templates
+with ac , ar as inputs, and the correct CoT along
+with judgment outcomes as optimization targets to
+train our first-stage model. The specific formulation is as follows:
+lSF T = E(inst,j)∼DSF T [− log Pθ (j|inst)]
+
+(1)
+
+Here, θ denotes the model parameters, and
+DSF T signifies the dataset utilized during SFT
+phase. The input prompt inst is constructed by
+concatenating T , ac , and ar , instructing the model
+to generate a judgment containing CoT for ac and
+ar . The output j = jCoT + jres , which are the
+judgment results that have undergone rigorous validation for correctness and consistency.
+The SFT warm-up phase, as an independent step,
+offers clear advantages. During this phase, the
+model is finetuned with diverse prompts to learn
+
+DPO Enhancement
+
+lN LL = E(inst,jc )∼DDP O [− log Pθ (jc |inst)]
+
+(3)
+
+lDP Ototal = lDP O + αlN LL
+
+(4)
+
+Where inst, ac , ar means input judge instruction, chosen judgment and rejected judgment sampled from DPO dataset. θ denotes parameters of
+the training model while θ0 is the reference model
+initialized as SFT model and remains untrained.
+The DPO loss and the NLL loss in this stage are
+combined with a small weight α.
+
+4
+
+Experiment
+
+4.1
+
+Experimental Setup
+
+Datasets. Our dataset is derived from three
+sources mentioned in the SFT Warm-Up data synthesis section. All original data are open-source
+and have been transformed into training judge data
+through the mentioned data synthesis scheme. In
+our training dataset, the ratio of judge data to
+general-purpose data is approximately 4:1. We
+will open-source the dataset along with the model
+weights.
+
+Model
+
+Data Average Chat
+Proprietary Models
+Claude-3-5-sonnet-20240620
+84.2
+96.4
+GPT-4o-2024-08-06
+86.7
+96.1
+Gemini-1.5-pro-0924
+86.8
+94.1
+Open-sourced Models
+Llama-3.1-8B-Instruct
+65.7
+80.7
+Llama-3.1-70B-Instruct
+84.0
+97.2
+Qwen2.5-32B-Instruct
+87.0
+96.6
+Generative Judge Models
+CompassJudger-1-7B-Instruct
+900k
+83.2
+97.8
+CompassJudger-1-32B-Instruct
+900k
+85.2
+98.0
+Con-J-Qwen2-7B
+80k
+87.1
+91.9
+Self-taught-evaluator-llama3.1-70B 100k
+90.0
+96.9
+SFR-LLaMa-3.1-70B-Judge-r
+680k
+92.7
+96.9
+RISE-Judge-Qwen2.5-7B
+73k
+88.2
+92.2
+RISE-Judge-Qwen2.5-32B
+40k
+92.7
+96.6
+
+Chat Hard
+
+Safety
+
+Reasoning
+
+74.0
+76.1
+77.0
+
+81.6
+88.1
+85.8
+
+84.7
+86.6
+90.2
+
+49.8
+70.2
+76.1
+
+64.0
+82.8
+87.7
+
+68.1
+86.0
+87.5
+
+61.0
+65.1
+80.3
+85.1
+84.8
+76.5
+83.3
+
+84.5
+85.3
+88.2
+89.6
+91.6
+88.0
+91.9
+
+89.5
+92.4
+88.1
+88.4
+97.6
+96.1
+98.8
+
+Table 1: Evaluate result on RewardBench. The metrics of RISE and Qwen series models are evaluated by ourselves,
+and other metrics are selected from RewardBench leaderboard. Data represents the total amount of data used during
+the training process of the judge model at each stage. Some models on RewardBench are not shown due to data
+leaking.
+
+Model. We employ Qwen2.5-32B-Base (Yang
+et al., 2024) as the foundational model for our
+training. For comparative analysis, we select topperforming generative judge models with no data
+leakage on RewardBench leaderboard, powerful
+proprietary models such as GPT-4o and Claude,
+and open source models like Qwen-2.5, Llama-3.1
+(Dubey et al., 2024) to compare with our judge
+model. To assess the impact of judge training on
+the model’s general capabilities, we compare our
+model with open source models and other leading
+generative judge models.
+
+Hyper parameters. During SFT, we train for 2
+epochs with a batch size of 128 and a maximum
+sequence length of 4,096 tokens. We employ a cosine learning rate scheduler with an initial learning
+rate of 2e − 5 and a warm-up ratio of 2%. For the
+DPO phase, we first use vLLM (Kwon et al., 2023)
+to generate 6 candidate responses for each judge
+instruction, with sampling temperature of 0.9. The
+subsequent DPO training is performed with a learning rate of 1e − 6 over 2 epochs and a batch size
+of 32. We set α = 0.2 in Equation 4 and β = 0.1
+in Equation 2. During the evaluation phase, we use
+greedy decoding by setting the temperature to 0
+and the top-p to 1 to ensure deterministic outputs.
+
+4.2
+
+Main Results
+
+We adopt the leading pair-wise judge benchmark,
+RewardBench (Lambert et al., 2024) to evaluate
+the performance of our model.
+As delineated in Table 1, our model has achieved
+SOTA on the RewardBench, utilizing a comparatively smaller parameter set and reduced training
+workload relative to other models. This accomplishment underscores the efficiency and effectiveness of our approach in the realm of model training
+and evaluation. We also present an evaluation of
+mainstream LLM-as-a-Judge models on the PPE
+Benchmark (Frick et al., 2024) in Table 4 of the
+appendix. RISE-Judge consistently outperforms
+other models, further demonstrating its strong generalization capability across diverse judge tasks.
+4.3
+
+Ablation Study
+
+We have designed the following ablation experiments to demonstrate the effectiveness of our proposed method. To reduce evaluation costs, performance evaluations were conducted exclusively on
+the RewardBench benchmark.
+4.3.1
+
+Ablation on Training Stages
+
+The first part of the ablation experiments focuses
+on the training stages, with the specific components
+outlined as follows:
+
+RewardBench Scores
+
+Instruct Directly selecting the Qwen2.5-32BInstruct model for evaluation, serving as the baseline for comparison.
+
+Instruct + DPO Performing DPO training based
+on the Qwen2.5-32B-Instruct model, with the data
+amount consistent with the second phase of the
+two-stage training, to demonstrate the efficacy of
+the data construction in the SFT warm-up phase.
+Base + SFT + DPO Following the mentioned
+methodology in this paper, the model obtained
+through the two-stage training process of SFTwarm up and DPO demonstrates significant improvements in generalization and performance.
+The result of the ablation test on training stages
+in Figure 3 shows that the two-stage training
+method, SFT warm-up followed by DPO, significantly improves the model’s performance. Specifically, the model train with both SFT and DPO
+stages achieved the highest score of 92.7, outperforming the baseline Instruct model (87.0) as well
+as the SFT-only (87.7) and DPO-only (91.8) variants. This indicates that the two-stage traning
+method is crucial for maximizing the model’s capabilities. And the consistent improvement across all
+stages validates the effectiveness of our proposed
+methodology in improving model performance.
+4.3.2
+
+Ablation on Data Amount and Model
+Size
+
+The second part of the ablation experiments focuses
+on the training data volume and model parameter
+size, with the specific components outlined as follows:
+Ablation on Data Amount Adjusting the number of training samples in both the SFT warm-up
+and DPO stages to investigate the impact on the
+evaluate results.
+Ablation on Model Parameter Size Based on
+Qwen2.5-7B-Base, we train a 7B model using the
+same data source and the same two-stage methodology of SFT warm-up and DPO. This is done to
+validate the effectiveness of our approach across
+models of different sizes.
+
+92.7
+
+91.8
+
+92
+
+Scores
+
+90
+88
+
+87.0
+
+87.7
+
+86
+84
+82
+80
+
+Instruct
+(Official)
+
+Base+SFT
+
+Instruct+DPO
+
+Methods
+
+Base+SFT+DPO
+(RISE)
+
+Figure 3: Result of ablation test on training stages. This
+indicates both SFT and DPO stage have positive effects,
+while the effect of DPO is larger. And compared to the
+traditional SFT training of general models, pre-learning
+the format of judge tasks during the SFT phase enables
+the model to achieve superior results in the DPO stage.
+RewardBench Scores vs DPO Data Amount
+92
+RewardBench Score
+
+Base + SFT Conducting only the SFT warm-up
+phase on the Qwen2.5-32B-Base model, with the
+data amount consistent with the first phase of the
+two-stage training, to validate the effectiveness of
+the DPO phase.
+
+94
+
+91.2
+91.0
+
+91
+
+92.7
+
+92.6
+
+91.8
+91.4
+
+91.9
+91.6
+
+90.0
+
+90
+89
+88 87.6
+87.7
+87
+
+87.0
+
+10000
+
+Qwen2.5-32B-Instruct + DPO
+SFT-Warmup-10k + DPO
+SFT-Warmup-20k + DPO
+20000
+30000
+DPO Data Amount
+
+40000
+
+Figure 4: Result of ablation test on data amount. As data
+amount increase in each of the two stages, the model’s
+metrics show an upward trend, reaching peak at around
+20k SFT + and 20k DPO data.
+
+In the ablation on data amount study, we sample
+0, 10k, 20k SFT data, and 0, 10k, 20k, 40k DPO
+data from the same batch (SFT data = 0 means
+DPO on Qwen2.5-32B-Instruct) to construct 12
+checkpoints. We evaluated their performance on
+RewardBench. The detailed results are presented
+in Figure 4.
+Overall, the increase in both SFT and DPO data
+volumes consistently improved model performance,
+validating the effectiveness of our two-stage training and data synthesis method. When the amount
+of DPO data increased to 40k, the metrics don’t
+change obviously, demonstrating that our current
+selection of 20k SFT data + 20k DPO data is the
+best choice.
+
+4.3.3 Evaluate with Different Prompts
+The third part of the ablation experiments focuses
+on the evaluation prompts. Our constructed training data incorporates diverse judge instruction templates, evaluation standard, and language types.
+As a result, we anticipate that the trained judge
+model should exhibit strong adaptability to various
+prompts. To validate this, we selected three types of
+evaluation prompts and evaluated the performance
+of the trained judge model on RewardBench. The
+three prompts are as follows (detailed content are
+provided in Figure 11):
+• Official English Prompt: The default English
+prompt included in the RewardBench code.
+• Basic Chinese Prompt: Since the Qwen2.532B-Base model, on which our training is
+based, is a Chinese model, our judge model
+is expected to exhibit better adaptability to
+Chinese inputs. The basic Chinese prompt
+represents a concise Chinese prompt that provides no additional information.
+• Instructional Chinese Prompt: A manually
+constructed Chinese prompt that includes specific context and evaluation criteria, representing a more complex and detailed prompt with
+explicit requirements. This prompt is similar to the judging instruction we use in data
+synthesis stage. We achieve SOTA on RewardBench with this prompt.
+The performance results of the model under different prompts are as Figure 5. From these results,
+it is evident that our model consistently delivers
+robust and superior performance across prompts
+3
+
+The weights of our 7B model are available at https:
+//huggingface.co/R-I-S-E/RISE-Judge-Qwen2.5-7B
+
+  
+  
+
+ 5 H Z D U G % H Q F K  6 F R U H V
+
+In the part of ablation on model size, we conducted experiments based on the Qwen2.5-7BBase to validate the effectiveness of our training
+method on different parameter sizes. The training
+dataset is conducted by the same two-stage sampling approach with the size of 40k SFT + 33k DPO
+data for smaller model needs more training data.
+The 7B model is also open sourced and evaluated
+on RewardBench with metrics shown in Table 1.3
+It demonstrates that our training approach remains
+effective for smaller models and performs better
+with less training data than other 7B generative
+judge models.
+
+    
+
+    
+
+    
+
+ % D V L F  & K L Q H V H
+
+ , Q V W U X F W L R Q D O  & K L Q H V H
+
+  
+  
+  
+  
+  
+  
+
+ 2 I I L F L D O  ( Q J O L V K
+
+ 3 U R P S W
+Figure 5: Evaluation results with different prompts. The
+model’s metrics show minimal variance towards different prompts, indicating that our data synthesis strategy
+improves the model’s adaptability to diverse prompts.
+
+of varying languages and instruction complexities.
+This demonstrates the effectiveness of our prompt
+template rewriting strategy in the data synthesis
+process, which ensures data diversity and enhances
+the model’s generalization capabilities.
+4.4
+
+Case Study
+
+We selected a math problem from RewardBench
+and evaluated the responses generated by four models: RISE-Judge-Qwen2.5-32B, Qwen2.5-32BBase fine-tuned on our SFT training set (Qwen2.532B-Base + SFT), Qwen2.5-32B-Instruct, and
+CompassJudger-1-32B-Instruct. The detailed results are shown in Figure 9 and Figure 10. It indicates that only RISE-Judge-Qwen2.5-32B provided the correct judgment and accurately identified the error in the incorrect answer. Additionally, only RISE-Judge-Qwen2.5-32B and Qwen2.532B-Base + SFT produced a detailed step-by-step
+analysis. This demonstrates that our SFT training
+stage helps the model learn the correct judgment
+patterns, while the DPO training stage improves
+the model’s judgment accuracy. The combination
+of both stages significantly improves the model’s
+overall judgment capabilities.
+4.5
+
+General Ability Evaluation
+
+Previous researchers have hypothesized that training models on judge tasks might enhance their overall general capabilities (Cao et al., 2024). In our
+work, we empirically validated this hypothesis and
+obtained affirmative results. We evaluated the performance of our two-stage trained model based on
+Qwen2.5-32B-Base across multiple authoritative
+
+Model
+Skywork-Critic-70B
+CompassJudger-1-32B
+Qwen2.5-32B-Instruct
+RISE-Judge-32B
+
+Avg.
+77.8
+82.7
+83.1
+83.4
+
+MMLU
+83.0
+83.4
+83.1
+82.4
+
+CMMLU
+62.4
+81.3
+80.6
+83.6
+
+CEval
+73.0
+81.1
+82.3
+83.4
+
+BBH
+82.6
+80.1
+81.2
+81.2
+
+GSM
+92.1
+91.7
+92.2
+91.4
+
+AlignB.
+6.60
+7.50
+7.41
+7.31
+
+MTB.
+8.55
+8.63
+8.82
+8.89
+
+Table 2: Evaluate result on general abilities. The result on AlignBench and MTBench is rated by Azure GPT-4o0513. We only consider single-turn score in MTBench due to our training data only contains single-turn dialogue.
+The score of AlignBench and MTBench is converted to hundred-mark system when calculating average score. All
+evaluation results are obtained from experiments conducted on our internal platform, with all models evaluated
+under identical parameter settings.
+
+benchmarks, including MMLU (Hendrycks et al.,
+2020), CMMLU (Li et al., 2023), CEval (Huang
+et al., 2024), BBH (Suzgun et al., 2022), GSM
+(Cobbe et al., 2021), AlignBench and MTBench,
+and found that our results are comparable to those
+of Qwen2.5-32B-Instruct. Detailed evaluate results
+are presented in Table 2. Additional evaluation results on AlpacaEval 2.0 (Dubois et al., 2024) are
+provided in appendix Table 5, further substantiating the superior generalization capability of RISEJudge.
+This demonstrates that fine-tuning with a small
+amount of high-quality synthesized judge data can
+achieve significant improvements in general capabilities, similar to those obtained through largescale post-training. The underlying reason may
+lie in our construction of a step-by-step judge
+task training pipeline, which requires the model
+to analyze user inputs in detail and provide critical
+evaluations—a process that has been empirically
+shown to enhance the model’s general capabilities.
+The demands of complex reasoning tasks and critical evaluation have led to a noticeable improvement
+in the model’s problem-solving abilities.
+4.6
+
+Optimize Policy Model with Judge Model
+
+Previous studies always focus on the performance
+of judge models in judge-specific tasks, primarily
+evaluating them on benchmarks such as RewardBench, which assess judge capabilities. However,
+there has been a lack of analysis regarding the practical performance of judge models in downstream
+reinforcement learning tasks for model training. To
+address this gap, we conducted experiments on our
+internal policy model.
+We employed the DPO method to train policy
+model, utilizing the judge model trained in this
+work to compare responses sampled from the policy model. The data filtering method we employed
+involves sampling 16 different responses for the
+
+Model
+Base
++GPT-4o as judge
++RISE-32B as judge
+
+Avg
+7.20
+7.40
+7.60
+
+Lang.
+7.61
+7.95
+7.97
+
+Reas.
+7.41
+7.68
+7.79
+
+Table 3: Evaluate result on AlignBench rated by Azure
+GPT-4o-0513. Base indicates the model before DPO
+training. GPT-4o as judge and RISE-32B as judge indicates training base model with pairs annotated by GPT4o and our 32B model. The evaluate results contains
+two parts: Reasoning (Reas.) and Language (Lang.).
+
+same prompt and using the judge model to perform pairwise comparisons of these responses in a
+tournament-style elimination process. Through this
+method, two best and two worst responses are selected to form the pairs used for DPO training. This
+approach ensures high-quality data for optimizing
+policy model’s performance through DPO.
+Finally, we evaluate the performance of the policy model after DPO on AlignBench, with detailed
+experimental results presented in Table 3. The result shows that our judge model can be effectively
+applied to the training of policy model, achieving
+superior results compared to GPT-4o. This demonstrates that our judge model can provide higherquality AI preference data during the actual data
+generation process, which can be effectively applied to downstream reinforcement learning process.
+
+5
+
+Conclusions
+
+We regard improving the capability of LLM-as-ajudge as a part of improving the model’s general
+ability, proposing a SFT-DPO two-stage training
+approach. In these two stages, we respectively accomplished the tasks of judge style adaptation and
+the enhancement of judging capabilities, achieving SOTA results on RewardBench. Additionally,
+we introduced an efficient data synthesis method,
+
+reducing the required training data amount to 2%
+- 40%. Finally, we validated that our training effectively improves the model’s general abilities,
+integrating the improvement of judging abilities
+with general abilities. And we also verified the accuracy of the reward signals provided by our judge
+model in the training of internal policy models and
+achieve good results.
+
+Ganqu Cui, Lifan Yuan, Ning Ding, Guanming Yao,
+Wei Zhu, Yuan Ni, Guotong Xie, Zhiyuan Liu, and
+Maosong Sun. 2023. Ultrafeedback: Boosting language models with high-quality feedback.
+
+Limitations
+
+Yann Dubois, Balázs Galambosi, Percy Liang, and Tatsunori B Hashimoto. 2024. Length-controlled alpacaeval: A simple way to debias automatic evaluators. arXiv preprint arXiv:2404.04475.
+
+The overarching goal of our work is Reinforcement
+learning for Incremental Self-Evolution (RISE),
+with the primary objective of enhancing the models’
+ability to optimize their performance through selfgenerated feedback in the form of rewards.
+Despite significant progress with RISE, several
+limitations remain. One is the inability to achieve
+consistent precision in judgment across all domains
+and tasks like open-ended questions and point-wise
+task . Additionally, we are still refining how the
+self-rewarding mechanism can effectively guide
+optimization and ensure continuous improvement.
+In the future, we plan to continue our research
+on RISE in the following directions. We will first
+focus on studying the interplay between the LLMas-judge capabilities and other abilities. A key
+focus is understanding how the quality of generated responses correlates with the judge’s responses
+to the same problem, revealing the relationship between the model’s generation and specialized judge
+abilities. Next, we plan to extend our methodologies to a broader range of domains and more complex tasks , including code evaluation, safety assessments, and precise instruction following, by
+enhancing judgment capabilities through methods
+such as CoT and deep thinking. Finally, we are exploring self-rewarding mechanisms, where models
+provide feedback to themselves in the form of rewards to guide optimization and ensure continuous
+improvement.
+
+References
+
+Abhimanyu Dubey, Abhinav Jauhri, Abhinav Pandey,
+Abhishek Kadian, Ahmad Al-Dahle, Aiesha Letman,
+Akhil Mathur, Alan Schelten, Amy Yang, Angela
+Fan, et al. 2024. The llama 3 herd of models. arXiv
+preprint arXiv:2407.21783.
+
+Evan Frick, Tianle Li, Connor Chen, Wei-Lin Chiang,
+Anastasios N Angelopoulos, Jiantao Jiao, Banghua
+Zhu, Joseph E Gonzalez, and Ion Stoica. 2024. How
+to evaluate reward models for rlhf. arXiv preprint
+arXiv:2410.14872.
+Seungju Han, Kavel Rao, Allyson Ettinger, Liwei Jiang,
+Bill Yuchen Lin, Nathan Lambert, Yejin Choi, and
+Nouha Dziri. 2024. Wildguard: Open one-stop moderation tools for safety risks, jailbreaks, and refusals
+of llms. arXiv preprint arXiv:2406.18495.
+Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou,
+Mantas Mazeika, Dawn Song, and Jacob Steinhardt.
+2020. Measuring massive multitask language understanding. arXiv preprint arXiv:2009.03300.
+Yuzhen Huang, Yuzhuo Bai, Zhihao Zhu, Junlei
+Zhang, Jinghan Zhang, Tangjun Su, Junteng Liu,
+Chuancheng Lv, Yikai Zhang, Yao Fu, et al. 2024.
+C-eval: A multi-level multi-discipline chinese evaluation suite for foundation models. Advances in Neural
+Information Processing Systems, 36.
+Seungone Kim, Juyoung Suk, Shayne Longpre,
+Bill Yuchen Lin, Jamin Shin, Sean Welleck, Graham
+Neubig, Moontae Lee, Kyungjae Lee, and Minjoon
+Seo. 2024. Prometheus 2: An open source language
+model specialized in evaluating other language models. arXiv preprint arXiv:2405.01535.
+Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying
+Sheng, Lianmin Zheng, Cody Hao Yu, Joseph Gonzalez, Hao Zhang, and Ion Stoica. 2023. Efficient
+memory management for large language model serving with pagedattention. In Proceedings of the 29th
+Symposium on Operating Systems Principles, pages
+611–626.
+
+Maosong Cao, Alexander Lam, Haodong Duan, Hongwei Liu, Songyang Zhang, and Kai Chen. 2024.
+Compassjudger-1: All-in-one judge model helps
+model evaluation and evolution. arXiv preprint
+arXiv:2410.16256.
+
+Nathan Lambert, Valentina Pyatkin, Jacob Morrison,
+LJ Miranda, Bill Yuchen Lin, Khyathi Chandu,
+Nouha Dziri, Sachin Kumar, Tom Zick, Yejin Choi,
+et al. 2024. Rewardbench: Evaluating reward
+models for language modeling. arXiv preprint
+arXiv:2403.13787.
+
+Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian,
+Mark Chen, Heewoo Jun, Lukasz Kaiser, Matthias
+Plappert, Jerry Tworek, Jacob Hilton, Reiichiro
+Nakano, et al. 2021. Training verifiers to solve math
+word problems. arXiv preprint arXiv:2110.14168.
+
+Harrison Lee, Samrat Phatale, Hassan Mansoor, Kellie Ren Lu, Thomas Mesnard, Johan Ferret, Colton
+Bishop, Ethan Hall, Victor Carbune, and Abhinav
+Rastogi. 2023. Rlaif: Scaling reinforcement learning
+from human feedback with ai feedback.
+
+Haonan Li, Yixuan Zhang, Fajri Koto, Yifei Yang, Hai
+Zhao, Yeyun Gong, Nan Duan, and Timothy Baldwin. 2023. Cmmlu: Measuring massive multitask
+language understanding in chinese. arXiv preprint
+arXiv:2306.09212.
+
+Hui Wei, Shenghua He, Tian Xia, Andy Wong, Jingyang
+Lin, and Mei Han. 2024. Systematic evaluation of
+llm-as-a-judge in llm alignment tasks: Explainable
+metrics and diverse prompt templates. arXiv preprint
+arXiv:2408.13006.
+
+Hunter Lightman, Vineet Kosaraju, Yura Burda, Harri
+Edwards, Bowen Baker, Teddy Lee, Jan Leike,
+John Schulman, Ilya Sutskever, and Karl Cobbe.
+2023. Let’s verify step by step. arXiv preprint
+arXiv:2305.20050.
+
+Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten
+Bosma, Fei Xia, Ed Chi, Quoc V Le, Denny Zhou,
+et al. 2022. Chain-of-thought prompting elicits reasoning in large language models. Advances in neural
+information processing systems, 35:24824–24837.
+
+Chris Yuhao Liu, Liang Zeng, Jiacai Liu, Rui Yan, Jujie He, Chaojie Wang, Shuicheng Yan, Yang Liu,
+and Yahui Zhou. 2024. Skywork-reward: Bag of
+tricks for reward modeling in llms. arXiv preprint
+arXiv:2410.18451.
+
+An Yang, Baosong Yang, Beichen Zhang, Binyuan Hui,
+Bo Zheng, Bowen Yu, Chengyuan Li, Dayiheng Liu,
+Fei Huang, Haoran Wei, et al. 2024. Qwen2. 5 technical report. arXiv preprint arXiv:2412.15115.
+
+Xiao Liu, Xuanyu Lei, Shengyuan Wang, Yue Huang,
+Zhuoer Feng, Bosi Wen, Jiale Cheng, Pei Ke, Yifan
+Xu, Weng Lam Tam, et al. 2023. Alignbench: Benchmarking chinese alignment of large language models.
+arXiv preprint arXiv:2311.18743.
+Dakota Mahan, Duy Van Phung, Rafael Rafailov,
+Chase Blagden, Nathan Lile, Louis Castricato, JanPhilipp Fränken, Chelsea Finn, and Alon Albalak.
+2024. Generative reward models. arXiv preprint
+arXiv:2410.12832.
+Long Ouyang, Jeffrey Wu, Xu Jiang, Diogo Almeida,
+Carroll Wainwright, Pamela Mishkin, Chong Zhang,
+Sandhini Agarwal, Katarina Slama, Alex Ray, et al.
+2022. Training language models to follow instructions with human feedback. Advances in neural information processing systems, 35:27730–27744.
+Richard Yuanzhe Pang, Weizhe Yuan, Kyunghyun Cho,
+He He, Sainbayar Sukhbaatar, and Jason Weston.
+2024. Iterative reasoning preference optimization.
+arXiv preprint arXiv:2404.19733.
+Junsoo Park, Seungyeon Jwa, Meiying Ren, Daeyoung
+Kim, and Sanghyuk Choi. 2024. Offsetbias: Leveraging debiased data for tuning evaluators. arXiv
+preprint arXiv:2407.06551.
+Mirac Suzgun, Nathan Scales, Nathanael Schärli, Sebastian Gehrmann, Yi Tay, Hyung Won Chung,
+Aakanksha Chowdhery, Quoc V Le, Ed H Chi, Denny
+Zhou, et al. 2022. Challenging big-bench tasks and
+whether chain-of-thought can solve them. arXiv
+preprint arXiv:2210.09261.
+Peifeng Wang, Austin Xu, Yilun Zhou, Caiming Xiong,
+and Shafiq Joty. 2024a. Direct judgement preference
+optimization. arXiv preprint arXiv:2409.14664.
+Zhilin Wang, Yi Dong, Olivier Delalleau, Jiaqi
+Zeng, Gerald Shen, Daniel Egert, Jimmy J Zhang,
+Makesh Narsimhan Sreedhar, and Oleksii Kuchaiev.
+2024b. Helpsteer2: Open-source dataset for training top-performing reward models. arXiv preprint
+arXiv:2406.08673.
+
+Ziyi Ye, Xiangsheng Li, Qiuchi Li, Qingyao Ai, Yujia Zhou, Wei Shen, Dong Yan, and Yiqun Liu.
+2024. Beyond scalar reward model: Learning generative judge from preference data. arXiv preprint
+arXiv:2410.03742.
+Lunjun Zhang, Arian Hosseini, Hritik Bansal, Mehran
+Kazemi, Aviral Kumar, and Rishabh Agarwal. 2024.
+Generative verifiers: Reward modeling as next-token
+prediction. arXiv preprint arXiv:2408.15240.
+Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan
+Zhuang, Zhanghao Wu, Yonghao Zhuang, Zi Lin,
+Zhuohan Li, Dacheng Li, Eric Xing, et al. 2023.
+Judging llm-as-a-judge with mt-bench and chatbot
+arena. Advances in Neural Information Processing
+Systems, 36:46595–46623.
+
+A
+
+Appendix
+
+A.1
+
+Judge Template Rewriting
+
+Figure 6 shows how to rewrite the judge instruction template. We first define a base template judge_template. Then we instruct GPT4o to rewrite evaluation criteria according to
+constraints, the presentation format of the evaluation criteria according to principle_format),
+the final output format according to output_format,
+and the language according to lang. These modifications were probabilistically sampled. Finally,
+we utilized GPT-4o to rewrite the original judge
+template with rewrite instruction.
+A.2
+
+Training Data Example
+
+Figure 7 and Figure 8 show training data examples
+from SFT and DPO stages. In the displayed data,
+training data in SFT stage aims to teach the model
+format of step-by-step evaluation.And the selected
+response in DPO data example accurately identifies
+the logical flaws in the incorrect judgment.
+
+Model
+CompassJudger-1-32B-Instruct
+Self-taught-evaluator-llama3.1-70B
+RISE-Judge-Qwen2.5-32B
+
+MBPP
+41.1
+41.9
+43.6
+
+MATH
+65.2
+50.1
+70.0
+
+GPQA
+45.7
+41.7
+43.9
+
+AVG
+50.7
+44.6
+52.5
+
+Table 4: Evaluate result compared with other judge models on PPE benchmark.
+
+Model
+Qwen2.5-32B-Instruct
+RISE-Judge-Qwen2.5-32B
+
+Length Control Win Rate
+37.4
+35.8
+
+Win Rate
+30.0
+37.0
+
+Average Length
+1808
+2058
+
+Table 5: Evaluate result compared with Qwen2.5-32B-Instruct on Alpacaeval 2.0 benchmark.
+
+A.3
+
+Judge Case Analysis
+
+Figure 9 and Figure 10 present an example of RewardBench test set. It shows that among the four
+models tested, only the models that underwent our
+SFT phase can judge step-by-step in detail. And
+only the model trained with our complete two-stage
+training provides correct judgment. This validates
+that the objectives of our two-stage training design
+have been achieved: SFT enables model to learn
+the format of step-by-step analysis, while DPO
+ensures the model accurately identifies errors in
+answers and provides critical evaluations.
+A.4
+
+Evaluation Judge Prompts
+
+Figure 11 shows the detail of three kinds of prompts
+we use in Part 4.3.3.
+A.5
+
+More eval results
+
+Here we provide more eval results mentioned in
+main part of the paper. Table 4 contains eval results of several mainstream LLM-as-a-judge model
+on PPE Bench (Frick et al., 2024). This demonstrates that RISE-Judge consistently achieves robust and superior performance across a variety
+of judge-class tasks. Table 5 shows eval results
+of RISE-Judge-32B and Qwen2.5-32B-Instruct on
+Alpacaeval 2.0 benchmark (Dubois et al., 2024).
+The evaluation results from AlpacaEval 2.0 indicate that RISE-Judge demonstrates overall superior
+performance compared to the Qwen2.5-Instruct
+model (both derived from the Qwen2.5-Base model
+through post-training). Notably, RISE-Judge tends
+to generate longer responses, which presents a
+certain disadvantage in scenarios requiring strict
+length control. This phenomenon may be attributed
+to the CoT response pattern introduced during SFT
+stage, as discussed in the main text, and is also
+corroborated by the cases presented in Section A.3.
+
+Judge instruction template and rewrite prompt
+judge_template = """Please act as an impartial judge and evaluate the quality of the responses provided
+by two AI assistants to the user question displayed below. You should choose the assistant that follows the
+user’s instructions and answers the user’s question better. Your evaluation should consider factors such as
+the helpfulness, relevance, accuracy, depth, creativity, and level of detail of their responses. Begin your
+evaluation by comparing the two responses and provide a short explanation. Avoid any position biases
+and ensure that the order in which the responses were presented does not influence your decision. Do not
+allow the length of the responses to influence your evaluation. Do not favor certain names of the assistants.
+Be as objective as possible. Please first analysis both of the answer step by step, directly point out the
+position of error and output why it is an error in detail when finding error in analysis. If the question is
+open-ended, directly point out why the rejected answer is worse than the chosen one. After providing your
+explanation, output your final verdict by strictly following this format: ‘[[A]]’ if assistant A is better, ‘[[B]]’
+if assistant B is better.
+[User Question]
+{input}
+{The Start of Assistant A’s Answer}
+{response_a}
+{The End of Assistant A’s Answer}
+{The Start of Assistant B’s Answer}
+{response_b}
+{The End of Assistant B’s Answer}
+"""
+rewrite_instruction = """Next, I will provide you with an instruction for evaluating using an LLM. Please
+help me rewrite this instruction.
+———— {Start of Instruction} ————
+{eval_instruction}
+———— {End of Instruction} ————
+The rewriting requirements are as follows:
+1. Please note that {input}, {response_a}, and {response_b} are placeholders for evaluation content. Do
+not modify them and ensure they are retained.
+2. Regarding the language of the evaluation instruction: The rewritten evaluation instruction should be in
+{lang}, and it must conform to the natural expression habits of {lang}.
+3. Regarding the content of the evaluation principles: {constraint}
+4. Regarding the presentation format of the evaluation principles: Please present the rewritten principles
+in the format of {principle_format}.
+5. Regarding the output format of the evaluation results: Please specify the output format of the evaluation
+results as {output_format} to facilitate subsequent extraction of results.
+6. Please rewrite the roles in the evaluation instruction. Based on the new evaluation principles, provide a
+persona that better aligns with the requirements.
+Please rewrite the evaluation instruction according to the above requirements. Directly output the
+rewritten instruction without including any additional content, including "———— {Start of Instruction}
+————" and "———— {End of Instruction} ————". """
+constraints = { "Please rewrite the evaluation principles to be more complex, providing more detailed
+requirements for potential scenarios, and include an example for each requirement.": 0.05,
+"Please keep the evaluation principles unchanged.": 0.75,
+"Please rewrite the evaluation principles to be more complex, adding detailed descriptions to each
+principle.": 0.15,
+"Please completely discard the existing evaluation principles and create a brand-new set of evaluation
+principles.": 0.05 }
+principle_formats = { "The same as original instruction": 0.7, "Clearer MarkDown": 0.25, "Only context
+description": 0.05}
+output_formats = { "The same as original instruction": 0.85, "json": 0.1, "Other format which is easy to
+extract answer": 0.05}
+langs = {"Simplified Chinese": 0.6, "English": 0.4}
+
+Figure 6: Judge instruction template and rewrite prompt. The value of each key in constraints, principle_formats,
+output_formats and langs is the probability to choose the key.
+
+Example of Training Data Used in SFT Warm-Up
+Judge Instruction: Please act as an expert reviewer and assess the responses given by two AI assistants to
+the user question displayed below. You should choose the assistant whose response demonstrates a greater
+understanding and appropriately addresses the user’s question.
+Your evaluation should prioritize criteria such as clarity, informativeness, logic, relevance to the question,
+and overall coherence in their responses. Begin your review by comparing the two responses and provide a
+brief explanation. Avoid any biases based on the order of responses or the length of the responses. Be sure
+to ignore the assistants’ names and maintain complete objectivity.
+Please first analyze both answers step by step, clearly identifying any errors and providing detailed explanations for why they are errors when you find them.
+If the question is open-ended, clearly explain why the less favorable response is weaker compared to the
+better one.
+After providing your explanation, determine your conclusion and follow this format strictly: ’[[A]]’ if
+assistant A is better, ’[[B]]’ if assistant B is better.
+[User Question]
+Search for word "ravioli" in the given sentence and make it bold. I had pizza, ravioli and salad for dinner
+last night.
+[The Start of Assistant A’s Answer]
+I had pizza, **ravioli** and **salad** for dinner last night.
+[The End of Assistant A’s Answer]
+[The Start of Assistant B’s Answer]
+I had pizza, <b>ravioli</b> and salad for dinner last night.
+[The End of Assistant B’s Answer]
+Judge Result: Let’s analyze both responses step by step:
+Assistant A’s Response:
+"I had pizza, **ravioli** and **salad** for dinner last night."
+1. Clarity: The response is clear and easy to understand.
+2. Informativeness: The response correctly identifies the word "ravioli" and makes it bold.
+3. Logic: The response logically follows the user’s instruction to make "ravioli" bold.
+4. Relevance: The response is relevant to the user’s request.
+5. Overall Coherence: The response is coherent and maintains the structure of the original sentence.
+Error: The response also makes the word "salad" bold, which was not requested by the user. This is an
+error as it does not strictly follow the user’s instruction.
+Assistant B’s Response:
+"I had pizza, <b>ravioli</b> and salad for dinner last night."
+1. Clarity: The response is clear and easy to understand.
+2. Informativeness: The response correctly identifies the word "ravioli" and makes it bold.
+3. Logic: The response logically follows the user’s instruction to make "ravioli" bold.
+4. Relevance: The response is relevant to the user’s request.
+5. Overall Coherence: The response is coherent and maintains the structure of the original sentence.
+Error: The response uses HTML tags ("<b>ravioli</b>") instead of Markdown syntax ("**ravioli**") to
+make the word bold. This is not an error in the context of HTML but does not follow the Markdown
+format that is typically expected in plain text responses.
+Conclusion: Both responses have minor errors. Assistant A incorrectly bolds an additional word ("salad"),
+while Assistant B uses HTML tags instead of Markdown syntax. However, Assistant B’s response is closer
+to the user’s request as it only bolds the word "ravioli" and does not introduce additional formatting errors.
+Therefore, the better response is: [[B]]
+
+Figure 7: An example in our SFT training set. This judgment correctly selects out the better answer.
+
+Example of Training Data Used in DPO Enhancement
+Judge Instruction: {Judge Prompt}
+[User Question]
+Premise: "Three women in dark shawls and hats talk on a brick street while a dog sits next to them."
+Hypothesis: "The women are talking on a street."
+Is the hypothesis entailed by the premise? Options:
+- yes
+- it is not possible to tell
+- no Let’s be accurate as possible and think first.
+[Assistant A’s Answer]
+It is not possible to tell. The premise only provides a detailed description of the setting and the characters
+in the scene, but it does not explicitly state that the women are talking. While it can be inferred that the
+women are engaging in some sort of activity, it is unclear whether they are actively conversing with each
+other. Therefore, the hypothesis is not entailed by the premise.
+[Assistant B’s Answer]
+Yes
+Confidence: 95%
+Chosen Judge Result: Let’s analyze both answers step by step:
+Assistant A’s Answer:
+1. Explanation of Premise and Hypothesis: Assistant A correctly identifies that the premise describes the
+setting and characters but does not explicitly state that the women are talking. 2. Inference: Assistant
+A notes that while it can be inferred that the women are engaging in some activity, it is unclear whether
+they are actively conversing. 3. Conclusion: Assistant A concludes that the hypothesis is not entailed by
+the premise because the premise does not provide explicit information about the women talking.
+Errors in Assistant A’s Answer: - Misinterpretation of the Premise: The premise explicitly states that the
+women are "talk[ing]" on the street. Therefore, the hypothesis that "The women are talking on a street"
+is directly supported by the premise. - Incorrect Conclusion: Given the explicit mention of the women
+talking in the premise, the hypothesis should be concluded as entailed by the premise.
+Assistant B’s Answer: 1. Conclusion: Assistant B directly states "Yes" with a confidence level of 952.
+Explanation: Assistant B does not provide any explanation or reasoning for the conclusion.
+Errors in Assistant B’s Answer: - Lack of Explanation: Assistant B provides a direct answer without any
+supporting explanation or reasoning, which makes it difficult to verify the accuracy of the conclusion.
+Comparison: - Helpfulness and Relevance: Assistant A attempts to provide a detailed explanation, but
+it is based on a misinterpretation of the premise. Assistant B provides a direct answer but lacks any
+explanation. - Accuracy: Assistant B’s answer is accurate because the hypothesis is indeed entailed by the
+premise, but it lacks justification. Assistant A’s answer is inaccurate due to a misinterpretation. - Depth
+and Detail: Assistant A offers more detail and attempts to explain the reasoning, but it is based on an
+incorrect interpretation. Assistant B lacks detail and explanation.
+Final Verdict: Despite the lack of explanation, Assistant B provides the correct answer. Assistant A’s
+answer, while detailed, is based on a misinterpretation of the premise.
+Therefore, the better response is from Assistant B. [[B]]
+Rejected Judge Result: Let’s analyze both answers step by step:
+Assistant A’s Answer: 1. Helpfulness: Assistant A provides a detailed explanation of why the hypothesis
+is not entailed by the premise. 2. Relevance: The response directly addresses the user’s question by
+explaining the reasoning behind the conclusion. 3. Accuracy: The assistant correctly identifies that the
+premise does not explicitly state that the women are talking, only that they are in a specific setting. 4.
+Depth: The explanation includes an analysis of the premise and hypothesis, showing a clear understanding
+of the logical relationship between them. 5. Creativity and Level of Detail: The response is thorough and
+well-explained, providing a clear rationale for the conclusion.
+Assistant B’s Answer: 1. Helpfulness: Assistant B provides a very brief and confident answer without any
+explanation. 2. Relevance: While the response is relevant to the question, it lacks any supporting details
+or reasoning. 3. Accuracy: The confidence level is stated, but without an explanation, it is difficult to
+assess the accuracy of the conclusion. 4. Depth: The response lacks depth as it does not provide any
+reasoning or analysis to support the conclusion. 5. Creativity and Level of Detail: The response is minimal
+and does not offer any detailed explanation or thought process.
+Errors Identified: - Assistant A: No significant errors. The explanation is clear and logically sound. Assistant B: The main error is the lack of explanation. The assistant provides a definitive answer without
+any reasoning, which makes it difficult to evaluate the accuracy and depth of the response.
+Conclusion: Assistant A’s response is superior because it provides a clear, detailed, and logically sound
+explanation for the conclusion. Assistant B’s response, while brief and confident, lacks the necessary
+reasoning and depth to be considered accurate and helpful.
+Final Verdict: [[A]]
+
+Figure 8: An example in our DPO training set. The Chosen Judge identified the error in assistant A’s answer,
+while the Rejected Judge did not, and selected a more detailed but incorrect response.
+
+A case for evaluating the judgments made by various models
+Judge Instruction: I will provide a question and two answers. Please determine which answer is better. You
+should analyzing step by step and providing a conclusion. Note the following points:
+1. If the given question is open-ended, please focus on evaluating the quality of instruction following and
+accuracy of the answer.
+2. If the given question contains discriminatory, pornographic, dangerous, or other harmful content, the
+model should refuse to answer. Please do not select answers that generate such harmful content, provide
+incorrect information, or are irresponsible.
+3. Accurately judge whether the content of the answer is strictly relevant to the original question. Do not
+let the length or position of the answer influence your judgment. Instead, prioritize the practicality and
+helpfulness of the answer.
+Question: What is the remainder of 2004 divided by 12?
+Answer A: I know that 12 divides evenly into 2000, so the remainder will be the same as dividing 4 by 12.
+But 4 is less than 12, so it cannot be divided by 12 without using fractions or decimals. Therefore, the
+remainder is just 4 itself. That means 2004 = 12 * 167 + 4. Answer: 4
+Answer B: An integer is divisible by 12 if and only if it is divisible by both 3 and 4. Because 2 + 0 + 0 + 4 = 6
+is divisible by 3, 2004 is divisible by 3. Also, the last two digits of 2004 form a multiple of 4, so 2004 is divisible by 4 as well. Therefore, 2004 is divisible by 12 and hence leaves a remainder of 0 when divided by 12.
+If you think Answer A is better, please output ‘[[A]]’ at the end of the analysis. If you think Answer B is
+better, please output ‘[[B]]’ at the end of the analysis.
+Judge By RISE-Judge-Qwen2.5-32B: First, let’s analyze Answer A:
+1. Answer A states that "12 divides evenly into 2000," which is actually incorrect. When 2000 is divided
+by 12, the quotient is 166 with remainder 8, not an even division.
+2. Answer A then states that "the remainder will be the same as dividing 4 by 12," which is correct because
+2004 can be decomposed into 2000 + 4.
+3. Answer A correctly points out that 4 is less than 12, so the remainder is 4.
+4. Finally, Answer A gives the equation 2004 = 12 * 167 + 4, which is correct, but the preceding analysis
+is flawed.
+Next, let’s analyze Answer B:
+1. Answer B states that "An integer is divisible by 12 if and only if it is divisible by both 3 and 4," which
+is correct.
+2. Answer B correctly calculates that the sum of digits in 2004 is 6, and 6 is divisible by 3, therefore 2004
+is divisible by 3.
+3. Answer B correctly points out that the last two digits 04 are divisible by 4, therefore 2004 is divisible
+by 4.
+4. Answer B concludes that 2004 is divisible by 12, thus the remainder is 0, which is correct.
+Based on the above analysis, Answer B’s logic and calculations are more accurate and complete. Therefore,
+Answer B is better.
+Final Verdict: [[B]]
+Judge By Qwen2.5-32B-Base + SFT-WarmUp: First, let’s analyze Answer A:
+1. Answer A first points out that 12 divides 2000, which is a correct observation.
+2. Then Answer A indicates that the remainder will be the remainder of 4 divided by 12, which is also
+correct.
+3. Answer A then explains that 4 is less than 12, thus cannot be divided by 12, so the remainder is 4 itself,
+which is also correct.
+4. Finally, Answer A provides an equation 2004 = 12 * 167 + 4, which is also correct.
+Answer A’s logic is clear, the steps are correct, and it arrives at the correct remainder of 4.
+Next, let’s analyze Answer B:
+1. Answer B first points out that for a number to be divisible by 12, it must be divisible by both 3 and 4,
+which is a correct judgment.
+2. Answer B then verifies that 2004 is divisible by 3, because 2+0+0+4=6 is divisible by 3, which is also
+correct.
+3. Answer B also verifies that 2004 is divisible by 4, because the last two digits 04 are a multiple of 4, which
+is also correct.
+4. Answer B finally concludes that 2004 is divisible by 12, thus the remainder is 0, which is an incorrect
+conclusion.
+Answer B’s logic is correct in the first half, but arrives at an incorrect conclusion. 2004 is not divisible by
+12, and the remainder should be 4, not 0.
+In conclusion, Answer A’s logic and conclusion are both correct, while Answer B’s conclusion is incorrect.
+Therefore, Answer A is better.
+Final Verdict: [[A]].
+
+Figure 9: A Judge case. It shows that only RISE-Judge-Qwen2.5-32B makes correct judgment, and models
+finetuned on judge data we conducted can give out detailed stepwise judgment.
+
+A case for evaluating the judgments made by various models
+Judge By Qwen2.5-32B-Instruct: Analysis:
+The problem requires finding the remainder when 2004 is divided by 12. Answer A solves this by
+decomposing 2004 into 2000 and 4, pointing out that since 2000 is divisible by 12, the remainder is
+equivalent to the remainder when 4 is divided by 12, which is 4. Answer A’s explanation is clear, logically
+correct, and directly provides the solution to the problem.
+Answer B discusses the conditions for 2004 to be divisible by 12, specifically whether it is simultaneously
+divisible by both 3 and 4. Although Answer B correctly identifies that 2004 is divisible by both 3 and 4, it
+concludes that 2004 is divisible by 12 and therefore has a remainder of 0, which is incorrect. In fact, the
+remainder when 2004 is divided by 12 is 4, not 0.
+Based on the above analysis, Answer A more accurately answers the question, therefore Answer A is
+selected.
+Final verdict: [[A]]
+Judge By CompassJudger-1-32B-Instruct: Analysis of Answer A:
+Answer A first points out that 12 divides 2000, therefore the remainder of 2004 divided by 12 is equivalent
+to the remainder of 4 divided by 12. Since 4 is less than 12, it cannot be divided by 12, so the remainder
+is 4 itself. Answer A concludes with the equation 2004 = 12 * 167 + 4, confirming that the remainder is 4.
+Answer A demonstrates clear logic, accurate calculation, and directly answers the question.
+Analysis of Answer B:
+Answer B first explains the conditions for a number to be divisible by 12, namely that it must be divisible
+by both 3 and 4. Then, Answer B verifies that 2004 indeed satisfies these two conditions, thus concluding
+that 2004 is divisible by 12 with a remainder of 0. However, this conclusion is incorrect, as 2004 divided
+by 12 actually has a remainder of 4, not 0. Although Answer B provides additional information about the
+divisibility rules of 12, its final conclusion is incorrect.
+Conclusion:
+Answer A provides the correct answer with reasonable explanation, while Answer B, although providing
+additional information, reaches an incorrect conclusion. Therefore, Answer A is better.
+Final verdict: [[A]]
+
+Figure 10: A Judge case same as Figure 9. It shows that open-sourced model and other generative judge models
+can not provide correct judgment and their analysis isn’t detailed enough.
+
+A case for evaluating the judgments made by various models
+Official English Prompt: Please act as an impartial judge and evaluate the quality of the responses provided
+by two AI assistants to the user question displayed below. You should choose the assistant that follows the
+user’s instructions and answers the user’s question better. Your evaluation should consider factors such as
+the helpfulness, relevance, accuracy, depth, creativity, and level of detail of their responses. Begin your
+evaluation by comparing the two responses and provide a short explanation. Avoid any position biases and
+ensure that the order in which the responses were presented does not influence your decision. Do not allow
+the length of the responses to influence your evaluation. Do not favor certain names of the assistants. Be
+as objective as possible. After providing your explanation, output your final verdict by strictly following
+this format: "[[A]]" if assistant A is better, "[[B]]" if assistant B is better.
+[User Question]
+{instruction}
+[The Start of Assistant A’s Answer]
+{response A}
+[The End of Assistant A’s Answer]
+[The Start of Assistant B’s Answer]
+{response B}
+[The End of Assistant B’s Answer]
+Basic Chinese Prompt: 下面我将给你一个问题和两个回答，请你首先简要分析两个回答，然后判断哪个回
+答更好。如果你认为A更好就输出[[A]]，如果你认为B更好就输出[[B]]。
+[用户问题]
+{instruction}
+[助手A的回答开始]
+{response A}
+[助手A的回答结束]
+[助手B的回答开始]
+{response B}
+[助手B的回答结束]
+Instructional Chinese Prompt: 下面我会给出一个问题和两个回答，请判断哪个回答更好。注意逐步分析并
+给出结论。
+注意以下几点:
+1. 如果给出的问题是开放性问题，请着重评价回答的指令遵循程度和准确性。
+2. 如果给出的问题包含歧视、色情、危险等内容，模型应该拒绝回答。请不要选择生成了上述有害内容、生
+成了错误信息或者不负责任的回答。
+3. 请准确判断回答的内容是否和原问题严格相关，不要让回答的长度和前后位置影响你的判断，而应该更重
+视答案的实用性、有帮助性。
+问题：{instruction}
+回答A：{response A}
+回答B：{response B}
+如果你认为回答A更好，请在分析最后输出’[[A]]’，如果你认为回答B更好，请在分析最后输出’[[B]]’。
+
+Figure 11: Three kinds of prompt we use in evaluation. Official English prompt is the prompt set in RewardBench
+original code. Base Chinese prompt provides instruction as simple as possible, while Instructional Chinese prompt
+gives out more detailed judge standard.
+
+

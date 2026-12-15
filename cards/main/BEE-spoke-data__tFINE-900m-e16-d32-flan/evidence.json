@@ -1,0 +1,289 @@
+{
+ "model_id": "BEE-spoke-data/tFINE-900m-e16-d32-flan",
+ "requested_as": "BEE-spoke-data/tFINE-900m-e16-d32-flan",
+ "revision": "7a305ab9e72c848b92c50ebc88251a153eeff2b8",
+ "run": {
+  "id": "2026-12-15T15-56-54Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "5be63d10",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 33,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 2150,
+    "completion_tokens": 455,
+    "cost": 0.00030796696,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/BEE-spoke-data/tFINE-900m-e16-d32-flan",
+   "fetched_at": "2026-12-15T16:03:05Z",
+   "status": "fetched",
+   "sha256": "1c7d5883f17df227e17d1ba0427990963167b73a9d02a1dd20ad440e20ddfa69",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/BEE-spoke-data/tFINE-900m-e16-d32-flan/resolve/7a305ab9e72c848b92c50ebc88251a153eeff2b8/config.json",
+   "fetched_at": "2026-12-15T16:03:05Z",
+   "status": "fetched",
+   "sha256": "ef5bb84b960cc25f5675377dc1e3f88b3c1e69dde9c72b871b40da58bc88b29d",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/BEE-spoke-data/tFINE-900m-e16-d32-flan/resolve/7a305ab9e72c848b92c50ebc88251a153eeff2b8/README.md",
+   "fetched_at": "2026-12-15T16:03:06Z",
+   "status": "fetched, read",
+   "sha256": "065c989b972c4cfde155ceda56467af0d93ee2a4f8d532d3549998ada5a5602c",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:55Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:55Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/BEE-spoke-data/tFINE-900m-e16-d32-flan"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/BEE-spoke-data/tFINE-900m-e16-d32-flan"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/BEE-spoke-data/tFINE-900m-e16-d32-flan"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/BEE-spoke-data/tFINE-900m-e16-d32-flan"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "url": "https://huggingface.co/api/models/BEE-spoke-data/tFINE-900m-e16-d32-flan"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/BEE-spoke-data/tFINE-900m-e16-d32-flan/resolve/7a305ab9e72c848b92c50ebc88251a153eeff2b8/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/BEE-spoke-data/tFINE-900m-e16-d32-flan"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/BEE-spoke-data/tFINE-900m-e16-d32-flan"
+  },
+  "specifications.context_length": {
+   "filled_by": null,
+   "reason": "config.json has no context key"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/BEE-spoke-data/tFINE-900m-e16-d32-flan"
+  },
+  "specifications.languages": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/BEE-spoke-data/tFINE-900m-e16-d32-flan"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/BEE-spoke-data/tFINE-900m-e16-d32-flan"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/BEE-spoke-data/tFINE-900m-e16-d32-flan"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/BEE-spoke-data/tFINE-900m-e16-d32-flan"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/BEE-spoke-data/tFINE-900m-e16-d32-flan"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/BEE-spoke-data/tFINE-900m-e16-d32-flan"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/BEE-spoke-data/tFINE-900m-e16-d32-flan"
+  },
+  "training_context.training_data_size": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 12,
+     "to": 12,
+     "line_from": 27,
+     "line_to": 27,
+     "section": [
+      "BEE-spoke-data/tFINE-900m-e16-d32-flan"
+     ],
+     "quote": "- Num Input Tokens Seen: 1931815668",
+     "words": "1931815668",
+     "about": "model",
+     "value": {
+      "value": 1931815668,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/BEE-spoke-data/tFINE-900m-e16-d32-flan/blob/7a305ab9e72c848b92c50ebc88251a153eeff2b8/README.md?code=true#L27-L27"
+    }
+   ],
+   "url": "https://huggingface.co/BEE-spoke-data/tFINE-900m-e16-d32-flan/resolve/7a305ab9e72c848b92c50ebc88251a153eeff2b8/README.md"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 2,
+     "to": 2,
+     "line_from": 14,
+     "line_to": 14,
+     "section": [
+      "BEE-spoke-data/tFINE-900m-e16-d32-flan"
+     ],
+     "quote": "This is a basic text-to-text \"instruct\" model, similar to Google's original [flan-t5](https://huggingface.co/collections/google/flan-t5-release-65005c39e3201fff885e22fb) model series (but not trained for as long).",
+     "about": "model",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/BEE-spoke-data/tFINE-900m-e16-d32-flan/blob/7a305ab9e72c848b92c50ebc88251a153eeff2b8/README.md?code=true#L14-L14"
+    }
+   ],
+   "url": "https://huggingface.co/BEE-spoke-data/tFINE-900m-e16-d32-flan/resolve/7a305ab9e72c848b92c50ebc88251a153eeff2b8/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 1,
+   "first": "model.safetensors",
+   "url": "https://huggingface.co/api/models/BEE-spoke-data/tFINE-900m-e16-d32-flan"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/BEE-spoke-data/tFINE-900m-e16-d32-flan"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/BEE-spoke-data/tFINE-900m-e16-d32-flan"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

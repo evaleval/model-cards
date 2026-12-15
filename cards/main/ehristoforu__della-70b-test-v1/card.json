@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "ehristoforu/della-70b-test-v1",
+  "revision": "c705bbf0e900dc5375325e8ff80de0525aa713e4",
+  "developed_by": "ehristoforu",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2025-02-02"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "deepseek-ai/DeepSeek-R1-Distill-Llama-70B",
+    "relationship": "merge"
+   },
+   {
+    "id": "nvidia/Llama-3.1-Nemotron-70B-Instruct-HF",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 70553706496,
+  "context_length": 131072,
+  "precision": [
+   "F16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": "2023-12",
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:05:30Z",
+  "registry_revision": "f84e8aec"
+ }
+}

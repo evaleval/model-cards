@@ -1,0 +1,69 @@
+{
+ "identity": {
+  "model_id": "nazimali/Mistral-Nemo-Kurdish-Instruct",
+  "revision": "512140572f11203441e60ca26b5ede2b9979cb1d",
+  "developed_by": "nazimali",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-10-09"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "nazimali/Mistral-Nemo-Kurdish",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 12247782400,
+  "context_length": 1024000,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "ku",
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": [
+   "saillab/alpaca-kurdish_kurmanji-cleaned"
+  ],
+  "training_data_size": {
+   "value": 41559,
+   "unit": "examples"
+  },
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:24:34Z",
+  "registry_revision": "f84e8aec"
+ }
+}

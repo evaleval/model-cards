@@ -1,0 +1,65 @@
+{
+ "identity": {
+  "model_id": "ChaoticNeutrals/Captain-Eris_BMO-Violent-12B",
+  "revision": "2af7bb5641c77a215f2685b02db7427ab2831a6e",
+  "developed_by": "ChaoticNeutrals",
+  "model_type": "text-generation",
+  "license": "other",
+  "release_date": "2025-02-23"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Nitral-AI/Captain-Eris_Violet-V0.420-12B",
+    "relationship": "merge"
+   },
+   {
+    "id": "Nitral-AI/Captain_BMO-12B",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 12247782400,
+  "context_length": 1024000,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:02:05Z",
+  "registry_revision": "f84e8aec"
+ }
+}

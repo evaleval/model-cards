@@ -1,0 +1,61 @@
+{
+ "identity": {
+  "model_id": "tangledlabs/tangled-llama-pints-1.5b-v0.1-instruct",
+  "revision": "2b0f2388c86e2eddcab269ea9eaae0abfb178d2e",
+  "developed_by": "tangledlabs",
+  "model_type": null,
+  "license": "apache-2.0",
+  "release_date": "2024-08-27"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "pints-ai/1.5-Pints-16K-v0.1",
+    "relationship": "adapter"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": null,
+  "context_length": 16384,
+  "precision": null,
+  "languages": null,
+  "library": "peft",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "tangledgroup/tangled-llama-pints-1.5b-v0.1-dataset"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:39:57Z",
+  "registry_revision": "f84e8aec"
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "identity": {
+  "model_id": "mlabonne/BigQwen2.5-52B-Instruct",
+  "revision": "df6668c2d44a981d42ae85a0916339f07d982dec",
+  "developed_by": "mlabonne",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-09-23"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Qwen/Qwen2.5-32B-Instruct",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 52268086272,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "zho",
+   "eng",
+   "fra",
+   "spa",
+   "por",
+   "deu",
+   "ita",
+   "rus",
+   "jpn",
+   "kor",
+   "vie",
+   "tha",
+   "ara"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:31:41Z",
+  "registry_revision": "f84e8aec"
+ }
+}

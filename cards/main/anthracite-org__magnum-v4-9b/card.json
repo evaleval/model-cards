@@ -1,0 +1,66 @@
+{
+ "identity": {
+  "model_id": "anthracite-org/magnum-v4-9b",
+  "revision": "f12d6f26ce0859043651420eb8c901c108c9ee23",
+  "developed_by": "anthracite-org",
+  "model_type": "text-generation",
+  "license": "gemma",
+  "release_date": "2024-10-20"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "gemma2",
+  "num_parameters": 9241705984,
+  "context_length": 8192,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "anthracite-org/c2_logs_16k_llama_v1.1",
+   "NewEden/Claude-Instruct-5K",
+   "anthracite-org/kalo-opus-instruct-22k-no-refusal",
+   "Epiculous/SynthRP-Gens-v1.1-Filtered-n-Cleaned",
+   "lodrick-the-lafted/kalo-opus-instruct-3k-filtered",
+   "anthracite-org/nopm_claude_writing_fixed",
+   "Epiculous/Synthstruct-Gens-v1.1-Filtered-n-Cleaned",
+   "anthracite-org/kalo_opus_misc_240827",
+   "anthracite-org/kalo_misc_part2"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:00:40Z",
+  "registry_revision": "f84e8aec"
+ }
+}

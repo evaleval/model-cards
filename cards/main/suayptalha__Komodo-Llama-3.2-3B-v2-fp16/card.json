@@ -1,0 +1,70 @@
+{
+ "identity": {
+  "model_id": "suayptalha/Komodo-Llama-3.2-3B-v2-fp16",
+  "revision": "9c5adfdefbb95f1fcfa13a63c5e1c87297d54512",
+  "developed_by": "suayptalha",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-11-19"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "meta-llama/Llama-3.2-3B-Instruct",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 3212749824,
+  "context_length": 131072,
+  "precision": [
+   "F16"
+  ],
+  "languages": [
+   "en",
+   "th",
+   "pt",
+   "es",
+   "de",
+   "fr",
+   "it",
+   "hi"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": [
+   "jeggers/competition_math"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:38:31Z",
+  "registry_revision": "f84e8aec"
+ }
+}

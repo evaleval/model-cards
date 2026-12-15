@@ -1,0 +1,329 @@
+{
+ "model_id": "kaist-ai/janus-dpo-7b",
+ "requested_as": "kaist-ai/janus-dpo-7b",
+ "revision": "a414396b6d03fba75d12ccf7d8391186b4b639ce",
+ "run": {
+  "id": "2026-12-15T15-56-58Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "03070ad8",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 54,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 2632,
+    "completion_tokens": 1485,
+    "cost": 0.0006336876,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-dpo-7b",
+   "fetched_at": "2026-12-15T16:23:08Z",
+   "status": "fetched",
+   "sha256": "dbdd20842c3c732bfe78e499821630e42937c32f6988917d4ce62e317d27d505",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/kaist-ai/janus-dpo-7b/resolve/a414396b6d03fba75d12ccf7d8391186b4b639ce/config.json",
+   "fetched_at": "2026-12-15T16:23:08Z",
+   "status": "fetched",
+   "sha256": "7e3dc30a16f5d92ec1fbc4817301114c4d370728c8551a92758e9d10ebcb08af",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/kaist-ai/janus-dpo-7b/resolve/a414396b6d03fba75d12ccf7d8391186b4b639ce/README.md",
+   "fetched_at": "2026-12-15T16:23:09Z",
+   "status": "fetched, read",
+   "sha256": "58574109e01a31bb05affe9af9526a8f14a00b6f6278fc07a81b60ffdc378e3d",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2405.17977.txt",
+   "url": "https://arxiv.org/abs/2405.17977",
+   "status": "does not name the model",
+   "sha256_of_pdf": "1a15d13d96524ffbd7c7961f576162c927e9e8f76766d3d87bd2746a74f0ed27",
+   "fetched_at": "2026-12-15T16:19:52Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:59Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:59Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-dpo-7b"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-dpo-7b"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-dpo-7b"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-dpo-7b"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-dpo-7b"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/kaist-ai/janus-dpo-7b/resolve/a414396b6d03fba75d12ccf7d8391186b4b639ce/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-dpo-7b"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-dpo-7b"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/kaist-ai/janus-dpo-7b/resolve/a414396b6d03fba75d12ccf7d8391186b4b639ce/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-dpo-7b"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 15,
+     "to": 15,
+     "line_from": 38,
+     "line_to": 38,
+     "section": [
+      "Model Details",
+      "Model Description"
+     ],
+     "quote": "- **Language(s) (NLP):** English",
+     "about": "model",
+     "value": [
+      "en"
+     ],
+     "url": "https://huggingface.co/kaist-ai/janus-dpo-7b/blob/a414396b6d03fba75d12ccf7d8391186b4b639ce/README.md?code=true#L38-L38"
+    }
+   ],
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-dpo-7b"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-dpo-7b"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-dpo-7b"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-dpo-7b"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-dpo-7b"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-dpo-7b"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-dpo-7b"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model. 1 answer of the reading model failed a check (see refused)"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 12,
+     "to": 12,
+     "line_from": 33,
+     "line_to": 33,
+     "section": [
+      "Model Details"
+     ],
+     "quote": "Janus-DPO-7B is a model created by applying DPO to Janus using the [Multifaceted-Collection-DPO](https://huggingface.co/datasets/kaist-ai/Multifaceted-Collection-DPO).",
+     "about": "model",
+     "value": [
+      "aligned"
+     ],
+     "url": "https://huggingface.co/kaist-ai/janus-dpo-7b/blob/a414396b6d03fba75d12ccf7d8391186b4b639ce/README.md?code=true#L33-L33"
+    }
+   ],
+   "url": "https://huggingface.co/kaist-ai/janus-dpo-7b/resolve/a414396b6d03fba75d12ccf7d8391186b4b639ce/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 6,
+   "first": "model-00001-of-00003.safetensors",
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-dpo-7b"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-dpo-7b"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 1 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 3,
+     "to": 3,
+     "line_from": 23,
+     "line_to": 23,
+     "section": [
+      "Links for Reference"
+     ],
+     "quote": "- **Repository: https://github.com/kaistAI/Janus**",
+     "about": "model",
+     "value": "https://github.com/kaistAI/Janus",
+     "url": "https://huggingface.co/kaist-ai/janus-dpo-7b/blob/a414396b6d03fba75d12ccf7d8391186b4b639ce/README.md?code=true#L23-L23"
+    }
+   ],
+   "url": "https://huggingface.co/kaist-ai/janus-dpo-7b/resolve/a414396b6d03fba75d12ccf7d8391186b4b639ce/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/kaist-ai/janus-dpo-7b"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": [
+  {
+   "field": "training_context.training_data_size",
+   "reason": "no word for the unit examples stands in the passage",
+   "answer": {
+    "field": "training_context.training_data_size",
+    "from": 9,
+    "to": 9,
+    "starts": "Janus has been trained on",
+    "about": "base",
+    "value": {
+     "amount": "196k",
+     "unit": "examples"
+    }
+   }
+  }
+ ]
+}

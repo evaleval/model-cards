@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "zai-org/GLM-4.6V",
+  "revision": "4e2d47eb0b41c5280d8294b17cef9e94fdcfff46",
+  "developed_by": "zai",
+  "model_type": "image-text-to-text",
+  "license": "mit",
+  "release_date": "2025-12-07"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "mixture-of-experts",
+  "architecture_family": "glm4v_moe",
+  "num_parameters": 107710933120,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "zh",
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text",
+   "image",
+   "video"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": true,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2507.01006"
+  ],
+  "code_repository": [
+   "https://github.com/zai-org/GLM-V"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:47:04Z",
+  "registry_revision": "f84e8aec"
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "identity": {
+  "model_id": "SaisExperiments/RightSheep-Llama3.2-3B",
+  "revision": "6e18a57049705ef813cb7fa426d58a0309cd7a29",
+  "developed_by": "SaisExperiments",
+  "model_type": null,
+  "license": "llama3.2",
+  "release_date": "2025-01-25"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "TroyDoesAI/BlackSheep-Llama3.2-3B",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 3212749824,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": null,
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": [
+   "scale-lab/politune-right"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:39:07Z",
+  "registry_revision": "f84e8aec"
+ }
+}

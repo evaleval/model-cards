@@ -1,0 +1,103 @@
+{
+ "identity": {
+  "model_id": "Amu/t1-1.5B",
+  "revision": "c716f5dc63c3d82b185cbac27f6fafd970131db3",
+  "developed_by": "Amu",
+  "model_type": "text-generation",
+  "license": "mit",
+  "release_date": "2025-02-12"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 1777088000,
+  "context_length": 32768,
+  "precision": [
+   "F16"
+  ],
+  "languages": [
+   "am",
+   "ar",
+   "bn",
+   "zh",
+   "cs",
+   "nl",
+   "en",
+   "fr",
+   "de",
+   "el",
+   "ha",
+   "he",
+   "hi",
+   "id",
+   "it",
+   "ja",
+   "jv",
+   "km",
+   "ko",
+   "lo",
+   "ms",
+   "mr",
+   "fa",
+   "pl",
+   "pt",
+   "ro",
+   "ru",
+   "es",
+   "sw",
+   "sv",
+   "tl",
+   "ta",
+   "te",
+   "th",
+   "tr",
+   "uk",
+   "ur",
+   "vi"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": [
+   "simplescaling/s1K",
+   "lightblue/reasoning-multilingual-R1-Llama-70B-train"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "distilled"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T15:59:53Z",
+  "registry_revision": "f84e8aec"
+ }
+}

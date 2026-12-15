@@ -1,0 +1,75 @@
+{
+ "identity": {
+  "model_id": "mistralai/Ministral-3-8B-Instruct-2512",
+  "revision": "d2ff65a33fc5f72d77a65a2bc366feefd44ca320",
+  "developed_by": "mistralai",
+  "model_type": null,
+  "license": "apache-2.0",
+  "release_date": "2025-10-31"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "mistralai/Ministral-3-8B-Base-2512",
+    "relationship": "quantized"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral3",
+  "num_parameters": 8918026240,
+  "context_length": 262144,
+  "precision": [
+   "F8_E4M3",
+   "BF16"
+  ],
+  "languages": [
+   "en",
+   "fr",
+   "es",
+   "de",
+   "it",
+   "pt",
+   "nl",
+   "zh",
+   "ja",
+   "ko",
+   "ar"
+  ],
+  "library": "vllm",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text",
+   "image"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:23:58Z",
+  "registry_revision": "f84e8aec"
+ }
+}

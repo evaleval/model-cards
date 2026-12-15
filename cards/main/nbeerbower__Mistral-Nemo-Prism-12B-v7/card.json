@@ -1,0 +1,64 @@
+{
+ "identity": {
+  "model_id": "nbeerbower/Mistral-Nemo-Prism-12B-v7",
+  "revision": "0c9da9f3903be14fda1fcae245c22f873442b86f",
+  "developed_by": "nbeerbower",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-11-13"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "nbeerbower/Mahou-1.5-mistral-nemo-12B-lorablated",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 12247782400,
+  "context_length": 1024000,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "nbeerbower/Arkhaios-DPO",
+   "nbeerbower/Purpura-DPO"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:32:41Z",
+  "registry_revision": "f84e8aec"
+ }
+}

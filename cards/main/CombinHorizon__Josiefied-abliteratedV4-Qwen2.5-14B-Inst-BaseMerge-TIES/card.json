@@ -1,0 +1,65 @@
+{
+ "identity": {
+  "model_id": "CombinHorizon/Josiefied-abliteratedV4-Qwen2.5-14B-Inst-BaseMerge-TIES",
+  "revision": "f546d5bd553a75323f2c72b8ca1824561e19c19f",
+  "developed_by": "CombinHorizon",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-12-07"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Goekdeniz-Guelmez/Josiefied-Qwen2.5-14B-Instruct-abliterated-v4",
+    "relationship": "merge"
+   },
+   {
+    "id": "Qwen/Qwen2.5-14B",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 14770033664,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:02:30Z",
+  "registry_revision": "f84e8aec"
+ }
+}

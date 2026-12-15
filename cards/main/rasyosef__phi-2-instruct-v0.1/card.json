@@ -1,0 +1,72 @@
+{
+ "identity": {
+  "model_id": "rasyosef/phi-2-instruct-v0.1",
+  "revision": "a5ba6e821f0c91400e466847e9d89aa91209f877",
+  "developed_by": "rasyosef",
+  "model_type": "text-generation",
+  "license": "mit",
+  "release_date": "2024-08-09"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "microsoft/phi-2",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "phi",
+  "num_parameters": 2775059577,
+  "context_length": 2048,
+  "precision": [
+   "F16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "teknium/OpenHermes-2.5",
+   "HuggingFaceH4/ultrafeedback_binarized",
+   "argilla/distilabel-intel-orca-dpo-pairs",
+   "argilla/distilabel-math-preference-dpo"
+  ],
+  "training_data_size": {
+   "value": 128000,
+   "unit": "examples"
+  },
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned",
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": [
+   "https://github.com/rasyosef/phi-2-instruct"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:42:25Z",
+  "registry_revision": "f84e8aec"
+ }
+}

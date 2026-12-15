@@ -1,0 +1,65 @@
+{
+ "identity": {
+  "model_id": "zai-org/AutoGLM-Phone-9B-Multilingual",
+  "revision": "832ab5e014b965268dafd944e64cbc8e4bade892",
+  "developed_by": "zai",
+  "model_type": "image-text-to-text",
+  "license": "mit",
+  "release_date": "2025-12-09"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "zai-org/GLM-4.1V-9B-Base",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "glm4v",
+  "num_parameters": 934400,
+  "context_length": 65536,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "zh"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text",
+   "image",
+   "video"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": [
+   "https://github.com/zai-org/Open-AutoGLM"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:44:42Z",
+  "registry_revision": "f84e8aec"
+ }
+}

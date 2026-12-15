@@ -1,0 +1,62 @@
+{
+ "identity": {
+  "model_id": "cloudyu/Mixtral_34Bx2_MoE_60B",
+  "revision": "2af346d4e212738941dada73082c2164bef4e00f",
+  "developed_by": "cloudyu",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-01-05"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "SUSTech/SUS-Chat-34B",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "mixture-of-experts",
+  "architecture_family": "mixtral",
+  "num_parameters": 60813892608,
+  "context_length": 200000,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en",
+   "zh"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:01:05Z",
+  "registry_revision": "f84e8aec"
+ }
+}

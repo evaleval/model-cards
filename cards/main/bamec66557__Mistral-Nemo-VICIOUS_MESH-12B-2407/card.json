@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "bamec66557/Mistral-Nemo-VICIOUS_MESH-12B-2407",
+  "revision": "6f0e92140a33c7ae34ce2fe3a8d0ba96f34dc3f6",
+  "developed_by": "bamec66557",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-12-22"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "bamec66557/VICIOUS_MESH-12B-BETA",
+    "relationship": "merge"
+   },
+   {
+    "id": "bamec66557/VICIOUS_MESH-12B-OMEGA",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 12247782400,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:00:07Z",
+  "registry_revision": "f84e8aec"
+ }
+}

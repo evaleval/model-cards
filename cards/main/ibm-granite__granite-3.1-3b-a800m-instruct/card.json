@@ -1,0 +1,77 @@
+{
+ "identity": {
+  "model_id": "ibm-granite/granite-3.1-3b-a800m-instruct",
+  "revision": "a02780686e08a03fe0d2679a293b5c74a90efa89",
+  "developed_by": "ibm",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-12-06"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "ibm-granite/granite-3.1-3b-a800m-base",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "mixture-of-experts",
+  "architecture_family": "granitemoe",
+  "num_parameters": 3298793472,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en",
+   "de",
+   "es",
+   "fr",
+   "ja",
+   "pt",
+   "ar",
+   "cs",
+   "it",
+   "ko",
+   "nl",
+   "zh"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": "2024-04",
+  "adaptations": [
+   "instruction-tuned",
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": [
+   "https://github.com/ibm-granite/granite-3.1-language-models"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:22:47Z",
+  "registry_revision": "f84e8aec"
+ }
+}

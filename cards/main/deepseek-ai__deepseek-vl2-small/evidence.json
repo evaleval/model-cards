@@ -1,0 +1,290 @@
+{
+ "model_id": "deepseek-ai/deepseek-vl2-small",
+ "requested_as": "deepseek-ai/deepseek-vl2-small",
+ "revision": "6033e16432a1d771cf9fe4a6f894ff5e5e1459af",
+ "run": {
+  "id": "2026-12-15T15-56-48Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "5d77b529",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 35,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 2641,
+    "completion_tokens": 287,
+    "cost": 0.00027018992,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl2-small",
+   "fetched_at": "2026-12-15T16:07:07Z",
+   "status": "fetched",
+   "sha256": "ed1205bcc9265d39d238f0f80c30f8adf06dba5bfe6a67a4fe952951d529d6e5",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/deepseek-ai/deepseek-vl2-small/resolve/6033e16432a1d771cf9fe4a6f894ff5e5e1459af/config.json",
+   "fetched_at": "2026-12-15T16:07:08Z",
+   "status": "fetched",
+   "sha256": "a2fe19266bdc5409d80e01d721c842280d4936e5da5b6210ae11163845ce5ba1",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/deepseek-ai/deepseek-vl2-small/resolve/6033e16432a1d771cf9fe4a6f894ff5e5e1459af/README.md",
+   "fetched_at": "2026-12-15T16:07:08Z",
+   "status": "fetched, read",
+   "sha256": "741281eeaa92cdc5ab65fa00a1117ccc8c5121479c3ab45055671b985c490ebb",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2412.10302.txt",
+   "url": "https://arxiv.org/abs/2412.10302",
+   "status": "names the model",
+   "sha256_of_pdf": "cff2bd0ad1656769d7447f0e3cf3a1885902333894f123bdac27fce05c97459e",
+   "fetched_at": "2026-12-15T16:06:13Z",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:49Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:49Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl2-small"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl2-small"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license_name",
+   "declared_as": "other",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl2-small"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl2-small"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "expert counts of the configuration",
+   "expert_keys": {
+    "language_config.n_routed_experts": 64,
+    "language_config.num_experts_per_tok": 6
+   },
+   "url": "https://huggingface.co/deepseek-ai/deepseek-vl2-small/resolve/6033e16432a1d771cf9fe4a6f894ff5e5e1459af/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl2-small"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl2-small"
+  },
+  "specifications.context_length": {
+   "filled_by": null,
+   "reason": "config.json has no context key"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl2-small"
+  },
+  "specifications.languages": {
+   "filled_by": null,
+   "reason": "neither the metadata nor the text of the README names a language for this model"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl2-small"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl2-small"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl2-small"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "image": [
+     "task image-text-to-text",
+     "config.json"
+    ],
+    "text": [
+     "task image-text-to-text"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl2-small"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl2-small"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl2-small"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl2-small"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 4,
+   "first": "model-00001-of-000004.safetensors",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl2-small"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl2-small"
+  },
+  "links.tech_report": {
+   "filled_by": "checked",
+   "papers": [
+    {
+     "arxiv_id": "2412.10302",
+     "url": "https://arxiv.org/abs/2412.10302",
+     "named_as": "DeepSeek-VL2Small",
+     "search": "exact name of the repository"
+    }
+   ]
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 7,
+     "to": 7,
+     "line_from": 17,
+     "line_to": 17,
+     "section": [
+      "1. Introduction"
+     ],
+     "quote": "[**Github Repository**](https://github.com/deepseek-ai/DeepSeek-VL2)",
+     "about": "model",
+     "value": "https://github.com/deepseek-ai/DeepSeek-VL2",
+     "url": "https://huggingface.co/deepseek-ai/deepseek-vl2-small/blob/6033e16432a1d771cf9fe4a6f894ff5e5e1459af/README.md?code=true#L17-L17"
+    }
+   ],
+   "url": "https://huggingface.co/deepseek-ai/deepseek-vl2-small/resolve/6033e16432a1d771cf9fe4a6f894ff5e5e1459af/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl2-small"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

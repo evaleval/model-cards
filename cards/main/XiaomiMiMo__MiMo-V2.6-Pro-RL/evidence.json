@@ -1,0 +1,311 @@
+{
+ "model_id": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
+ "requested_as": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
+ "revision": "c8cea722e6b03e0358b9e0ae3684b6d9c6fa01e8",
+ "run": {
+  "id": "2026-12-15T15-56-54Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "a8c27cf5",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 121,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 5650,
+    "completion_tokens": 3951,
+    "cost": 0.00167879096,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/XiaomiMiMo/MiMo-V2.6-Pro-RL",
+   "fetched_at": "2026-12-15T16:50:29Z",
+   "status": "fetched",
+   "sha256": "775070c2ce8cc88025a96b35ae635bb7d1a842b6b810281f40481cea4294062a",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/resolve/c8cea722e6b03e0358b9e0ae3684b6d9c6fa01e8/config.json",
+   "fetched_at": "2026-12-15T16:50:29Z",
+   "status": "fetched",
+   "sha256": "a9dc00e2a0c2c172efd198f42e81e41c95472021b57c65366c06587d44038b62",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/resolve/c8cea722e6b03e0358b9e0ae3684b6d9c6fa01e8/README.md",
+   "fetched_at": "2026-12-15T16:50:30Z",
+   "status": "fetched, read",
+   "sha256": "7a5de73b1d980271cdf66ccdaa1a60fb2197ae5e14e0b55a16b78c7ccc9bbcbb",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:55Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:55Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/XiaomiMiMo/MiMo-V2.6-Pro-RL"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/XiaomiMiMo/MiMo-V2.6-Pro-RL"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/XiaomiMiMo/MiMo-V2.6-Pro-RL"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/XiaomiMiMo/MiMo-V2.6-Pro-RL"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "expert counts of the configuration",
+   "expert_keys": {
+    "n_routed_experts": 384,
+    "num_experts_per_tok": 8
+   },
+   "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/resolve/c8cea722e6b03e0358b9e0ae3684b6d9c6fa01e8/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/XiaomiMiMo/MiMo-V2.6-Pro-RL"
+  },
+  "specifications.num_parameters": {
+   "filled_by": null,
+   "reason": "an integer data type holds 98% of the stored elements, so the weights are packed and the total (1024216603392) is no parameter count"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/resolve/c8cea722e6b03e0358b9e0ae3684b6d9c6fa01e8/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": null,
+   "reason": "an integer data type holds 98% of the stored elements, so the weights are packed and the stored data types (U8, F8_E4M3, BF16, F32) are not the precision of the weights"
+  },
+  "specifications.languages": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "metadata_codes": [
+    "en",
+    "zh"
+   ],
+   "url": "https://huggingface.co/api/models/XiaomiMiMo/MiMo-V2.6-Pro-RL"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/XiaomiMiMo/MiMo-V2.6-Pro-RL"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/XiaomiMiMo/MiMo-V2.6-Pro-RL"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/XiaomiMiMo/MiMo-V2.6-Pro-RL"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ],
+    "image": [
+     "config.json",
+     "chat template"
+    ],
+    "audio": [
+     "config.json",
+     "chat template"
+    ],
+    "video": [
+     "chat template"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/XiaomiMiMo/MiMo-V2.6-Pro-RL"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/XiaomiMiMo/MiMo-V2.6-Pro-RL"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [
+    "enable_thinking",
+    "reasoning"
+   ],
+   "marks": [
+    "</think>",
+    "<think>",
+    "reasoning_content"
+   ],
+   "url": "https://huggingface.co/api/models/XiaomiMiMo/MiMo-V2.6-Pro-RL"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": true,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/XiaomiMiMo/MiMo-V2.6-Pro-RL"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 17,
+     "to": 17,
+     "line_from": 75,
+     "line_to": 75,
+     "section": [
+      "MiMo-V2.6-Pro-RL",
+      "1. Introduction"
+     ],
+     "quote": "- **Aligned RL**: Cold start from self-correction — the model reflects on and rewrites its own misaligned turns into grounded next steps.",
+     "about": "model",
+     "value": [
+      "aligned"
+     ],
+     "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/blob/c8cea722e6b03e0358b9e0ae3684b6d9c6fa01e8/README.md?code=true#L75-L75"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "line_from": 76,
+     "line_to": 76,
+     "section": [
+      "MiMo-V2.6-Pro-RL",
+      "1. Introduction"
+     ],
+     "quote": "- **Multi-Prefix Multi-Teacher On-Policy Distillation (MOPD2)**: After mixed RL, MOPD2 combines autonomous student rollouts with prefix-conditioned single-turn rollouts (Teacher-Prefix and SFT-Prefix), reusing histories from teacher trajectories and SFT demonstrations so decision points train without regenerating preceding turns — extending capabilities to hard-to-verify tasks.",
+     "about": "model",
+     "value": [
+      "distilled"
+     ],
+     "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/blob/c8cea722e6b03e0358b9e0ae3684b6d9c6fa01e8/README.md?code=true#L76-L76"
+    }
+   ],
+   "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/resolve/c8cea722e6b03e0358b9e0ae3684b6d9c6fa01e8/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 132,
+   "first": "audio_tokenizer/model.safetensors",
+   "url": "https://huggingface.co/api/models/XiaomiMiMo/MiMo-V2.6-Pro-RL"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/XiaomiMiMo/MiMo-V2.6-Pro-RL"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/XiaomiMiMo/MiMo-V2.6-Pro-RL"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

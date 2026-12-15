@@ -1,0 +1,67 @@
+{
+ "identity": {
+  "model_id": "nlpguy/StableProse",
+  "revision": "89a144761c45e1e4a5964634ab3c45db8c1b64c2",
+  "developed_by": "nlpguy",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2024-08-16"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Undi95/LocalC-12B-e2.0",
+    "relationship": "merge"
+   },
+   {
+    "id": "mistralai/Mistral-Nemo-Base-2407",
+    "relationship": "merge"
+   },
+   {
+    "id": "shuttleai/shuttle-2.5-mini",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 12247782400,
+  "context_length": 1024000,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:34:03Z",
+  "registry_revision": "f84e8aec"
+ }
+}

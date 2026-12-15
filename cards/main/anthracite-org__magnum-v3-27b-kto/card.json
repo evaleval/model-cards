@@ -1,0 +1,62 @@
+{
+ "identity": {
+  "model_id": "anthracite-org/magnum-v3-27b-kto",
+  "revision": "a77271f1aaa38fd70485307c2cf199cb0e47ad79",
+  "developed_by": "anthracite-org",
+  "model_type": "text-generation",
+  "license": "gemma",
+  "release_date": "2024-09-06"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "IntervitensInc/gemma-2-27b-chatml",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "gemma2",
+  "num_parameters": 27227128320,
+  "context_length": 8192,
+  "precision": [
+   "F32"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned",
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:00:35Z",
+  "registry_revision": "f84e8aec"
+ }
+}

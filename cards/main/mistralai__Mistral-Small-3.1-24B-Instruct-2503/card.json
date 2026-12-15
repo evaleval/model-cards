@@ -1,0 +1,88 @@
+{
+ "identity": {
+  "model_id": "mistralai/Mistral-Small-3.1-24B-Instruct-2503",
+  "revision": "6422280d08bb8453a133c022ef110d6fdef41559",
+  "developed_by": "mistralai",
+  "model_type": null,
+  "license": "apache-2.0",
+  "release_date": "2025-03-11"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "mistralai/Mistral-Small-3.1-24B-Base-2503",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral3",
+  "num_parameters": 24011361280,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en",
+   "fr",
+   "de",
+   "es",
+   "pt",
+   "it",
+   "ja",
+   "ko",
+   "ru",
+   "zh",
+   "ar",
+   "fa",
+   "id",
+   "ms",
+   "ne",
+   "pl",
+   "ro",
+   "sr",
+   "sv",
+   "tr",
+   "uk",
+   "vi",
+   "hi",
+   "bn",
+   "el"
+  ],
+  "library": "vllm",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text",
+   "image"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": "2023-10",
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:26:08Z",
+  "registry_revision": "f84e8aec"
+ }
+}

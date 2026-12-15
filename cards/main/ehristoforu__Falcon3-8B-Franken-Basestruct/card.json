@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "ehristoforu/Falcon3-8B-Franken-Basestruct",
+  "revision": "627cee5966188907ea34e4b473f655606fe82e5a",
+  "developed_by": "ehristoforu",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2025-01-06"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "tiiuae/Falcon3-10B-Base",
+    "relationship": "merge"
+   },
+   {
+    "id": "tiiuae/Falcon3-10B-Instruct",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 8405584896,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:07:17Z",
+  "registry_revision": "f84e8aec"
+ }
+}

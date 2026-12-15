@@ -1,0 +1,69 @@
+{
+ "identity": {
+  "model_id": "CultriX/Qwen2.5-14B-HyperMarck-dl",
+  "revision": "77ca2edd6650455182d0c7e6a7be4249cfc34f8c",
+  "developed_by": "CultriX",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2025-02-16"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "CultriX/MergeStage1v3",
+    "relationship": "merge"
+   },
+   {
+    "id": "CultriX/MergeStage2v3",
+    "relationship": "merge"
+   },
+   {
+    "id": "suayptalha/Lamarckvergence-14B",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 14765947904,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:04:28Z",
+  "registry_revision": "f84e8aec"
+ }
+}

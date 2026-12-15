@@ -1,0 +1,70 @@
+{
+ "identity": {
+  "model_id": "allenai/Llama-3.1-Tulu-3-70B",
+  "revision": "cfc1d855e534a0b9b82a9cea6bf9e8dda30b10d7",
+  "developed_by": "allenai",
+  "model_type": "text-generation",
+  "license": "llama3.1",
+  "release_date": "2024-11-20"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "allenai/Llama-3.1-Tulu-3-70B-DPO",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 70553837568,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "allenai/RLVR-GSM-MATH-IF-Mixed-Constraints"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned",
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2411.15124"
+  ],
+  "code_repository": [
+   "https://github.com/allenai/open-instruct"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T15:58:11Z",
+  "registry_revision": "f84e8aec"
+ }
+}

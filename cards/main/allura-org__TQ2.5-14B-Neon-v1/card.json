@@ -1,0 +1,70 @@
+{
+ "identity": {
+  "model_id": "allura-org/TQ2.5-14B-Neon-v1",
+  "revision": "f83a719a5c02c1b9ec5225585978d1f1595f8da7",
+  "developed_by": "allura-org",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-12-19"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "arcee-ai/SuperNova-Medius",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 14770033664,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": [
+   "nothingiisreal/Claude-3-Opus-Instruct-15K",
+   "nothingiisreal/Short-Storygen-v2",
+   "allura-org/Celeste-1.x-data-mixture",
+   "allura-org/niir-C2logs-cleaned",
+   "allura-org/gryphe-sonnet-3.5-charcards-names-added"
+  ],
+  "training_data_size": {
+   "value": 77000000,
+   "unit": "tokens"
+  },
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:00:02Z",
+  "registry_revision": "f84e8aec"
+ }
+}

@@ -1,0 +1,368 @@
+{
+ "model_id": "princeton-nlp/Sheared-LLaMA-2.7B",
+ "requested_as": "princeton-nlp/Sheared-LLaMA-2.7B",
+ "revision": "2f157a0306b75d37694ae05f6a4067220254d540",
+ "run": {
+  "id": "2026-12-15T15-56-52Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "fb8187f7",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 30,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 2092,
+    "completion_tokens": 5525,
+    "cost": 0.00175635992,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/princeton-nlp/Sheared-LLaMA-2.7B",
+   "fetched_at": "2026-12-15T16:38:16Z",
+   "status": "fetched",
+   "sha256": "ada9c2932507da86f745921b70a9baa984b6b5da885ace44005d36a4018fa29a",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/princeton-nlp/Sheared-LLaMA-2.7B/resolve/2f157a0306b75d37694ae05f6a4067220254d540/config.json",
+   "fetched_at": "2026-12-15T16:38:16Z",
+   "status": "fetched",
+   "sha256": "397d55e1785659fc8f06aa472285d8f9c672d760dd9df4a419584733417404f0",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/princeton-nlp/Sheared-LLaMA-2.7B/resolve/2f157a0306b75d37694ae05f6a4067220254d540/README.md",
+   "fetched_at": "2026-12-15T16:38:16Z",
+   "status": "fetched, read",
+   "sha256": "e1ace341afaf4b0f83e51416b94868c19f3440fae21e8c18a6468c69b67bf3c8",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2310.06694.txt",
+   "url": "https://arxiv.org/abs/2310.06694",
+   "status": "names the model",
+   "sha256_of_pdf": "7f3f6fe51b8dbc816ad6ceac1eb7d707040aeed98d136d968f6b81f304f6e225",
+   "fetched_at": "2026-12-15T16:35:17Z",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:53Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:53Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/princeton-nlp/Sheared-LLaMA-2.7B"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/princeton-nlp/Sheared-LLaMA-2.7B"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/princeton-nlp/Sheared-LLaMA-2.7B"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/princeton-nlp/Sheared-LLaMA-2.7B"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/princeton-nlp/Sheared-LLaMA-2.7B/resolve/2f157a0306b75d37694ae05f6a4067220254d540/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/princeton-nlp/Sheared-LLaMA-2.7B"
+  },
+  "specifications.num_parameters": {
+   "filled_by": null,
+   "reason": "the Hub record has no counts of the stored tensors"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/princeton-nlp/Sheared-LLaMA-2.7B/resolve/2f157a0306b75d37694ae05f6a4067220254d540/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": null,
+   "reason": "the Hub record has no counts of the stored tensors"
+  },
+  "specifications.languages": {
+   "filled_by": null,
+   "reason": "neither the metadata nor the text of the README names a language for this model"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/princeton-nlp/Sheared-LLaMA-2.7B"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/princeton-nlp/Sheared-LLaMA-2.7B"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/princeton-nlp/Sheared-LLaMA-2.7B"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/princeton-nlp/Sheared-LLaMA-2.7B"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/princeton-nlp/Sheared-LLaMA-2.7B"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states several values for this model, and no rule picks one ({\"unit\": \"tokens\", \"value\": 400000000}, {\"unit\": \"tokens\", \"value\": 50000000000}). What it states about a base model does not count",
+   "passages": [
+    {
+     "from": 5,
+     "to": 5,
+     "line_from": 17,
+     "line_to": 17,
+     "section": [],
+     "quote": "We use 0.4B tokens for pruning and 50B tokens for continued pre-training the pruned model.",
+     "words": "0.4B",
+     "about": "model",
+     "value": {
+      "value": 400000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/princeton-nlp/Sheared-LLaMA-2.7B/blob/2f157a0306b75d37694ae05f6a4067220254d540/README.md?code=true#L17-L17"
+    },
+    {
+     "from": 5,
+     "to": 5,
+     "line_from": 17,
+     "line_to": 17,
+     "section": [],
+     "quote": "We use 0.4B tokens for pruning and 50B tokens for continued pre-training the pruned model.",
+     "words": "50B",
+     "about": "model",
+     "value": {
+      "value": 50000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/princeton-nlp/Sheared-LLaMA-2.7B/blob/2f157a0306b75d37694ae05f6a4067220254d540/README.md?code=true#L17-L17"
+    },
+    {
+     "from": 10,
+     "to": 10,
+     "line_from": 25,
+     "line_to": 25,
+     "section": [],
+     "quote": "- Derived with a budget of 50B tokens by utilizing existing strong LLMs",
+     "words": "50B",
+     "about": "model",
+     "value": {
+      "value": 50000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/princeton-nlp/Sheared-LLaMA-2.7B/blob/2f157a0306b75d37694ae05f6a4067220254d540/README.md?code=true#L25-L25"
+    },
+    {
+     "from": 28,
+     "to": 28,
+     "line_from": 52,
+     "line_to": 52,
+     "section": [
+      "Downstream Tasks"
+     ],
+     "quote": "| **Sheared-LLaMA-2.7B**  | **50B**                   | **56.7**                |",
+     "words": "50B",
+     "about": "model",
+     "value": {
+      "value": 50000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/princeton-nlp/Sheared-LLaMA-2.7B/blob/2f157a0306b75d37694ae05f6a4067220254d540/README.md?code=true#L52-L52"
+    }
+   ],
+   "about_a_base_model": [
+    {
+     "from": 15,
+     "to": 15,
+     "line_from": 33,
+     "line_to": 33,
+     "section": [
+      "Downstream Tasks"
+     ],
+     "quote": "| LLaMA2-7B           | 2T                    | 64.6                |",
+     "words": "2T",
+     "about": "base",
+     "value": {
+      "value": 2000000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/princeton-nlp/Sheared-LLaMA-2.7B/blob/2f157a0306b75d37694ae05f6a4067220254d540/README.md?code=true#L33-L33"
+    }
+   ]
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 3,
+     "to": 3,
+     "line_from": 17,
+     "line_to": 17,
+     "section": [],
+     "quote": "Sheared-LLaMA-2.7B is a model pruned and further pre-trained from [meta-llama/Llama-2-7b-hf](https://huggingface.co/meta-llama/Llama-2-7b-hf).",
+     "about": "model",
+     "value": [
+      "pretrained-only"
+     ],
+     "url": "https://huggingface.co/princeton-nlp/Sheared-LLaMA-2.7B/blob/2f157a0306b75d37694ae05f6a4067220254d540/README.md?code=true#L17-L17"
+    }
+   ],
+   "url": "https://huggingface.co/princeton-nlp/Sheared-LLaMA-2.7B/resolve/2f157a0306b75d37694ae05f6a4067220254d540/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 2,
+   "first": "pytorch_model-00001-of-00002.bin",
+   "url": "https://huggingface.co/api/models/princeton-nlp/Sheared-LLaMA-2.7B"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/princeton-nlp/Sheared-LLaMA-2.7B"
+  },
+  "links.tech_report": {
+   "filled_by": "checked",
+   "papers": [
+    {
+     "arxiv_id": "2310.06694",
+     "url": "https://arxiv.org/abs/2310.06694",
+     "named_as": "Sheared-LLaMA-2.7B",
+     "search": "exact name of the repository"
+    }
+   ]
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 1,
+     "to": 1,
+     "line_from": 7,
+     "line_to": 11,
+     "section": [],
+     "quote": "**Paper**: [https://arxiv.org/pdf/2310.06694.pdf](https://arxiv.org/pdf/2310.06694.pdf)  \n**Code**: https://github.com/princeton-nlp/LLM-Shearing  \n**Models**: [Sheared-LLaMA-1.3B](https://huggingface.co/princeton-nlp/Sheared-LLaMA-1.3B), [Sheared-LLaMA-2.7B](https://huggingface.co/princeton-nlp/Sheared-LLaMA-2.7B)  \n**Pruned Models without Continued Pre-training**: [Sheared-LLaMA-1.3B-Pruned](https://huggingface.co/princeton-nlp/Sheared-LLaMA-1.3B-Pruned), [Sheared-LLaMA-2.7B-Pruned](https://huggingface.co/princeton-nlp/Sheared-LLaMA-2.7B-Pruned)  \n**Instruction-tuned Models**: [Sheared-LLaMA-1.3B-ShareGPT](https://huggingface.co/princeton-nlp/Sheared-LLaMA-1.3B-ShareGPT), [Sheared-LLaMA-2.7B-ShareGPT](https://huggingface.co/princeton-nlp/Sheared-LLaMA-2.7B-ShareGPT)",
+     "about": "model",
+     "value": "https://github.com/princeton-nlp/LLM-Shearing",
+     "url": "https://huggingface.co/princeton-nlp/Sheared-LLaMA-2.7B/blob/2f157a0306b75d37694ae05f6a4067220254d540/README.md?code=true#L7-L11"
+    }
+   ],
+   "url": "https://huggingface.co/princeton-nlp/Sheared-LLaMA-2.7B/resolve/2f157a0306b75d37694ae05f6a4067220254d540/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/princeton-nlp/Sheared-LLaMA-2.7B"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

@@ -1,0 +1,312 @@
+{
+ "model_id": "Columbia-NLP/LION-LLaMA-3-8b-dpo-v1.0",
+ "requested_as": "Columbia-NLP/LION-LLaMA-3-8b-dpo-v1.0",
+ "revision": "a53afeff7f584ebef91da4a67666bdf7d20b4b1d",
+ "run": {
+  "id": "2026-12-15T15-56-46Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "7fd8aad9",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 30,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 2372,
+    "completion_tokens": 1163,
+    "cost": 0.00053787496,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/Columbia-NLP/LION-LLaMA-3-8b-dpo-v1.0",
+   "fetched_at": "2026-12-15T16:03:12Z",
+   "status": "fetched",
+   "sha256": "9c24b0cd086a4b59e46458c2ce8920372fbf609194705a55d0ffe86ccbd9e30f",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/Columbia-NLP/LION-LLaMA-3-8b-dpo-v1.0/resolve/a53afeff7f584ebef91da4a67666bdf7d20b4b1d/config.json",
+   "fetched_at": "2026-12-15T16:03:12Z",
+   "status": "fetched",
+   "sha256": "1c14a7c333bd26f0037975ea303f02564eda8659ad0db24d14380910ccc535bf",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/Columbia-NLP/LION-LLaMA-3-8b-dpo-v1.0/resolve/a53afeff7f584ebef91da4a67666bdf7d20b4b1d/README.md",
+   "fetched_at": "2026-12-15T16:03:12Z",
+   "status": "fetched, read",
+   "sha256": "0ef6834ae2548011e2a3f71b056e05ed6d8d1a1a2598b8913f6061a5778eb20d",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2407.06542.txt",
+   "url": "https://arxiv.org/abs/2407.06542",
+   "status": "does not name the model",
+   "sha256_of_pdf": "3083826c0fa06564086ef9bc2828e7f37b7686b11b7b16e55371a8b033cab317",
+   "fetched_at": "2026-12-15T16:01:31Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:47Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:47Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/Columbia-NLP/LION-LLaMA-3-8b-dpo-v1.0"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/Columbia-NLP/LION-LLaMA-3-8b-dpo-v1.0"
+  },
+  "identity.license": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no license"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/Columbia-NLP/LION-LLaMA-3-8b-dpo-v1.0"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/Columbia-NLP/LION-LLaMA-3-8b-dpo-v1.0/resolve/a53afeff7f584ebef91da4a67666bdf7d20b4b1d/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/Columbia-NLP/LION-LLaMA-3-8b-dpo-v1.0"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/Columbia-NLP/LION-LLaMA-3-8b-dpo-v1.0"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/Columbia-NLP/LION-LLaMA-3-8b-dpo-v1.0/resolve/a53afeff7f584ebef91da4a67666bdf7d20b4b1d/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/Columbia-NLP/LION-LLaMA-3-8b-dpo-v1.0"
+  },
+  "specifications.languages": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 9,
+     "to": 9,
+     "line_from": 18,
+     "line_to": 18,
+     "section": [
+      "Model Card for LION-LLaMA-3-8b-dpo-v1.0",
+      "Model description"
+     ],
+     "quote": "- **Language(s) (NLP):** Primarily English",
+     "about": "model",
+     "value": [
+      "en"
+     ],
+     "url": "https://huggingface.co/Columbia-NLP/LION-LLaMA-3-8b-dpo-v1.0/blob/a53afeff7f584ebef91da4a67666bdf7d20b4b1d/README.md?code=true#L18-L18"
+    }
+   ],
+   "url": "https://huggingface.co/Columbia-NLP/LION-LLaMA-3-8b-dpo-v1.0/resolve/a53afeff7f584ebef91da4a67666bdf7d20b4b1d/README.md"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/Columbia-NLP/LION-LLaMA-3-8b-dpo-v1.0"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/Columbia-NLP/LION-LLaMA-3-8b-dpo-v1.0"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/Columbia-NLP/LION-LLaMA-3-8b-dpo-v1.0"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/Columbia-NLP/LION-LLaMA-3-8b-dpo-v1.0"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/Columbia-NLP/LION-LLaMA-3-8b-dpo-v1.0"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/Columbia-NLP/LION-LLaMA-3-8b-dpo-v1.0"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/Columbia-NLP/LION-LLaMA-3-8b-dpo-v1.0"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 7,
+     "to": 7,
+     "line_from": 15,
+     "line_to": 15,
+     "section": [
+      "Model Card for LION-LLaMA-3-8b-dpo-v1.0",
+      "Model description"
+     ],
+     "quote": "This model is finetuned from [`Columbia-NLP/LION-LLaMA-3-8b-sft-v1.0`](https://huggingface.co/Columbia-NLP/LION-LLaMA-3-8b-sft-v1.0) using DPO from the LION pipeline.",
+     "about": "model",
+     "value": [
+      "aligned"
+     ],
+     "url": "https://huggingface.co/Columbia-NLP/LION-LLaMA-3-8b-dpo-v1.0/blob/a53afeff7f584ebef91da4a67666bdf7d20b4b1d/README.md?code=true#L15-L15"
+    }
+   ],
+   "url": "https://huggingface.co/Columbia-NLP/LION-LLaMA-3-8b-dpo-v1.0/resolve/a53afeff7f584ebef91da4a67666bdf7d20b4b1d/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 7,
+   "first": "model-00001-of-00007.safetensors",
+   "url": "https://huggingface.co/api/models/Columbia-NLP/LION-LLaMA-3-8b-dpo-v1.0"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/Columbia-NLP/LION-LLaMA-3-8b-dpo-v1.0"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 1 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 5,
+     "to": 5,
+     "line_from": 10,
+     "line_to": 10,
+     "section": [
+      "Model Card for LION-LLaMA-3-8b-dpo-v1.0"
+     ],
+     "quote": "For training datasets, code, and evaluation scripts, please refer to our [paper](https://arxiv.org/abs/2407.06542) and [codebase](https://github.com/Columbia-NLP-Lab/LionAlignment).",
+     "about": "model",
+     "value": "https://github.com/Columbia-NLP-Lab/LionAlignment",
+     "url": "https://huggingface.co/Columbia-NLP/LION-LLaMA-3-8b-dpo-v1.0/blob/a53afeff7f584ebef91da4a67666bdf7d20b4b1d/README.md?code=true#L10-L10"
+    }
+   ],
+   "url": "https://huggingface.co/Columbia-NLP/LION-LLaMA-3-8b-dpo-v1.0/resolve/a53afeff7f584ebef91da4a67666bdf7d20b4b1d/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/Columbia-NLP/LION-LLaMA-3-8b-dpo-v1.0"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

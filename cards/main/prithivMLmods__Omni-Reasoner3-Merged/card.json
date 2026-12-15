@@ -1,0 +1,75 @@
+{
+ "identity": {
+  "model_id": "prithivMLmods/Omni-Reasoner3-Merged",
+  "revision": "a8fbe5740e04a78661dedd16597fa4d5a135ad95",
+  "developed_by": "prithivMLmods",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2025-01-17"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "prithivMLmods/Codepy-Deepthink-3B",
+    "relationship": "merge"
+   },
+   {
+    "id": "prithivMLmods/Llama-Deepsync-3B",
+    "relationship": "merge"
+   },
+   {
+    "id": "prithivMLmods/Llama-Doctor-3.2-3B-Instruct",
+    "relationship": "merge"
+   },
+   {
+    "id": "prithivMLmods/Llama-Magpie-3.2-3B-Instruct",
+    "relationship": "merge"
+   },
+   {
+    "id": "prithivMLmods/Llama-Sentient-3.2-3B-Instruct",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 3212749824,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:32:45Z",
+  "registry_revision": "f84e8aec"
+ }
+}

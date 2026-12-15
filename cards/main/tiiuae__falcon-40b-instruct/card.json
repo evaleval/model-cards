@@ -1,0 +1,64 @@
+{
+ "identity": {
+  "model_id": "tiiuae/falcon-40b-instruct",
+  "revision": "ecb78d97ac356d098e79f0db222c9ce7c5d9ee5f",
+  "developed_by": "tiiuae",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2023-05-25"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "falcon",
+  "num_parameters": null,
+  "context_length": null,
+  "precision": null,
+  "languages": [
+   "en",
+   "fr"
+  ],
+  "library": "transformers",
+  "custom_code": true,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": [
+   "tiiuae/falcon-refinedweb"
+  ],
+  "training_data_size": {
+   "value": 150000000,
+   "unit": "tokens"
+  },
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2304.01196"
+  ],
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:44:05Z",
+  "registry_revision": "f84e8aec"
+ }
+}

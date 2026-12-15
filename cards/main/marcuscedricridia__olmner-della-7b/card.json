@@ -1,0 +1,67 @@
+{
+ "identity": {
+  "model_id": "marcuscedricridia/olmner-della-7b",
+  "revision": "a08e4bf2973d18a16d207e4af3d786c22bc715ff",
+  "developed_by": "marcuscedricridia",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2025-02-27"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Etherll/Qwen2.5-7B-della-test",
+    "relationship": "merge"
+   },
+   {
+    "id": "ehristoforu/fq2.5-7b-it-normalize_false",
+    "relationship": "merge"
+   },
+   {
+    "id": "haveanidia/olmner-7b",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 7615616512,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:25:56Z",
+  "registry_revision": "f84e8aec"
+ }
+}

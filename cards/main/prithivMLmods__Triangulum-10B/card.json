@@ -1,0 +1,71 @@
+{
+ "identity": {
+  "model_id": "prithivMLmods/Triangulum-10B",
+  "revision": "d3776fbe6bfc884f1380fe128223759d76214049",
+  "developed_by": "prithivMLmods",
+  "model_type": "text-generation",
+  "license": "llama3.1",
+  "release_date": "2024-12-30"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "prithivMLmods/Triangulum-10B-it",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 10305653760,
+  "context_length": 32768,
+  "precision": [
+   "F16"
+  ],
+  "languages": [
+   "en",
+   "de",
+   "fr",
+   "it",
+   "pt",
+   "hi",
+   "es",
+   "th"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned",
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:36:14Z",
+  "registry_revision": "f84e8aec"
+ }
+}

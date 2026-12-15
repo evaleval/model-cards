@@ -1,0 +1,174 @@
+{
+ "identity": {
+  "model_id": "Novaciano/BLAST_PROCESSING-3.2-1B",
+  "revision": "12d2f890cf59189a26e630eb169d95c7f346e68c",
+  "developed_by": "Novaciano",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2025-03-06"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "AiAF/Pretrained-SCP-1B-QLoRA",
+    "relationship": "merge"
+   },
+   {
+    "id": "CarrotAI/Llama-3.2-Rabbit-Ko-1B-Instruct",
+    "relationship": "merge"
+   },
+   {
+    "id": "DeepAuto-AI/Explore_Llama-3.2-1B-Inst_v1.1",
+    "relationship": "merge"
+   },
+   {
+    "id": "KidIkaros/Llama-3.2-1B-Instruct-abliterated",
+    "relationship": "merge"
+   },
+   {
+    "id": "Nexesenex/Dolphin3.0-Llama3.1-1B-abliterated",
+    "relationship": "merge"
+   },
+   {
+    "id": "Nexesenex/Llama_3.2_1b_SunOrca_V1",
+    "relationship": "merge"
+   },
+   {
+    "id": "NickyNicky/Llama-1B-GRPO_Final",
+    "relationship": "merge"
+   },
+   {
+    "id": "Trelis/Llama-3.2-1B-Instruct-MATH-synthetic",
+    "relationship": "merge"
+   },
+   {
+    "id": "UUFO-Aigis/Magnum-1b-v1",
+    "relationship": "merge"
+   },
+   {
+    "id": "bunnycore/FuseChat-3.2-1B-Creative-RP",
+    "relationship": "merge"
+   },
+   {
+    "id": "carsenk/llama3.2_1b_2025_uncensored_v2",
+    "relationship": "merge"
+   },
+   {
+    "id": "danieliuspodb/llama-3.2-1b-extremist4",
+    "relationship": "merge"
+   },
+   {
+    "id": "dphn/Dolphin3.0-Llama3.2-1B",
+    "relationship": "merge"
+   },
+   {
+    "id": "huihui-ai/Llama-3.2-1B-Instruct-abliterated",
+    "relationship": "merge"
+   },
+   {
+    "id": "huihui-ai/MicroThinker-1B-Preview",
+    "relationship": "merge"
+   },
+   {
+    "id": "passing2961/Thanos-1B",
+    "relationship": "merge"
+   },
+   {
+    "id": "prithivMLmods/Bellatrix-Tiny-1B-v3",
+    "relationship": "merge"
+   },
+   {
+    "id": "prithivMLmods/Llama-Express.1-Math",
+    "relationship": "merge"
+   },
+   {
+    "id": "unsloth/Llama-3.2-1B-Instruct",
+    "relationship": "merge"
+   },
+   {
+    "id": "xdrshjr/llama3.2_1b_uncensored_5000_8epoch_lora",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 1498482688,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "es",
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "anthracite-org/kalo-opus-instruct-22k-no-refusal",
+   "anthracite-org/stheno-filtered-v1.1",
+   "anthracite-org/nopm_claude_writing_fixed",
+   "AiAF/SCPWiki-Archive-02-March-2025-Datasets",
+   "passing2961/multifaceted-skill-of-mind",
+   "huihui-ai/QWQ-LONGCOT-500K",
+   "huihui-ai/LONGCOT-Refine-500K",
+   "Epiculous/Synthstruct-Gens-v1.1-Filtered-n-Cleaned",
+   "Epiculous/SynthRP-Gens-v1.1-Filtered-n-Cleaned",
+   "alexandreteles/AlpacaToxicQA_ShareGPT",
+   "Nitral-AI/Active_RP-ShareGPT",
+   "PJMixers/hieunguyenminh_roleplay-deduped-ShareGPT",
+   "Nitral-AI/RP_Alignment-ShareGPT",
+   "Chaser-cz/sonnet35-charcard-roleplay-sharegpt",
+   "AiCloser/sharegpt_cot_dataset",
+   "PJMixers/Gryphe_Opus-WritingPrompts-Story2Prompt-ShareGPT",
+   "priveeai/pippa_sharegpt",
+   "Locutusque/sharegpt_gpt4_uncensored_cleaned",
+   "OpenCoder-LLM/opc-sft-stage1",
+   "OpenCoder-LLM/opc-sft-stage2",
+   "microsoft/orca-agentinstruct-1M-v1",
+   "microsoft/orca-math-word-problems-200k",
+   "NousResearch/hermes-function-calling-v1",
+   "AI-MO/NuminaMath-CoT",
+   "AI-MO/NuminaMath-TIR",
+   "allenai/tulu-3-sft-mixture",
+   "cognitivecomputations/dolphin-coder",
+   "HuggingFaceTB/smoltalk",
+   "cognitivecomputations/samantha-data",
+   "m-a-p/CodeFeedback-Filtered-Instruction",
+   "m-a-p/Code-Feedback",
+   "mlabonne/FineTome-100k",
+   "PawanKrd/math-gpt-4o-200k",
+   "V3N0M/Jenna-50K-Alpaca-Uncensored",
+   "FreedomIntelligence/medical-o1-reasoning-SFT"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:27:05Z",
+  "registry_revision": "f84e8aec"
+ }
+}

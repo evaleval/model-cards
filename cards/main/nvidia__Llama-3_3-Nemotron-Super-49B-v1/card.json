@@ -1,0 +1,72 @@
+{
+ "identity": {
+  "model_id": "nvidia/Llama-3_3-Nemotron-Super-49B-v1",
+  "revision": "387156d8d6868c19f3472fa607aa9bfc4f662333",
+  "developed_by": "nvidia",
+  "model_type": "text-generation",
+  "license": "nvidia-open-model-license",
+  "release_date": "2025-03-16"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "nemotron-nas",
+  "num_parameters": 49867145216,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en",
+   "de",
+   "fr",
+   "it",
+   "pt",
+   "hi",
+   "es",
+   "th"
+  ],
+  "library": "transformers",
+  "custom_code": true,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": true,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": {
+   "value": 40000000000,
+   "unit": "tokens"
+  },
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned",
+   "aligned",
+   "distilled"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2411.19146"
+  ],
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:32:00Z",
+  "registry_revision": "f84e8aec"
+ }
+}

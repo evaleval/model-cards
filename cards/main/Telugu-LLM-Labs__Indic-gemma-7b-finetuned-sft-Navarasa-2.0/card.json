@@ -1,0 +1,101 @@
+{
+ "identity": {
+  "model_id": "Telugu-LLM-Labs/Indic-gemma-7b-finetuned-sft-Navarasa-2.0",
+  "revision": "84d251f088d2954561a4348883ba28f6f3265182",
+  "developed_by": "Telugu-LLM-Labs",
+  "model_type": "text-generation",
+  "license": "gemma-terms-of-use",
+  "release_date": "2024-03-17"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "google/gemma-7b",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "gemma",
+  "num_parameters": 8537680896,
+  "context_length": 8192,
+  "precision": [
+   "F32"
+  ],
+  "languages": [
+   "te",
+   "en",
+   "ta",
+   "ml",
+   "mr",
+   "hi",
+   "kn",
+   "sd",
+   "ne",
+   "ur",
+   "as",
+   "gu",
+   "bn",
+   "pa",
+   "or"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": [
+   "ravithejads/samvaad-hi-filtered",
+   "Telugu-LLM-Labs/telugu_teknium_GPTeacher_general_instruct_filtered_romanized",
+   "Telugu-LLM-Labs/telugu_alpaca_yahma_cleaned_filtered_romanized",
+   "Telugu-LLM-Labs/sindhi_alpaca_yahma_cleaned_filtered",
+   "Telugu-LLM-Labs/urdu_alpaca_yahma_cleaned_filtered",
+   "Telugu-LLM-Labs/marathi_alpaca_yahma_cleaned_filtered",
+   "Telugu-LLM-Labs/assamese_alpaca_yahma_cleaned_filtered",
+   "Telugu-LLM-Labs/konkani_alpaca_yahma_cleaned_filtered",
+   "Telugu-LLM-Labs/nepali_alpaca_yahma_cleaned_filtered",
+   "abhinand/tamil-alpaca",
+   "Tensoic/airoboros-3.2_kn",
+   "Tensoic/gpt-teacher_kn",
+   "VishnuPJ/Alpaca_Instruct_Malayalam",
+   "Tensoic/Alpaca-Gujarati",
+   "HydraIndicLM/punjabi_alpaca_52K",
+   "HydraIndicLM/bengali_alpaca_dolly_67k",
+   "OdiaGenAI/Odia_Alpaca_instructions_52k",
+   "yahma/alpaca-cleaned"
+  ],
+  "training_data_size": {
+   "value": 650000,
+   "unit": "examples"
+  },
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": [
+   "https://github.com/TeluguLLMLabs/Indic-gemma-7b-Navarasa"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:38:32Z",
+  "registry_revision": "f84e8aec"
+ }
+}

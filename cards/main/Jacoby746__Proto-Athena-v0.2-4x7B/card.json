@@ -1,0 +1,71 @@
+{
+ "identity": {
+  "model_id": "Jacoby746/Proto-Athena-v0.2-4x7B",
+  "revision": "57d83c533b1b573359b46f18d0d479de5f77810b",
+  "developed_by": "Jacoby746",
+  "model_type": null,
+  "license": "apache-2.0",
+  "release_date": "2024-09-21"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "BAAI/Infinity-Instruct-7M-Gen-mistral-7B",
+    "relationship": "merge"
+   },
+   {
+    "id": "Gryphe/Tiamat-7b-1.1-DPO",
+    "relationship": "merge"
+   },
+   {
+    "id": "SanjiWatsuki/Kunoichi-DPO-v2-7B",
+    "relationship": "merge"
+   },
+   {
+    "id": "uukuguy/speechless-instruct-mistral-7b-v0.2",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "mixture-of-experts",
+  "architecture_family": "mixtral",
+  "num_parameters": 24153706496,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": null,
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:20:20Z",
+  "registry_revision": "f84e8aec"
+ }
+}

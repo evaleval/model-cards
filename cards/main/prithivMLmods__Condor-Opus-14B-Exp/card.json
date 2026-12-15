@@ -1,0 +1,73 @@
+{
+ "identity": {
+  "model_id": "prithivMLmods/Condor-Opus-14B-Exp",
+  "revision": "bf8315714a605eb2da72065c1838e0b7e77d9050",
+  "developed_by": "prithivMLmods",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2025-03-02"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "prithivMLmods/Pegasus-Opus-14B-Exp",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 14770033664,
+  "context_length": 1010000,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en",
+   "zh",
+   "fr",
+   "es",
+   "pt",
+   "de",
+   "it",
+   "ru",
+   "ja",
+   "ko",
+   "vi",
+   "th",
+   "ar"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:35:23Z",
+  "registry_revision": "f84e8aec"
+ }
+}

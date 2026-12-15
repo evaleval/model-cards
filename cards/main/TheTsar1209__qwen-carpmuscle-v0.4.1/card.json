@@ -1,0 +1,70 @@
+{
+ "identity": {
+  "model_id": "TheTsar1209/qwen-carpmuscle-v0.4.1",
+  "revision": "052e690c01133ef4cfaa1457426679fe7effccda",
+  "developed_by": "TheTsar1209",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2025-01-19"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "unsloth/Qwen2.5-14B-Instruct-bnb-4bit",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 14770033664,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "HuggingFaceTB/smoltalk",
+   "HuggingFaceTB/finemath",
+   "lightblue/tagengo-gpt4",
+   "LDJnr/Capybara",
+   "argilla/ifeval-like-data",
+   "AIRRC/Eudaimonic"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:43:55Z",
+  "registry_revision": "f84e8aec"
+ }
+}

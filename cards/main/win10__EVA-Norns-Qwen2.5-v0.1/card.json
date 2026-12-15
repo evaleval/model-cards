@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "win10/EVA-Norns-Qwen2.5-v0.1",
+  "revision": "b5c4e807f49c2d157b2e47c40b7f627cda47c2f2",
+  "developed_by": "win10",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2024-11-17"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "EVA-UNIT-01/EVA-Qwen2.5-7B-v0.1",
+    "relationship": "merge"
+   },
+   {
+    "id": "win10/Urdandi-Qwen2.5-7B",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 7615616512,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:46:00Z",
+  "registry_revision": "f84e8aec"
+ }
+}

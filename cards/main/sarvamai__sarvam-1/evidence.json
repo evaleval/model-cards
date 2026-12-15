@@ -1,0 +1,364 @@
+{
+ "model_id": "sarvamai/sarvam-1",
+ "requested_as": "sarvamai/sarvam-1",
+ "revision": "e9607337286ddf496d4a2562b194e489dcf3feea",
+ "run": {
+  "id": "2026-12-15T15-56-48Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "241bba6a",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 46,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 1906,
+    "completion_tokens": 1752,
+    "cost": 0.00066537296,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/sarvamai/sarvam-1",
+   "fetched_at": "2026-12-15T16:41:04Z",
+   "status": "fetched",
+   "sha256": "2abb7d048f3a3b2782cb048837bdede44a2e459f845921895ba9e18b333c8907",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/sarvamai/sarvam-1/resolve/e9607337286ddf496d4a2562b194e489dcf3feea/config.json",
+   "fetched_at": "2026-12-15T16:41:04Z",
+   "status": "fetched",
+   "sha256": "fe0b996cc08d3ad861e601048658b6437ec60370c154a7578bb4e6d23b37da08",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/sarvamai/sarvam-1/resolve/e9607337286ddf496d4a2562b194e489dcf3feea/README.md",
+   "fetched_at": "2026-12-15T16:41:04Z",
+   "status": "fetched, read",
+   "sha256": "015c5e0a978a5801dee56f861f988bacbc2ae1c3abf12aa36712fe15f9784317",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:49Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:49Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/sarvamai/sarvam-1"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/sarvamai/sarvam-1"
+  },
+  "identity.license": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no license"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/sarvamai/sarvam-1"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/sarvamai/sarvam-1/resolve/e9607337286ddf496d4a2562b194e489dcf3feea/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/sarvamai/sarvam-1"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/sarvamai/sarvam-1"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/sarvamai/sarvam-1/resolve/e9607337286ddf496d4a2562b194e489dcf3feea/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/sarvamai/sarvam-1"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 3,
+     "to": 3,
+     "line_from": 20,
+     "line_to": 20,
+     "section": [
+      "Sarvam-1"
+     ],
+     "quote": "It provides best in-class performance in 10 Indic languages (bn, gu, hi, kn, ml, mr, or, pa, ta, te) when compared with popular models like Gemma-2-2B and Llama-3.2-3B. It is also competitive against the much larger models like Llama-3.1-8B in these languages.",
+     "about": "model",
+     "value": [
+      "bn",
+      "gu",
+      "hi",
+      "kn",
+      "ml",
+      "mr",
+      "or",
+      "pa",
+      "ta",
+      "te"
+     ],
+     "url": "https://huggingface.co/sarvamai/sarvam-1/blob/e9607337286ddf496d4a2562b194e489dcf3feea/README.md?code=true#L20-L20"
+    },
+    {
+     "from": 9,
+     "to": 9,
+     "line_from": 28,
+     "line_to": 28,
+     "section": [
+      "Sarvam-1",
+      "Key Features"
+     ],
+     "quote": "- **Optimized for 10 Indian Languages**: Built from the ground up to support major Indian languages alongside English",
+     "about": "model",
+     "value": [
+      "en"
+     ],
+     "url": "https://huggingface.co/sarvamai/sarvam-1/blob/e9607337286ddf496d4a2562b194e489dcf3feea/README.md?code=true#L28-L28"
+    }
+   ],
+   "metadata_codes": [
+    "bn",
+    "en",
+    "gu",
+    "hi",
+    "kn",
+    "ml",
+    "mr",
+    "or",
+    "pa",
+    "ta",
+    "te"
+   ],
+   "url": "https://huggingface.co/api/models/sarvamai/sarvam-1"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/sarvamai/sarvam-1"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/sarvamai/sarvam-1"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/sarvamai/sarvam-1"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/sarvamai/sarvam-1"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/sarvamai/sarvam-1"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/sarvamai/sarvam-1"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/sarvamai/sarvam-1"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states several values for this model, and no rule picks one ({\"unit\": \"tokens\", \"value\": 2000000000000}, {\"unit\": \"tokens\", \"value\": 4000000000000})",
+   "passages": [
+    {
+     "from": 11,
+     "to": 11,
+     "line_from": 30,
+     "line_to": 30,
+     "section": [
+      "Sarvam-1",
+      "Key Features"
+     ],
+     "quote": "- **High-Quality Training Data**: Trained on a curated corpus of ~4 trillion tokens with 2 trillion high-quality Indic tokens",
+     "words": "~4 trillion",
+     "bound": "~",
+     "about": "model",
+     "value": {
+      "value": 4000000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/sarvamai/sarvam-1/blob/e9607337286ddf496d4a2562b194e489dcf3feea/README.md?code=true#L30-L30"
+    },
+    {
+     "from": 11,
+     "to": 11,
+     "line_from": 30,
+     "line_to": 30,
+     "section": [
+      "Sarvam-1",
+      "Key Features"
+     ],
+     "quote": "- **High-Quality Training Data**: Trained on a curated corpus of ~4 trillion tokens with 2 trillion high-quality Indic tokens",
+     "words": "2 trillion",
+     "about": "model",
+     "value": {
+      "value": 2000000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/sarvamai/sarvam-1/blob/e9607337286ddf496d4a2562b194e489dcf3feea/README.md?code=true#L30-L30"
+    }
+   ]
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 6,
+     "to": 7,
+     "line_from": 24,
+     "line_to": 24,
+     "section": [
+      "Sarvam-1"
+     ],
+     "quote": "*Note: This is a text-completion model. It is meant to be finetuned on downstream tasks, and cannot be used directly as a chat or an instruction-following model.*",
+     "about": "model",
+     "value": [
+      "pretrained-only"
+     ],
+     "url": "https://huggingface.co/sarvamai/sarvam-1/blob/e9607337286ddf496d4a2562b194e489dcf3feea/README.md?code=true#L24-L24"
+    }
+   ],
+   "url": "https://huggingface.co/sarvamai/sarvam-1/resolve/e9607337286ddf496d4a2562b194e489dcf3feea/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 2,
+   "first": "model-00001-of-00002.safetensors",
+   "url": "https://huggingface.co/api/models/sarvamai/sarvam-1"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/sarvamai/sarvam-1"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/sarvamai/sarvam-1"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

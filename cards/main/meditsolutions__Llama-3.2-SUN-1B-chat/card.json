@@ -1,0 +1,71 @@
+{
+ "identity": {
+  "model_id": "meditsolutions/Llama-3.2-SUN-1B-chat",
+  "revision": "af0dfce759ebf16446dff41229e1f73e0b34ac58",
+  "developed_by": "meditsolutions",
+  "model_type": "text-generation",
+  "license": "llama3.2",
+  "release_date": "2024-11-03"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "meta-llama/Llama-3.2-1B-Instruct",
+    "relationship": "quantized"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 1498482688,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": [
+   "argilla/OpenHermesPreferences",
+   "argilla/magpie-ultra-v0.1",
+   "argilla/Capybara-Preferences-Filtered",
+   "mlabonne/open-perfectblend",
+   "HuggingFaceTB/everyday-conversations-llama3.1-2k",
+   "WizardLMTeam/WizardLM_evol_instruct_V2_196k",
+   "ProlificAI/social-reasoning-rlhf"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:26:35Z",
+  "registry_revision": "f84e8aec"
+ }
+}

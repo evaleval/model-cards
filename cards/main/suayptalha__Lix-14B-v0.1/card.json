@@ -1,0 +1,69 @@
+{
+ "identity": {
+  "model_id": "suayptalha/Lix-14B-v0.1",
+  "revision": "90b2e584011275b068175b2df9401f2b848519df",
+  "developed_by": "suayptalha",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2025-03-06"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "sthenno-com/miscii-14b-0218",
+    "relationship": "merge"
+   },
+   {
+    "id": "wanlige/li-14b-v0.4",
+    "relationship": "merge"
+   },
+   {
+    "id": "wanlige/li-14b-v0.4-slerp0.1",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 14765947904,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:43:19Z",
+  "registry_revision": "f84e8aec"
+ }
+}

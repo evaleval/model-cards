@@ -1,0 +1,296 @@
+{
+ "model_id": "NousResearch/Yarn-Llama-2-13b-128k",
+ "requested_as": "NousResearch/Yarn-Llama-2-13b-128k",
+ "revision": "4e3e87a067f64f8814c83dd5e3bad92dcf8a2391",
+ "run": {
+  "id": "2026-12-15T15-56-46Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "d9170226",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 26,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 1608,
+    "completion_tokens": 411,
+    "cost": 0.00024191496,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/NousResearch/Yarn-Llama-2-13b-128k",
+   "fetched_at": "2026-12-15T16:27:01Z",
+   "status": "fetched",
+   "sha256": "84a0c0ae27c6b371773c1762d97afbee48e5e726c7d95eb3cae8dbff4b0f5df2",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/NousResearch/Yarn-Llama-2-13b-128k/resolve/4e3e87a067f64f8814c83dd5e3bad92dcf8a2391/config.json",
+   "fetched_at": "2026-12-15T16:27:01Z",
+   "status": "fetched",
+   "sha256": "e5e24293e09548af1a8088ae42f2739977e1902cb6682b7b3ebc48bb9b0c548d",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/NousResearch/Yarn-Llama-2-13b-128k/resolve/4e3e87a067f64f8814c83dd5e3bad92dcf8a2391/README.md",
+   "fetched_at": "2026-12-15T16:27:01Z",
+   "status": "fetched, read",
+   "sha256": "7421ecffc8e0af1cf8504b9cea1645f28b21709efe729c33da6bf815be9983f7",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2309.00071.txt",
+   "url": "https://arxiv.org/abs/2309.00071",
+   "status": "names the model",
+   "sha256_of_pdf": "e7c0268a796138460c6ba2f67a7cba5bd922c401aea94c1fcd09c4b76b883c85",
+   "fetched_at": "2026-11-23T02:32:16Z",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:47Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:47Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/NousResearch/Yarn-Llama-2-13b-128k"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/NousResearch/Yarn-Llama-2-13b-128k"
+  },
+  "identity.license": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no license"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/NousResearch/Yarn-Llama-2-13b-128k"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/NousResearch/Yarn-Llama-2-13b-128k/resolve/4e3e87a067f64f8814c83dd5e3bad92dcf8a2391/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/NousResearch/Yarn-Llama-2-13b-128k"
+  },
+  "specifications.num_parameters": {
+   "filled_by": null,
+   "reason": "the Hub record has no counts of the stored tensors"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/NousResearch/Yarn-Llama-2-13b-128k/resolve/4e3e87a067f64f8814c83dd5e3bad92dcf8a2391/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": null,
+   "reason": "the Hub record has no counts of the stored tensors"
+  },
+  "specifications.languages": {
+   "filled_by": null,
+   "reason": "neither the metadata nor the text of the README names a language for this model"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/NousResearch/Yarn-Llama-2-13b-128k"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/NousResearch/Yarn-Llama-2-13b-128k"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/NousResearch/Yarn-Llama-2-13b-128k"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/NousResearch/Yarn-Llama-2-13b-128k"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/NousResearch/Yarn-Llama-2-13b-128k"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/NousResearch/Yarn-Llama-2-13b-128k"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 20,
+     "to": 20,
+     "line_from": 41,
+     "line_to": 41,
+     "section": [
+      "Model Card: Nous-Yarn-Llama-2-13b-128k",
+      "Usage and Prompt Format"
+     ],
+     "quote": "There are no specific prompt formats as this is a pretrained base model.",
+     "about": "model",
+     "value": [
+      "pretrained-only"
+     ],
+     "url": "https://huggingface.co/NousResearch/Yarn-Llama-2-13b-128k/blob/4e3e87a067f64f8814c83dd5e3bad92dcf8a2391/README.md?code=true#L41-L41"
+    }
+   ],
+   "url": "https://huggingface.co/NousResearch/Yarn-Llama-2-13b-128k/resolve/4e3e87a067f64f8814c83dd5e3bad92dcf8a2391/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 3,
+   "first": "pytorch_model-00001-of-00003.bin",
+   "url": "https://huggingface.co/api/models/NousResearch/Yarn-Llama-2-13b-128k"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/NousResearch/Yarn-Llama-2-13b-128k"
+  },
+  "links.tech_report": {
+   "filled_by": "checked",
+   "papers": [
+    {
+     "arxiv_id": "2309.00071",
+     "url": "https://arxiv.org/abs/2309.00071",
+     "named_as": "Yarn-Llama-2-13b-128k",
+     "search": "exact name of the repository"
+    }
+   ]
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model. 1 answer of the reading model failed a check (see refused)"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/NousResearch/Yarn-Llama-2-13b-128k"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": [
+  {
+   "field": "links.code_repository",
+   "reason": "not a repository under a GitHub account with the developers' name",
+   "answer": {
+    "field": "links.code_repository",
+    "value": "https://github.com/jquesnelle/yarn",
+    "about": "model",
+    "passages": [
+     {
+      "from": 2,
+      "to": 2,
+      "line_from": 10,
+      "line_to": 11,
+      "section": [
+       "Model Card: Nous-Yarn-Llama-2-13b-128k"
+      ],
+      "quote": "[Preprint (arXiv)](https://arxiv.org/abs/2309.00071)  \n[GitHub](https://github.com/jquesnelle/yarn)"
+     }
+    ]
+   }
+  }
+ ]
+}

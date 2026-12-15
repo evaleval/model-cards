@@ -1,0 +1,463 @@
+{
+ "model_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+ "requested_as": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+ "revision": "2dc98e2afe4face0e4ce40972a915c45368bd34a",
+ "run": {
+  "id": "2026-12-15T15-56-48Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "599ada85",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 499,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 22189,
+    "completion_tokens": 2010,
+    "cost": 0.00272895896,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+   "fetched_at": "2026-12-15T16:32:12Z",
+   "status": "fetched",
+   "sha256": "a56915af5933022c7f19d6a9bec38a24c5aa36ea2774d21c90f3009afd673e57",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16/resolve/2dc98e2afe4face0e4ce40972a915c45368bd34a/config.json",
+   "fetched_at": "2026-12-15T16:32:12Z",
+   "status": "fetched",
+   "sha256": "699f34f0fc645d29ebffa5767fb59e6ae6ec98e3a4605485eb9913256d0df7e6",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16/resolve/2dc98e2afe4face0e4ce40972a915c45368bd34a/README.md",
+   "fetched_at": "2026-12-15T16:32:13Z",
+   "status": "fetched, read",
+   "sha256": "cade76c064eda90d4f53e12614f45816ae6cfe43dacc8a9410abcc2fc7a17e59",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2512.20848.txt",
+   "url": "https://arxiv.org/abs/2512.20848",
+   "status": "does not name the model",
+   "sha256_of_pdf": "91d0a294db6e42f00e7fcee50df5dcbf19a5264a11443d117a199b1065eb71f4",
+   "fetched_at": "2026-11-30T21:43:41Z",
+   "in_sources": false
+  },
+  {
+   "name": "arxiv-2512.20856.txt",
+   "url": "https://arxiv.org/abs/2512.20856",
+   "status": "does not name the model",
+   "sha256_of_pdf": "cc3456be539fdd4dd39d6f3614b1e89d34d0b5ba7801ae95aa1b5ac9061395ad",
+   "fetched_at": "2026-11-30T21:43:44Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:49Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:49Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license_name",
+   "declared_as": "other",
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "expert counts of the configuration",
+   "expert_keys": {
+    "n_routed_experts": 512,
+    "num_experts_per_tok": 22
+   },
+   "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16/resolve/2dc98e2afe4face0e4ce40972a915c45368bd34a/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16/resolve/2dc98e2afe4face0e4ce40972a915c45368bd34a/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 11,
+     "to": 11,
+     "line_from": 69,
+     "line_to": 69,
+     "section": [
+      "NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+      "Model Summary"
+     ],
+     "quote": "| **Supported Languages** | English, French, German, Italian, Japanese, Spanish, Chinese |",
+     "about": "model",
+     "value": [
+      "en",
+      "fr",
+      "de",
+      "it",
+      "ja",
+      "es",
+      "zh"
+     ],
+     "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16/blob/2dc98e2afe4face0e4ce40972a915c45368bd34a/README.md?code=true#L69-L69"
+    }
+   ],
+   "metadata_codes": [
+    "en",
+    "fr",
+    "es",
+    "it",
+    "de",
+    "ja",
+    "zh"
+   ],
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [
+    "enable_thinking"
+   ],
+   "marks": [
+    "</think>",
+    "<think>",
+    "reasoning_content"
+   ],
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": true,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states several values for this model, and no rule picks one ({\"unit\": \"tokens\", \"value\": 15573172908990}, {\"unit\": \"tokens\", \"value\": 25000000000000}). What it states about a base model does not count",
+   "passages": [
+    {
+     "from": 229,
+     "to": 229,
+     "line_from": 619,
+     "line_to": 627,
+     "section": [
+      "Training"
+     ],
+     "quote": "**Data Modality:** Text\n**The total size:** 15,573,172,908,990 Tokens\n**Total number of datasets:** 153\n**Dataset partition:** *Training [100%], testing [0%], validation [0%]*\n**Time period for training data collection:** 2013 to February 24, 2026\n**Time period for testing data collection:** 2013 to February 24, 2026\n**Time period for validation data collection:** 2013 to February 24, 2026\n**Data Collection Method by dataset:** Hybrid: Automated, Human, Synthetic\n**Labeling Method by dataset:** Hybrid: Automated, Human, Synthetic",
+     "words": "15,573,172,908,990",
+     "about": "model",
+     "value": {
+      "value": 15573172908990,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16/blob/2dc98e2afe4face0e4ce40972a915c45368bd34a/README.md?code=true#L619-L627"
+    },
+    {
+     "from": 235,
+     "to": 235,
+     "line_from": 629,
+     "line_to": 629,
+     "section": [
+      "Training"
+     ],
+     "quote": "The model was trained for approximately 25 trillion tokens.",
+     "words": "25 trillion",
+     "bound": "approximately",
+     "about": "model",
+     "value": {
+      "value": 25000000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16/blob/2dc98e2afe4face0e4ce40972a915c45368bd34a/README.md?code=true#L629-L629"
+    }
+   ],
+   "about_a_base_model": [
+    {
+     "from": 111,
+     "to": 111,
+     "line_from": 192,
+     "line_to": 192,
+     "section": [
+      "NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+      "Training Methodology"
+     ],
+     "quote": "* [NVIDIA-Nemotron-3-Super-120B-A12B-Base-BF16](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-Base-BF16) model was pre-trained for over 25T tokens using crawled and synthetic code, math, science, and general knowledge data.",
+     "words": "25T",
+     "bound": "over",
+     "about": "base",
+     "value": {
+      "value": 25000000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16/blob/2dc98e2afe4face0e4ce40972a915c45368bd34a/README.md?code=true#L192-L192"
+    }
+   ]
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states several values for this model, and no rule picks one (\"2025-06\", \"2026-02\"). The README speaks of a cutoff, so the chat template does not count",
+   "passages": [
+    {
+     "from": 25,
+     "to": 25,
+     "line_from": 93,
+     "line_to": 93,
+     "section": [
+      "NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+      "Model Overview"
+     ],
+     "quote": "* The post-training data has a cutoff date of February 2026.",
+     "words": "February 2026",
+     "about": "model",
+     "value": "2026-02",
+     "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16/blob/2dc98e2afe4face0e4ce40972a915c45368bd34a/README.md?code=true#L93-L93"
+    },
+    {
+     "from": 26,
+     "to": 26,
+     "line_from": 94,
+     "line_to": 94,
+     "section": [
+      "NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+      "Model Overview"
+     ],
+     "quote": "* The pre-training data has a cutoff date of June 2025.",
+     "words": "June 2025",
+     "about": "model",
+     "value": "2025-06",
+     "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16/blob/2dc98e2afe4face0e4ce40972a915c45368bd34a/README.md?code=true#L94-L94"
+    }
+   ],
+   "chat_template": {
+    "value": null,
+    "filled_by": null,
+    "reason": "the chat template names no cutoff"
+   }
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 116,
+     "to": 117,
+     "line_from": 195,
+     "line_to": 197,
+     "section": [
+      "NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+      "Training Methodology"
+     ],
+     "quote": "Stage 2: Supervised Fine-Tuning\n\n* The model was further fine-tuned on synthetic code, math, science, tool calling, instruction following, structured outputs, and general knowledge data.",
+     "about": "model",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16/blob/2dc98e2afe4face0e4ce40972a915c45368bd34a/README.md?code=true#L195-L197"
+    },
+    {
+     "from": 125,
+     "to": 125,
+     "line_from": 201,
+     "line_to": 201,
+     "section": [
+      "NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+      "Training Methodology"
+     ],
+     "quote": "Conversational quality was further refined through RLHF.",
+     "about": "model",
+     "value": [
+      "aligned"
+     ],
+     "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16/blob/2dc98e2afe4face0e4ce40972a915c45368bd34a/README.md?code=true#L201-L201"
+    }
+   ],
+   "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16/resolve/2dc98e2afe4face0e4ce40972a915c45368bd34a/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 50,
+   "first": "model-00001-of-00050.safetensors",
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 2 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 130,
+     "to": 130,
+     "line_from": 206,
+     "line_to": 206,
+     "section": [
+      "NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+      "Training Methodology"
+     ],
+     "quote": "The end-to-end training recipe is available in the [NVIDIA Nemotron Developer Repository](https://github.com/NVIDIA-NeMo/Nemotron).",
+     "about": "model",
+     "value": "https://github.com/NVIDIA-NeMo/Nemotron",
+     "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16/blob/2dc98e2afe4face0e4ce40972a915c45368bd34a/README.md?code=true#L206-L206"
+    }
+   ],
+   "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16/resolve/2dc98e2afe4face0e4ce40972a915c45368bd34a/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

@@ -1,0 +1,66 @@
+{
+ "identity": {
+  "model_id": "teknium/OpenHermes-13B",
+  "revision": "bcad6fff9f8591e091d2d57356a3f102197e8c5f",
+  "developed_by": "teknium",
+  "model_type": "text-generation",
+  "license": "mit",
+  "release_date": "2023-09-06"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "NousResearch/Llama-2-13b-hf",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": null,
+  "context_length": 4096,
+  "precision": null,
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": [
+   "teknium/openhermes"
+  ],
+  "training_data_size": {
+   "value": 242000,
+   "unit": "examples"
+  },
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:46:31Z",
+  "registry_revision": "f84e8aec"
+ }
+}

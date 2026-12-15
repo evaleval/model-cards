@@ -1,0 +1,85 @@
+{
+ "identity": {
+  "model_id": "ehristoforu/0109-test-32b-it",
+  "revision": "ebbcb75747a423a12d29aa03ddd1e20464eaaf74",
+  "developed_by": "ehristoforu",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2024-12-05"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Qwen/QwQ-32B-Preview",
+    "relationship": "merge"
+   },
+   {
+    "id": "Qwen/Qwen2.5-32B",
+    "relationship": "merge"
+   },
+   {
+    "id": "Qwen/Qwen2.5-32B-Instruct",
+    "relationship": "merge"
+   },
+   {
+    "id": "Qwen/Qwen2.5-Coder-32B",
+    "relationship": "merge"
+   },
+   {
+    "id": "fblgit/TheBeagle-v2beta-32B-MGS",
+    "relationship": "merge"
+   },
+   {
+    "id": "huihui-ai/QwQ-32B-Preview-abliterated",
+    "relationship": "merge"
+   },
+   {
+    "id": "tanliboy/lambda-qwen2.5-32b-dpo-test",
+    "relationship": "merge"
+   }
+  ],
+  "successors": [
+   "fluently-lm/FluentlyLM-Prinum"
+  ]
+ },
+ "specifications": {
+  "architecture_type": null,
+  "architecture_family": "qwen2",
+  "num_parameters": 32763876352,
+  "context_length": null,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "manual"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:12:14Z",
+  "registry_revision": "f84e8aec"
+ }
+}

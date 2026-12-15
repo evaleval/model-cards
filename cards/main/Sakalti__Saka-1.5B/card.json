@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "Sakalti/Saka-1.5B",
+  "revision": "33fe7226550102131b2a10cb38a86570c66a82b1",
+  "developed_by": "Sakalti",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2025-02-07"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Sakalti/SJT-1.5B-Alpha",
+    "relationship": "merge"
+   },
+   {
+    "id": "SakanaAI/TinySwallow-1.5B-Instruct",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 1777088000,
+  "context_length": 131072,
+  "precision": [
+   "F16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:35:39Z",
+  "registry_revision": "f84e8aec"
+ }
+}

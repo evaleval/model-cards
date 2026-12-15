@@ -1,0 +1,290 @@
+{
+ "model_id": "project-baize/baize-v2-13b",
+ "requested_as": "project-baize/baize-v2-13b",
+ "revision": "a3c4bbccca8b650700a49a225582c17bb49b446b",
+ "run": {
+  "id": "2026-12-15T15-56-44Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "3222fb5d",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 16,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 1474,
+    "completion_tokens": 2051,
+    "cost": 0.00071094296,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/project-baize/baize-v2-13b",
+   "fetched_at": "2026-12-15T16:33:29Z",
+   "status": "fetched",
+   "sha256": "d7c485f21f70e1f1aa0faa8c1945fa10374b87f89f438bea99bf1f6310c3a721",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/project-baize/baize-v2-13b/resolve/a3c4bbccca8b650700a49a225582c17bb49b446b/config.json",
+   "fetched_at": "2026-12-15T16:33:30Z",
+   "status": "fetched",
+   "sha256": "bc14d159151c9953af9c44c80b418a78ee36d2e354165b43124ba500804f10ce",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/project-baize/baize-v2-13b/resolve/a3c4bbccca8b650700a49a225582c17bb49b446b/README.md",
+   "fetched_at": "2026-12-15T16:33:30Z",
+   "status": "fetched, read",
+   "sha256": "b691ecd40cbcc5a96ee49f631722418c1967faa1e879e7f2d8262a16a08fc208",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2304.01196.txt",
+   "url": "https://arxiv.org/abs/2304.01196",
+   "status": "names the model",
+   "sha256_of_pdf": "e5bc693520c2dc32210f9178bb015ea36436aa10dcf4597f3469c31be3838e63",
+   "fetched_at": "2026-12-15T16:33:45Z",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:45Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:45Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/project-baize/baize-v2-13b"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/project-baize/baize-v2-13b"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/project-baize/baize-v2-13b"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/project-baize/baize-v2-13b"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/project-baize/baize-v2-13b/resolve/a3c4bbccca8b650700a49a225582c17bb49b446b/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/project-baize/baize-v2-13b"
+  },
+  "specifications.num_parameters": {
+   "filled_by": null,
+   "reason": "the Hub record has no counts of the stored tensors"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/project-baize/baize-v2-13b/resolve/a3c4bbccca8b650700a49a225582c17bb49b446b/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": null,
+   "reason": "the Hub record has no counts of the stored tensors"
+  },
+  "specifications.languages": {
+   "filled_by": null,
+   "reason": "neither the metadata nor the text of the README names a language for this model"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/project-baize/baize-v2-13b"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/project-baize/baize-v2-13b"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/project-baize/baize-v2-13b"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/project-baize/baize-v2-13b"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/project-baize/baize-v2-13b"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 10,
+     "to": 10,
+     "line_from": 20,
+     "line_to": 20,
+     "section": [
+      "What's Baize?"
+     ],
+     "quote": "This model is a **13B Baize-v2**, trained with supervised fine-tuning (SFT) and self-distillation with feedback (SDF).",
+     "about": "model",
+     "value": [
+      "instruction-tuned",
+      "distilled"
+     ],
+     "url": "https://huggingface.co/project-baize/baize-v2-13b/blob/a3c4bbccca8b650700a49a225582c17bb49b446b/README.md?code=true#L20-L20"
+    }
+   ],
+   "url": "https://huggingface.co/project-baize/baize-v2-13b/resolve/a3c4bbccca8b650700a49a225582c17bb49b446b/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 3,
+   "first": "pytorch_model-00001-of-00003.bin",
+   "url": "https://huggingface.co/api/models/project-baize/baize-v2-13b"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/project-baize/baize-v2-13b"
+  },
+  "links.tech_report": {
+   "filled_by": "checked",
+   "papers": [
+    {
+     "arxiv_id": "2304.01196",
+     "url": "https://arxiv.org/abs/2304.01196",
+     "named_as": "Baize-v2-13B",
+     "search": "exact name of the repository"
+    }
+   ]
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 5,
+     "to": 5,
+     "line_from": 14,
+     "line_to": 14,
+     "section": [
+      "⚠️Warning"
+     ],
+     "quote": "We recommend checking out our [GitHub](https://github.com/project-baize/baize) to find the best way to use Baize with our demo or Fastchat.",
+     "about": "family",
+     "value": "https://github.com/project-baize/baize",
+     "url": "https://huggingface.co/project-baize/baize-v2-13b/blob/a3c4bbccca8b650700a49a225582c17bb49b446b/README.md?code=true#L14-L14"
+    }
+   ],
+   "url": "https://huggingface.co/project-baize/baize-v2-13b/resolve/a3c4bbccca8b650700a49a225582c17bb49b446b/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/project-baize/baize-v2-13b"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

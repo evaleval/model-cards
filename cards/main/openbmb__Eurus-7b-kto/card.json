@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "openbmb/Eurus-7b-kto",
+  "revision": "c78e641e893595b9ac95fe1ba607e60252108dfb",
+  "developed_by": "openbmb",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-04-01"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 7241732096,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "openbmb/UltraFeedback",
+   "openbmb/UltraInteract_pair"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2404.02078"
+  ],
+  "code_repository": [
+   "https://github.com/OpenBMB/Eurus"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:28:02Z",
+  "registry_revision": "f84e8aec"
+ }
+}

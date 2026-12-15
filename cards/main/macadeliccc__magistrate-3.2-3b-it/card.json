@@ -1,0 +1,68 @@
+{
+ "identity": {
+  "model_id": "macadeliccc/magistrate-3.2-3b-it",
+  "revision": "aa350e8731f9850ac65b5ca62842887c492dc857",
+  "developed_by": "macadeliccc",
+  "model_type": "text-generation",
+  "license": "llama3.2",
+  "release_date": "2024-10-01"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "macadeliccc/magistrate-3.2-3b-base",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 3212755968,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "teknium/OpenHermes-2.5",
+   "NousResearch/hermes-function-calling-v1",
+   "arcee-ai/The-Tome",
+   "cognitivecomputations/SystemChat-2.0"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:28:19Z",
+  "registry_revision": "f84e8aec"
+ }
+}

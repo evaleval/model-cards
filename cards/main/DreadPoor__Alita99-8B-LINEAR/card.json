@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "DreadPoor/Alita99-8B-LINEAR",
+  "revision": "8e3ccbdddeb43528772bc612ba3f8d03fe4052ce",
+  "developed_by": "DreadPoor",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-11-25"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "DreadPoor/Heart_Stolen-8B-Model_Stock",
+    "relationship": "merge"
+   },
+   {
+    "id": "grimjim/Llama-3-Instruct-abliteration-LoRA-8B",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 8030261248,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:05:37Z",
+  "registry_revision": "f84e8aec"
+ }
+}

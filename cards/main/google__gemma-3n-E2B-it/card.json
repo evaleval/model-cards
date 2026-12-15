@@ -1,0 +1,65 @@
+{
+ "identity": {
+  "model_id": "google/gemma-3n-E2B-it",
+  "revision": "5e092ebca197cdcd8d8b195040accf22693501bc",
+  "developed_by": "google",
+  "model_type": "image-text-to-text",
+  "license": "gemma",
+  "release_date": "2025-06-12"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "google/gemma-3n-E4B-it",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": null,
+  "architecture_family": "gemma3n",
+  "num_parameters": 5439438272,
+  "context_length": null,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text",
+   "image",
+   "audio",
+   "video"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": {
+   "value": 11000000000000,
+   "unit": "tokens"
+  },
+  "data_cutoff": "2024-06",
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "manual"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:16:13Z",
+  "registry_revision": "f84e8aec"
+ }
+}

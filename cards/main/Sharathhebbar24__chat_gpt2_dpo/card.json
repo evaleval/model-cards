@@ -1,0 +1,62 @@
+{
+ "identity": {
+  "model_id": "Sharathhebbar24/chat_gpt2_dpo",
+  "revision": "f4a41f2c058c6b4087e1c0196d1279a38dd1f060",
+  "developed_by": "Sharathhebbar24",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-01-24"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "gpt2",
+  "num_parameters": 124439808,
+  "context_length": 1024,
+  "precision": [
+   "F32"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": [
+   "HuggingFaceH4/ultrachat_200k",
+   "Intel/orca_dpo_pairs"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned",
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:40:16Z",
+  "registry_revision": "f84e8aec"
+ }
+}

@@ -1,0 +1,66 @@
+{
+ "identity": {
+  "model_id": "SaisExperiments/Not-So-Small-Alpaca-24B",
+  "revision": "870c4d17238b872e25bf43654f013fec61efd9dd",
+  "developed_by": "SaisExperiments",
+  "model_type": null,
+  "license": "apache-2.0",
+  "release_date": "2025-02-07"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "mistralai/Mistral-Small-24B-Base-2501",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 23572403200,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": null,
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "anthracite-org/kalo-opus-instruct-22k-no-refusal"
+  ],
+  "training_data_size": {
+   "value": 6000000,
+   "unit": "tokens"
+  },
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:43:14Z",
+  "registry_revision": "f84e8aec"
+ }
+}

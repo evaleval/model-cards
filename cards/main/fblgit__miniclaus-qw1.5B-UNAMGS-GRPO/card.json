@@ -1,0 +1,65 @@
+{
+ "identity": {
+  "model_id": "fblgit/miniclaus-qw1.5B-UNAMGS-GRPO",
+  "revision": "2cece3ef7556d100b194107e72cf46dd6ac04bc3",
+  "developed_by": "fblgit",
+  "model_type": "text-generation",
+  "license": "qwen",
+  "release_date": "2025-02-03"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "fblgit/miniclaus-qw1.5B-UNAMGS",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 1543714304,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": [
+   "openai/gsm8k"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:09:14Z",
+  "registry_revision": "f84e8aec"
+ }
+}

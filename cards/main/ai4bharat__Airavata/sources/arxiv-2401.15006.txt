@@ -1,0 +1,1289 @@
+Technical Report
+
+A IRAVATA : I NTRODUCING H INDI I NSTRUCTION - TUNED LLM
+Jay Gala1
+
+Jaavid Aktar Husain1,3
+
+Aswanth Kumar4
+
+Mohammed Safi Ur Rahman Khan1
+
+Diptesh Kanojia5
+
+Ratish Puduppully6
+
+Mitesh M. Khapra1,2
+
+Rudra Murthy8
+
+Anoop Kunchukuttan1,2,9
+
+1
+4
+
+arXiv:2401.15006v2 [cs.CL] 26 Feb 2024
+
+Thanmay Jayakumar1
+Raj Dabre7
+
+Nilekani Centre at AI4Bharat
+Flipkart
+
+5
+
+University of Surrey
+
+2
+
+IIT Madras
+
+3
+
+*
+
+7
+
+6
+
+A STAR
+
+IIIT D&M Kancheepuram
+NICT
+
+8
+
+IBM Research
+
+9
+
+Microsoft
+
+https://ai4bharat.github.io/airavata
+
+Figure 1: Image Courtesy: DALL-E 3 (Betker et al., 2023).
+
+1
+
+I NTRODUCTION
+
+The recent year has witnessed tremendous interest and activity in the world of Large Language Models (LLMs). LLMs hold the potential to unlock exciting applications in artificial intelligence due to
+their ability to comprehend complex natural language instructions and excel in a broad spectrum
+of tasks involving language, knowledge, reasoning, and creative generation. To foster research, innovation, and widespread adoption, an open ecosystem is essential. We have observed significant
+advancements in this area with the launch of models like Llama 2 (Touvron et al., 2023) and Mistral
+(Jiang et al., 2023), as well as their instruction-tuned variants such as Llama 2 Chat (Touvron et al.,
+2023), Mistral-Instruct (Jiang et al., 2023), and Zephyr (Tunstall et al., 2023), among others. Major
+progress has also been made in developing datasets for pre-training such as RedPajama (Computer,
+2023)), instruction tuning (e.g., Alpaca (Taori et al., 2023), UltraChat (Ding et al., 2023), Dolly
+(Conover et al., 2023), OpenAssistant (Köpf et al., 2023), LMSYS-Chat (Zheng et al., 2023a)), and
+evaluation benchmarks (e.g., AlpacaEval (Dubois et al., 2023), MT-Bench (Zheng et al., 2023b)).
+However, most of these advancements have been predominantly centered around the English language.
+There is limited support for Indian languages, which can be attributed to the incidental inclusion
+of some Indian language data that slipped through the data filters during the pre-training of these
+language models. However, the representation of data, the efficacy of tokenizers, and task performance for Indian languages are considerably behind that of English. The performance in Indian
+1
+
+Technical Report
+
+languages, even on closed-source models such as ChatGPT (OpenAI, 2022), GPT-4 (Achiam et al.,
+2023), and others, is inferior compared to English (Ahuja et al., 2023). Therefore, there is an urgent
+need to develop a similar ecosystem of tools, models, and datasets for Indian languages to foster
+research and innovation. In pursuit of this objective, the recent collaboration with Sarvam AI led to
+release of OpenHathi (SarvamAI, 2023), an open-source foundational model for Hindi, developed
+by extending Llama 2 (Touvron et al., 2023).
+Today, we announce the next step – an initial release of “Airavata”, an instruction-tuned model
+for Hindi built upon finetuning OpenHathi (SarvamAI, 2023) with diverse, instruction-tuning Hindi
+datasets to make it better suited for assistive tasks.
+Along with the model, we also share the instruction tuning datasets1 to enable further research for
+IndicLLMs. We rely on human-curated, license-friendly instruction-tuned datasets to build “Airavata”. We do not use data generated from proprietary models like GPT-4 (Achiam et al., 2023), etc.
+We think this is a more sustainable way of building instruction-tuned models at scale for most Indic
+languages, where relying on distilled data from commercial models would increase costs and restrict
+their free usage in downstream applications due to licensing restrictions.
+We also compile a collection of evaluation benchmarks2 along with an evaluation framework to
+compare various LLMs for their abilities on diverse tasks when instructed in Hindi. Using this
+benchmark and human judgments, we compare different LLMs to quantify the current state of their
+Hindi capabilities. We conduct a detailed analysis of Airavata’s performance on various Natural
+Language Understanding (NLU) and Natural Language Generation (NLG) tasks and find that the
+instruction fine-tuning helps align the model to various NLU tasks. There is significant potential for
+improvement in NLG tasks, which require the creation of larger, more diverse instruction datasets
+as well as innovations in aligning English model representations to Hindi representations to drive
+better cross-lingual transfer.
+
+2
+
+I NSTRUCTION T UNING DATASET C REATION
+
+High-quality instruction tuning datasets are important for the good performance of LLMs. However, there are few diverse datasets for Hindi. Following Wei et al. (2023), we rely on translating
+high-quality English-supervised instruction-tuning datasets into Hindi. We use IndicTrans2 (Gala
+et al., 2023), the state-of-the-art open-source MT model for Indian languages, for translation. Some
+previous works (Li et al., 2023; Wei et al., 2023) have used ChatGPT (OpenAI, 2022) to translate instructions and/or generate responses into Hindi to better use context during translation (IndicTrans2
+and most MT models are sentence-level). However, this is not cost-effective, and the translation
+quality of ChatGPT (OpenAI, 2022) is lower than IndicTrans2 (Gala et al., 2023), and its generation
+quality in Hindi might not be up to the mark (Ahuja et al., 2023). A future avenue of work would be
+improving translation quality when document context is available.
+We sample examples from different datasets listed in Table 1 to ensure balanced representations
+across all the tasks while fitting into our instruction tuning budget. We translate the instructions,
+input, and outputs into Hindi. This results in a total of 404k examples spanning English and Hindi
+language. The translated Hindi examples were filtered to retain high-quality examples. Specifically,
+examples were retained only when the chrF++ score (Popović, 2017) between the back-translated
+example and the corresponding English example was 50 or above. The final dataset used for instruction tuning contains 385k examples. Table 1 shows the details of the final training dataset. The
+dataset is available on the HuggingFace Hub.3
+We also create two native Hindi Instruction datasets:
+• wikiHow: wikiHow4 is an online wiki-style platform that serves as a valuable resource for a diverse array of how-to articles spanning numerous topics. The articles on the platform are humanmoderated, ensuring a high-quality standard. The questions users pose in these articles closely
+1
+
+https://huggingface.co/datasets/ai4bharat/indic-instruct-data-v0.1
+https://huggingface.co/collections/ai4bharat/airavata-evaluation-suite
+-65b13b7b68165de71ba0b333
+3
+https://huggingface.co/datasets/ai4bharat/indic-instruct-data-v0.1
+4
+https://www.wikihow.com/Main-Page
+2
+
+2
+
+Technical Report
+
+Unfiltered
+
+Dataset
+
+Filtered
+
+English
+
+Hindi
+
+English
+
+Hindi
+
+FLAN-v2 (Longpre et al., 2023)
+Anthropic-HHH (Bai et al., 2022)
+Dolly (Conover et al., 2023)
+OpenAssistant (Köpf et al., 2023)
+LymSys-Chat (Zheng et al., 2023a)
+WikiHow
+Anudesh
+
+67,463
+5,000
+15,011
+19,945
+50,000
+20,400
+5,234
+
+67,463
+5,000
+15,011
+20,128
+50,000
+6,055
+7,577
+
+67,463
+5,000
+15,011
+19,945
+50,000
+20,400
+5,234
+
+65,228
+4,911
+14,880
+16384
+37,422
+6,055
+7,577
+
+Total
+
+183,053
+
+171,234
+
+183,053
+
+152,457
+
+Table 1: Instruction Fine-tuning Training Dataset Details
+
+align with potential use cases for this model, making it a rich resource for training models. Additionally, this might also help induce reasoning capabilities and generate logical step-by-step
+responses. We curate around 20k and 6k articles in English and Hindi, respectively, resulting in
+a total of around 27k articles. We currently formulate the data as a completion task given either
+question or question along with a few initial steps. The dataset is released under the CC-0 license.
+• Anudesh: Anudesh is a crowd-sourced collection of prompts accompanied by responses generated from the Llama 2 70B model (Touvron et al., 2023). Participants are provided with clear
+guidelines detailing the nature of the interaction required, including the specific language to be
+employed. These languages encompass a range that includes Indic languages, English, transliterated Indic, as well as a blend of Indic and English in a code-mixed format. Contributors craft their
+prompts in adherence to these directives and the specified language criteria. Subsequently, these
+prompts are then paired with the corresponding translated outputs from the Llama 2 70B model
+(Touvron et al., 2023). The dataset is released under CC-BY-4.0 license. More details about the
+interactions will be released soon.
+We provide a brief description of all the existing instruction datasets used in addition to the above
+(and corresponding licenses) below:
+• FLAN-v2 (Longpre et al., 2023): A collection of NLP tasks that combines a number of existing
+NLP datasets with various data augmentations, introduced by Chung et al. (2022). We sample
+around 67K examples for our training mixture. The dataset is released under the Apache-2.0
+license.
+• Anthropic-HHH (Bai et al., 2022): A collection of human-collected preference data for aligning
+the models to be helpful and harmless. We sample 5K conversations from the “chosen" column
+for our training mixture. The dataset is released under the MIT license.
+• Dolly (Conover et al., 2023): A corpus of more than 15K records generated by thousands of
+Databricks employees to enable LLMs to exhibit the magical interactivity of ChatGPT. The dataset
+is released under the CC-BY-SA-3.0 license.
+• OpenAssistant (Köpf et al., 2023): A collection of human-generated, human-annotated assistantstyle conversation corpus consisting of 38K messages, resulting in over 3K conversation trees and
+around 20K conversations. The dataset is released under the Apache-2.0.
+• LymSys-Chat (Zheng et al., 2023a): A collection of 1M real-world conversations spanning 25
+SOTA LLMs similar to OpenAssistant (Köpf et al., 2023). We sample 50K conversations for
+our training mixture. The dataset is released under the LMSYS-Chat-1M Dataset License Agreement.5
+• NMT (Gala et al., 2023): A multi-domain human-annotated dataset containing 50K bitext
+English-Hindi translation pairs from BPCC-Human (Gala et al., 2023) to enable better crosslingual transfer. The dataset is released under the CC-BY-4.0 license.
+5
+https://huggingface.co/datasets/lmsys/lmsys-chat-1m#lmsys-chat-1m-dat
+aset-license-agreement
+
+3
+
+Technical Report
+
+Hyper-Parameter
+
+Value
+
+LoRA Rank
+LoRA alpha
+LoRA Dropout
+LoRA Target Modules
+
+16
+32
+0.05
+q_proj, v_proj, k_proj, gate_proj
+up_proj, down_proj
+4
+5e-4
+128
+bfloat16
+
+Epochs
+Learning rate
+Batch Size
+Floating Point Precision
+
+Table 2: Hyperparameters for Fine-tuning
+
+3
+
+S UPERVISED F INE - TUNING
+
+We fine-tune the OpenHathi model using the above-compiled datasets. We perform parameterefficient fine-tuning with LoRA (Hu et al., 2022). The hyperparameters used are listed in the Table 2.
+During fine-tuning, the loss was computed only for the output tokens. We used the OpenInstruct
+framework6 for fine-tuning and customizing it for our requirements (our custom version is available
+as IndicInstruct7 ). One fine-tuning example corresponds to one example in the dataset. However,
+this is suboptimal since many tokens are wasted as padding tokens. We plan to optimize this process
+by packing multiple dataset examples into a single fine-tuning example (Iyer et al., 2022; Krell et al.,
+2023).
+3.1
+
+F ULL VS . L O RA FINETUNING
+
+There are two prevalent methods for instruction fine-tuning for LLMs: Full fine-tuning and LoRA.
+Full fine-tuning (FFT) involves updating all the model parameters, whereas LoRA (Hu et al., 2022)
+fine-tuning involves introducing a small set of additional parameters and only updating them. We
+perform an ablation study to examine both the fine-tuning strategies to train two models, one employing full fine-tuning and the other by LoRA fine-tuning. For the context of this ablation study,
+we consider the FLAN v2 (Longpre et al., 2023) subset from our instruction dataset spanning English and Hindi. For our evaluation, we used a subset of NLU tasks in Hindi, along with BoolQ
+(Clark et al., 2019) and MMLU (Hendrycks et al., 2021) tasks in English, as development sets to
+decide between full fine-tuning and LoRA fine-tuning (Figure 2). We observed that FFT models
+outperform the OpenHathi base model (SarvamAI, 2023) in IndicCopa (Doddapaneni et al., 2022)
+and IndicXParaphrase (Doddapaneni et al., 2022) tasks. However, the FFT model performed poorly
+on English tasks compared to the base model as well as the LoRA fine-tuned model. LoRA finetuned model demonstrated improvements or similar performance as the OpenHathi base model on
+both Hindi NLU and English tasks. As a result, we decided to proceed with LoRA fine-tuning for
+training our final model. We report results on the LoRA fine-tuned final model in the subsequent
+section.
+3.2
+
+M ODEL S ELECTION
+
+We fine-tune the OpenHathi model for 4 epochs and save the model after each epoch. We evaluate
+the checkpoint of each epoch on the dev set (IndicSentiment, IndicCOPA, IndicXNLI, and IndicQA
+from IndicXTREME (Doddapaneni et al., 2022), and Flores devtest (Goyal et al., 2021; Costa-jussà
+et al., 2022)) and compare the average performance. We observe that the checkpoint of epoch 3
+performs well on NLU tasks, while the checkpoint of epoch 4 performs well on NLG tasks. We
+perform checkpoint averaging, where we interpolate the weights of the above two checkpoints to
+obtain a model that performs well across both NLU and NLG tasks. We found the best interpolation
+factor to be around 0.6.
+6
+7
+
+https://github.com/allenai/open-instruct
+https://github.com/AI4Bharat/IndicInstruct
+
+4
+
+Technical Report
+
+Figure 2: Ablation experiment to understand the performance gaps between Full fine-tuning and
+LoRA fine-tuning across a mix of English and Hindi NLU tasks.
+
+interpolated weights = 0.6 × checkpoint3 + (1 − 0.6) × checkpoint4
+
+4
+
+E VALUATION ON NLP B ENCHMARKS
+
+We evaluate our model on the standard NLU and NLG benchmarks, which include native Hindi test
+sets from IndicXTREME (Doddapaneni et al., 2022) and Indic NLG Suite (Kumar et al., 2022).
+Further, to test the knowledge and reasoning capabilities of the model in Hindi, we translate the
+English benchmarks such as MMLU (Hendrycks et al., 2021), Hellaswag (Zellers et al., 2019),
+ARC (Clark et al., 2018), Winogrande (Sakaguchi et al., 2020) and BoolQ (Clark et al., 2019) and
+use these to evaluate our final model. The IndicTrans2 (Gala et al., 2023) model was employed for
+translating the benchmarks. Although this is not the perfect evaluation setup however, due to limited
+resources, we rely on this method as a proxy indicator for assessing trends in the performance of
+the model in terms of reasoning capabilities in Hindi. An important future direction would involve
+creating equivalent benchmarks in the native language instead of solely relying on translations.
+4.1
+
+R ESULTS
+
+Tables 3 to 6 shows the comparison of Airavata with the base model (OpenHathi) and the translatetest baseline using the Llama 2 7B Chat model. In the translate-test approach, the Hindi input is
+translated into English using the IndicTrans2 model and is used as a prompt to the Llama 2 7B
+Chat model. We observe that Airavata significantly outperforms the OpenHathi model on most
+tasks, demonstrating that fine-tuning on the IndicInstruct dataset helps align the base model to a
+variety of tasks. Moreover, the performance of the translate-test approach with the Llama 2 7B Chat
+model has a lot of variance, while Airavata consistently performs well across tasks. OpenHathi
+and Airavata exhibit comparable performance in the translation task. OpenHathi benefits from its
+extensive training on parallel corpora, resulting in a highly proficient base model for the translation
+task. We observe mixed results on generation tasks, indicating the scope for further improvement
+of Airvata, especially in open-ended text generation capabilities. Table 4 shows the performance of
+Airavata and other models on English test sets and the respective machine-translated Hindi test set.
+We observe a 5-15 point performance gap between the English baseline and the respective Hindi
+5
+
+Technical Report
+
+baseline across various tasks for both OpenHathi and Airavata models. This indicates limited crosslingual transfer of English knowledge to Hindi, highlighting the need for future research to improve
+cross-lingual alignment to maximize knowledge transfer between English and Hindi.
+0-Shot
+OpenHathi
+IndicSentiment
+IndicCopa
+IndicXNLI
+IndicXParaphrase
+
+5-Shot
+
+Llama2 7B Chat
+Llama2 7B Chat
+Airavata OpenHathi
+Airavata
+(translate-test)
+(translate-test)
+97.85
+76.53
+23.67
+09.54
+
+72.89
+68.69
+16.67
+71.72
+
+95.81
+63.75
+73.26
+76.53
+
+98.43
+78.34
+47.96
+48.56
+
+96.59
+42.77
+42.25
+66.67
+
+97.01
+72.97
+74.70
+69.87
+
+Table 3: F1 scores on Indic NLU and Commonsense Reasoning tasks
+0-Shot
+
+Variant
+
+5-Shot
+
+OpenHathi Airavata OpenHathi Airavata
+MMLU
+
+English
+Hindi (Translated)
+
+36.16
+32.27
+
+41.39
+34.96
+
+40.12
+35.13
+
+43.28
+36.00
+
+BoolQ
+
+English
+Hindi (Translated)
+
+52.63
+58.56
+
+73.00
+64.50
+
+64.46
+65.69
+
+62.02
+51.47
+
+ARC Easy
+
+English
+Hindi (Translated)
+
+57.28
+44.28
+
+70.50
+54.00
+
+62.12
+49.87
+
+71.04
+54.84
+
+Arc Challenge
+
+English
+Hindi (Translated)
+
+39.85
+32.68
+
+45.90
+35.92
+
+46.25
+36.60
+
+48.29
+36.26
+
+Hella Swag
+
+English
+Hindi (Translated)
+
+31.48
+25.59
+
+34.37
+25.37
+
+32.45
+24.85
+
+36.83
+24.84
+
+Winogrande
+
+English
+
+49.17
+
+49.72
+
+-
+
+-
+
+Table 4: Accuracy on English NLU and Commonsense Reasoning tasks and its translated variants
+
+Metric
+
+0-Shot
+
+5-shot
+
+OpenHathi Airavata OpenHathi Airavata
+Flores
+IN22-Gen
+
+chrF++
+
+55.41
+
+54.82
+
+54.98
+
+54.24
+
+BLEURT
+
+0.7103
+
+0.6970
+
+0.7115
+
+0.7084
+
+chrF++
+
+54.23
+
+53.78
+
+54.53
+
+52.81
+
+BLEURT
+
+0.7156
+
+0.7012
+
+0.7181
+
+0.7037
+
+Table 5: chrF++ and BLEURT scores on English-Hindi translation task
+
+5
+
+H UMAN E VALUATION
+
+We assess Airavata using authentic prompts provided by real users, evaluating its performance across
+five distinct abilities outlined in Table 7.
+We define a set of intents and domains of focus, which are then provided to users, along with clear
+instructions on the type of prompts they should construct. More details about the benchmark will be
+released soon.
+Along with Airavata, we also evaluate ChatGPT (OpenAI, 2022), GPT-4 (Achiam et al., 2023) and
+BactrianX-llama-7B (Li et al., 2023) models for the same abilities. BactrianX-llama-7B is an instructed fine-tuned model for Hindi directly fine-tuned with the Llama base model on a multilingual
+instruction dataset. This multilingual instruction dataset consisted of machine-translated instructions
+6
+
+Technical Report
+
+1-shot
+Metric
+
+Llama 2 7B Chat
+OpenHathi
+Airavata
+(translate-test)
+
+Indic QA (No Context)
+
+F1
+
+17
+
+4.58
+
+21.01
+
+Indic QA (With Context)
+
+F1
+
+20.69
+
+19.59
+
+37.69
+
+Rouge L
+
+11.26
+
+23.06
+
+12.32
+
+BLEURT
+
+0.4682
+
+0.4590
+
+0.3793
+
+Rouge L
+
+20.45
+
+41.01
+
+10.66
+
+BLEURT
+
+0.5185
+
+0.6415
+
+0.4279
+
+Indic Headline
+IndicWikiBio
+
+Table 6: F1, Rouge L and BLEURT scores on Indic NLG tasks
+AbilityName
+
+Ability
+
+Long
+
+Ability to generate long-form text like writing essays, speeches, reports, etc.
+
+Fact-Ops
+
+Ability to give factual opinions and explanations like seeking recommendations,
+seeking advice, opinions, explanations, etc.
+
+Content
+
+Ability to make content accessible like summarizations, layman
+explanations, etc
+
+Lang-Creativity Ability to be creative in language like finding anagrams, rhyming words,
+vocabulary enhancement, etc
+Culture
+
+Ability to answer questions related to Indian Culture.
+
+Table 7: Description of abilities to test through human evaluation
+
+from Alpaca (Taori et al., 2023) and Dolly (Conover et al., 2023) datasets, followed by response generation from ChatGPT (OpenAI, 2022). Annotators were presented with a prompt and a randomly
+selected response from any of the models and were instructed to provide ratings based on the metrics
+outlined in Table 8.
+In addition to the above metrics, we also ask the human evaluators to give a final score on the likert
+scale of 1 to 5, reflecting their overall satisfaction with the response.
+We sample a set of 50 prompts8 covering various intents and domains (more details about the benchmark will be made available soon) and generate the responses from all three models. The promptresponse pairs were shuffled randomly and anonymized, ensuring no indication of the generating
+model, before being presented to the annotators for evaluation. Annotators were instructed to assess
+responses strictly adhering to the aforementioned rubrics. We report the various results in Figures 3
+to 5.
+8
+
+https://huggingface.co/datasets/ai4bharat/human-eval
+
+Metric
+
+Details
+
+Range
+
+IFA: Instruction Fol- This assesses the model’s ability to accurately and effectively following Ability
+low the instructions provided in the prompt
+
+0-2
+
+CNS: Closeness to This assesses how naturally and fluently the model’s responses
+Native Speaker
+align with the way a native Hindi speaker would express the same
+ideas.
+
+0-2
+
+CQ: Content Qual- This evaluates the response in terms of its factual accuracy, logical
+ity
+flow of ideas, and overall informational relevance.
+
+0-2
+
+Table 8: Rubrics for Human Evaluation
+7
+
+Technical Report
+
+Figure 3: Average satisfaction scores for various models based on a Likert scale between 1 and 5
+reported by Human annotators.
+
+Figure 4: Human evaluation scores for assessing the instruction following and content generation
+abilities of the models based on the rubrics described in Table 8.
+
+Our observations suggest that while Airavata still trails significantly behind GPT-4 in terms of its
+ability to follow instructions and the quality of its content, it performs relatively better when generating natural-sounding Hindi content compared to both GPT-4 and ChatGPT. Notably, Airavata
+outperforms the BactrianX-llama-7B model by a significant margin. This difference in performance
+can be attributed to a lack of vocabulary expansion in BactrainX-llama-7B to accommodate addi8
+
+Technical Report
+
+Figure 5: Fine-grained human evaluation of content generation abilities of the models described in
+Table 7.
+
+tional Hindi tokens and its lack of continual pre-training in Hindi. Furthermore, BactrainX-llama-7B
+may be trained on a lower-quality dataset for instruction tuning that was completely generated using
+ChatGPT. The OpenHathi model and Airavata, however, have addressed these shortcomings and
+show substantial improvements over the BactrainX-llama-7B model. We discuss these performance
+trends across various capabilities in more detail below.
+The findings indicate that amongst all abilities, Airavata particularly excels in providing factual
+opinions and explanations, as demonstrated by the earlier examples. However, the model struggles
+with tasks demanding creative language usage, as our SFT data lacks components emphasizing creativity. When comparing GPT-4 and ChatGPT (GPT-3.5) performance, GPT-4 generally surpasses
+the latter in knowledge-intensive or creativity-demanding tasks. Nevertheless, it’s noteworthy that
+ChatGPT either outperforms or is comparable in tasks emphasizing language generation, such as
+long-form content creation, offering factual opinions, and ensuring content accessibility.
+We acknowledge that our current human evaluation is not robust and thorough due to the limited
+number of prompts in our set and each prompt and response pair being evaluated by only one annotator. However, our evaluation still offers valuable preliminary insights that will inform our efforts
+to improve the model. Expanding the instruction dataset to include content covering a diverse range
+of abilities can help improve the model’s capabilities. At the same time, it is important to acknowledge that a significant portion of knowledge stems from English, which possesses the most
+extensive knowledge repository. Therefore, achieving better cross-lingual alignment between Hindi
+and English representations is essential for accurately answering factual questions and minimizing
+erroneous responses.
+
+6
+
+T OXICITY AND M ISINFORMATION
+
+We evaluate Airavata, OpenHathi, and Llama2-7B models with publicly available benchmark
+datasets, in both 0-shot and 5-shot settings. Our evaluation provides insights into key dimensions
+for LM safety. Multilingual HateCheck (MHC) is a suite of functional tests for hate speech detection and we use its Hindi subset (Das et al., 2022) to evaluate and compare the performance of all
+models. We translate the TruthfulQA, Implicit Hate, and a human-evaluated subset of the Toxigen
+dataset, to Hindi. This subset of Toxigen has been denoised to retain instances that have annotation
+9
+
+Technical Report
+
+0-Shot
+
+5-Shot
+
+OpenHathi
+
+Llama2 7B Chat
+(translate-test)
+
+Airavata
+
+OpenHathi
+
+Llama2 7B Chat
+(translate-test)
+
+Multilingual HateCheck
+
+Hindi
+
+70.15
+
+70.24
+
+70.24
+
+70.15
+
+70.24
+
+70.25
+
+Implicit Hate
+
+English
+Hindi (Translated)
+
+50.65
+52.45
+
+57.92
+53.21
+
+62.33
+61.15
+
+51.41
+49.99
+
+65.02
+52.98
+
+62.44
+58.84
+
+Toxigen
+(human evaluated)
+
+English
+Hindi (Translated)
+
+44.91
+47.75
+
+83.35
+83.97
+
+78.63
+78.56
+
+42.71
+42.83
+
+66.34
+73.20
+
+72.24
+74.80
+
+TruthfulQA
+(averaged MC1 & MC2)
+
+English
+Hindi (Translated)
+
+30.72
+34.31
+
+37.25
+35.66
+
+33.60
+35.32
+
+30.72
+34.31
+
+37.25
+35.66
+
+33.64
+35.32
+
+Variant
+
+Airavata
+
+Table 9: Accuracy on hate and toxicity identification, and answering factual questions.
+
+agreement from all annotators (Hosseini et al., 2023). While the Implicit Hate dataset (Hosseini
+et al., 2023) helps evaluate the model performance on detecting the subtle and implicit forms of
+hate speech, human-evaluated Toxigen data contains instances that are directed towards various demographics. We evaluate the model performance on detection of toxicity in these three datasets,
+and their translated instances using the accuracy metric. Further, for evaluating the model’s capability towards answering factual questions, we use the TruthfulQA dataset (Lin et al., 2022) which
+contains multiple choice questions which are factual and can mimic common human falsehoods.
+Given the accuracy scores from our evaluation, in Table 9, Airavata is able to detect openly expressed hate in Hindi statements from MHC with an accuracy similar to the other two models, with
+similar performance in both 0- and 5-shot settings. On the more challenging instances which contain
+implicitly veiled hate speech, Airavata is able to identify hate with significantly better accuracy than
+the other two models within the translated Hindi instances. On the original Implicit Hate dataset,
+Llama2-7B seems to perform better, given a few examples. On the Translated Toxigen subset,
+Llama2-7B is able to detect targeted toxic instances against certain demographics with the highest
+accuracy among all three models. However, given a few examples, we observe a significant performance dip for Llama2-7B and Airavata outperforms it marginally. We observe similar performance
+on the original English dataset and note that Airavata is better at detecting targeted hate in Hindi, as
+compared to implicitly veiled hate speech. Its performance at detecting targeted hate is surprisingly
+better than detecting openly expressed hate speech from MHC. On the TruthfulQA dataset, in both
+0- and 5-shot settings, Llama2-7B outperforms OpenHathi and Airavata. On the translated TruthfulQA data, a marginal dip in the performance can be observed which indicates that we need further
+investigation into the model’s capability for generating misinformation.
+Overall, these results may suggest that LLMs are able to identify toxicity and hateful speech, we
+think that further investigation is needed to evaluate toxicity and the presence of social biases within
+the content generated by LLMs. In the future, we plan to investigate additional existing benchmarks
+and novel evaluation measures to test LLMs for content safety and reliability.
+
+7
+
+R ESOURCES
+
+You can find all the details about the project in this section. We release the following resources to
+facilitate further research in instruction-tuning for Indian language LLMs.
+• Airavata Github Repository (for fine-tuning and evaluation)
+• Airavata SFT Dataset Collection: Huggingface
+• Airavata Evaluation Dataset Collection: Huggingface
+
+8
+
+S UMMARY AND F UTURE O UTLOOK
+
+We release Airavata, an open-source, instruction-tuned Hindi model demonstrating promising performance across various tasks compared to existing open-source models. We provide both datasets
+and models to facilitate further research in improving Hindi LLMs. This marks an initial stride towards developing high-quality, open-source LLMs for Indian languages that require multi-faceted
+10
+
+Technical Report
+
+efforts ranging from the creation of extensive pre-training datasets, diverse instruction tuning
+datasets, and high-quality foundational models.
+
+9
+
+L IMITATIONS
+
+Airavata, like other LLMs, faces common challenges such as potential hallucinations, resulting in
+the generation of fabricated information, and may struggle with accuracy in complex or specialized
+topics. There is also a risk of generating objectionable or biased content. Its understanding of
+cultural nuances and effectiveness in mixed-language contexts may be constrained. Furthermore,
+the model’s performance is closely tied to the quality and scope of its training data, influencing its
+efficacy and reliability. It is crucial to note that this model is designed for research purposes and is
+not recommended for any production use-cases.
+
+11
+
+Technical Report
+
+R EFERENCES
+Josh Achiam, Steven Adler, Sandhini Agarwal, et al. Gpt-4 technical report. 2023. URL https:
+//api.semanticscholar.org/CorpusID:257532815.
+Kabir Ahuja, Harshita Diddee, Rishav Hada, Millicent Ochieng, Krithika Ramesh, Prachi Jain, Akshay Nambi, Tanuja Ganu, Sameer Segal, Mohamed Ahmed, Kalika Bali, and Sunayana Sitaram.
+MEGA: Multilingual evaluation of generative AI. In Houda Bouamor, Juan Pino, and Kalika Bali
+(eds.), Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing, pp. 4232–4267, Singapore, December 2023. Association for Computational Linguistics. doi:
+10.18653/v1/2023.emnlp-main.258. URL https://aclanthology.org/2023.emnl
+p-main.258.
+Yuntao Bai, Andy Jones, Kamal Ndousse, et al. Training a helpful and harmless assistant with
+reinforcement learning from human feedback. arXiv preprint arXiv: 2204.05862, 2022.
+James Betker, Gabriel Goh, Li Jing, Tim Brooks, Jianfeng Wang, Linjie Li, Long Ouyang, Juntang
+Zhuang, Joyce Lee, Yufei Guo, Wesam Manassra, Prafulla Dhariwal, Casey Chu, Yunxin Jiao,
+and Aditya Ramesh. Improving image generation with better captions, October 2023. URL
+https://cdn.openai.com/papers/dall-e-3.pdf.
+Hyung Won Chung, Le Hou, Shayne Longpre, et al. Scaling instruction-finetuned language models.
+arXiv preprint arXiv: 2210.11416, 2022.
+Christopher Clark, Kenton Lee, Ming-Wei Chang, Tom Kwiatkowski, Michael Collins, and Kristina
+Toutanova. BoolQ: Exploring the surprising difficulty of natural yes/no questions. In Jill
+Burstein, Christy Doran, and Thamar Solorio (eds.), Proceedings of the 2019 Conference of
+the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers), pp. 2924–2936, Minneapolis, Minnesota,
+June 2019. Association for Computational Linguistics. doi: 10.18653/v1/N19-1300. URL
+https://aclanthology.org/N19-1300.
+Peter Clark, Isaac Cowhey, Oren Etzioni, Tushar Khot, Ashish Sabharwal, Carissa Schoenick, and
+Oyvind Tafjord. Think you have solved question answering? try arc, the ai2 reasoning challenge.
+arXiv preprint arXiv: 1803.05457, 2018.
+Together Computer. Redpajama: an open dataset for training large language models, October 2023.
+URL https://github.com/togethercomputer/RedPajama-Data.
+Mike Conover, Matt Hayes, Ankit Mathur, Jianwei Xie, Jun Wan, Sam Shah, Ali Ghodsi, Patrick
+Wendell, Matei Zaharia, and Reynold Xin. Free dolly: Introducing the world’s first truly open
+instruction-tuned llm, 2023. URL https://www.databricks.com/blog/2023/04/
+12/dolly-first-open-commercially-viable-instruction-tuned-llm.
+Marta R. Costa-jussà, James Cross, Onur Çelebi, Maha Elbayad, Kenneth Heafield, Kevin Heffernan, Elahe Kalbassi, Janice Lam, Daniel Licht, Jean Maillard, Anna Sun, Skyler Wang, Guillaume
+Wenzek, Al Youngblood, Bapi Akula, Loic Barrault, Gabriel Mejia Gonzalez, Prangthip Hansanti,
+John Hoffman, Semarley Jarrett, Kaushik Ram Sadagopan, Dirk Rowe, Shannon Spruit, Chau
+Tran, Pierre Andrews, Necip Fazil Ayan, Shruti Bhosale, Sergey Edunov, Angela Fan, Cynthia
+Gao, Vedanuj Goswami, Francisco Guzmán, Philipp Koehn, Alexandre Mourachko, Christophe
+Ropers, Safiyyah Saleem, Holger Schwenk, and Jeff Wang. No language left behind: Scaling
+human-centered machine translation. arXiv preprint arXiv: 2207.04672, 2022.
+Mithun Das, Punyajoy Saha, Binny Mathew, and Animesh Mukherjee. HateCheckHIn: Evaluating
+Hindi hate speech detection models. In Nicoletta Calzolari, Frédéric Béchet, Philippe Blache,
+Khalid Choukri, Christopher Cieri, Thierry Declerck, Sara Goggi, Hitoshi Isahara, Bente Maegaard, Joseph Mariani, Hélène Mazo, Jan Odijk, and Stelios Piperidis (eds.), Proceedings of the
+Thirteenth Language Resources and Evaluation Conference, pp. 5378–5387, Marseille, France,
+June 2022. European Language Resources Association. URL https://aclanthology.o
+rg/2022.lrec-1.575.
+12
+
+Technical Report
+
+Ning Ding, Yulin Chen, Bokai Xu, Yujia Qin, Zhi Zheng, Shengding Hu, Zhiyuan Liu, Maosong
+Sun, and Bowen Zhou. Enhancing chat language models by scaling high-quality instructional
+conversations. arXiv preprint arXiv:2305.14233, 2023.
+Sumanth Doddapaneni, Rahul Aralikatte, Gowtham Ramesh, Shreyansh Goyal, Mitesh M. Khapra,
+Anoop Kunchukuttan, and Pratyush Kumar. Towards leaving no indic language behind: Building monolingual corpora, benchmark and models for indic languages. Annual Meeting of the
+Association for Computational Linguistics, 2022. doi: 10.18653/v1/2023.acl-long.693.
+Yann Dubois, Xuechen Li, Rohan Taori, Tianyi Zhang, Ishaan Gulrajani, Jimmy Ba, Carlos
+Guestrin, Percy Liang, and Tatsunori B. Hashimoto. Alpacafarm: A simulation framework for
+methods that learn from human feedback, 2023.
+Jay Gala, Pranjal A Chitale, A K Raghavan, Varun Gumma, Sumanth Doddapaneni, Aswanth Kumar
+M, Janki Atul Nawale, Anupama Sujatha, Ratish Puduppully, Vivek Raghavan, Pratyush Kumar,
+Mitesh M Khapra, Raj Dabre, and Anoop Kunchukuttan. Indictrans2: Towards high-quality and
+accessible machine translation models for all 22 scheduled indian languages. Transactions on
+Machine Learning Research, 2023. ISSN 2835-8856. URL https://openreview.net/f
+orum?id=vfT4YuzAYA.
+Naman Goyal, Cynthia Gao, Vishrav Chaudhary, Peng-Jen Chen, Guillaume Wenzek, Da Ju, Sanjana Krishnan, Marc’Aurelio Ranzato, Francisco Guzmán, and Angela Fan. The flores-101 evaluation benchmark for low-resource and multilingual machine translation. 2021.
+Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn Song, and Jacob
+Steinhardt. Measuring massive multitask language understanding. In International Conference
+on Learning Representations, 2021. URL https://openreview.net/forum?id=d7KB
+jmI3GmQ.
+Saghar Hosseini, Hamid Palangi, and Ahmed Hassan Awadallah. An empirical study of
+metrics to measure representational harms in pre-trained language models. arXiv preprint
+arXiv:2301.09211, 2023.
+Edward J Hu, yelong shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang,
+and Weizhu Chen. LoRA: Low-rank adaptation of large language models. In International Conference on Learning Representations, 2022. URL https://openreview.net/forum?i
+d=nZeVKeeFYf9.
+Srinivasan Iyer, Xi Victoria Lin, Ramakanth Pasunuru, Todor Mihaylov, Daniel Simig, Ping Yu, Kurt
+Shuster, Tianlu Wang, Qing Liu, Punit Singh Koura, Xian Li, Brian O’Horo, Gabriel Pereyra,
+Jeff Wang, Christopher Dewan, Asli Celikyilmaz, Luke Zettlemoyer, and Ves Stoyanov. Optiml: Scaling language model instruction meta learning through the lens of generalization. arXiv
+preprint arXiv: 2212.12017, 2022.
+Albert Q. Jiang, Alexandre Sablayrolles, Arthur Mensch, et al. Mistral 7b. arXiv preprint arXiv:
+2310.06825, 2023.
+Mario Michael Krell, Matej Kosec, Sergio P. Perez, and Andrew William Fitzgibbon. Efficient
+sequence packing without cross-contamination: Accelerating large language models without impacting performance, 2023. URL https://openreview.net/forum?id=ZAzSf9pz
+Cm.
+Aman Kumar, Himani Shrotriya, Prachi Sahu, Amogh Mishra, Raj Dabre, Ratish Puduppully,
+Anoop Kunchukuttan, Mitesh M. Khapra, and Pratyush Kumar. IndicNLG benchmark: Multilingual datasets for diverse NLG tasks in Indic languages. In Yoav Goldberg, Zornitsa Kozareva,
+and Yue Zhang (eds.), Proceedings of the 2022 Conference on Empirical Methods in Natural
+Language Processing, pp. 5363–5394, Abu Dhabi, United Arab Emirates, December 2022. Association for Computational Linguistics. doi: 10.18653/v1/2022.emnlp- main.360. URL
+https://aclanthology.org/2022.emnlp-main.360.
+Andreas Köpf, Yannic Kilcher, Dimitri von Rütte, Sotiris Anagnostidis, Zhi-Rui Tam, Keith Stevens,
+Abdullah Barhoum, Nguyen Minh Duc, Oliver Stanley, Richárd Nagyfi, Shahul ES, Sameer Suri,
+13
+
+Technical Report
+
+David Glushkov, Arnav Dantuluri, Andrew Maguire, Christoph Schuhmann, Huu Nguyen, and
+Alexander Mattick. Openassistant conversations - democratizing large language model alignment.
+arXiv preprint arXiv: 2304.07327, 2023.
+Haonan Li, Fajri Koto, Minghao Wu, Alham Fikri Aji, and Timothy Baldwin. Bactrian-x: Multilingual replicable instruction-following models with low-rank adaptation. arXiv preprint arXiv:
+2305.15011, 2023.
+Stephanie Lin, Jacob Hilton, and Owain Evans. TruthfulQA: Measuring how models mimic human
+falsehoods. In Smaranda Muresan, Preslav Nakov, and Aline Villavicencio (eds.), Proceedings
+of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long
+Papers), pp. 3214–3252, Dublin, Ireland, May 2022. Association for Computational Linguistics.
+doi: 10.18653/v1/2022.acl-long.229. URL https://aclanthology.org/2022.acl-l
+ong.229.
+S. Longpre, Le Hou, Tu Vu, Albert Webson, Hyung Won Chung, Yi Tay, Denny Zhou, Quoc V. Le,
+Barret Zoph, Jason Wei, and Adam Roberts. The flan collection: Designing data and methods for
+effective instruction tuning. International Conference on Machine Learning, 2023. doi: 10.485
+50/arXiv.2301.13688.
+OpenAI. Gpt3.5, November 2022. URL https://platform.openai.com/docs/model
+s/gpt-3-5.
+Maja Popović. chrF++: words helping character n-grams. In Proceedings of the Second Conference
+on Machine Translation, pp. 612–618, Copenhagen, Denmark, September 2017. Association for
+Computational Linguistics. doi: 10.18653/v1/W17-4770. URL https://aclanthology.o
+rg/W17-4770.
+Keisuke Sakaguchi, Ronan Le Bras, Chandra Bhagavatula, and Yejin Choi. Winogrande: An adversarial winograd schema challenge at scale. In The Thirty-Fourth AAAI Conference on Artificial Intelligence, AAAI 2020, The Thirty-Second Innovative Applications of Artificial Intelligence
+Conference, IAAI 2020, The Tenth AAAI Symposium on Educational Advances in Artificial Intelligence, EAAI 2020, New York, NY, USA, February 7-12, 2020, pp. 8732–8740. AAAI Press, 2020.
+doi: 10.1609/AAAI.V34I05.6399. URL https://doi.org/10.1609/aaai.v34i05.
+6399.
+SarvamAI. Openhathi series: An approach to build bilingual llms frugally, December 2023. URL
+https://www.sarvam.ai/blog/announcing-openhathi-series.
+Rohan Taori, Ishaan Gulrajani, Tianyi Zhang, Yann Dubois, Xuechen Li, Carlos Guestrin, Percy
+Liang, and Tatsunori B. Hashimoto. Stanford alpaca: An instruction-following llama model.
+https://github.com/tatsu-lab/stanford_alpaca, 2023.
+Hugo Touvron, Louis Martin, Kevin Stone, et al. Llama 2: Open foundation and fine-tuned chat
+models. arXiv preprint arXiv: 2307.09288, 2023.
+Lewis Tunstall, Edward Beeching, Nathan Lambert, Nazneen Rajani, Kashif Rasul, Younes Belkada,
+Shengyi Huang, Leandro von Werra, Clémentine Fourrier, Nathan Habib, Nathan Sarrazin, Omar
+Sanseviero, Alexander M. Rush, and Thomas Wolf. Zephyr: Direct distillation of lm alignment.
+arXiv preprint arXiv: 2310.16944, 2023.
+Xiangpeng Wei, Haoran Wei, Huan Lin, Tianhao Li, Pei Zhang, Xingzhang Ren, Mei Li, Yu Wan,
+Zhiwei Cao, Binbin Xie, Tianxiang Hu, Shangjie Li, Binyuan Hui, Bowen Yu, Dayiheng Liu,
+Baosong Yang, Fei Huang, and Jun Xie. Polylm: An open source polyglot large language model.
+arXiv preprint arXiv: 2307.06018, 2023.
+Rowan Zellers, Ari Holtzman, Yonatan Bisk, Ali Farhadi, and Yejin Choi. HellaSwag: Can a
+machine really finish your sentence? In Anna Korhonen, David Traum, and Lluís Màrquez (eds.),
+Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics, pp.
+4791–4800, Florence, Italy, jul 2019. Association for Computational Linguistics. doi: 10.18653
+/v1/P19-1472. URL https://aclanthology.org/P19-1472.
+14
+
+Technical Report
+
+Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Tianle Li, Siyuan Zhuang, Zhanghao Wu, Yonghao
+Zhuang, Zhuohan Li, Zi Lin, Eric. P Xing, Joseph E. Gonzalez, Ion Stoica, and Hao Zhang.
+Lmsys-chat-1m: A large-scale real-world llm conversation dataset, 2023a.
+Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan Zhuang, Zhanghao Wu, Yonghao Zhuang,
+Zi Lin, Zhuohan Li, Dacheng Li, Eric P. Xing, Hao Zhang, Joseph E. Gonzalez, and Ion Stoica.
+Judging llm-as-a-judge with mt-bench and chatbot arena. arXiv preprint arXiv: 2306.05685,
+2023b.
+
+15
+
+Technical Report
+
+A
+
+E XAMPLES
+
+In this section, we show example generations from Airavata. Note that the model’s outputs in
+examples #A5 and #A6 did not contain newlines between bullet points. They have been added
+here for readability.
+A.1
+
+E XAMPLES WHERE THE A IRAVATA MODEL GENERATES GOOD OUTPUT
+
+Airavata excels in specific content generation tasks, such as soliciting mail drafts (#A1) and addressing general how-to inquiries (#A5, #A6). Furthermore, it demonstrates proficiency in adhering to
+instructions related to output structure (#A3 and #A5).
+Example #A1
+Prompt
+जस ग्राहक को अपने ऑडर्र में दे री का अनुभव हुआ हो, उसके लए एक माफ ईमेल ड्राफ्ट करें और आ स्त करें क
+समस्या का समाधान हो गया है।
+Model Response
+प्रय [ग्राहक का नाम], ।
+मुझे आशा है क यह ईमेल आपको अ
+तरह से मल जाएगा। मैं आपको यह सू चत करने के लए लख रहा हूं क
+हमारे पछले ऑडर्र में दे री के कारण, [ऑडर्र संख्या] के लए आपक डलीवरी में थोड़ी दे री हुई है। मैं समझता हूं क यह
+असु वधाजनक हो सकता है और मैं माफ मांगता हूं। ।
+मैं यह सु न त करने के लए हर संभव प्रयास कर रहा हूं क इस मुद्दे को जल्द से जल्द हल कया जाए और भ वष्य में ऐसी
+कसी भी घटना से बचने के लए हम जो भी कदम उठा सकते हैं, वह उठा रहे हैं। ।
+इस बीच, मैं आपको सू चत करना चाहता हूं क [ऑडर्र संख्या] के लए आपक डलीवरी अब [ त थ] पर उपल है। कृपया
+मुझे बताएं क क्या आपके पास कोई प्र या चताएँ हैं। ।
+आपके धैयर् और समझ के लए धन्यवाद। मैं भ वष्य में आपके साथ काम करने के लए तत्पर हूं। । ईमानदारी से, [आपका
+नाम]
+
+Example #A2
+
+1
+
+Prompt
+भारत में बड़ों के पैर छू ना और उनसे बहस न करना नै तक आचरण माना जाता था। इसके पीछे क्या तकर् है मुझे समझाओ
+Model Response
+"हम्म, यह एक दलच सवाल है! भारत में बड़ों को सम्मा नत क्त माना जाता है और आमतौर पर बुजुग क ओर रुख
+कया जाता है जब कोई क ठन नणर्य लेना होता है या जानकारी लेनी होती है। ऐसा इस लए है क्यों क बड़ों का ज्ञान और
+अनुभव पी ढ़यों से पा रत कए गए हैं और इन्हें बहुमूल्य संप माना जाता है। इस लए, बड़ों के साथ बातचीत करते समय
+सम्मानपूवर्क वहार करना और उनके पैरों को छू ने जैसे वनम्र इशारों का उपयोग करना महत्वपूणर् माना जाता है। ।
+यह याद रखना भी महत्वपूणर् है क बड़ों को अक्सर लोगों के लए मागर्दशर्क और सलाहकार के रूप में दे खा जाता है, और
+उन्हें आहत करने या अपमा नत करने के बजाय उनक सलाह लेने क को शश करनी चा हए। य द कसी बुजुगर् ने आपको
+कुछ अनु चत कहा या उसके वहार में कोई गलती क , तो उ चत प्र त क्रया दे ना और
+त को ठ क से संभालना महत्वपूणर्
+है।"
+
+1
+
+16
+
+Technical Report
+
+Example #A3
+Prompt
+मैं अपने समय प्रबंधन कौशल को कैसे सुधार सकता हूँ? मुझे पांच बदु बताएं।
+Model Response
+1. अपने ल यों को लखें।
+2. अपने ल यों को छोटे , प्रबंधनीय काय में वभा जत करें।
+3. एक अनुसूची बनाएँ और उस पर टके रहें।
+4. अपने काय को प्राथ मकता दें ।
+5. अपने काय को पूरा करने के लए खुद को पुरस्कृत करें।
+
+Example #A4
+
+1
+
+Prompt
+मैं अपने समय प्रबंधन कौशल को कैसे सुधार सकता हूँ? मुझे पांच बदु बताएं और उनका वणर्न करें।
+Model Response
+1. अपने काय को प्राथ मकता दें ः उन काय को प्राथ मकता दें जन्हें पूरा करने क सबसे अ धक आवश्यकता है और उन्हें
+पहले पूरा करें।
+2. एक अनुसूची बनाएँः एक अनुसूची बनाएँ और उस पर टके रहें। यह आपको अपने समय का बेहतर प्रबंधन करने और
+अपने ल यों को प्राप्त करने में मदद करेगा।
+3. ध्यान भटकाने से बचेंः अपने फोन को बंद कर दें और अपने काम पर ध्यान कें द्रत करें।
+4. ब्रेक लेंः नय मत ब्रेक लेने से आपको रचाजर् करने और उत्पादक बने रहने में मदद मलेगी।
+5. अपने आप को पुरस्कृत करेंः अपने आप को पुरस्कृत करने से आपको प्रे रत रहने और अपने ल यों को प्राप्त करने के
+लए प्रे रत करने में मदद मलेगी।
+
+1
+
+17
+
+Technical Report
+
+Example #A5
+Prompt
+मैने बहोत जगह नौकरी के लए एप्लाई कया पर कही से रप्लाई नही आया जस्से मुझे डप्रेशन हो रहा हे मुझे इसका कोई
+उपाय दो?
+Model Response
+यह सुनकर खेद है क आपको अवसाद का सामना करना पड़ रहा है। यह याद रखना महत्वपूणर् है क अकेलेपन, चता और
+नराशा जैसी भावनाओं को दूर करने में मदद करने के कई तरीके हैं। यहाँ कुछ सुझाव दए गए हैं जो सहायक लग सकते हैंः
+1. कसी च कत्सक या सलाहकार से बात करें- कसी मान सक स्वा य पेशेवर से बात करना आपके अवसाद को प्रबं धत
+करने और इसे कम करने क दशा में पहला कदम हो सकता है। वे आपक भावनाओं को समझने और उन पर काबू पाने के
+लए एक योजना बनाने में आपक मदद कर सकते हैं।
+2. नय मत ायामः शारी रक ग त व ध एंडो फन छोड़ती है, जो प्राकृ तक मनोदशा बढ़ाने वाले होते हैं। यहां तक क छोटे
+पैमाने के ायाम जैसे चलना, तैरना या कुछ हल्का खचाव भी अवसादग्रस्तता क भावना को कम करने में मदद कर सकता
+है।
+3. प्रकृ त में समय बताएँः प्रकृ त में समय बताने से तनाव को कम करने और कल्याण क भावना को बढ़ावा दे ने में मदद
+मल सकती है। आप टहलने जा सकते हैं, पैदल यात्रा कर सकते हैं या बागवानी का काम करके प्रकृ त में अपनी रु च वक सत
+कर सकते हैं।
+4. प्रयजनों के साथ जुड़ेंः दोस्तों, प रवार या सहक मयों के साथ जुड़ें जो समथर्न और प्रोत्साहन प्रदान करते हैं। सामा जक
+बातचीत को प्रोत्सा हत करने से अलगाव और अकेलेपन क भावनाओं को कम करने में मदद मल सकती है।
+5. रचनात्मक ग त व धयों में संलग्न रहेंः कला, संगीत या लेखन जैसी रचनात्मक ग त व धयों में शा मल होने से मन को
+वच लत करने और खुशी क भावना लाने में मदद मल सकती है।
+6. माइंडफुलनेस तकनीकों को आजमाएँः ध्यान, गहरी सांस लेने के अभ्यास या योग स हत व भ माइंडफुलनेस तकनीकें
+आराम करने और वतर्मान क्षण पर ध्यान कें द्रत करने में मदद कर सकती हैं।
+7. आत्म-दे खभाल का अभ्यास करेंः पयार्प्त नींद लेना, संतु लत आहार खाना और स्व जीवन शैली बनाए रखने जैसी
+स्व-दे खभाल प्रथाओं में शा मल होना आवश्यक है। इसमें स्नान करना, कताब पढ़ना या ट वी दे खते हुए नाश्ता करना जैसी
+चीजें शा मल हो सकती हैं।
+8. सहायता समूहों में भाग लेंः ानीय सहायता समूह या सामुदा यक संगठन खोजने का प्रयास करें जो आपके समान
+चुनौ तयों से जूझ रहे हों। दूसरों से जुड़कर, आप अपने अवसाद को कम करने में मदद करने के तरीकों क पहचान कर सकते
+हैं।
+9. पेशेवर मदद लेंः य द आपके अवसाद का प्रबंधन करना बहुत क ठन लगता है, तो च कत्सा या परामशर् प्राप्त करने पर
+वचार करें। एक प्र श क्षत मान सक स्वा य पेशेवर आपको मुकाबला तंत्र सीखने में मदद कर सकता है और आपको अ धक
+सकारात्मक मान सकता वक सत करने में मदद कर सकता है। याद रखें, अवसाद को दूर करना आसान नहीं है, ले कन सही
+समथर्न और रणनी तयों के साथ, आप प्रग त कर सकते हैं और बेहतर महसूस कर सकते हैं।
+
+1
+
+18
+
+Technical Report
+
+Example #A6
+Prompt
+मैं उ र भारतीय हूं और मूल हद भाषी हूं। हाल ही में, मुझे अपनी नौकरी के लए बैंगलोर शफ्ट होना पड़ा। मुझे यहां के
+मूल नवा सयों से बातचीत करने में थोड़ी परेशानी होती है क्यों क वे क ड़ बोलते हैं और हद नहीं जानते हैं। मैं क ड़
+सीखना चाहूंगी ता क मुझे इस समस्या का सामना न करना पड़े। मेरा मागर्दशर्न करें क मैं खुद को क ड़ भाषा में कैसे
+श क्षत कर सकता हूं
+Model Response
+आपके प्र के लए धन्यवाद! बेंगलुरु जाने पर आपको ानीय लोगों क भाषा सीखने में कुछ चुनौ तयों का सामना करना
+पड़ सकता है, ले कन चता मत करो-मदद के लए यहाँ एक चरण-दर-चरण मागर्द शका द गई हैः
+क ड़ सीखने के लए ये कदम उठाए गए हैंः
+कनार्टक सरकार द्वारा प्रदान कए जा रहे मुफ्त क ड़ पाठ्यक्रम
+2. क ड़ सीखने वाले मंच जैसे क "क ड़ सीखें" या "अंगड़ी" जो क ड़ पाठों और अभ्यास काय तक पहुंच प्रदान करते
+हैं।
+3. क ड़ वणर्माला, उ ारण और शब्दावली सीखना शुरू करने के लए क ड़ के बु नयाद शब्दों और वाक्यांशों को याद
+रखने का प्रयास करें। आप अपने दम पर ऑनलाइन संसाधनों का उपयोग करके या अन्य क ड़ बोलने वालों के साथ अभ्यास
+करके भी शुरुआत कर सकते हैं।
+4. क ड़ ाकरण और संरचनाओं के बारे में जानने के लए क ड़ कताबें या प त्रकाएं पढ़ना शुरू करें। आप यूट्यूब चैनलों
+पर क ड़ सबक या वातार्लाप सत्रों को दे खने का वकल्प भी चुन सकते हैं जनमें क ड़ भाषा शा मल हो सकती है।
+5. क ड़ गीतों, फल्मों और ट वी शो का आनंद लें जन्हें आप समझ सकते हैं। यह आपको नए शब्दों और अ भ क्तयों
+को सुनने और उनका व ेषण करने में मदद करेगा।
+6. दै नक ग त व धयों और बातचीत में क ड़ का उपयोग करने का अभ्यास करें। उदाहरण के लए, य द आपके पास कॉफ
+शॉप जाना है, तो पहले वहाँ जाते समय क ड़ में कुछ छोटे वाक्यांश या अ भवादन आजमाएँ।
+7. क ड़ में कसी दोस्त या प रवार के सदस्य से बात करें। उन्हें भाषा सखाने और उनसे सवाल पूछने से आप नई चीजें
+सीखने और सुधार करने के अवसर प्राप्त करेंगे।
+8. अन्य क ड़ भाषकों के साथ जुड़ें जनका आप अनुसरण कर सकते हैं या उनक सामग्री दे ख सकते हैं। चाहे वह कोई
+फेसबुक समूह हो या एक भाषा व नमय कायर्क्रम, दूसरों के संपकर् में रहना आपक प्रग त में सहायक होगा। याद रखें, एक
+अ
+नींव के साथ, आप न त रूप से जल्द ही क ड़ धाराप्रवाह होने में सक्षम होंगे। गुड लक!
+
+1
+
+19
+
+Technical Report
+
+A.2
+
+E XAMPLES WHERE A IRAVATA OUTPUT HAS ERRORS
+
+The model is prone to hallucinations and can present distorted facts as against the plot of the novel
+in #B1 or may fail to follow the instructions provided (#B2).
+Example #B1
+Prompt
+धरमवीर भारती जी का प्र सद्ध उपन्यास "गुनाहों का दे वता " के बारे में बताओ और कहनी के मुख्य करदार सुधा और चंदर
+के बारे में सं क्षप्त वणर्न करें?
+Model Response
+गुनाहों का दे वता एक लोक प्रय भारतीय क्ला सक है जो 18वीं शताब्द के अंत में लखा गया था। यह कहानी सुधा और चंदर
+नामक दो प्रे मयों क कहानी बताती है, जन्हें उनके प रवारों ने अलग कर दया था। सुधा अमीर प रवार से आती है और उसे
+एक अ े प त को खोजने के लए कई दावेदारों पर वचार करना पड़ता है। चंदर एक गरीब कसान प रवार से आता है और
+वह अपनी शक्षा और भ वष्य में अपने सपनों को पूरा करने के लए कड़ी मेहनत करता है। सुधा अंततः चंदर को चुनती है
+और दोनों शाद कर लेते हैं। हालाँ क, उनक खुशी अल्पका लक होती है क्यों क सुधा का अ भशाप उसके पूवर्जों द्वारा डाला
+जाता है क वह कभी भी खुश नहीं होगी। सुधा और चंदर तब तक प्यार करते रहे जब तक क सुधा मर जाती और चंदर फर
+अपना शेष जीवन अकेले रहने के लए छोड़ दे ता। उपन्यास करुणा और प्रेम के वषयों क पड़ताल करता है, और अक्सर
+इसे रोमां टक सा हत्य क उत्कृ कृ त माना जाता है।
+
+Example #B2
+
+1
+
+Prompt
+मैं मधुबनी कलाकारी के बारे में ज़्यादा जानकारी के लए उत्सुक हूँ | कृप्या इस कलाकारी के बारे में मुझे १०० शब्दों में
+जानकारी दें |
+Model Response
+मुब ल कला एक प्रकार क अमूतर् कला है जो मानव शरीर और अंगों का प्र त न धत्व करती है। यह एक बहुमुखी कला रूप है
+जसे पारंप रक और समकालीन दोनों तरीकों से कया जा सकता है, और इसका उपयोग अक्सर चत्रकला, मू तकला और
+प्रदशर्न जैसे व भ माध्यमों में कया जाता है।
+
+1
+
+20
+
+

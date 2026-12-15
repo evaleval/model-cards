@@ -1,0 +1,70 @@
+{
+ "identity": {
+  "model_id": "chargoddard/prometheus-2-llama-3-8b",
+  "revision": "90a728ac98e5b4169f88ae4945e357cf45477568",
+  "developed_by": "chargoddard",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-05-26"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "chargoddard/prometheus-llama-3-8b-absolute",
+    "relationship": "merge"
+   },
+   {
+    "id": "chargoddard/prometheus-llama-3-8b-preference",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 8030261248,
+  "context_length": 8192,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "prometheus-eval/Preference-Collection",
+   "prometheus-eval/Feedback-Collection"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:00:58Z",
+  "registry_revision": "f84e8aec"
+ }
+}

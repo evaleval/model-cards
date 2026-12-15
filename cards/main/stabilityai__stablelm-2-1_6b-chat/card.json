@@ -1,0 +1,69 @@
+{
+ "identity": {
+  "model_id": "stabilityai/stablelm-2-1_6b-chat",
+  "revision": "f3fe67057c2789ae1bb1fe42b038da99840d4f13",
+  "developed_by": "stabilityai",
+  "model_type": "text-generation",
+  "license": "other",
+  "release_date": "2024-04-08"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "stablelm",
+  "num_parameters": 1644515328,
+  "context_length": 4096,
+  "precision": [
+   "F32"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "HuggingFaceH4/ultrachat_200k",
+   "allenai/ultrafeedback_binarized_cleaned",
+   "meta-math/MetaMathQA",
+   "WizardLM/WizardLM_evol_instruct_V2_196k",
+   "openchat/openchat_sharegpt4_dataset",
+   "LDJnr/Capybara",
+   "Intel/orca_dpo_pairs",
+   "hkust-nlp/deita-10k-v0",
+   "teknium/OpenHermes-2.5"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned",
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:44:37Z",
+  "registry_revision": "f84e8aec"
+ }
+}

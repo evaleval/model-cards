@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "Salesforce/xLAM-2-1b-fc-r",
+  "revision": "6870fcf102f434bd01819302d85780b8e767925d",
+  "developed_by": "Salesforce",
+  "model_type": "text-generation",
+  "license": "cc-by-nc-4.0",
+  "release_date": "2025-03-27"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 1543714304,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": [
+   "Salesforce/APIGen-MT-5k",
+   "Salesforce/xlam-function-calling-60k"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2504.03601"
+  ],
+  "code_repository": [
+   "https://github.com/SalesforceAIResearch/xLAM"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:40:13Z",
+  "registry_revision": "f84e8aec"
+ }
+}

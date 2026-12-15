@@ -1,0 +1,67 @@
+{
+ "identity": {
+  "model_id": "Quazim0t0/Phi4.Turn.R1Distill_v1.5.1-Tensors",
+  "revision": "86ea3a549ccf9d3e2efad34f3734196f69dfc696",
+  "developed_by": "Quazim0t0",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2025-01-31"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "unsloth/phi-4-unsloth-bnb-4bit",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 14659507200,
+  "context_length": 16384,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "bespokelabs/Bespoke-Stratos-17k",
+   "bespokelabs/Bespoke-Stratos-35k",
+   "NovaSky-AI/Sky-T1_data_17k",
+   "Quazim0t0/BenfordsLawReasoningJSON",
+   "open-thoughts/OpenThoughts-114k"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:40:31Z",
+  "registry_revision": "f84e8aec"
+ }
+}

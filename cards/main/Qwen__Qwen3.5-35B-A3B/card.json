@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "Qwen/Qwen3.5-35B-A3B",
+  "revision": "2508b2437e382c605eb0fc52b83f5545960f6b4a",
+  "developed_by": "alibaba",
+  "model_type": "image-text-to-text",
+  "license": "apache-2.0",
+  "release_date": "2026-02-24"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Qwen/Qwen3.5-35B-A3B-Base",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": [
+   "Qwen/Qwen3.6-35B-A3B"
+  ]
+ },
+ "specifications": {
+  "architecture_type": "mixture-of-experts",
+  "architecture_family": "qwen3_5_moe",
+  "num_parameters": 35951822704,
+  "context_length": 262144,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text",
+   "image",
+   "video"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": true,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:35:00Z",
+  "registry_revision": "f84e8aec"
+ }
+}

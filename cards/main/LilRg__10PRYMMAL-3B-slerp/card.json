@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "LilRg/10PRYMMAL-3B-slerp",
+  "revision": "4180d8ac9745925e52dee24ec75544fbd7e33e4d",
+  "developed_by": "LilRg",
+  "model_type": null,
+  "license": "apache-2.0",
+  "release_date": "2024-09-23"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "microsoft/Phi-3-mini-4k-instruct",
+    "relationship": "merge"
+   },
+   {
+    "id": "microsoft/Phi-3.5-mini-instruct",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "phi3",
+  "num_parameters": 3821079552,
+  "context_length": 4096,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": null,
+  "custom_code": true,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:21:44Z",
+  "registry_revision": "f84e8aec"
+ }
+}

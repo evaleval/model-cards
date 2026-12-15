@@ -1,0 +1,81 @@
+{
+ "identity": {
+  "model_id": "v000000/L3.1-Storniitova-8B",
+  "revision": "552a125e8d2d8ceefd1fada4f9a96cacb536f6d7",
+  "developed_by": "v000000",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2024-09-12"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Sao10K/L3.1-8B-Niitama-v1.1",
+    "relationship": "merge"
+   },
+   {
+    "id": "akjindal53244/Llama-3.1-Storm-8B",
+    "relationship": "merge"
+   },
+   {
+    "id": "arcee-ai/Llama-3.1-SuperNova-Lite",
+    "relationship": "merge"
+   },
+   {
+    "id": "arcee-ai/Llama-Spark",
+    "relationship": "merge"
+   },
+   {
+    "id": "grimjim/Llama-3-Instruct-abliteration-LoRA-8B",
+    "relationship": "merge"
+   },
+   {
+    "id": "v000000/L3.1-Niitorm-8B-t0.0001",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 8030261248,
+  "context_length": 131072,
+  "precision": [
+   "F16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:45:26Z",
+  "registry_revision": "f84e8aec"
+ }
+}

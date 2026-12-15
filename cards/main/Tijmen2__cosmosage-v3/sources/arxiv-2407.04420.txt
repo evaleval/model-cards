@@ -1,0 +1,516 @@
+arXiv:2407.04420v2 [astro-ph.IM] 7 Feb 2025
+
+cosmosage: A Natural-Language Assistant for Cosmology
+Tijmen de Haana,b
+a Institute of Particle and Nuclear Studies (IPNS), High Energy Accelerator Research Organization (KEK), Tsukuba, Ibaraki 305-0801, Japan
+b International Center for Quantum-field Measurement Systems for Studies of the Universe and Particles (QUP-WPI), High Energy Accelerator
+
+Research Organization (KEK), Tsukuba, Ibaraki 305-0801, Japan
+
+Abstract
+cosmosage is a natural-language assistant intended for a wide audience, from laypersons interested in cosmology to students,
+teachers, and professional cosmologists. cosmosage provides a novel way to access knowledge and reason about cosmology.
+Leveraging the power of advanced large language models (LLMs), cosmosage has learned from a vast corpus of open-access
+source texts, including textbooks and papers. cosmosage is found to be state-of-the-art on the narrow task of answering questions
+about cosmology, outperforming all general-purpose models. The model parameters and code are publicly available.
+Keywords: cosmology, large language model, continued pretraining, supervised fine tuning, question-answer, chatbot, artificial
+intelligence
+
+1. Introduction
+Large language models (LLMs) are a recent and exciting development in artificial intelligence that have shown
+remarkable capabilities in understanding and generating human-like text. Powered by a decoder-only version of the
+transformer architecture [1, 2], OpenAI’s GPT-3 caught the public’s imagination with the launch of ChatGPT in
+November 2022. By training on a significant fraction of the text data available on the internet, LLMs have learned to
+understand and produce language with human-like fluency and coherence. While the exact nature of their capabilities
+remains a subject of active research [3, 4, 5], LLMs have demonstrated practical utility in addressing novel problems
+and tasks. This opens up new possibilities for natural language interfaces that can assist humans in a wide range of
+tasks, including personalized teaching, aiding in idea generation, as coding assistants, and for creative and/or scientific
+writing tasks.
+In this work, I show that a relatively small model that is narrowly tailored to a particular application outperforms
+state-of-the-art models with general capabilities. The model is named cosmosage, an LLM that is fine-tuned from
+publicly available base models such as Mistral-7B-v0.1 [6], a relatively modest-sized LLM base model with 7.24
+billion learned parameters. After continued pretraining in the form of text completion on the data corpus, I performed
+assistant-tuning to create a natural-language assistant specifically tailored for answering questions about the field of
+cosmology. By training on a large body of open-access cosmology textbooks, papers, and other resources, cosmosage
+has acquired a deep understanding of cosmological concepts, theories, and research.
+2. Development of cosmosage
+The development of cosmosage involved several steps, summarized in Figure 1.
+Email address: tijmen.dehaan@gmail.com (Tijmen de Haan)
+
+1
+
+2
+
+models:
+
+Mistral-7B-v0.1
+
+continued
+pretraining
+
+cosmosage_base
+
+QA
+tuning
+
+datasets:
+
+textbooks/*.pdf
+papers/*.pdf
+
+data
+formatting
+
+textbooks/*.txt
+papers/*.txt
+
+synthetic
+generation
+
+COSMOSAGE V2
+
+qa.txt
+
+Figure 1. Overview of the training procedure for cosmosage v2. The initial continued pretraining adds knowledge to the base model. The subsequent
+tuning on question-answer pairs creates a useful assistant model.
+
+2.1. Foundation Model
+The cosmosage project has undergone a number of releases which differ primarily by the choice of starting foundation model, also known as a base model. At the time of writing, nine versions of cosmosage are available. This article
+focuses on three models: cosmosage v2, based on Mistral-7B-v0.1 [6], cosmosage v3, based on META-LLAMA-38B, and cosmosage v3.1, based on META-LLAMA-3.1-8B [7].
+The Mistral model, like other modern language models, is built on the transformer architecture [1]. At its core,
+the transformer processes text as a sequence of tokens, each representing a word or subword unit. This sequence
+is first embedded into a 4096-dimensional space. The model’s 32 transformer layers each incorporate self-attention
+mechanisms to capture the relationships between tokens. These layers are organized into 32 parallel heads, each
+processing different aspects of the input. After these 32 heads, a dense layer maps the resulting representations to the
+final output: a probability distribution over the next token in the sequence.
+At inference time, the model is run autoregressively. The sequence containing the system prompt and user prompt
+is presented, as well as the header for a blank assistant response. The model is then run, and the next token is sampled
+from the probability distribution using some sampling rules. The model is the run over the new sequence and another
+token is sampled. This process is repeated until the new assistant response is completed, indicated by a special
+end-of-sequence token.
+2.2. Data Collection and Preprocessing
+The source documents for cosmosage consist of textbooks, lecture notes, papers, and other open-access datasets.
+The textbooks were found manually by searching the internet. The papers were selected using a mixture of search
+queries and preference of the cosmic microwave background community as determined by upvotes on my website
+that hosts a modified version of arxiv-sanity-lite [8]. All papers were downloaded with the arXiv API. Finally,
+all non-PDF documents, such as textbooks in non-PDF eBook formats were converted to PDF using command line
+scripts.
+The PDFs were then converted to human-readable lightweight markdown format using Nougat OCR [9]. This
+markdown text required some cleaning by removing repeated words and repeated sequences via a recursive algorithm.
+Furthermore, malformatted outputs were spotted by eye and for each of these occurrences an appropriate regular
+expression was created for search-and-delete. This process was continued until no further malformatted markdown
+was spotted, requiring a total of 10 regular expressions.
+One further cleaning step was performed starting with cosmosage v3.1, where the data was split into paragraphs
+and a forward pass was done with the base model, storing the average loss for the paragraph. The perplexity of that
+paragraph is defined as exp(− ⟨loss⟩). The perplexity histogram is shown in Figure 2. The top 2.7% of high-perplexity
+paragraphs were deleted. No documents were left without any paragraphs.
+2.3. Synthetic Question-Answer Pair Generation
+The second stage of training—assistant tuning—requires triplets of a system prompt, user prompt, and assistant
+completion. The assistant completion is the target over which the loss of each token is calculated given the previous
+2
+
+3
+
+Figure 2. Histogram of perplexity over paragraphs. The lowest perplexity paragraphs were excised from the continued pretraining dataset.
+
+tokens. Of paramount importance are quality, quantity, and diversity of the dataset. The following procedure was
+employed.
+First, the input data was separated into overlapping segments. The segment length was set to 1800 characters, with
+600 characters of overlap. The 8-bit GPTQ version of the bagel-34b-v0.2 [10] model was used with the following
+prompt. The system prompt was given as
+Assume the role of a cosmology lecturer with a deep understanding of all areas of modern cosmology,
+astrophysics. You must precisely follow the instructions given by the user.
+and the user prompt:
+As a cosmology expert, your task is to create precise and self-contained question-answer pairs from a
+specified PASSAGE of {shorthand title}. The paper is titled {title} and has the arXiv ID {arxiv id}. Here
+is a short summary: {summary} Ensure that each question incorporates all necessary context, allowing
+it to be fully understood on its own. Answers should be clear, specific, and provide comprehensive information based on the PASSAGE. The goal is for each question and answer pair to be understandable
+independently, ensuring they are complete and contextually clear without external references.
+PASSAGE: {input text segment}
+In order to encourage variety, an additional instruction was inserted into the user prompt prior to the “PASSAGE”,
+randomly selected from 20 manually crafted additional instructions. These additional instructions include phrases
+such as “Consider whether a mathematical representation would be helpful in summarizing the PASSAGE.” and
+“Create questions based on hypothetical scenarios or ’what-if’ questions inspired by the PASSAGE.”
+To enhance the quality of the question-answer (QA) pairs, we implemented a refinement procedure. This process
+was designed to mimic an expert teacher evaluating and improving a student’s work, with the ultimate goal of creating high-quality synthetic QA pairs. Given the well-documented tendency of Large Language Models (LLMs) to
+overestimate the quality of their own outputs [11], we employed the Mixtral-8x7B-v0.1-instruct model [12] as an
+independent evaluator.
+The refinement procedure was structured as follows:
+1. Each QA pair was presented to the Mixtral model along with the original context used to generate the pair.
+2. The model was instructed to assign a numerical grade (0-100%) to the answer based on its accuracy, completeness, and relevance to the question.
+3. If the original answer received a grade of 90% or higher, it was retained in the dataset.
+4. If the original answer scored below 90%, the Mixtral model was prompted to generate an improved “solution
+key” answer.
+5. This solution key was then evaluated using the same grading criteria.
+3
+
+4
+
+6. If the solution key received a grade of 90% or higher, it replaced the original answer in the QA pair.
+7. If both the original answer and the solution key scored below 90%, the entire QA pair was discarded.
+This iterative refinement process resulted in a curated dataset of over 1.3 million high-quality QA pairs. The combination of the initial generation and refinement used approximately 500 A100 GPU-hours.
+2.4. Model Training
+The initial step in further training was to continue pretraining this base model on our corpus of cosmology texts.
+While early versions of cosmosage used a custom pytorch training loop, the axolotl [13] training framework was
+found to be preferable given its large number of implemented algorithms and ease of switching between these. The
+AdamW optimizer [14, 15] was used with the deepspeed zero stage 2 configuration provided by the DeepSpeed
+library [16]. The learning rate was set to 1 × 10−5 with a micro batch size of 1, over 8 GPUs. The training was
+performed for three epochs, taking approximately 180 A100 GPU hours.
+Following the continued pretraining phase, we implemented a fine-tuning process to enhance cosmosage’s capabilities in natural language interaction and cosmology-specific question answering. This phase used supervised
+learning on a diverse dataset of question-answer pairs and dialogue examples, using the checkpoint obtained from the
+continued pretraining as the starting point.
+The fine-tuning dataset comprised the refined cosmology-specific QA pairs generated in Section 2.3, as well
+as procedurally generated QA pairs about metadata, and QA pairs based on synthetically generated summaries of
+the cosmology papers. To enhance the model’s ability to engage in multi-turn conversations and follow general
+instructions, we also incorporated the OpenHermes 2.5 dataset [17].
+The fine-tuning process employed the same axolotl framework and DeepSpeed configuration as the continued
+pretraining phase, ensuring consistency in the training pipeline. However, we adjusted the hyperparameters to suit the
+fine-tuning task by decreasing the initial learning rate to 2 × 10−6 , adding a linear decay with warmup over 100 steps.
+The fine-tuning process was performed over two epochs, using approximately 300 A100 GPU hours.
+3. Evaluation
+The capabilities of cosmosage were primarily assessed in three primary ways: subjective qualitative evaluation
+through ad-hoc interaction, quantitative evaluation with non-cosmology benchmarks, and quantitative blind preference
+testing.
+3.1. Qualitative Evaluation
+In the first category of qualitative evaluation through practical use, the following three examples illustrate instances where cosmosage v3 demonstrates superior performance compared to state-of-the-art generalist models when
+answering cosmology-related questions. However, it is important to note that as a relatively small language model,
+cosmosage’s reasoning capabilities are not as strong as those of very large models such as Claude or ChatGPT. For
+questions that demand extended logical reasoning or precise adherence to complex instructions, larger models remain
+preferable.
+The first example is a comparison of cosmosage and Claude Sonnet 3.5 (2024-06-20 version) on a cosmology
+question testing model knowledge. cosmosage consistently outperforms large generalist models on questions of this
+nature.
+Question: How many parameters are in the wCDM model?
+cosmosage answer: The wCDM model is a cosmological model that includes seven parameters: Ωb h2 , Ωc h2 , 100θMC ,
+τreio , ns , ln(1010 As ), and w. These parameters describe the composition and evolution of the universe. Let’s break down each
+parameter:
+1. Ωb h2 : This parameter represents the density of baryonic matter (normal matter) in the universe, multiplied by the
+square of the Hubble constant (H0 ). It is expressed as a fraction of the critical density.
+2. Ωc h2 : This parameter represents the density of cold dark matter in the universe, multiplied by the square of the Hubble
+constant (H0 ). It is also expressed as a fraction of the critical density.
+3. 100θMC : This parameter is related to the angular size of the sound horizon at recombination. The sound horizon is
+the distance that sound waves could travel before the universe became transparent to radiation. This value is used to
+
+4
+
+5
+
+determine the geometry of the universe.
+4. τreio : This parameter represents the optical depth due to reionization, which is the process where neutral hydrogen
+atoms in the early universe were ionized by photons from hot stars. It quantifies the amount of scattering of photons
+during this period.
+5. ns : This parameter represents the spectral index of primordial scalar perturbations. It describes the distribution of
+density fluctuations in the early universe, which eventually led to the formation of galaxies and other large-scale
+structures.
+6. ln(1010 As ): This parameter represents the amplitude of the initial power spectrum of density fluctuations. It is a
+measure of the strength of these fluctuations, which also contributed to the formation of galaxies and other large-scale
+structures.
+7. w: This parameter represents the equation of state for dark energy. Dark energy is a mysterious component that drives
+the accelerated expansion of the universe. By allowing w to vary, the wCDM model can account for different models
+of dark energy, such as quintessence or phantom energy.
+In summary, the wCDM model has seven parameters that describe the composition, geometry, and evolution of the universe,
+including the properties of matter, dark energy, and the initial conditions of the Big Bang.
+Claude answer: The wCDM model, which is an extension of the standard ΛCDM (Lambda Cold Dark Matter) model,
+typically has 6 main parameters:
+1. Ωm (Ωm ): The density parameter for matter (including both baryonic and dark matter).
+2. Ωb (Ωb ): The density parameter for baryonic matter.
+3. h: The Hubble parameter (H0 = 100h km/s/Mpc).
+4. ns : The spectral index of primordial density fluctuations.
+5. σ8 (σ8 ): The amplitude of matter fluctuations on 8 Mpc/h scales.
+6. w: The dark energy equation of state parameter.
+The key difference between ΛCDM and wCDM is the inclusion of w as a free parameter. In ΛCDM, w is fixed at -1,
+corresponding to a cosmological constant. In wCDM, w is allowed to vary, potentially differing from -1.
+It’s worth noting that depending on the specific analysis or dataset being used, additional parameters might be included,
+such as:
+• τ (τ): The optical depth to reionization.
+• Ωk (Ωk ): The curvature parameter.
+• Neff : The effective number of relativistic species.
+However, the core wCDM model is typically described by the 6 parameters listed above. The exact number of parameters
+can vary slightly depending on the specific formulation or application of the model.
+
+The second example shows how cosmosage handles ambiguous or underspecified queries—a common scenario
+in real-world interactions where users may ask brief or imprecise questions without providing full context. The
+term “stacking” has different meanings in different fields—in machine learning it refers to combining multiple base
+models to improve prediction accuracy, while in astronomy it refers to the co-addition of multiple observations so
+that the signal adds coherently, but the noise adds incoherently, increasing overall signal-to-noise ratio. cosmosage,
+being specialized in cosmology and astronomy, automatically interprets such queries within the astronomical context
+without requiring explicit disambiguation. This “cosmology-first” approach is particularly valuable for students,
+researchers, and enthusiasts who want direct answers to their cosmology questions without having to carefully phrase
+queries to avoid ambiguity with other fields. In contrast, ChatGPT defaults to the machine learning interpretation,
+demonstrating how domain-specific training helps cosmosage provide more relevant responses even to casually worded
+queries.
+Question: What is ”stacking”?
+cosmosage answer: Stacking is a technique used in astronomy to combine multiple images or data sets of the same object
+into a single image or dataset. This can be done by aligning and co-adding the individual images or data points, which helps
+to improve the signal-to-noise ratio and reveal faint features that may not be visible in a single image or dataset. Stacking is
+often used to study the properties of galaxies, galaxy clusters, and other astronomical objects.
+ChatGPT answer: Stacking is an ensemble learning technique used in machine learning to improve the performance of
+
+5
+
+6
+
+predictive models. It involves combining multiple different models (often referred to as base models or level-0 models) to
+create a more robust and accurate predictive model.
+Here’s how stacking generally works:
+• Train Base Models: Multiple base models are trained on the same dataset. These models can be of different types
+(e.g., decision trees, logistic regression, neural networks) or variations of the same type with different hyperparameters.
+• Generate Meta-Features: Each base model makes predictions on the training data. These predictions, along with the
+original features,
+[response continues]
+
+The final example is one where cosmosage is asked to do something it is not capable of doing: a non-trivial
+calculation that requires numerical integration. Despite this, it makes a valiant attempt by using the Hubble-Lemaı̂tre
+law (which is approximately correct for low-redshift objects) and gets close to the correct answer of 918.4 Mpc,
+despite inaccurate arithmetic division. The completions for Claude Sonnet 3.5, GPT-4o, LLAMA-70B and Phi-3 are
+not shown for brevity, but all perform erroneous calculations, often attempting the numerical integral and hallucinating
+the result.
+Question: Calculate the angular diameter distance to the Bullet cluster. Show your work.
+cosmosage answer: To calculate the angular diameter distance (dA) to the Bullet cluster, we need to know its redshift
+(z). The redshift of the Bullet cluster is approximately 0.296.
+The angular diameter distance is related to the comoving distance by the formula:
+dA(z) = dC(z)/(1 + z)
+where dA(z) is the angular diameter distance, dC(z) is the comoving distance, and z is the redshift.
+First, let’s find the comoving distance using the Hubble constant (H0), which is approximately 70 km/s/Mpc. We can use
+the Hubble-Lemaı̂tre law for the comoving distance:
+dC(z) ≈ c/H0 * z
+where c is the speed of light (approximately 300,000 km/s).
+Now, let’s convert the redshift from dimensionless to a proper length:
+z ≈ 0.296 c * z ≈ 89,200 km/s
+Now, we can find the comoving distance:
+dC(z) ≈ 89,200 km/s / 70 km/s/Mpc ≈ 1273 Mpc
+Finally, we can find the angular diameter distance:
+dA(z) = dC(z)/(1 + z) dA(z) = 1273 Mpc / (1 + 0.296) dA(z) ≈ 1035 Mpc
+So, the angular diameter distance to the Bullet cluster is approximately 1035 Mpc.
+
+These three examples highlight a few aspects of cosmosage’s behavior. It is generally strong at knowledge-based
+questions, it assumes a cosmology context, and it is relatively weak at tasks requiring deep reasoning such as calculations.
+A common concern when presenting a new model is that the examples shown are carefully selected, or “cherrypicked,” to highlight the model’s strengths and downplay its weaknesses. To avoid such concerns, here is the explicit
+way in which the examples showcased in this work were selected.
+The generalist models used for comparison (ChatGPT and Claude) were chosen due to their community perception
+as the strongest generalist models at the time of writing. Each model is shown once and this selection was based on
+the particular output. The cosmosage outputs presented above were generated only once, except for the calculation
+example which was generated twice due to an incorrect initial response.
+3.2. General-purpose Benchmarks
+cosmosage was submitted to the publicly available benchmark suite “Open LLM Leaderboard”, which evaluates
+models on six diverse tasks. The AI2 Reasoning Challenge (ARC) [18] tests scientific reasoning through multiplechoice questions. HellaSwag [19] evaluates commonsense inference by having models complete scenarios with plausible endings. MMLU (Massive Multitask Language Understanding) [20] spans 57 subjects including science, humanities, and professional knowledge. TruthfulQA [11] measures a model’s ability to generate truthful rather than false
+statements. Winogrande [21] tests common-sense reasoning. GSM8k [22] valuates mathematical problem-solving
+through grade school word problems. All scores are reported as accuracy percentages, representing the proportion
+6
+
+7
+
+Evaluation
+Avg.
+AI2 Reasoning Challenge (25-Shot)
+HellaSwag (10-Shot)
+MMLU (5-Shot)
+TruthfulQA (0-shot)
+Winogrande (5-shot)
+GSM8k (5-shot)
+
+cosmosage v2
+60.66
+59.73
+80.90
+59.57
+50.98
+75.93
+36.85
+
+OpenHermes2.5-Mistral7B
+61.52
+64.93
+84.18
+63.64
+52.24
+78.06
+26.08
+
+Table 1. Performance comparison on Open LLM Leaderboard benchmarks for non-cosmology skills. cosmosage and OpenHermes2.5-Mistral7B
+share a base model and instruction-tuning dataset, differing only in cosmosage’s additional cosmology-specific training data, as well as potential
+differences in training hyperparameters. Results suggest that cosmology specialization did not substantially impact performance on general tasks.
+
+of correct responses out of the total number of test questions. The “Avg.” score is the arithmetic mean across all six
+individual test scores. The results are shown in Table 1, showing that the specialization in cosmology only slightly
+reduced the general capabilities of the model, and in fact has enhanced the capability of the model on the grade-school
+mathematics dataset GSM-8k.
+3.3. Independent Blind Human Ranking
+To quantitatively assess cosmosage’s performance on cosmology-specific Q&A, a blind comparative evaluation
+was conducted using fifteen questions spanning diverse areas of cosmology, ranging from layperson to professional
+cosmologist-level difficulty. Independent evaluators were asked to compare responses from cosmosage v3.1 against
+those from META-LLAMA-3.1-8B-Instruct, a general-purpose model trained by Meta on their proprietary dataset
+using far more computational resources than cosmosage. Both models received identical system prompts explaining
+the cosmology context.
+Responses were presented in randomized order, with evaluators asked to grade the overall quality of each response
+while remaining unaware of their source. Three evaluators participated in the blind ranking process. The evaluators
+showed remarkable agreement in their assessments, with unanimous agreement on all but one question. In this case,
+META-LLAMA-3.1-8B-Instruct provided a longer, more complete answer that contained a hallucination, while
+cosmosage’s response was very terse but accurate. This high level of agreement (14 out of 15) suggests a clear
+and consistent difference in quality between the two models’ responses. After unblinding, cosmosage’s responses
+were preferred 75.6% of the time, demonstrating a highly statistically significant preference (p < 2 × 10−4 ) for
+cosmosage v3.1 over META-LLAMA-3.1-8B-Instruct.
+This result shows that the narrowly focused post-training on cosmology-related datasets yields superior performance to the more thorough but less focused training on general-purpose datasets performed by Meta.
+4. Availability of Products
+The cosmosage project aims to provide a useful natural language assistant to the cosmology community and anyone
+interested in cosmology. Therefore, to promote openness, collaboration, and visibility, various components have been
+made publicly available under the extremely permissive MIT license. The source code used for training and inference,
+along with documentation and usage examples, is publicly available on GitHub at:
+https://github.com/tijmen/cosmosage
+For researchers and developers interested in experimenting with the model directly, the trained cosmosage model
+parameters (“weights”) are hosted on Hugging Face at
+https://huggingface.co/Tijmen2/
+Furthermore, despite the resource-intensive nature of running large language models, cosmosage has been deployed for academic use on the Helmholtz AI Blablador inference server hosted by Jülich Supercomputing Centre
+(JSC):
+https://helmholtz-blablador.fz-juelich.de/
+7
+
+8
+
+5. Potential Enhancements and Extensions
+While cosmosage shows significant capabilities in its current state, there are numerous avenues for improvement. A
+clear next step is to rerun the training procedure on an larger, stronger, and newer base model, such as gemma-2-27b.
+Another direction that I am in the process of exploring is to give the model access to the source material at
+inference time via retrieval augmented generation (RAG). This technique allows the LLM to access and utilize the
+original material, reducing the frequency of hallucinations.
+Another exciting direction is to explore the potential of multilingual training and deployment. While the current
+version was trained exclusively on English data, the starting base model is multilingual. Surprisingly, the multilingual capabilities of the base model persist into the final cosmosage model. This was found by testing cosmosage
+in Japanese, where it answers coherently. By expanding the training corpus to include cosmological resources in
+other languages, one could further enhance cosmosage’s multilingual capabilities and further democratize access to
+cosmological information.
+Finally, as the field of LLMs continues to evolve at a rapid pace, it is crucial to stay up to date with the latest
+advancements and incorporate them into cosmosage’s development. By providing the source code and weights openly,
+the hope is that this work can be advanced by anyone in the community.
+6. Conclusion
+cosmosage is a natural-language assistant specifically tailored for cosmology. Through continued pretraining on
+a corpus of cosmology literature and subsequent fine-tuning on a large dataset of synthetically generated questionanswer pairs, cosmosage demonstrates an understanding of cosmological concepts and surpasses general-purpose
+LLMs in this domain. While quantitative benchmarking remains a challenge due to the lack of standardized tests for
+specialized LLMs, qualitative evaluation through practical use cases highlights cosmosage’s superior performance in
+answering cosmology-related questions. The model’s development and deployment, including public availability of
+the source code, trained weights, and an instance hosted on the Helmholtz AI Blablador inference server, have created
+a useful assistant that can benefit researchers, educators, students, and anyone interested in a better understanding of
+the cosmos.
+Acknowledgements
+This work was made possible by the Center for Computational Astrophysics, National Astronomical Observatory,
+Japan (CfCA, NAOJ). Tijmen de Haan was supported by World Premier International Research Center Initiative
+(WPI), MEXT, Japan. Many thanks to Alex Strube for making cosmosage available on the Blablador inference service,
+and to Cassie Reuter and Joshua Montgomery for acting as independent evaluators.
+References
+[1] A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, L. Kaiser, I. Polosukhin, Attention Is All You Need,
+arXiv:1706.03762 [cs] (2017). doi:10.48550/arXiv.1706.03762.
+URL http://arxiv.org/abs/1706.03762
+[2] T. B. Brown, B. Mann, N. Ryder, M. Subbiah, J. Kaplan, P. Dhariwal, A. Neelakantan, P. Shyam, G. Sastry, A. Askell, S. Agarwal,
+A. Herbert-Voss, G. Krueger, T. Henighan, R. Child, A. Ramesh, D. M. Ziegler, J. Wu, C. Winter, C. Hesse, M. Chen, E. Sigler, M. Litwin,
+S. Gray, B. Chess, J. Clark, C. Berner, S. McCandlish, A. Radford, I. Sutskever, D. Amodei, Language Models are Few-Shot Learners,
+arXiv:2005.14165 [cs] (Jul. 2020). doi:10.48550/arXiv.2005.14165.
+URL http://arxiv.org/abs/2005.14165
+[3] F. Chollet, On the Measure of Intelligence, arXiv:1911.01547 [cs] (Nov. 2019). doi:10.48550/arXiv.1911.01547.
+URL http://arxiv.org/abs/1911.01547
+[4] P. Mondorf, B. Plank, Beyond Accuracy: Evaluating the Reasoning Behavior of Large Language Models – A Survey, publisher: arXiv
+Version Number: 2 (2024). doi:10.48550/ARXIV.2404.01869.
+URL https://arxiv.org/abs/2404.01869
+[5] K. Li, A. K. Hopkins, D. Bau, F. Viégas, H. Pfister, M. Wattenberg, Emergent World Representations: Exploring a Sequence Model Trained
+on a Synthetic Task, arXiv:2210.13382 (Jun. 2024). doi:10.48550/arXiv.2210.13382.
+URL http://arxiv.org/abs/2210.13382
+
+8
+
+9
+[6] A. Q. Jiang, A. Sablayrolles, A. Mensch, C. Bamford, D. S. Chaplot, D. d. l. Casas, F. Bressand, G. Lengyel, G. Lample, L. Saulnier, L. R.
+Lavaud, M.-A. Lachaux, P. Stock, T. L. Scao, T. Lavril, T. Wang, T. Lacroix, W. E. Sayed, Mistral 7B, arXiv:2310.06825 [cs] (Oct. 2023).
+doi:10.48550/arXiv.2310.06825.
+URL http://arxiv.org/abs/2310.06825
+[7] A. Dubey, A. Jauhri, A. Pandey, A. Kadian, A. Al-Dahle, A. Letman, A. Mathur, A. Schelten, A. Yang, A. Fan, A. Goyal, A. Hartshorn,
+A. Yang, A. Mitra, A. Sravankumar, A. Korenev, A. Hinsvark, A. Rao, A. Zhang, A. Rodriguez, A. Gregerson, A. Spataru, B. Roziere,
+B. Biron, B. Tang, B. Chern, C. Caucheteux, C. Nayak, C. Bi, C. Marra, C. McConnell, C. Keller, C. Touret, C. Wu, C. Wong, C. C. Ferrer,
+C. Nikolaidis, D. Allonsius, D. Song, D. Pintz, D. Livshits, D. Esiobu, D. Choudhary, D. Mahajan, D. Garcia-Olano, D. Perino, D. Hupkes,
+E. Lakomkin, E. AlBadawy, E. Lobanova, E. Dinan, E. M. Smith, F. Radenovic, F. Zhang, G. Synnaeve, G. Lee, G. L. Anderson, G. Nail,
+G. Mialon, G. Pang, G. Cucurell, H. Nguyen, H. Korevaar, H. Xu, H. Touvron, I. Zarov, I. A. Ibarra, I. Kloumann, I. Misra, I. Evtimov,
+J. Copet, J. Lee, J. Geffert, J. Vranes, J. Park, J. Mahadeokar, J. Shah, J. van der Linde, J. Billock, J. Hong, J. Lee, J. Fu, J. Chi, J. Huang, J. Liu,
+J. Wang, J. Yu, J. Bitton, J. Spisak, J. Park, J. Rocca, J. Johnstun, J. Saxe, J. Jia, K. V. Alwala, K. Upasani, K. Plawiak, K. Li, K. Heafield,
+K. Stone, K. El-Arini, K. Iyer, K. Malik, K. Chiu, K. Bhalla, L. Rantala-Yeary, L. van der Maaten, L. Chen, L. Tan, L. Jenkins, L. Martin,
+L. Madaan, L. Malo, L. Blecher, L. Landzaat, L. de Oliveira, M. Muzzi, M. Pasupuleti, M. Singh, M. Paluri, M. Kardas, M. Oldham, M. Rita,
+M. Pavlova, M. Kambadur, M. Lewis, M. Si, M. K. Singh, M. Hassan, N. Goyal, N. Torabi, N. Bashlykov, N. Bogoychev, N. Chatterji,
+O. Duchenne, O. Çelebi, P. Alrassy, P. Zhang, P. Li, P. Vasic, P. Weng, P. Bhargava, P. Dubal, P. Krishnan, P. S. Koura, P. Xu, Q. He, Q. Dong,
+R. Srinivasan, R. Ganapathy, R. Calderer, R. S. Cabral, R. Stojnic, R. Raileanu, R. Girdhar, R. Patel, R. Sauvestre, R. Polidoro, R. Sumbaly,
+R. Taylor, R. Silva, R. Hou, R. Wang, S. Hosseini, S. Chennabasappa, S. Singh, S. Bell, S. S. Kim, S. Edunov, S. Nie, S. Narang, S. Raparthy,
+S. Shen, S. Wan, S. Bhosale, S. Zhang, S. Vandenhende, S. Batra, S. Whitman, S. Sootla, S. Collot, S. Gururangan, S. Borodinsky, T. Herman,
+T. Fowler, T. Sheasha, T. Georgiou, T. Scialom, T. Speckbacher, T. Mihaylov, T. Xiao, U. Karn, V. Goswami, V. Gupta, V. Ramanathan,
+V. Kerkez, V. Gonguet, V. Do, V. Vogeti, V. Petrovic, W. Chu, W. Xiong, W. Fu, W. Meers, X. Martinet, X. Wang, X. E. Tan, X. Xie, X. Jia,
+X. Wang, Y. Goldschlag, Y. Gaur, Y. Babaei, Y. Wen, Y. Song, Y. Zhang, Y. Li, Y. Mao, Z. D. Coudert, Z. Yan, Z. Chen, Z. Papakipos,
+A. Singh, A. Grattafiori, A. Jain, A. Kelsey, A. Shajnfeld, A. Gangidi, A. Victoria, A. Goldstand, A. Menon, A. Sharma, A. Boesenberg,
+A. Vaughan, A. Baevski, A. Feinstein, A. Kallet, A. Sangani, A. Yunus, A. Lupu, A. Alvarado, A. Caples, A. Gu, A. Ho, A. Poulton,
+A. Ryan, A. Ramchandani, A. Franco, A. Saraf, A. Chowdhury, A. Gabriel, A. Bharambe, A. Eisenman, A. Yazdan, B. James, B. Maurer,
+B. Leonhardi, B. Huang, B. Loyd, B. De Paola, B. Paranjape, B. Liu, B. Wu, B. Ni, B. Hancock, B. Wasti, B. Spence, B. Stojkovic, B. Gamido,
+B. Montalvo, C. Parker, C. Burton, C. Mejia, C. Wang, C. Kim, C. Zhou, C. Hu, C.-H. Chu, C. Cai, C. Tindal, C. Feichtenhofer, D. Civin,
+D. Beaty, D. Kreymer, D. Li, D. Wyatt, D. Adkins, D. Xu, D. Testuggine, D. David, D. Parikh, D. Liskovich, D. Foss, D. Wang, D. Le,
+D. Holland, E. Dowling, E. Jamil, E. Montgomery, E. Presani, E. Hahn, E. Wood, E. Brinkman, E. Arcaute, E. Dunbar, E. Smothers, F. Sun,
+F. Kreuk, F. Tian, F. Ozgenel, F. Caggioni, F. Guzmán, F. Kanayet, F. Seide, G. M. Florez, G. Schwarz, G. Badeer, G. Swee, G. Halpern,
+G. Thattai, G. Herman, G. Sizov, Guangyi, Zhang, G. Lakshminarayanan, H. Shojanazeri, H. Zou, H. Wang, H. Zha, H. Habeeb, H. Rudolph,
+H. Suk, H. Aspegren, H. Goldman, I. Damlaj, I. Molybog, I. Tufanov, I.-E. Veliche, I. Gat, J. Weissman, J. Geboski, J. Kohli, J. Asher,
+J.-B. Gaya, J. Marcus, J. Tang, J. Chan, J. Zhen, J. Reizenstein, J. Teboul, J. Zhong, J. Jin, J. Yang, J. Cummings, J. Carvill, J. Shepard,
+J. McPhie, J. Torres, J. Ginsburg, J. Wang, K. Wu, K. H. U, K. Saxena, K. Prasad, K. Khandelwal, K. Zand, K. Matosich, K. Veeraraghavan,
+K. Michelena, K. Li, K. Huang, K. Chawla, K. Lakhotia, K. Huang, L. Chen, L. Garg, L. A, L. Silva, L. Bell, L. Zhang, L. Guo, L. Yu,
+L. Moshkovich, L. Wehrstedt, M. Khabsa, M. Avalani, M. Bhatt, M. Tsimpoukelli, M. Mankus, M. Hasson, M. Lennie, M. Reso, M. Groshev,
+M. Naumov, M. Lathi, M. Keneally, M. L. Seltzer, M. Valko, M. Restrepo, M. Patel, M. Vyatskov, M. Samvelyan, M. Clark, M. Macey,
+M. Wang, M. J. Hermoso, M. Metanat, M. Rastegari, M. Bansal, N. Santhanam, N. Parks, N. White, N. Bawa, N. Singhal, N. Egebo,
+N. Usunier, N. P. Laptev, N. Dong, N. Zhang, N. Cheng, O. Chernoguz, O. Hart, O. Salpekar, O. Kalinli, P. Kent, P. Parekh, P. Saab, P. Balaji,
+P. Rittner, P. Bontrager, P. Roux, P. Dollar, P. Zvyagina, P. Ratanchandani, P. Yuvraj, Q. Liang, R. Alao, R. Rodriguez, R. Ayub, R. Murthy,
+R. Nayani, R. Mitra, R. Li, R. Hogan, R. Battey, R. Wang, R. Maheswari, R. Howes, R. Rinott, S. J. Bondu, S. Datta, S. Chugh, S. Hunt,
+S. Dhillon, S. Sidorov, S. Pan, S. Verma, S. Yamamoto, S. Ramaswamy, S. Lindsay, S. Feng, S. Lin, S. C. Zha, S. Shankar, S. Zhang,
+S. Wang, S. Agarwal, S. Sajuyigbe, S. Chintala, S. Max, S. Chen, S. Kehoe, S. Satterfield, S. Govindaprasad, S. Gupta, S. Cho, S. Virk,
+S. Subramanian, S. Choudhury, S. Goldman, T. Remez, T. Glaser, T. Best, T. Kohler, T. Robinson, T. Li, T. Zhang, T. Matthews, T. Chou,
+T. Shaked, V. Vontimitta, V. Ajayi, V. Montanez, V. Mohan, V. S. Kumar, V. Mangla, V. Albiero, V. Ionescu, V. Poenaru, V. T. Mihailescu,
+V. Ivanov, W. Li, W. Wang, W. Jiang, W. Bouaziz, W. Constable, X. Tang, X. Wang, X. Wu, X. Wang, X. Xia, X. Wu, X. Gao, Y. Chen,
+Y. Hu, Y. Jia, Y. Qi, Y. Li, Y. Zhang, Y. Zhang, Y. Adi, Y. Nam, Yu, Wang, Y. Hao, Y. Qian, Y. He, Z. Rait, Z. DeVito, Z. Rosnbrick, Z. Wen,
+Z. Yang, Z. Zhao, The Llama 3 Herd of Models (Jul. 2024).
+URL https://arxiv.org/abs/2407.21783v2
+[8] A. Karpathy, arxiv-sanity-lite, original-date: 2021-11-13T04:34:22Z (Jul. 2024).
+URL https://github.com/karpathy/arxiv-sanity-lite
+[9] L. Blecher, G. Cucurull, T. Scialom, R. Stojnic, Nougat: Neural Optical Understanding for Academic Documents, arXiv:2308.13418 [cs]
+(Aug. 2023). doi:10.48550/arXiv.2308.13418.
+URL http://arxiv.org/abs/2308.13418
+[10] J. Durbin, bagel-34b-v0.2 (2023).
+URL https://huggingface.co/jondurbin/bagel-34b-v0.2
+[11] S. Lin, J. Hilton, O. Evans, TruthfulQA: Measuring How Models Mimic Human Falsehoods, arXiv:2109.07958 [cs] (May 2022). doi:
+10.48550/arXiv.2109.07958.
+URL http://arxiv.org/abs/2109.07958
+[12] A. Q. Jiang, A. Sablayrolles, A. Roux, A. Mensch, B. Savary, C. Bamford, D. S. Chaplot, D. d. l. Casas, E. B. Hanna, F. Bressand, G. Lengyel,
+G. Bour, G. Lample, L. R. Lavaud, L. Saulnier, M.-A. Lachaux, P. Stock, S. Subramanian, S. Yang, S. Antoniak, T. L. Scao, T. Gervet,
+T. Lavril, T. Wang, T. Lacroix, W. E. Sayed, Mixtral of Experts, arXiv:2401.04088 [cs] (Jan. 2024). doi:10.48550/arXiv.2401.04088.
+URL http://arxiv.org/abs/2401.04088
+[13] OpenAccess-AI Collective, OpenAccess-AI-Collective/axolotl, original-date: 2023-04-14T04:25:47Z (Jul. 2024).
+URL https://github.com/OpenAccess-AI-Collective/axolotl
+
+9
+
+10
+[14] D. P. Kingma, J. Ba, Adam: A Method for Stochastic Optimization, arXiv:1412.6980 [cs] (Jan. 2017). doi:10.48550/arXiv.1412.6980.
+URL http://arxiv.org/abs/1412.6980
+[15] I. Loshchilov, F. Hutter, Decoupled Weight Decay Regularization, arXiv:1711.05101 [cs, math] (Jan. 2019). doi:10.48550/arXiv.1711.
+05101.
+URL http://arxiv.org/abs/1711.05101
+[16] S. Rajbhandari, J. Rasley, O. Ruwase, Y. He, ZeRO: Memory Optimizations Toward Training Trillion Parameter Models, arXiv:1910.02054
+[cs, stat] (May 2020). doi:10.48550/arXiv.1910.02054.
+URL http://arxiv.org/abs/1910.02054
+[17] Teknium, OpenHermes 2.5: An Open Dataset of Synthetic Data for Generalist LLM Assistants (2023).
+URL https://huggingface.co/datasets/teknium/OpenHermes-2.5
+[18] P. Clark, I. Cowhey, O. Etzioni, T. Khot, A. Sabharwal, C. Schoenick, O. Tafjord, Think you have Solved Question Answering? Try ARC,
+the AI2 Reasoning Challenge, arXiv:1803.05457 (Mar. 2018). doi:10.48550/arXiv.1803.05457.
+URL http://arxiv.org/abs/1803.05457
+[19] R. Zellers, A. Holtzman, Y. Bisk, A. Farhadi, Y. Choi, HellaSwag: Can a Machine Really Finish Your Sentence?, arXiv:1905.07830 (May
+2019). doi:10.48550/arXiv.1905.07830.
+URL http://arxiv.org/abs/1905.07830
+[20] D. Hendrycks, C. Burns, S. Basart, A. Zou, M. Mazeika, D. Song, J. Steinhardt, Measuring Massive Multitask Language Understanding,
+arXiv:2009.03300 (Jan. 2021). doi:10.48550/arXiv.2009.03300.
+URL http://arxiv.org/abs/2009.03300
+[21] K. Sakaguchi, R. L. Bras, C. Bhagavatula, Y. Choi, WinoGrande: An Adversarial Winograd Schema Challenge at Scale, arXiv:1907.10641
+(Nov. 2019). doi:10.48550/arXiv.1907.10641.
+URL http://arxiv.org/abs/1907.10641
+[22] K. Cobbe, V. Kosaraju, M. Bavarian, M. Chen, H. Jun, L. Kaiser, M. Plappert, J. Tworek, J. Hilton, R. Nakano, C. Hesse, J. Schulman,
+Training Verifiers to Solve Math Word Problems, arXiv:2110.14168 (Nov. 2021). doi:10.48550/arXiv.2110.14168.
+URL http://arxiv.org/abs/2110.14168
+
+10
+
+

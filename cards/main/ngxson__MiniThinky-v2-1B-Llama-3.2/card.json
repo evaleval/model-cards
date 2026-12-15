@@ -1,0 +1,61 @@
+{
+ "identity": {
+  "model_id": "ngxson/MiniThinky-v2-1B-Llama-3.2",
+  "revision": "6a53b31cb0ea592e65195de157bc2a59cd6c3dc9",
+  "developed_by": "ngxson",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2025-01-08"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "meta-llama/Llama-3.2-1B-Instruct",
+    "relationship": "quantized"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 1235814400,
+  "context_length": 131072,
+  "precision": [
+   "F32"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "ngxson/MiniThinky-dataset"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:28:26Z",
+  "registry_revision": "f84e8aec"
+ }
+}

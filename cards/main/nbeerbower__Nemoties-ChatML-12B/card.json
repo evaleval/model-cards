@@ -1,0 +1,85 @@
+{
+ "identity": {
+  "model_id": "nbeerbower/Nemoties-ChatML-12B",
+  "revision": "5e088ff3e7e9d09a868be5db3a8d5a03c2e7dd16",
+  "developed_by": "nbeerbower",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2025-02-21"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "flammenai/Flammades-Mistral-Nemo-12B",
+    "relationship": "merge"
+   },
+   {
+    "id": "flammenai/Mahou-1.5-mistral-nemo-12B",
+    "relationship": "merge"
+   },
+   {
+    "id": "mistralai/Mistral-Nemo-Base-2407",
+    "relationship": "merge"
+   },
+   {
+    "id": "nbeerbower/Mistral-Nemo-Gutenberg-Doppel-12B-v2",
+    "relationship": "merge"
+   },
+   {
+    "id": "nbeerbower/Mistral-Nemo-Prism-12B-v7",
+    "relationship": "merge"
+   },
+   {
+    "id": "nbeerbower/mistral-nemo-bophades3-12B",
+    "relationship": "merge"
+   },
+   {
+    "id": "nbeerbower/mistral-nemo-kartoffel-12B",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 12247782400,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:25:37Z",
+  "registry_revision": "f84e8aec"
+ }
+}

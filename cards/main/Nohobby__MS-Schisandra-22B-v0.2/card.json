@@ -1,0 +1,97 @@
+{
+ "identity": {
+  "model_id": "Nohobby/MS-Schisandra-22B-v0.2",
+  "revision": "f352e99e27a67e39cdc452de111037e35035e296",
+  "developed_by": "Nohobby",
+  "model_type": "text-generation",
+  "license": "other",
+  "release_date": "2024-11-02"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "ArliAI/Mistral-Small-22B-ArliAI-RPMax-v1.1",
+    "relationship": "merge"
+   },
+   {
+    "id": "Envoid/Mistral-Small-NovusKyver",
+    "relationship": "merge"
+   },
+   {
+    "id": "Gryphe/Pantheon-RP-Pure-1.6.2-22b-Small",
+    "relationship": "merge"
+   },
+   {
+    "id": "InferenceIllusionist/SorcererLM-22B",
+    "relationship": "merge"
+   },
+   {
+    "id": "allura-org/MS-Meadowlark-22B",
+    "relationship": "merge"
+   },
+   {
+    "id": "anthracite-org/magnum-v4-22b",
+    "relationship": "merge"
+   },
+   {
+    "id": "crestf411/MS-sunfall-v0.7.0",
+    "relationship": "merge"
+   },
+   {
+    "id": "rAIfle/Acolyte-22B",
+    "relationship": "merge"
+   },
+   {
+    "id": "spow12/ChatWaifu_v2.0_22B",
+    "relationship": "merge"
+   },
+   {
+    "id": "unsloth/Mistral-Small-Instruct-2409",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 22247282688,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:28:44Z",
+  "registry_revision": "f84e8aec"
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "identity": {
+  "model_id": "Infermatic/MN-12B-Inferor-v0.0",
+  "revision": "42ff2ec0dc71e85582dca906ea12a45704f6f44c",
+  "developed_by": "Infermatic",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2024-11-07"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Fizzarolli/MN-12b-Sunrose",
+    "relationship": "merge"
+   },
+   {
+    "id": "anthracite-org/magnum-v4-12b",
+    "relationship": "merge"
+   },
+   {
+    "id": "nbeerbower/Mistral-Nemo-Gutenberg-Doppel-12B-v2",
+    "relationship": "merge"
+   },
+   {
+    "id": "nothingiisreal/MN-12B-Starcannon-v3",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 12247782400,
+  "context_length": 1024000,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:18:33Z",
+  "registry_revision": "f84e8aec"
+ }
+}

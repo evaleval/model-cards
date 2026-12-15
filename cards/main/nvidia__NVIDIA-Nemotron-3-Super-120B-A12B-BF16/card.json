@@ -1,0 +1,70 @@
+{
+ "identity": {
+  "model_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+  "revision": "2dc98e2afe4face0e4ce40972a915c45368bd34a",
+  "developed_by": "nvidia",
+  "model_type": "text-generation",
+  "license": "nvidia-nemotron-open-model-license",
+  "release_date": "2026-03-10"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "mixture-of-experts",
+  "architecture_family": "nemotron_h",
+  "num_parameters": 123611012096,
+  "context_length": 262144,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en",
+   "fr",
+   "es",
+   "it",
+   "de",
+   "ja",
+   "zh"
+  ],
+  "library": "transformers",
+  "custom_code": true,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": true,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": [
+   "nvidia/nemotron-post-training-v3",
+   "nvidia/nemotron-pre-training-datasets"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned",
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": [
+   "https://github.com/NVIDIA-NeMo/Nemotron"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:32:12Z",
+  "registry_revision": "f84e8aec"
+ }
+}

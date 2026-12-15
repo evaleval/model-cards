@@ -1,0 +1,86 @@
+{
+ "identity": {
+  "model_id": "win10/miscii-14b-1M-0128",
+  "revision": "47a9e7f3c4868eb97a1473487e8a567b56a815b8",
+  "developed_by": "win10",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2025-01-28"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "SicariusSicariiStuff/Impish_QWEN_14B-1M",
+    "relationship": "merge"
+   },
+   {
+    "id": "ToastyPigeon/Qwen2.5-14B-Instruct-1M-Unalign",
+    "relationship": "merge"
+   },
+   {
+    "id": "huihui-ai/DeepSeek-R1-Distill-Qwen-14B-abliterated",
+    "relationship": "merge"
+   },
+   {
+    "id": "huihui-ai/Qwen2.5-14B-Instruct-1M-abliterated",
+    "relationship": "merge"
+   },
+   {
+    "id": "sthenno-com/miscii-14b-1225",
+    "relationship": "merge"
+   },
+   {
+    "id": "sthenno/tempesthenno-0126-ckpt150",
+    "relationship": "merge"
+   },
+   {
+    "id": "sthenno/tempesthenno-nuslerp-0124",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 14765947904,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en",
+   "zh"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:47:31Z",
+  "registry_revision": "f84e8aec"
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "identity": {
+  "model_id": "BSC-LT/salamandra-7b",
+  "revision": "0f5fa8e72408190ff526e8917beda21b9da7764f",
+  "developed_by": "BSC-LT",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-09-30"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 7768117248,
+  "context_length": 8192,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "bg",
+   "ca",
+   "cs",
+   "cy",
+   "da",
+   "de",
+   "el",
+   "en",
+   "es",
+   "et",
+   "eu",
+   "fi",
+   "fr",
+   "ga",
+   "gl",
+   "hr",
+   "hu",
+   "it",
+   "lt",
+   "lv",
+   "mt",
+   "nl",
+   "nn",
+   "oc",
+   "pl",
+   "pt",
+   "ro",
+   "ru",
+   "sk",
+   "sl",
+   "sr",
+   "sv",
+   "uk"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": [
+   "oscar-corpus/colossal-oscar-1.0",
+   "HuggingFaceFW/fineweb-edu",
+   "joelniklaus/eurlex_resources",
+   "joelito/legal-mc4",
+   "projecte-aina/CATalog",
+   "UFRGS/brwac",
+   "community-datasets/hrwac",
+   "danish-foundation-models/danish-gigaword",
+   "HiTZ/euscrawl",
+   "PleIAs/French-PD-Newspapers",
+   "PleIAs/French-PD-Books",
+   "AI-team-UoA/greek_legal_code",
+   "HiTZ/latxa-corpus-v1.1",
+   "allenai/peS2o",
+   "pile-of-law/pile-of-law",
+   "PORTULAN/parlamento-pt",
+   "hoskinson-center/proof-pile",
+   "togethercomputer/RedPajama-Data-1T",
+   "bigcode/starcoderdata",
+   "bjoernp/tagesschau-2018-2023",
+   "EleutherAI/the_pile_deduplicated"
+  ],
+  "training_data_size": null,
+  "data_cutoff": "2024-04",
+  "adaptations": [
+   "pretrained-only"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2502.08489"
+  ],
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:01:52Z",
+  "registry_revision": "f84e8aec"
+ }
+}

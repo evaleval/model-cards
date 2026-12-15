@@ -1,0 +1,72 @@
+{
+ "identity": {
+  "model_id": "allura-org/Mistral-Small-Sisyphus-24b-2503",
+  "revision": "c38364dbff0607b3a2a233f82b5bc893218775b8",
+  "developed_by": "allura-org",
+  "model_type": null,
+  "license": "apache-2.0",
+  "release_date": "2025-03-03"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "mistralai/Mistral-Small-24B-Base-2501",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 23572403200,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en",
+   "zh"
+  ],
+  "library": null,
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "allenai/tulu-3-sft-personas-instruction-following",
+   "simplescaling/s1K-1.1",
+   "simplescaling/s1K-claude-3-7-sonnet",
+   "reedmayhew/medical-o1-reasoning-SFT-jsonl",
+   "OpenCoder-LLM/opc-sft-stage1",
+   "PocketDoc/Dans-Kinomaxx-VanillaBackrooms",
+   "cognitivecomputations/SystemChat-2.0",
+   "anthracite-org/kalo-opus-instruct-22k-no-refusal",
+   "allura-org/scienceqa_sharegpt"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:00:26Z",
+  "registry_revision": "f84e8aec"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "laislemke/LLaMA-2-vicuna-7b-slerp",
+  "revision": "610a00e5e1c0c9bce6378820c3b76f69162b4bf5",
+  "developed_by": "laislemke",
+  "model_type": "text-generation",
+  "license": "llama2",
+  "release_date": "2024-07-03"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "lmsys/vicuna-7b-v1.5",
+    "relationship": "merge"
+   },
+   {
+    "id": "togethercomputer/LLaMA-2-7B-32K",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 6738415616,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:22:10Z",
+  "registry_revision": "f84e8aec"
+ }
+}

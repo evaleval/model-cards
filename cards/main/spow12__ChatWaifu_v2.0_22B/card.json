@@ -1,0 +1,85 @@
+{
+ "identity": {
+  "model_id": "spow12/ChatWaifu_v2.0_22B",
+  "revision": "a35c980672ed2c2dfcd86bd031289fddcdd85d45",
+  "developed_by": "spow12",
+  "model_type": "text-generation",
+  "license": "cc-by-nc-4.0",
+  "release_date": "2024-10-11"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "mistralai/Mistral-Small-Instruct-2409",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 22247282688,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en",
+   "ja"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "roleplay4fun/aesir-v1.1",
+   "kalomaze/Opus_Instruct_3k",
+   "Gryphe/Sonnet3.5-SlimOrcaDedupCleaned",
+   "Aratako/Synthetic-JP-EN-Coding-Dataset-567k",
+   "Aratako/Synthetic-Japanese-Roleplay-gpt-4o-mini-39.6k-formatted",
+   "Aratako/Synthetic-Japanese-Roleplay-NSFW-Claude-3.5s-15.3k-formatted",
+   "Aratako_Rosebleu_1on1_Dialogues_RP",
+   "SkunkworksAI/reasoning-0.01",
+   "jondurbin_gutenberg_dpo",
+   "nbeerbower_gutenberg2_dpo",
+   "jondurbi_py_dpo",
+   "jondurbin_truthy_dpo",
+   "flammenai_character_roleplay_DPO",
+   "kyujinpy_orca_math_dpo",
+   "argilla_Capybara_Preferences",
+   "antiven0m_physical_reasoning_dpo",
+   "aixsatoshi_Swallow_MX_chatbot_DPO"
+  ],
+  "training_data_size": {
+   "value": 50000,
+   "unit": "examples"
+  },
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:38:00Z",
+  "registry_revision": "f84e8aec"
+ }
+}

@@ -1,0 +1,69 @@
+{
+ "identity": {
+  "model_id": "Azure99/Blossom-V6-14B",
+  "revision": "7bc5a97a4faf8de6554255a287f76b1841f8572f",
+  "developed_by": "Azure99",
+  "model_type": null,
+  "license": "apache-2.0",
+  "release_date": "2025-01-27"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Qwen/Qwen2.5-14B",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 14770033664,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "zh",
+   "en"
+  ],
+  "library": null,
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "Azure99/blossom-v6-sft-stage1",
+   "Azure99/blossom-v6-sft-stage2"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": [
+   "https://github.com/Azure99/BlossomLM"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:00:21Z",
+  "registry_revision": "f84e8aec"
+ }
+}

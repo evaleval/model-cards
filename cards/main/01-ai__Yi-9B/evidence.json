@@ -1,0 +1,345 @@
+{
+ "model_id": "01-ai/Yi-9B",
+ "requested_as": "01-ai/Yi-9B",
+ "revision": "7b7ca5cf23753f488859321e2439dc4bcbc0eca0",
+ "run": {
+  "id": "2026-12-15T15-56-48Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "7412bf17",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 658,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 21575,
+    "completion_tokens": 10816,
+    "cost": 0.00525775096,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/01-ai/Yi-9B",
+   "fetched_at": "2026-12-15T15:57:21Z",
+   "status": "fetched",
+   "sha256": "7e6e9d0704e0174dadad424c6a482e4b23f2c499ee6f7bba6463728e2ce2f77a",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/01-ai/Yi-9B/resolve/7b7ca5cf23753f488859321e2439dc4bcbc0eca0/config.json",
+   "fetched_at": "2026-12-15T15:57:21Z",
+   "status": "fetched",
+   "sha256": "3c9e44a68c882237a168dbccdf6be3cdf9eb755233c5630ac82fa19e71e68b44",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/01-ai/Yi-9B/resolve/7b7ca5cf23753f488859321e2439dc4bcbc0eca0/README.md",
+   "fetched_at": "2026-12-15T15:57:22Z",
+   "status": "fetched, read",
+   "sha256": "3be96045674ec47661802334b8ed1ad949675fdc1bc284d4d9127e626ccdf5c2",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:49Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:49Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/01-ai/Yi-9B"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/01-ai/Yi-9B"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/01-ai/Yi-9B"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/01-ai/Yi-9B"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/01-ai/Yi-9B/resolve/7b7ca5cf23753f488859321e2439dc4bcbc0eca0/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/01-ai/Yi-9B"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/01-ai/Yi-9B"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/01-ai/Yi-9B/resolve/7b7ca5cf23753f488859321e2439dc4bcbc0eca0/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/01-ai/Yi-9B"
+  },
+  "specifications.languages": {
+   "filled_by": null,
+   "reason": "neither the metadata nor the text of the README names a language for this model"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/01-ai/Yi-9B"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/01-ai/Yi-9B"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/01-ai/Yi-9B"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/01-ai/Yi-9B"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/01-ai/Yi-9B"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 122,
+     "to": 122,
+     "line_from": 290,
+     "line_to": 294,
+     "section": [
+      "What is Yi?",
+      "Models",
+      "Model info"
+     ],
+     "quote": "<tr>\n<td>9B series models</td>\n<td>It is the best at coding and math in the Yi series models.</td>\n<td>Yi-9B is continuously trained based on Yi-6B, using 0.8T tokens.</td>\n</tr>",
+     "words": "0.8T",
+     "about": "model",
+     "value": {
+      "value": 800000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/01-ai/Yi-9B/blob/7b7ca5cf23753f488859321e2439dc4bcbc0eca0/README.md?code=true#L290-L294"
+    }
+   ],
+   "about_a_base_model": [
+    {
+     "from": 121,
+     "to": 121,
+     "line_from": 283,
+     "line_to": 289,
+     "section": [
+      "What is Yi?",
+      "Models",
+      "Model info"
+     ],
+     "quote": "<tr>\n<td>6B series models</td>\n<td>They are suitable for personal and academic use.</td>\n<td rowspan=\"3\">4K</td>\n<td>3T</td>\n<td rowspan=\"3\">Up to June 2023</td>\n</tr>",
+     "words": "3T",
+     "about": "base",
+     "value": {
+      "value": 3000000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/01-ai/Yi-9B/blob/7b7ca5cf23753f488859321e2439dc4bcbc0eca0/README.md?code=true#L283-L289"
+    }
+   ],
+   "url": "https://huggingface.co/01-ai/Yi-9B/resolve/7b7ca5cf23753f488859321e2439dc4bcbc0eca0/README.md"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 122,
+     "to": 122,
+     "line_from": 290,
+     "line_to": 294,
+     "section": [
+      "What is Yi?",
+      "Models",
+      "Model info"
+     ],
+     "quote": "<tr>\n<td>9B series models</td>\n<td>It is the best at coding and math in the Yi series models.</td>\n<td>Yi-9B is continuously trained based on Yi-6B, using 0.8T tokens.</td>\n</tr>",
+     "words": "June 2023",
+     "about": "family",
+     "value": "2023-06",
+     "url": "https://huggingface.co/01-ai/Yi-9B/blob/7b7ca5cf23753f488859321e2439dc4bcbc0eca0/README.md?code=true#L290-L294"
+    }
+   ],
+   "url": "https://huggingface.co/01-ai/Yi-9B/resolve/7b7ca5cf23753f488859321e2439dc4bcbc0eca0/README.md"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 108,
+     "to": 112,
+     "line_from": 256,
+     "line_to": 262,
+     "section": [
+      "What is Yi?",
+      "Models",
+      "Base models"
+     ],
+     "quote": "### Base models\n\n| Model | Download |\n|---|---|\n|Yi-34B| • [🤗 Hugging Face](https://huggingface.co/01-ai/Yi-34B)  • [🤖 ModelScope](https://www.modelscope.cn/models/01ai/Yi-34B/summary)  • [🟣 wisemodel](https://wisemodel.cn/models/01.AI/Yi-6B-Chat-8bits) |\n|Yi-34B-200K|• [🤗 Hugging Face](https://huggingface.co/01-ai/Yi-34B-200K)  • [🤖 ModelScope](https://www.modelscope.cn/models/01ai/Yi-34B-200K/summary)  • [🟣 wisemodel](https://wisemodel.cn/models/01.AI/Yi-6B-Chat-8bits)|\n|Yi-9B|• [🤗 Hugging Face](https://huggingface.co/01-ai/Yi-9B)  • [🤖 ModelScope](https://wisemodel.cn/models/01.AI/Yi-6B-Chat-8bits)  • [🟣 wisemodel](https://wisemodel.cn/models/01.AI/Yi-9B)|",
+     "about": "model",
+     "value": [
+      "pretrained-only"
+     ],
+     "url": "https://huggingface.co/01-ai/Yi-9B/blob/7b7ca5cf23753f488859321e2439dc4bcbc0eca0/README.md?code=true#L256-L262"
+    }
+   ],
+   "url": "https://huggingface.co/01-ai/Yi-9B/resolve/7b7ca5cf23753f488859321e2439dc4bcbc0eca0/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 2,
+   "first": "model-00001-of-00002.safetensors",
+   "url": "https://huggingface.co/api/models/01-ai/Yi-9B"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/01-ai/Yi-9B"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the name of the model is too short to be searched for in a paper"
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 187,
+     "to": 187,
+     "line_from": 408,
+     "line_to": 412,
+     "section": [
+      "How to use Yi?",
+      "Quick start",
+      "Quick start - pip",
+      "Step 1: Prepare your environment"
+     ],
+     "quote": "```bash\ngit clone https://github.com/01-ai/Yi.git\ncd yi\npip install -r requirements.txt\n```",
+     "about": "family",
+     "value": "https://github.com/01-ai/Yi",
+     "url": "https://huggingface.co/01-ai/Yi-9B/blob/7b7ca5cf23753f488859321e2439dc4bcbc0eca0/README.md?code=true#L408-L412"
+    }
+   ],
+   "url": "https://huggingface.co/01-ai/Yi-9B/resolve/7b7ca5cf23753f488859321e2439dc4bcbc0eca0/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/01-ai/Yi-9B"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

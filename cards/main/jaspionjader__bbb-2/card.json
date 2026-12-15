@@ -1,0 +1,67 @@
+{
+ "identity": {
+  "model_id": "jaspionjader/bbb-2",
+  "revision": "7cb367ed6da1eb9f9777c00afbded6543ca012d9",
+  "developed_by": "jaspionjader",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2025-01-17"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "jaspionjader/bbb-1",
+    "relationship": "merge"
+   },
+   {
+    "id": "jaspionjader/kstc-4-8b",
+    "relationship": "merge"
+   },
+   {
+    "id": "jaspionjader/kstc-5-8b",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 8030261248,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:17:46Z",
+  "registry_revision": "f84e8aec"
+ }
+}

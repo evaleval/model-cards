@@ -1,0 +1,300 @@
+{
+ "model_id": "OpenBuddy/openbuddy-yi1.5-34b-v21.3-32k",
+ "requested_as": "OpenBuddy/openbuddy-yi1.5-34b-v21.3-32k",
+ "revision": "7efa370cd685165028c07552b8b5e5b00bbbb417",
+ "run": {
+  "id": "2026-12-15T15-56-48Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "08719c56",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 26,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 2113,
+    "completion_tokens": 1686,
+    "cost": 0.00065408728,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-yi1.5-34b-v21.3-32k",
+   "fetched_at": "2026-12-15T16:33:55Z",
+   "status": "fetched",
+   "sha256": "b940ee83631371c18a3ffa1df094937d2bf3f4c4c3677de4d6d63c539ef07bb5",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/OpenBuddy/openbuddy-yi1.5-34b-v21.3-32k/resolve/7efa370cd685165028c07552b8b5e5b00bbbb417/config.json",
+   "fetched_at": "2026-12-15T16:33:56Z",
+   "status": "fetched",
+   "sha256": "f0914276e08bcdb6595bc52b1e131615e7359d3e3c3ad01e5b79a8b6403714c3",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/OpenBuddy/openbuddy-yi1.5-34b-v21.3-32k/resolve/7efa370cd685165028c07552b8b5e5b00bbbb417/README.md",
+   "fetched_at": "2026-12-15T16:33:56Z",
+   "status": "fetched, read",
+   "sha256": "77ffa52a94f01abcd3f083234a164b2a3560125f5b45eda9818b492e581a4607",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:49Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:49Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-yi1.5-34b-v21.3-32k"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-yi1.5-34b-v21.3-32k"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-yi1.5-34b-v21.3-32k"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-yi1.5-34b-v21.3-32k"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-yi1.5-34b-v21.3-32k"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/OpenBuddy/openbuddy-yi1.5-34b-v21.3-32k/resolve/7efa370cd685165028c07552b8b5e5b00bbbb417/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-yi1.5-34b-v21.3-32k"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-yi1.5-34b-v21.3-32k"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/OpenBuddy/openbuddy-yi1.5-34b-v21.3-32k/resolve/7efa370cd685165028c07552b8b5e5b00bbbb417/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-yi1.5-34b-v21.3-32k"
+  },
+  "specifications.languages": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "metadata_codes": [
+    "zh",
+    "en",
+    "fr",
+    "de",
+    "ja",
+    "ko",
+    "it",
+    "ru",
+    "fi"
+   ],
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-yi1.5-34b-v21.3-32k"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-yi1.5-34b-v21.3-32k"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-yi1.5-34b-v21.3-32k"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-yi1.5-34b-v21.3-32k"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-yi1.5-34b-v21.3-32k"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-yi1.5-34b-v21.3-32k"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-yi1.5-34b-v21.3-32k"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-yi1.5-34b-v21.3-32k"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 12,
+     "to": 12,
+     "line_from": 41,
+     "line_to": 52,
+     "section": [
+      "Prompt Format"
+     ],
+     "quote": "```\n<|role|>system<|says|>You(assistant) are a helpful, respectful and honest INTP-T AI Assistant named Buddy. You are talking to a human(user).\nAlways answer as helpfully and logically as possible, while being safe. Your answers should not include any harmful, political, religious, unethical, racist, sexist, toxic, dangerous, or illegal content. Please ensure that your responses are socially unbiased and positive in nature.\nYou cannot access the internet, but you have vast knowledge, cutoff: 2023-04.\nYou are trained by OpenBuddy team, (https://openbuddy.ai, https://github.com/OpenBuddy/OpenBuddy), not related to GPT or OpenAI.<|end|>\n<|role|>user<|says|>History input 1<|end|>\n<|role|>assistant<|says|>History output 1<|end|>\n<|role|>user<|says|>History input 2<|end|>\n<|role|>assistant<|says|>History output 2<|end|>\n<|role|>user<|says|>Current input<|end|>\n<|role|>assistant<|says|>\n```",
+     "words": "2023-04",
+     "about": "model",
+     "value": "2023-04",
+     "url": "https://huggingface.co/OpenBuddy/openbuddy-yi1.5-34b-v21.3-32k/blob/7efa370cd685165028c07552b8b5e5b00bbbb417/README.md?code=true#L41-L52"
+    }
+   ],
+   "url": "https://huggingface.co/OpenBuddy/openbuddy-yi1.5-34b-v21.3-32k/resolve/7efa370cd685165028c07552b8b5e5b00bbbb417/README.md"
+  },
+  "training_context.adaptations": {
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 15,
+   "first": "model-00001-of-00015.safetensors",
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-yi1.5-34b-v21.3-32k"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-yi1.5-34b-v21.3-32k"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 2,
+     "to": 2,
+     "line_from": 23,
+     "line_to": 23,
+     "section": [
+      "OpenBuddy - Open Multilingual Chatbot"
+     ],
+     "quote": "GitHub and Usage Guide: [https://github.com/OpenBuddy/OpenBuddy](https://github.com/OpenBuddy/OpenBuddy)",
+     "about": "model",
+     "value": "https://github.com/OpenBuddy/OpenBuddy",
+     "url": "https://huggingface.co/OpenBuddy/openbuddy-yi1.5-34b-v21.3-32k/blob/7efa370cd685165028c07552b8b5e5b00bbbb417/README.md?code=true#L23-L23"
+    }
+   ],
+   "url": "https://huggingface.co/OpenBuddy/openbuddy-yi1.5-34b-v21.3-32k/resolve/7efa370cd685165028c07552b8b5e5b00bbbb417/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/OpenBuddy/openbuddy-yi1.5-34b-v21.3-32k"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

@@ -1,0 +1,688 @@
+Technical Report
+
+Adapting LLMs to Hebrew: Unveiling DictaLM 2.0 with Enhanced
+Vocabulary and Instruction Capabilities
+Shaltiel Shmidman1,† , Avi Shmidman1,2,‡ , Amir DN Cohen2,† , Moshe Koppel1,2,†
+1
+DICTA / Jerusalem, Israel
+2
+Bar Ilan University / Ramat Gan, Israel
+†
+
+{shaltieltzion,moishk,amirdnc}@gmail.com
+‡
+
+avi.shmidman@biu.ac.il
+
+arXiv:2407.07080v1 [cs.CL] 9 Jul 2024
+
+Abstract
+Training large language models (LLMs) in low-resource languages such as Hebrew poses unique challenges.
+In this paper, we introduce DictaLM2.0 and DictaLM2.0-Instruct, two LLMs derived from the Mistral
+model, trained on a substantial corpus of approximately 200 billion tokens in both Hebrew and English.
+Adapting a pre-trained model to a new language involves specialized techniques that differ significantly
+from training a model from scratch or further training existing models on well-resourced languages such as
+English. We outline these novel training methodologies, which facilitate effective learning and adaptation to
+the linguistic properties of Hebrew. Additionally, we fine-tuned DictaLM2.0-Instruct on a comprehensive
+instruct dataset to enhance its performance on task-specific instructions. To rigorously evaluate our models,
+we introduce a new benchmark suite for Hebrew LLM evaluation, covering a diverse set of tasks including
+Question Answering, Sentiment Analysis, Winograd Schema Challenge, Translation, and Summarization.
+Our work not only addresses the intricacies of training LLMs in low-resource languages but also proposes
+a framework that can be leveraged for adapting other LLMs to various non-English languages, contributing
+to the broader field of multilingual NLP.
+
+1
+
+Introduction
+
+The development of generative language models has significantly advanced natural language processing
+(NLP), enhancing the sophistication and contextual understanding in human-computer interactions (OpenAI et al., 2024; Team et al., 2024; Anthropic, 2024). Leading state-of-the-art open-weight generative
+LLM models, such as Gemma and Llama (Gemma Team et al., 2024; AI@Meta, 2024), are trained
+on trillions of tokens, but only a very small percentage of that data represents low-resource languages
+such as Hebrew (Touvron et al., 2023b). Consequently, these models significantly underperform in such
+languages.
+Training large language models (LLMs) in low-resource languages presents unique challenges, stemming from limited data availability, complex morphological structures, and the lack of robust evaluation
+frameworks tailored to these languages. Hebrew, with its rich morphology and limited large-scale corpora,
+exemplifies these difficulties. The tokenization process is particularly problematic, as it is not optimized
+for low resource languages like Hebrew, leading to inefficient compression ratios and suboptimal model
+performance (Petrov et al., 2023).
+In response to these challenges, we introduce DictaLM2.0 and DictaLM2.0-Instruct, two generative
+language models specifically optimized for Hebrew. Built upon the Mistral model, these versions were
+trained on approximately 100 billion tokens each of Hebrew and English data. Adapting pre-trained
+models to a low-resource language like Hebrew involves specialized techniques that differ significantly
+from training models from scratch or further training existing models on well-resourced languages such as
+English. These include extending the tokenizer with Hebrew-specific tokens and performing embedding
+distillation to ensure effective learning and adaptation.
+Additionally, we fine-tuned DictaLM2.0-Instruct on an instruct dataset to enhance its performance
+on task-specific instructions. This fine-tuning process is crucial for improving the model’s ability to
+understand and execute task-specific commands accurately.
+To address the evaluation gap in Hebrew NLP, we introduce a new benchmark suite for assessing Hebrew
+language models. This suite includes tasks such as Question Answering, Sentiment Analysis, Winograd
+Schema Challenge, Translation, and Summarization. Our comprehensive evaluation demonstrates that
+
+Technical Report
+
+DictaLM2.0 and DictaLM2.0-Instruct achieve state-of-the-art performance on these tasks, thereby
+setting new standards for Hebrew NLP.
+The methodologies and evaluation frameworks presented in this work provide insights and potential
+pathways for adapting other LLMs to various non-English languages. This research contributes to the
+broader field of multilingual NLP by addressing the unique challenges posed by low-resource languages
+and offering scalable solutions for their integration into advanced language models.
+
+2
+
+Related Work
+
+Interest in the community for adapting existing generative LLMs to languages other than English has
+been increasing. The first notable work is Chinese-LLaMA (Cui et al., 2024), which extended the LLaMA
+model (Touvron et al., 2023a) and tailored it for Chinese. In that work, they extended the tokenizer of the
+model to include an additional 20,000 Chinese tokens, significantly improving the compression ratio, and
+subsequently continued pretraining the model on a large amount of Chinese text. Similar work was done
+by Group et al. (2024), extending LLaMA 2 to Japanese. However, as shown by Zhu et al. (2023), training
+on cross-lingual translation data produces better performance compared to training on a monolingual
+corpus. The performance drop in Chinese-LLaMA seems to stem from the vocabulary extension, which
+requires a large monolingual corpus to train.
+A similar approach was taken by Basile et al. (2023), who attempted to adapt the LLaMA 2 models
+(Touvron et al., 2023b) to Italian, leaving the tokenizer as is. As they note, the model demonstrated
+impressive reasoning in Italian, albeit the fluency and language skills were not up to par with the English
+models.
+Csaki et al. (2023) attempted a different approach when adapting language models to new languages.
+Instead of extending the tokenizer, they replaced infrequent tokens with new tokens tailored for the target
+language. In contrast with Chinese-LLaMA, they only replaced around 5,000 tokens, as they saw that
+replacing more tokens resulted in model quality degradation.
+Overall, there have been many attempts to adapt language models to new languages. In this work, we
+employ a hybrid method, incorporating lessons learned from these previous efforts.
+
+3
+
+Pre-training Data
+
+Our pre-training corpus consisted of 50% Hebrew and 50% English data. The English data was sourced
+from the Slim-Pajama corpus (Soboleva et al., 2023), sampled to match the quantity of Hebrew data
+available. In total, our Hebrew corpus comprises 35 billion words, the largest collection of Hebrew texts
+known to us.
+This corpus translates into 95 billion tokens using our extended tokenizer (see Section 4). For comparison, the same corpus translates into approximately 204 billion tokens using the Mistral tokenizer (Jiang
+et al., 2023), or 196 billion tokens using the GPT-4 tokenizer.
+Inspired by the works of Zhu et al. (2023); Wendler et al. (2024), we also included a corpus of aligned
+translation sentence pairs to help the model map between its internal English knowledge and Hebrew.
+We used the CCMatrix corpus of Hebrew-English pairs (Schwenk et al., 2020) and converted each pair
+into text using set templates. An example template is: "The translation of {X} in Hebrew: {Y}",
+where X is the sentence in English, and Y is the sentence in Hebrew.
+3.1
+
+Hebrew Data
+
+3.1.1 Sources
+The Hebrew data was collected from a wide range of sources, including available open-source corpora,
+internal web scraping, Hebrew books scanned and digitized in-house, and partnerships with companies
+that graciously provided their internal data for training. The data can be broken down into four main
+sources:
+• Internet: Approximately 50% of the data. This category includes web crawls such as C4 (Raffel
+et al., 2019), OSCAR (Ortiz Suárez et al., 2019) and Wikipedia. We processed over 150TB of
+unprocessed crawl data when extracting this data.
+
+Technical Report
+
+• Social Media: Approximately 28% of the data. This data includes various social media corpora such
+as Hebrew twitter posts and online Hebrew blogs.
+• News: Approximately 16% of the data. This includes human transcriptions of TV and Radio, as well
+as various news sites.
+• Other: Approximately 6% of the data. This includes various small corpora such as the Ben Yehuda
+project (Ben-Yehuda, 2024), the Sefaria project (Sefaria, 2024), and additional Hebrew books
+digitized in-house.
+3.1.2 Cleaning & Filtering
+Our entire Hebrew corpus underwent a rigorous cleaning and filtering process to eliminate gibberish,
+low-quality, and irrelevant data, and to censor private information.
+Cleaning: We began by replacing all sequences of content from languages other than Hebrew or
+English with a designated <foreign> token, ensuring that our corpus contains purely Hebrew and English
+text. This step was particularly important for corpora like Wikipedia, where entries often include foreign
+language text in parentheses, especially at the beginning of articles.
+Next, we removed text markers such as XML/HTML tags, control characters (e.g., LTR mark, nonbreaking space), etc. Finally, we replaced phone numbers, URLs, and emails with designated tokens (e.g.,
+<url>), and removed duplicate paragraphs, keeping only the first instance if the same paragraph repeated
+more than twice in a row.
+Filtering: We apply two levels of filtering to each document. The first level filters out documents
+which do not meet a specified threshold in terms of the percentage of Hebrew characters. The second
+level involves statistical checks which verify that the text within the document reflects the normative
+expectations of a Hebrew document; for instance, we constructed a histogram of all the Hebrew words in
+a gold corpus of 1B words, and then for each document we checked to make sure that a majority of the
+words in the new document were frequent in the gold corpus, thus ensuring that the content contained
+real Hebrew words. The filtering thresholds were adjusted for each data source, with a human expert
+reviewing a sample of the filtered data to confirm that the thresholds were set correctly.
+3.1.3 De-duplication
+We ran our entire Hebrew corpus through a deduplication process to remove any document duplicates.
+We used the MinHash algorithm (Broder, 1997) to compute document similarities, employing an LSH
+index (Indyk and Motwani, 1998) for fast lookups. We set a threshold of 0.8, meaning two documents are
+considered duplicates if they have an estimated Jaccard similarity of 80% or higher.
+
+4
+
+Model Setup
+
+4.1
+
+Base Model
+
+Leading state-of-the-art generative LLM models are trained with trillions of tokens (Gemma Team et al.,
+2024; AI@Meta, 2024), making their reproduction very expensive. Therefore, we initialize our model
+from an existing SOTA model and continue pretraining it, leveraging the vast amount of data the model
+was already trained on. We chose to initialize our model from the Mistral-7B-v0.1 checkpoint (Jiang et al.,
+2023), which was the leading SOTA open-source model at the time we began our experiments.
+4.2
+
+Tokenizer Extension
+
+One major pitfall of the existing open-source SOTA models is the tokenization process. All modern
+generative LLMs use a tokenizer based on the BPE algorithm (Sennrich et al., 2016), which is a statistical
+method that creates tokens based on frequency in a corpus. Due to the scarcity of Hebrew in the training
+corpora of these models, there are very few Hebrew tokens in their vocabularies, resulting in a very
+inefficient compression ratio. This inefficiency affects both context length and computational requirements,
+making the models less practical for use. Specifically, the Mistral tokenizer has a compression rate of 5.81
+tokens per Hebrew word, which averages approximately one token per character.
+
+Technical Report
+
+To overcome this, we take inspiration from the works of Touvron et al. (2023a); Csaki et al. (2023), and
+extend the Mistral tokenizer with 1,000 Hebrew-specific tokens. As shown in Figure 1, adding just 1,000
+tokens more than halves the compression rate, after which the gains from adding more tokens diminish
+significantly.
+
+Figure 1: This figure illustrates the relationship between the number of added tokens and the compression ratio in
+Hebrew (tokens per word).
+
+Additionally, we heed the warning from Zhu et al. (2023) that extending the tokenizer can degrade
+model performance, and perform a dedicated training procedure to mitigate this issue. The tuning of the
+added parameters is split into two stages:
+1. Embedding Distillation: As noted by Zhu et al. (2023), models perform well when continuing
+training without extending the tokenizer indicating that there is knowledge in the existing embeddings.
+Therefore, we aim to distill the existing embeddings in the base model into the newly added tokens. We
+sample a corpus of approximately 500,000 sentences in Hebrew and train the model to minimize the
+following loss:
+L = ∥hold − hnew ∥2
+Where hold denotes the last hidden state (as in, the last hidden state of the last token) of the output
+from the model when encoding a sentence using the Mistral tokenizer, and hnew is the last hidden state of
+the output from the model when encoding the same sentence using our extended tokenizer. During this
+training process, we freeze all the weights from the model except the 1,000 added embeddings on the
+embedding layer. We ran one epoch on this data, using an initial learning rate of 5e − 6.
+2. LM-Head Calibration: Extending the tokenizer adds parameters to both the embedding layer and
+the final LM Head layer. After tuning the embedding layer parameters, the parameters added to the LM
+Head layer remain initialized at random. In order to efficiently calibrate those parameters to align with
+the rest of the trained model, we perform another stage of training where we freeze all model weights
+except the embedding and LM head layers allowing them to train without affecting the rest of the model.
+We sample a corpus of 100,000 documents and train the model using the regular next-token prediction
+objective. We ran one epoch on this data, using an initial learning rate of 5e − 6.
+We evaluated the model after these two stages, and the results are shown in the evaluation section in
+Figure 4. The model is titled dicta-il/dictalm2.0-untrained in the chart, and as can be seen this
+process alone significantly improves the model’s ability to process Hebrew text.1
+1
+A similar approach was used by Kim et al. (2024) in their work on efficient and effective vocabulary expansion. Since we
+had already released our model to the public upon discovering this paper, we did not directly compare the methods.
+
+Technical Report
+
+5
+
+Continuous Pre-training
+
+With the prepared model from Section 4 and the data from Section 3, we began the main training session.
+This process, called continuous pre-training, involves continuing to pre-train the model on the general
+next-token-prediction objective using large amounts of unsupervised data.
+We conducted the pre-training on a compute cluster of 48 Intel Gaudi-2 chips, using the OptimumHabana codebase2 with DeepSpeed Zero-2 (Rajbhandari et al., 2020). The total training time for one
+epoch on the data was 15 days. Detailed training hyperparameters are listed in Table 1.
+Global batch size
+Micro batch size
+Sequence length
+Tokens per global batch
+Initial learning rate
+Weight decay
+Warmup
+Schedule type
+
+384
+8
+4096
+~1.5M
+5e-6
+0.1
+1000 steps
+Cosine
+
+Table 1: Training hyperparameters
+
+To maximize the utilization of available compute power, we pre-processed the data into training
+sequences using the packing method (Li et al., 2021). Each document was wrapped with a BOS (<s>) and
+EOS (</s>) token. To avoid cross-document attention during training, we employed a document-attention
+causal mask, ensuring each document attended only to itself (see Figure 2).
+The training loss graph is shown in Figure 3. The loss starts at around 2.5-3, thanks to the initial training
+done during the tokenizer extension stage, and continues to decrease throughout the epoch. We selected
+the final checkpoint by reviewing the 10 checkpoints with the lowest loss within the last 10 thousand steps,
+and of those we chose the checkpoint with the highest evaluation scores. The resulting model, named
+DictaLM2.0, is freely accessible and available for download on HuggingFace3 .
+
+6
+
+Instruct Tuning
+
+Following the creation of our DictaLM2.0 model via continuous pre-training, we produced a second
+model - a chat model - by transitioning to instruct tuning. Instruct tuning involves fine-tuning the
+model with a curated dataset containing instructions and corresponding responses, enabling the model
+to better understand and execute tasks based on explicit human instructions. This process enhances
+the model’s ability to follow complex commands and provide more accurate and contextually relevant
+outputs. Leveraging transfer learning principles, instruct tuning uses the knowledge acquired during
+continuous pre-training to efficiently adapt to task-specific data and improve performance on downstream
+applications.
+For the process, we followed the methodology presented by Tunstall et al. (2023) used to train their
+Zephyr-7B-beta model. That model demonstrated impressive performance, and its detailed documentation
+allowed us to replicate their work on our model. All of their code, models, data, and tutorials are available
+on GitHub.4
+6.1
+
+Supervised Fine-tuning (SFT)
+
+The first stage of instruct tuning is supervised fine-tuning (SFT). SFT involves training the model on
+labeled datasets with explicitly defined dialogues. This phase is crucial to develop the model’s capability
+to generate accurate responses and to adhere to desired behavior patterns in real-world applications.
+We started by collecting the training dataset for SFT. To train the model to follow instructions in both
+English and Hebrew, we curated a dataset containing instructions in both languages.
+2
+
+https://github.com/huggingface/optimum-habana
+https://huggingface.co/dicta-il/dictalm2.0
+4
+https://github.com/huggingface/alignment-handbook/tree/main/recipes/zephyr-7b-beta
+3
+
+Technical Report
+
+Figure 2: This graph depicts the changes applied to the regular causal mask (dark gray) for our document-attention
+causal mask (light purple), ensuring tokens from separate documents are masked to restrict cross-document attention.
+
+For the English corpus, we used the UltraChat_200k5 dataset provided by Tunstall et al. (2023), a
+filtered version of the original UltraChat dataset (Ding et al., 2023) containing 1.4 million dialogues
+generated by ChatGPT. Additionally, we sampled 100,000 dialogues from the OpenHermes 2.5 dataset
+(Teknium, 2023), following the success of the Noun-Hermes models.
+Collecting the Hebrew instruction corpus was more challenging due to the lack of available instruction
+datasets in Hebrew. During our evaluation of the DictaLM2.0 base model (detailed in Section 5), we
+determined that it is capable of producing high-quality translations between English and Hebrew (see
+evaluations in Sections 7.1 and 7.2). We leveraged this capability to create our Hebrew instruction dataset,
+by using our base model to translate the 100,000 dialogues we sampled from the OpenHermes 2.5 dataset
+and 120,000 dialogues sampled from the UltraChat_200k dataset from English into Hebrew. Additionally,
+we included 2,000 high-quality Hebrew dialogues with complex reasoning tasks, which we curated
+manually in-house.
+We also included 25,000 synthetically-created dialogues of translations between English and Hebrew,
+using approximatley 20 different templates to convert translation pairs from the CCMatrix corpus into
+dialogues.
+SFT Training was conducted on a DGXA100 server with 8x40GB A100-SXM GPUs, using the
+SFTTrainer from the TRL package (von Werra et al., 2020) and DeepSpeed Zero-3 (Rajbhandari et al.,
+2020). We trained with LoRA adapters (Hu et al., 2021), with rank = 64 and α = 16, applied to all
+linear layers except the embedding layers. We used sequences of 4096 tokens combined with the packing
+method, a batch size of 64, and trained for a total of 3 epochs.
+
+5
+
+https://huggingface.co/datasets/HuggingFaceH4/ultrachat_200k
+
+Technical Report
+
+Figure 3: This graph depicts the loss value during the continuous pre-training stage.
+
+6.2
+
+Direct Preference Optimization (DPO)
+
+The next stage in our model refinement process was Direct Preference Optimization (DPO) (Rafailov et al.,
+2023). DPO focuses on optimizing the model based on user preferences and feedback, enhancing its ability
+to generate responses that are both accurate and aligned with user expectations. By integrating real-world
+feedback into the training loop, DPO helps fine-tune the model’s behavior, making it more adaptable and
+responsive to nuanced user needs. This phase ensures the model not only follows instructions but also
+evolves to provide contextually appropriate and user-centric outputs.
+We followed the methodology of Tunstall et al. (2023) and used the UltraFeedback_binarized dataset, a
+preprocessed version of the UltraFeedback dataset (Cui et al., 2023) prepared for DPO training. As this
+dataset includes only English pairs, we translated the entire dataset into Hebrew using the DictaLM2.0
+base model, and then combined it with the English data.
+During our experiments, we noticed that the model sometimes switched languages within a conversation.
+To address this, we added a corpus of conversation pairs where the accepted and rejected answers were
+identical except for language, ensuring the model responded in the same language as the prompt, and
+penalizing it if it didn’t. We created this dataset by sampling entries from the SFT dataset in both English
+and Hebrew, making up approximately 10% of the final DPO corpus.
+DPO training was conducted on a DGXA100 server with 8x40GB A100-SXM GPUs, using the
+DPOTrainer from the TRL package (von Werra et al., 2020) and DeepSpeed Zero-3 (Rajbhandari et al.,
+2020). We trained with LoRA adapterss (Hu et al., 2021), with rank = 64 and α = 16, applied to all
+linear layers except the embedding layers. We set beta to 0.01 (following the experiments done by Tunstall
+et al. (2023)) and trained for one epoch with a learning rate of 5e − 7 and a warmup ratio of 10%.
+We named the final model produced from the SFT and DPO training DictaLM2.0-instruct, and it is
+freely accessible and available for download on HuggingFace.6
+
+7
+
+Evaluation
+
+Evaluation is a critical component of model development, providing essential metrics to assess quality
+and performance. Despite the advancements in developing DictaLM2.0 and DictaLM2.0-Instruct,
+the initial scarcity of relevant evaluation sets for Hebrew LLMs posed a challenge in fully validating
+their effectiveness, reliability, and robustness in various applications. To address this gap, we created
+comprehensive evaluation methods and datasets tailored specifically for benchmarking Hebrew LLMs.
+6
+
+https://huggingface.co/dicta-il/dictalm2.0-instruct
+
+Technical Report
+
+To thoroughly assess our models, we developed an evaluation framework that encompasses three
+primary categories, detailed below:
+7.1
+
+Automatic Evaluation
+
+Our first method of evaluation employs automatic assessment of the base model’s responses to tasks
+using few-shot learning with a human-curated test set. Automatic evaluation is essential for providing
+scalable, consistent, and objective metrics to measure model performance across diverse tasks. Evaluating
+generative language models poses unique challenges due to their training objective of next-token prediction,
+which complicates reliable assessment on specific downstream applications. However, as demonstrated by
+Brown et al. (2020), language models possess the ability for in-context learning (ICL), allowing them
+to perform tasks with minimal examples (few-shot prompts). This capability facilitates the creation
+of few-shot prompts that effectively guide the model to comprehend the task and generate appropriate
+responses. To rigorously evaluate the model’s capabilities, we curated four datasets designed to test
+different aspects of the model’s performance:
+• Hebrew Question Answering: This task evaluates a model’s ability to understand and process
+information presented in Hebrew, focusing on comprehension and the accurate retrieval of answers
+based on context. It checks the model’s grasp of Hebrew syntax and semantics through direct
+question-and-answer formats.
+– Source: The test subset of the HeQ dataset (Cohen et al., 2023), which contains 1,436 entries.
+– Scoring: Results are scored automatically using the tlnls scoring method proposed by Cohen
+et al. (2023), which accounts for the linguistic properties of Hebrew language.
+– Few-Shot Format: Each context paragraph is followed by three questions and answers, and
+finally the desired question unanswered.
+• Sentiment Analysis: This task tests the model’s ability to detect and interpret sentiments in Hebrew
+text. It assesses the model’s capability to classify statements accurately as positive, negative, or
+neutral based on linguistic cues.
+– Source: Hebrew Sentiment (Project, 2024) - a Sentiment-Analysis Dataset in Hebrew. Because
+many of the sentences in the dataset are dubious or ambiguous, we employed a professional
+linguist who selected a set of 3,000 fairly unambiguous cases from the dataset.
+– Scoring: The model must predict one of the classes (Positive, Negative, Neutral), and accuracy
+is computed automatically.
+– Few-Shot Format:Each prompt includes the same nine few-shot examples, three from each
+category, randomly shuffled.
+• Winograd Schema Challenge: This task measures the model’s understanding of pronoun resolution
+and contextual ambiguity in Hebrew. It tests the model’s ability to use logical reasoning and general
+world knowledge to disambiguate pronouns correctly in complex sentences.
+– Source: A translation of the Winograd Schema Challenge to the Hebrew language (Shwartz,
+2021).
+– Scoring: The model must choose which of two entities the question refers to, with the options
+presented in the prompt. Accuracy is computed automatically.
+– Few-Shot Format: Each prompt includes five few-shot examples, with the input sentence,
+question, possible answers, and expected answer.
+• Translation: This task assesses the model’s proficiency in translating between English and Hebrew.
+It evaluates the linguistic accuracy, fluency, and the ability to preserve meaning across languages,
+highlighting the model’s capability in bilingual translation tasks.
+
+Technical Report
+
+– Source: NeuLabs-TedTalks aligned translation corpus (Tiedemann, 2012). We sampled 1,000
+sentences confirmed not to appear in CCMatrix (since the CCMatrix was included in our training
+corpus). We tested the ability of the model to translate in both directions.
+– Scoring: Translations are compared to the gold translation from the corpus using the BLEU
+score (Papineni et al., 2002), the standard scoring method for machine translation.
+– Few-Shot Format: Each prompt includes three few-shot examples of an English sentence and
+its Hebrew equivalent (or the converse, for cases of Hebrew to English translation).
+We present the results comparing our two models (DictaLM2.0 and DictaLM2.0-Instruct) to other
+SOTA base models in the 7B parameter range, as well as to other models that claim to perform well on
+Hebrew. The results are displayed in Figure 4. Our models produce SOTA results on most of these tasks,
+particularly regarding the Winograd and Translation benchmarks.
+
+Figure 4: Comparison of evaluation results between our model and other base models on Hebrew few-shot tasks.
+
+7.2
+
+Human Evaluation
+
+The second method of evaluation employed was human judgment, also known as "Human as a Judge." We
+conducted a blind test in which human evaluators were presented with translations from our base model
+alongside translations from Google Translate. The base model was provided with a few-shot prompt
+containing three translation pairs preceding each input sentence to indicate the nature of the task. To
+ensure unbiased assessments, the translations were anonymized, and evaluators were asked to choose the
+better translation without knowing which system produced it. This method offers valuable insight into the
+comparative quality of our model’s translations.
+We conducted the test on 1,000 sentences translated from English to Hebrew. The results, presented in
+Figure 5, show a strong preference for the translations produced by our model over those from Google
+Translate. These successful results led us to set up a translation site for the public to use free of charge,
+for translating between English and Hebrew, in both directions. The site is available online.7
+7.3
+
+LLM-based Evaluation
+
+For the final evaluation method, we aim to assess a Hebrew chat model’s ability to understand and follow
+instructions, as well as the quality of the generated content. In order to do so, we utilize a summarization
+test set. We collected a corpus of 75 Hebrew news documents with human-curated summaries. We
+then instruct each of the chat models to generate summaries for each of the documents. Summaries
+are generated with a temperature of 0.7 using a generic prompt describing the task of summarizing the
+document in a short 4-5 sentence paragraph. We use GPT-4 as a judge to score the summaries.
+7
+
+https://translate.dicta.org.il
+
+Technical Report
+
+Figure 5: Human evaluation results from a blind test comparing translations from our model and Google Translate.
+
+For each model, the original documents and the generated summaries were presented to GPT-4 for
+evaluation. The human-curated summaries were scored as well in order to provide a baseline to compare
+the model summaries to. We used the scoring prompts described in OpenAI’s cookbook,8 adjusting them
+to a 1-10 scale. GPT-4 scored each summary on four measures:
+• Relevance - Selecting important content from the original source.
+• Coherence - The collective quality of all sentences.
+• Consistency - Factual alignment between the summary and the original content.
+• Fluency - Quality of the summary in terms of grammar, spelling, punctuation, word choice, and
+sentence structure.
+The results are presented in Table 2. We compare the performance of our chat model to popular
+proprietary models from OpenAI and Anthropic, as well as to popular open-source instruct-tuned models
+like Gemma-7B-it (Gemma Team et al., 2024) and LLaMA-3-8B-Instruct (AI@Meta, 2024). We evaluate
+our chat model both after SFT instruct training and after the DPO training. The DPO training significantly
+improves the model’s performance. While our model is not yet competitive with proprietary models, it
+provides a high-quality open-source alternative for those looking to fine-tune a model for specific needs.
+Model
+google/gemma-7b-it
+meta-llama/Llama-3-8B-Instruct
+GPT 3.5 Turbo
+DictaLM2.0 Instruct (SFT)
+DictaLM2.0 Instruct (SFT + DPO)
+Claude 3 Haiku
+GPT 4 11-06 Preview
+Human
+
+Relevance
+6.29
+7.7
+7.55
+7.45
+8.1
+8.73
+8.65
+8.33
+
+Coherence
+5.37
+6.96
+6.76
+6.85
+7.45
+7.95
+7.96
+7.66
+
+Consistency
+7.25
+8.53
+8.4
+7.93
+8.34
+9.67
+9.48
+9.42
+
+Fluency
+7.19
+8.14
+8.12
+8.17
+8.54
+8.69
+8.69
+8.59
+
+Table 2: Evaluation of instruct-tuned models on the LLM-evaluated summarization task. The DictaLM2.0-Instruct
+model is presented both after SFT and after DPO to demonstrate the importance and efficacy of the DPO training.
+
+7.4
+
+Hebrew Open LLM Leaderboard
+
+We compiled all the benchmarks from Section 7.1 and created a Hebrew Open LLM Leaderboard,
+which is now publicly available. This leaderboard serves as a call to action for responsible research and
+development in Hebrew LLMs. For the first time, it offers a consistent benchmark setup that ensures
+reliable results, making it easier for everyone to evaluate and compare models effectively. By providing
+8
+
+https://cookbook.openai.com/examples/evaluation/how_to_eval_abstractive_summarization
+
+Technical Report
+
+this resource, we aim to foster innovation and collaboration within the community. The leaderboard can
+be accessed here: https://huggingface.co/spaces/hebrew-llm-leaderboard/leaderboard.
+
+8
+
+Conclusion
+
+The development and release of DictaLM2.0 and DictaLM2.0-Instruct represent major advancements
+in the field of Hebrew natural language processing. By addressing the unique challenges of Hebrew
+and other low resource languges, we have optimized these generative models for high performance in
+Hebrew. Through rigorous evaluation, both automated and human-judged, our models have demonstrated
+state-of-the-art performance across various NLP tasks such as question answering, sentiment analysis,
+and machine translation.
+Furthermore, we introduced a comprehensive benchmark suite and an open Hebrew LLM leaderboard,
+providing essential resources for future research and evaluation in Hebrew NLP. This work not only sets
+new standards for Hebrew language models but also offers methodologies that can be adapted to other
+low-resource languages, contributing to the broader field of multilingual NLP.
+In conclusion, DictaLM2.0 and DictaLM2.0-Instruct represent robust, open-source solutions that
+pave the way for further innovations in Hebrew NLP. By fostering ongoing research and development
+within the community, these models and resources support the advancement of NLP capabilities for
+low-resource languages, enhancing the inclusivity and diversity of language technologies.
+
+Acknowledgements
+We would like to express our thanks to Intel NLP Labs Israel: Peter Izsak, Daniel Fleischer, Moshe
+Berchansky and Moshe Wasserblat, for their expertise and support in training the model on the Intel Gaudi
+systems.
+We would also like to thank Avner Algom and the Israeli Association of Human Language Technologies
+(IAHLT) for making the connection with Intel and thereby paving the way for the creation of this model.
+We would also like to thank Tal Geva and the DDR&D IMOD / The Israeli National Program for NLP
+in Hebrew and Arabic for their invaluable contributions without which this project wouldn’t have been
+possible.
+
+References
+AI@Meta. 2024. Llama 3 model card.
+Anthropic. 2024. The claude 3 model family: Opus, sonnet, haiku. Papers with Code.
+Pierpaolo Basile, Elio Musacchio, Marco Polignano, Lucia Siciliani, Giuseppe Fiameni, and Giovanni Semeraro.
+2023. Llamantino: Llama 2 models for effective text generation in italian language.
+Ben-Yehuda. 2024. Ben yehuda project.
+Andrei Z. Broder. 1997. On the resemblance and containment of documents. In Compression and Complexity of
+Sequences 1997. Proceedings, pages 21–29. IEEE.
+Tom B. Brown, Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared Kaplan, Prafulla Dhariwal, Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, Sandhini Agarwal, Ariel Herbert-Voss, Gretchen Krueger, Tom
+Henighan, Rewon Child, Aditya Ramesh, Daniel M. Ziegler, Jeffrey Wu, Clemens Winter, Christopher Hesse,
+Mark Chen, Eric Sigler, Mateusz Litwin, Scott Gray, Benjamin Chess, Jack Clark, Christopher Berner, Sam
+McCandlish, Alec Radford, Ilya Sutskever, and Dario Amodei. 2020. Language models are few-shot learners.
+Amir Cohen, Hilla Merhav-Fine, Yoav Goldberg, and Reut Tsarfaty. 2023. HeQ: a large and diverse Hebrew reading
+comprehension benchmark. In Findings of the Association for Computational Linguistics: EMNLP 2023, pages
+13693–13705, Singapore. Association for Computational Linguistics.
+Zoltan Csaki, Pian Pawakapan, Urmish Thakker, and Qiantong Xu. 2023. Efficiently adapting pretrained language
+models to new languages.
+Ganqu Cui, Lifan Yuan, Ning Ding, Guanming Yao, Wei Zhu, Yuan Ni, Guotong Xie, Zhiyuan Liu, and Maosong
+Sun. 2023. Ultrafeedback: Boosting language models with high-quality feedback.
+
+Technical Report
+
+Yiming Cui, Ziqing Yang, and Xin Yao. 2024. Efficient and effective text encoding for chinese llama and alpaca.
+Ning Ding, Yulin Chen, Bokai Xu, Yujia Qin, Zhi Zheng, Shengding Hu, Zhiyuan Liu, Maosong Sun, and Bowen
+Zhou. 2023. Enhancing chat language models by scaling high-quality instructional conversations.
+Thomas Mesnard Gemma Team, Cassidy Hardin, Robert Dadashi, Surya Bhupatiraju, Laurent Sifre, Morgane
+Rivière, Mihir Sanjay Kale, Juliette Love, Pouya Tafti, Léonard Hussenot, and et al. 2024. Gemma.
+Rakuten Group, Aaron Levine, Connie Huang, Chenguang Wang, Eduardo Batista, Ewa Szymanska, Hongyi
+Ding, Hou Wei Chou, Jean-François Pessiot, Johanes Effendi, Justin Chiu, Kai Torben Ohlhus, Karan Chopra,
+Keiji Shinzato, Koji Murakami, Lee Xiong, Lei Chen, Maki Kubota, Maksim Tkachenko, Miroku Lee, Naoki
+Takahashi, Prathyusha Jwalapuram, Ryutaro Tatsushima, Saurabh Jain, Sunil Kumar Yadav, Ting Cai, Wei-Te
+Chen, Yandi Xia, Yuki Nakayama, and Yutaka Higashiyama. 2024. Rakutenai-7b: Extending large language
+models for japanese.
+Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang, and Weizhu
+Chen. 2021. Lora: Low-rank adaptation of large language models.
+Piotr Indyk and Rajeev Motwani. 1998. Approximate nearest neighbors: Towards removing the curse of dimensionality. In Proceedings of the thirtieth annual ACM symposium on Theory of computing, pages 604–613.
+ACM.
+Albert Q. Jiang, Alexandre Sablayrolles, Arthur Mensch, Chris Bamford, Devendra Singh Chaplot, Diego de las
+Casas, Florian Bressand, Gianna Lengyel, Guillaume Lample, Lucile Saulnier, Lélio Renard Lavaud, Marie-Anne
+Lachaux, Pierre Stock, Teven Le Scao, Thibaut Lavril, Thomas Wang, Timothée Lacroix, and William El Sayed.
+2023. Mistral 7b.
+Seungduk Kim, Seungtaek Choi, and Myeongho Jeong. 2024. Efficient and effective vocabulary expansion towards
+multilingual large language models.
+Ming Li, Wei Zhang, Jian Ma, et al. 2021. Efficient sequence packing without cross-contamination: Accelerating
+large language models without impacting performance. arXiv preprint arXiv:2107.02027.
+OpenAI, Josh Achiam, Steven Adler, Sandhini Agarwal, Lama Ahmad, Ilge Akkaya, Florencia Leoni Aleman,
+Diogo Almeida, Janko Altenschmidt, Sam Altman, Shyamal Anadkat, Red Avila, Igor Babuschkin, Suchir Balaji,
+et al.Valerie Balcom, Paul Baltescu, Haiming Bao, Mohammad Bavarian, Jeff Belgum, and et al. 2024. Gpt-4
+technical report.
+Pedro Javier Ortiz Suárez, Benoît Sagot, and Laurent Romary. 2019. Asynchronous pipelines for processing
+huge corpora on medium to low resource infrastructures. Proceedings of the Workshop on Challenges in the
+Management of Large Corpora (CMLC-7) 2019. Cardiff, 22nd July 2019, pages 9 – 16, Mannheim. LeibnizInstitut für Deutsche Sprache.
+Kishore Papineni, Salim Roukos, Todd Ward, and Wei-Jing Zhu. 2002. Bleu: a method for automatic evaluation of
+machine translation. In Proceedings of the 40th Annual Meeting of the Association for Computational Linguistics,
+pages 311–318, Philadelphia, Pennsylvania, USA. Association for Computational Linguistics.
+Aleksandar Petrov, Emanuele La Malfa, Philip H. S. Torr, and Adel Bibi. 2023. Language model tokenizers
+introduce unfairness between languages.
+Hebrew-Arabic NLP Project. 2024. Hebrew sentiment - a sentiment-analysis dataset in hebrew.
+Rafael Rafailov, Archit Sharma, Eric Mitchell, Stefano Ermon, Christopher D. Manning, and Chelsea Finn. 2023.
+Direct preference optimization: Your language model is secretly a reward model.
+Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li,
+and Peter J. Liu. 2019. Exploring the limits of transfer learning with a unified text-to-text transformer. arXiv
+e-prints.
+Samyam Rajbhandari, Jeff Rasley, Olatunji Ruwase, and Yuxiong He. 2020. Zero: Memory optimizations toward
+training trillion parameter models.
+Holger Schwenk, Guillaume Wenzek, Sergey Edunov, Edouard Grave, and Armand Joulin. 2020. Ccmatrix: Mining
+billions of high-quality parallel sentences on the web.
+Sefaria. 2024. Sefaria: A living library of jewish texts.
+
+Technical Report
+
+Rico Sennrich, Barry Haddow, and Alexandra Birch. 2016. Neural machine translation of rare words with subword
+units. In Proceedings of the 54th Annual Meeting of the Association for Computational Linguistics (Volume 1:
+Long Papers), pages 1715–1725, Berlin, Germany. Association for Computational Linguistics.
+Vered Shwartz. 2021. A translation of the winograd schema challenge to hebrew.
+Daria Soboleva, Faisal Al-Khateeb, Robert Myers, Jacob R Steeves, Joel Hestness, and Nolan Dey. 2023. SlimPajama: A 627B token cleaned and deduplicated version of RedPajama. https://www.cerebras.net/blog/
+slimpajama-a-627b-token-cleaned-and-deduplicated-version-of-redpajama.
+Gemini Team, Rohan Anil, Sebastian Borgeaud, Jean-Baptiste Alayrac, Jiahui Yu, Radu Soricut, Johan Schalkwyk,
+Andrew M. Dai, Anja Hauth, and et al. 2024. Gemini: A family of highly capable multimodal models.
+Teknium. 2023. Openhermes 2.5: An open dataset of synthetic data for generalist llm assistants.
+Jörg Tiedemann. 2012. Parallel data, tools and interfaces in OPUS. In Proceedings of the Eighth International
+Conference on Language Resources and Evaluation (LREC’12), pages 2214–2218, Istanbul, Turkey. European
+Language Resources Association (ELRA).
+Hugo Touvron, Thibaut Lavril, Gautier Izacard, Xavier Martinet, Marie-Anne Lachaux, Timothée Lacroix, Baptiste
+Rozière, Naman Goyal, Eric Hambro, Faisal Azhar, Aurelien Rodriguez, Armand Joulin, Edouard Grave, and
+Guillaume Lample. 2023a. Llama: Open and efficient foundation language models.
+Hugo Touvron, Louis Martin, Kevin Stone, Peter Albert, Amjad Almahairi, Yasmine Babaei, Nikolay Bashlykov,
+Soumya Batra, Prajjwal Bhargava, Shruti Bhosale, Dan Bikel, Lukas Blecher, Cristian Canton Ferrer, Moya
+Chen, Guillem Cucurull, David Esiobu, Jude Fernandes, Jeremy Fu, Wenyin Fu, Brian Fuller, Cynthia Gao,
+Vedanuj Goswami, Naman Goyal, Anthony Hartshorn, Saghar Hosseini, Rui Hou, Hakan Inan, Marcin Kardas,
+Viktor Kerkez, Madian Khabsa, Isabel Kloumann, Artem Korenev, Punit Singh Koura, Marie-Anne Lachaux,
+Thibaut Lavril, Jenya Lee, Diana Liskovich, Yinghai Lu, Yuning Mao, Xavier Martinet, Todor Mihaylov, Pushkar
+Mishra, Igor Molybog, Yixin Nie, Andrew Poulton, Jeremy Reizenstein, Rashi Rungta, Kalyan Saladi, Alan
+Schelten, Ruan Silva, Eric Michael Smith, Ranjan Subramanian, Xiaoqing Ellen Tan, Binh Tang, Ross Taylor,
+Adina Williams, Jian Xiang Kuan, Puxin Xu, Zheng Yan, Iliyan Zarov, Yuchen Zhang, Angela Fan, Melanie
+Kambadur, Sharan Narang, Aurelien Rodriguez, Robert Stojnic, Sergey Edunov, and Thomas Scialom. 2023b.
+Llama 2: Open foundation and fine-tuned chat models.
+Lewis Tunstall, Edward Beeching, Nathan Lambert, Nazneen Rajani, Kashif Rasul, Younes Belkada, Shengyi Huang,
+Leandro von Werra, Clémentine Fourrier, Nathan Habib, Nathan Sarrazin, Omar Sanseviero, Alexander M. Rush,
+and Thomas Wolf. 2023. Zephyr: Direct distillation of lm alignment.
+Leandro von Werra, Younes Belkada, Lewis Tunstall, Edward Beeching, Tristan Thrush, Nathan Lambert, and
+Shengyi Huang. 2020. Trl: Transformer reinforcement learning. https://github.com/huggingface/trl.
+Chris Wendler, Veniamin Veselovsky, Giovanni Monea, and Robert West. 2024. Do llamas work in english? on the
+latent language of multilingual transformers.
+Wenhao Zhu, Yunzhe Lv, Qingxiu Dong, Fei Yuan, Jingjing Xu, Shujian Huang, Lingpeng Kong, Jiajun Chen, and
+Lei Li. 2023. Extrapolating large language models to non-english by aligning languages.
+
+

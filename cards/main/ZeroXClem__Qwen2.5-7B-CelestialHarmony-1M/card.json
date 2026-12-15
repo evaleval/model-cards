@@ -1,0 +1,67 @@
+{
+ "identity": {
+  "model_id": "ZeroXClem/Qwen2.5-7B-CelestialHarmony-1M",
+  "revision": "fa5e023dc15e3dd0642fd31e88fc53ad06bc041a",
+  "developed_by": "ZeroXClem",
+  "model_type": "text-generation",
+  "license": "mit",
+  "release_date": "2025-01-30"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Qwen/Qwen2.5-7B-Instruct-1M",
+    "relationship": "merge"
+   },
+   {
+    "id": "Sakalti/SJT-7B-1M",
+    "relationship": "merge"
+   },
+   {
+    "id": "bunnycore/Qwen2.5-7B-RRP-1M",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 7612756480,
+  "context_length": 1010000,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:46:01Z",
+  "registry_revision": "f84e8aec"
+ }
+}

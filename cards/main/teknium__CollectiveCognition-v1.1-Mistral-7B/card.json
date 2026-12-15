@@ -1,0 +1,61 @@
+{
+ "identity": {
+  "model_id": "teknium/CollectiveCognition-v1.1-Mistral-7B",
+  "revision": "5f57f70ec99450c70da2540e94dd7fd67be4b23c",
+  "developed_by": "teknium",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2023-10-04"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "mistralai/Mistral-7B-v0.1",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": null,
+  "context_length": 32768,
+  "precision": null,
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": [
+   "CollectiveCognition/chats-data-2023-09-27"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:46:24Z",
+  "registry_revision": "f84e8aec"
+ }
+}

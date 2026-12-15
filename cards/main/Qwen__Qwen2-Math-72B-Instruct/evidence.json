@@ -1,0 +1,315 @@
+{
+ "model_id": "Qwen/Qwen2-Math-72B-Instruct",
+ "requested_as": "Qwen/Qwen2-Math-72B-Instruct",
+ "revision": "5c267882f3377bcfc35882f8609098a894eeeaa8",
+ "run": {
+  "id": "2026-12-15T15-56-58Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "3ddd959a",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 26,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 1981,
+    "completion_tokens": 2450,
+    "cost": 0.00087793496,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/Qwen/Qwen2-Math-72B-Instruct",
+   "fetched_at": "2026-12-15T16:37:00Z",
+   "status": "fetched",
+   "sha256": "917b6edb212b082ca71eee2f311f9d0b7fbf1ad1d434867d4e9297f8c84a9811",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/Qwen/Qwen2-Math-72B-Instruct/resolve/5c267882f3377bcfc35882f8609098a894eeeaa8/config.json",
+   "fetched_at": "2026-12-15T16:37:01Z",
+   "status": "fetched",
+   "sha256": "bc779716c3e36b6c58ec802d42e9b0c374d882eda068cabd424db060adba5546",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/Qwen/Qwen2-Math-72B-Instruct/resolve/5c267882f3377bcfc35882f8609098a894eeeaa8/README.md",
+   "fetched_at": "2026-12-15T16:37:01Z",
+   "status": "fetched, read",
+   "sha256": "37aeac51aafdf505c23cac557fd813fa05342e31e4a68ee3aa3e1779e9cb1907",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2407.10671.txt",
+   "url": "https://arxiv.org/abs/2407.10671",
+   "status": "does not name the model",
+   "sha256_of_pdf": "32d7276673eec39636207cfedd54f8275220b219e6b2ea74d6e33169a19df64d",
+   "fetched_at": "2026-11-23T02:32:19Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:59Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:59Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/Qwen/Qwen2-Math-72B-Instruct"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/Qwen/Qwen2-Math-72B-Instruct"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license_name",
+   "declared_as": "other",
+   "url": "https://huggingface.co/api/models/Qwen/Qwen2-Math-72B-Instruct"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/Qwen/Qwen2-Math-72B-Instruct"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/Qwen/Qwen2-Math-72B-Instruct/resolve/5c267882f3377bcfc35882f8609098a894eeeaa8/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/Qwen/Qwen2-Math-72B-Instruct"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/Qwen/Qwen2-Math-72B-Instruct"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/Qwen/Qwen2-Math-72B-Instruct/resolve/5c267882f3377bcfc35882f8609098a894eeeaa8/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/Qwen/Qwen2-Math-72B-Instruct"
+  },
+  "specifications.languages": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/Qwen/Qwen2-Math-72B-Instruct"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/Qwen/Qwen2-Math-72B-Instruct"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/Qwen/Qwen2-Math-72B-Instruct"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/Qwen/Qwen2-Math-72B-Instruct"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/Qwen/Qwen2-Math-72B-Instruct"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/Qwen/Qwen2-Math-72B-Instruct"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/Qwen/Qwen2-Math-72B-Instruct"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/Qwen/Qwen2-Math-72B-Instruct"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "id (the name of the repository)",
+   "from_the_name": "the name of the repository holds 'Instruct', which counts as instruction-tuned",
+   "url": "https://huggingface.co/api/models/Qwen/Qwen2-Math-72B-Instruct"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 37,
+   "first": "model-00001-of-00037.safetensors",
+   "url": "https://huggingface.co/api/models/Qwen/Qwen2-Math-72B-Instruct"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/Qwen/Qwen2-Math-72B-Instruct"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 1 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 9,
+     "to": 9,
+     "line_from": 31,
+     "line_to": 31,
+     "section": [
+      "Qwen2-Math-72B-Instruct",
+      "Model Details"
+     ],
+     "quote": "For more details, please refer to our [blog post](https://qwenlm.github.io/blog/qwen2-math/) and [GitHub repo](https://github.com/QwenLM/Qwen2-Math).",
+     "about": "family",
+     "value": "https://github.com/QwenLM/Qwen2-Math",
+     "url": "https://huggingface.co/Qwen/Qwen2-Math-72B-Instruct/blob/5c267882f3377bcfc35882f8609098a894eeeaa8/README.md?code=true#L31-L31"
+    }
+   ],
+   "url": "https://huggingface.co/Qwen/Qwen2-Math-72B-Instruct/resolve/5c267882f3377bcfc35882f8609098a894eeeaa8/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/Qwen/Qwen2-Math-72B-Instruct"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": [
+  {
+   "field": "specifications.languages",
+   "reason": "passage number and first words do not match",
+   "answer": {
+    "field": "specifications.languages",
+    "from": 2,
+    "to": 2,
+    "starts": "Temporarily this model mainly supports",
+    "about": "model",
+    "value": [
+     "en"
+    ]
+   }
+  },
+  {
+   "field": "training_context.adaptations",
+   "reason": "passage number and first words do not match",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 16,
+    "to": 16,
+    "starts": "Qwen2-Math-72B-Instruct is an instruction model",
+    "about": "model",
+    "value": [
+     "instruction-tuned"
+    ]
+   }
+  }
+ ]
+}

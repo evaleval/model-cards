@@ -1,0 +1,374 @@
+{
+ "model_id": "Vikhrmodels/Vikhr-Llama3.1-8B-Instruct-R-21-09-24",
+ "requested_as": "Vikhrmodels/Vikhr-Llama3.1-8B-Instruct-R-21-09-24",
+ "revision": "3d76e0f58bd5db2f6ced2b3744dd042852dec903",
+ "run": {
+  "id": "2026-12-15T15-56-46Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "17c64c92",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 87,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 5755,
+    "completion_tokens": 5528,
+    "cost": 0.00215271896,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Llama3.1-8B-Instruct-R-21-09-24",
+   "fetched_at": "2026-12-15T16:40:21Z",
+   "status": "fetched",
+   "sha256": "a9eb459c2bcb107b26b2106e29afdcffe27d4fe51f4e772a0527968abb6bacb9",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/Vikhrmodels/Vikhr-Llama3.1-8B-Instruct-R-21-09-24/resolve/3d76e0f58bd5db2f6ced2b3744dd042852dec903/config.json",
+   "fetched_at": "2026-12-15T16:40:21Z",
+   "status": "fetched",
+   "sha256": "beb7b5686851439f960b7b97d86c0c944cc9781a702449e447b3b2940785bf51",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/Vikhrmodels/Vikhr-Llama3.1-8B-Instruct-R-21-09-24/resolve/3d76e0f58bd5db2f6ced2b3744dd042852dec903/README.md",
+   "fetched_at": "2026-12-15T16:40:21Z",
+   "status": "fetched, read",
+   "sha256": "31933192f8363976ab666a7cb493522855d828c6fcd2979e48628462caf799bb",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:47Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:47Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Llama3.1-8B-Instruct-R-21-09-24"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": null,
+   "reason": "the Hub record has no task type"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Llama3.1-8B-Instruct-R-21-09-24"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Llama3.1-8B-Instruct-R-21-09-24"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "declared_but_not_listed": [
+    "meta-llama/Meta-Llama-3.1-8B-Instruct"
+   ],
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Llama3.1-8B-Instruct-R-21-09-24"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/Vikhrmodels/Vikhr-Llama3.1-8B-Instruct-R-21-09-24/resolve/3d76e0f58bd5db2f6ced2b3744dd042852dec903/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Llama3.1-8B-Instruct-R-21-09-24"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Llama3.1-8B-Instruct-R-21-09-24"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/Vikhrmodels/Vikhr-Llama3.1-8B-Instruct-R-21-09-24/resolve/3d76e0f58bd5db2f6ced2b3744dd042852dec903/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Llama3.1-8B-Instruct-R-21-09-24"
+  },
+  "specifications.languages": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "metadata_codes": [
+    "en",
+    "ru"
+   ],
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Llama3.1-8B-Instruct-R-21-09-24"
+  },
+  "specifications.library": {
+   "filled_by": null,
+   "reason": "Hugging Face shows no library for the repository"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Llama3.1-8B-Instruct-R-21-09-24"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Llama3.1-8B-Instruct-R-21-09-24"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "class of the model"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Llama3.1-8B-Instruct-R-21-09-24"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.architectures",
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Llama3.1-8B-Instruct-R-21-09-24"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Llama3.1-8B-Instruct-R-21-09-24"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Llama3.1-8B-Instruct-R-21-09-24"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Llama3.1-8B-Instruct-R-21-09-24"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model. 3 answers of the reading model failed a check (see refused)"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 3,
+     "to": 3,
+     "line_from": 17,
+     "line_to": 17,
+     "section": [
+      "Vikhr-Llama3.1-8B-Instruct-R-21-09-24",
+      "Описание"
+     ],
+     "quote": "**Vikhr-Llama3.1** - это унимодальная LLM (Large Language Model) на 8B параметров представляющая из себя улучшенную версию [meta-llama/Meta-Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Meta-Llama-3.1-8B-Instruct) командой **VikhrModels**, адаптированную преимущественно для русского и английского языков. Для ее обучения мы использовали несколько этапов включающих в себя **SFT** и **SMPO** - нашу собственную вариацию DPO, подробнее читайте в секции *\"Как эта модель создавалась\"*.",
+     "about": "model",
+     "value": [
+      "instruction-tuned",
+      "aligned"
+     ],
+     "url": "https://huggingface.co/Vikhrmodels/Vikhr-Llama3.1-8B-Instruct-R-21-09-24/blob/3d76e0f58bd5db2f6ced2b3744dd042852dec903/README.md?code=true#L17-L17"
+    }
+   ],
+   "url": "https://huggingface.co/Vikhrmodels/Vikhr-Llama3.1-8B-Instruct-R-21-09-24/resolve/3d76e0f58bd5db2f6ced2b3744dd042852dec903/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 5,
+   "first": "model-00001-of-00004.safetensors",
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Llama3.1-8B-Instruct-R-21-09-24"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Llama3.1-8B-Instruct-R-21-09-24"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 6,
+     "to": 6,
+     "line_from": 21,
+     "line_to": 21,
+     "section": [
+      "Vikhr-Llama3.1-8B-Instruct-R-21-09-24",
+      "Описание"
+     ],
+     "quote": "Весь использованный код для обучения доступен в нашем репозитории [effective_llm_alignment](https://github.com/VikhrModels/effective_llm_alignment/) на GitHub, а основные датасеты доступны в нашем [профиле на HF](https://huggingface.co/Vikhrmodels).",
+     "about": "model",
+     "value": "https://github.com/VikhrModels/effective_llm_alignment",
+     "url": "https://huggingface.co/Vikhrmodels/Vikhr-Llama3.1-8B-Instruct-R-21-09-24/blob/3d76e0f58bd5db2f6ced2b3744dd042852dec903/README.md?code=true#L21-L21"
+    }
+   ],
+   "url": "https://huggingface.co/Vikhrmodels/Vikhr-Llama3.1-8B-Instruct-R-21-09-24/resolve/3d76e0f58bd5db2f6ced2b3744dd042852dec903/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/Vikhrmodels/Vikhr-Llama3.1-8B-Instruct-R-21-09-24"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": [
+  {
+   "field": "specifications.languages",
+   "reason": "left out, because neither the English name of the language nor the code stands in the passage: ru, en",
+   "answer": {
+    "field": "specifications.languages",
+    "from": 3,
+    "to": 3,
+    "starts": "**Vikhr-Llama3.1** - это унимодальная LLM",
+    "about": "model",
+    "value": [
+     "ru",
+     "en"
+    ]
+   }
+  },
+  {
+   "field": "specifications.languages",
+   "reason": "left out, because neither the English name of the language nor the code stands in the passage: ru, en",
+   "answer": {
+    "field": "specifications.languages",
+    "from": 8,
+    "to": 8,
+    "starts": "1. Высокое качество генераций на",
+    "about": "model",
+    "value": [
+     "ru",
+     "en"
+    ]
+   }
+  },
+  {
+   "field": "training_context.training_data_size",
+   "reason": "the words are no amount that code can turn into a number",
+   "answer": {
+    "field": "training_context.training_data_size",
+    "from": 54,
+    "to": 54,
+    "starts": "Для SFT этапа обучения модели",
+    "about": "model",
+    "value": {
+     "amount": "150к",
+     "unit": "examples"
+    }
+   }
+  },
+  {
+   "field": "training_context.training_data_size",
+   "reason": "no word for the unit examples stands in the passage",
+   "answer": {
+    "field": "training_context.training_data_size",
+    "from": 55,
+    "to": 55,
+    "starts": "Кроме того, для того чтобы",
+    "about": "model",
+    "value": {
+     "amount": "50k",
+     "unit": "examples"
+    }
+   }
+  },
+  {
+   "field": "training_context.training_data_size",
+   "reason": "the words are no amount that code can turn into a number",
+   "answer": {
+    "field": "training_context.training_data_size",
+    "from": 59,
+    "to": 59,
+    "starts": "2) Дедуплицировали и отфилтровали используя",
+    "about": "model",
+    "value": {
+     "amount": "10к",
+     "unit": "examples"
+    }
+   }
+  }
+ ]
+}

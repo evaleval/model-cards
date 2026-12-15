@@ -1,0 +1,72 @@
+{
+ "identity": {
+  "model_id": "Delta-Vector/Tor-8B",
+  "revision": "aea4823c0ce7b8ece8117d837646e81babce11a0",
+  "developed_by": "Delta-Vector",
+  "model_type": null,
+  "license": null,
+  "release_date": "2024-09-21"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "nvidia/Mistral-NeMo-Minitron-8B-Base",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 8414105600,
+  "context_length": 16384,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": null,
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "anthracite-org/c2_logs_16k_llama_v1.1",
+   "anthracite-org/kalo-opus-instruct-22k-no-refusal",
+   "Epiculous/SynthRP-Gens-v1.1-Filtered-n-Cleaned",
+   "lodrick-the-lafted/kalo-opus-instruct-3k-filtered",
+   "anthracite-org/nopm_claude_writing_fixed",
+   "Epiculous/Synthstruct-Gens-v1.1-Filtered-n-Cleaned",
+   "anthracite-org/kalo_opus_misc_240827",
+   "anthracite-org/kalo_misc_part2"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:06:13Z",
+  "registry_revision": "f84e8aec"
+ }
+}

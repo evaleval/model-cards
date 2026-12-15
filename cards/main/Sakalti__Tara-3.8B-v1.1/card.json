@@ -1,0 +1,64 @@
+{
+ "identity": {
+  "model_id": "Sakalti/Tara-3.8B-v1.1",
+  "revision": "d4891a1c03461a83862b2e93c714cf7a60570dbf",
+  "developed_by": "Sakalti",
+  "model_type": "text-generation",
+  "license": "mit",
+  "release_date": "2025-01-10"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Sakalti/tara-3.8B",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 3821079552,
+  "context_length": 150000,
+  "precision": [
+   "F16"
+  ],
+  "languages": [
+   "en",
+   "ja"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "llm-jp/oasst2-33k-ja"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:37:46Z",
+  "registry_revision": "f84e8aec"
+ }
+}

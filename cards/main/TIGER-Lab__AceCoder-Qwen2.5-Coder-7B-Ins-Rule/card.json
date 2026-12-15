@@ -1,0 +1,68 @@
+{
+ "identity": {
+  "model_id": "TIGER-Lab/AceCoder-Qwen2.5-Coder-7B-Ins-Rule",
+  "revision": "b230c078dfebe25af64dff924d8c41e620770ec4",
+  "developed_by": "TIGER-Lab",
+  "model_type": null,
+  "license": "mit",
+  "release_date": "2025-02-04"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 7615616512,
+  "context_length": 32768,
+  "precision": [
+   "F32"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": null,
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": [
+   "TIGER-Lab/AceCode-87K"
+  ],
+  "training_data_size": {
+   "value": 22000,
+   "unit": "examples"
+  },
+  "data_cutoff": null,
+  "adaptations": [
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:47:14Z",
+  "registry_revision": "f84e8aec"
+ }
+}

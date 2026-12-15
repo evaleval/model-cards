@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "JayHyeon/Qwen2.5-0.5B-SFT-2e-5-2ep-DPO_5e-6-3ep_0alp_0lam",
+  "revision": "6dbdfc7167e8066b907a67bf271a3ece465c9126",
+  "developed_by": "JayHyeon",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2025-01-01"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "JayHyeon/Qwen2.5-0.5B-SFT-2e-5-2ep",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 630167424,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": [
+   "trl-lib/ultrafeedback_binarized"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:17:35Z",
+  "registry_revision": "f84e8aec"
+ }
+}

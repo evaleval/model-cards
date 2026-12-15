@@ -1,0 +1,79 @@
+{
+ "identity": {
+  "model_id": "DoppelReflEx/L3-8B-R1-WolfCore",
+  "revision": "3e7c9d29d4bc5d9e102c6d1594ab9a4cb00a32c2",
+  "developed_by": "DoppelReflEx",
+  "model_type": "text-generation",
+  "license": "cc-by-nc-4.0",
+  "release_date": "2025-02-28"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "NeverSleep/Lumimaid-v0.2-8B",
+    "relationship": "merge"
+   },
+   {
+    "id": "Sao10K/L3-8B-Stheno-v3.2",
+    "relationship": "merge"
+   },
+   {
+    "id": "SicariusSicariiStuff/Wingless_Imp_8B",
+    "relationship": "merge"
+   },
+   {
+    "id": "TheDrummer/Llama-3SOME-8B-v2",
+    "relationship": "merge"
+   },
+   {
+    "id": "cgato/L3-TheSpice-8b-v0.8.3",
+    "relationship": "merge"
+   },
+   {
+    "id": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 8030261248,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:11:43Z",
+  "registry_revision": "f84e8aec"
+ }
+}

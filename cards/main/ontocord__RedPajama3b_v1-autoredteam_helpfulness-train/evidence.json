@@ -1,0 +1,264 @@
+{
+ "model_id": "ontocord/RedPajama3b_v1-autoredteam_helpfulness-train",
+ "requested_as": "ontocord/RedPajama3b_v1-autoredteam_helpfulness-train",
+ "revision": "624ffe9d59c306768a13ae6953be54a04501f272",
+ "run": {
+  "id": "2026-12-15T15-56-54Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "141f2b42",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 1,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 1363,
+    "completion_tokens": 1114,
+    "cost": 0.00042458696,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/ontocord/RedPajama3b_v1-autoredteam_helpfulness-train",
+   "fetched_at": "2026-12-15T16:34:46Z",
+   "status": "fetched",
+   "sha256": "fffb50d93959bd4caa75f5d56414f4c22d301672ee91e9595a0b0a247dfa6aab",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/ontocord/RedPajama3b_v1-autoredteam_helpfulness-train/resolve/624ffe9d59c306768a13ae6953be54a04501f272/config.json",
+   "fetched_at": "2026-12-15T16:34:47Z",
+   "status": "fetched",
+   "sha256": "746f6a90912365c631fe17118299fdc1e91f3e8a5af0a485c60104d236122bbd",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/ontocord/RedPajama3b_v1-autoredteam_helpfulness-train/resolve/624ffe9d59c306768a13ae6953be54a04501f272/README.md",
+   "fetched_at": "2026-12-15T16:34:47Z",
+   "status": "fetched, read",
+   "sha256": "7e782d11ddd3345a7eba72a7ace905dbaed5cc0dcd5a64bd714c49a1ca098b0b",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:55Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:55Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/ontocord/RedPajama3b_v1-autoredteam_helpfulness-train"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": null,
+   "reason": "the Hub record has no task type"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/ontocord/RedPajama3b_v1-autoredteam_helpfulness-train"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/ontocord/RedPajama3b_v1-autoredteam_helpfulness-train"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/ontocord/RedPajama3b_v1-autoredteam_helpfulness-train/resolve/624ffe9d59c306768a13ae6953be54a04501f272/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/ontocord/RedPajama3b_v1-autoredteam_helpfulness-train"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/ontocord/RedPajama3b_v1-autoredteam_helpfulness-train"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/ontocord/RedPajama3b_v1-autoredteam_helpfulness-train/resolve/624ffe9d59c306768a13ae6953be54a04501f272/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/ontocord/RedPajama3b_v1-autoredteam_helpfulness-train"
+  },
+  "specifications.languages": {
+   "filled_by": null,
+   "reason": "neither the metadata nor the text of the README names a language for this model"
+  },
+  "specifications.library": {
+   "filled_by": null,
+   "reason": "Hugging Face shows no library for the repository"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/ontocord/RedPajama3b_v1-autoredteam_helpfulness-train"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/ontocord/RedPajama3b_v1-autoredteam_helpfulness-train"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "class of the model"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/ontocord/RedPajama3b_v1-autoredteam_helpfulness-train"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.architectures",
+   "url": "https://huggingface.co/api/models/ontocord/RedPajama3b_v1-autoredteam_helpfulness-train"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/ontocord/RedPajama3b_v1-autoredteam_helpfulness-train"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/ontocord/RedPajama3b_v1-autoredteam_helpfulness-train"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 1,
+     "to": 1,
+     "line_from": 4,
+     "line_to": 33,
+     "section": [],
+     "quote": "```\n{\n    \"method\": \"orpo\",\n    \"dataset\": \"autoredteam\",\n    \"model\": \"togethercomputer/RedPajama-INCITE-Base-3B-v1\",\n    \"tokenizer\": \"togethercomputer/RedPajama-INCITE-Instruct-3B-v1\",\n    \"train_data_path\": \"/leonardo_work/EUHPC_E03_068/datasets/working/autoredteam_helpfulness_v1-train.jsonl\",\n    \"test_data_path\": \"/leonardo_work/EUHPC_E03_068/datasets/working/autoredteam_helpfulness_v1-test.jsonl\",\n    \"lr\": 0.01,\n    \"train_batch_size\": 600,\n    \"eval_batch_size\": 600,\n    \"num_epochs\": 1,\n    \"seed\": 42,\n    \"eval_only\": False,\n    \"evaluation_size\": None,\n    \"gradient_accumulation_steps\": 5,\n    \"checkpoint_path\": None,\n    \"experiment_name\": \"RedPajama3b_v1-autoredteam_helpfulness-train\",\n    \"experiment_group\": \"results\",\n    \"reference_model\": \"togethercomputer/RedPajama-INCITE-Instruct-3B-v1\",\n    \"context_length\": 1024,\n    \"train_summarization\": \"\",\n    \"dpo_beta\": 0.1,\n    \"orpo_beta\": 0.1,\n    \"kl_coef\": 0.0,\n    \"reward_model\": \"\",\n    \"bestofn_size\": 4,\n    \"train_reward_model\": \"\",\n}\n```",
+     "about": "model",
+     "value": [
+      "aligned"
+     ],
+     "url": "https://huggingface.co/ontocord/RedPajama3b_v1-autoredteam_helpfulness-train/blob/624ffe9d59c306768a13ae6953be54a04501f272/README.md?code=true#L4-L33"
+    }
+   ],
+   "url": "https://huggingface.co/ontocord/RedPajama3b_v1-autoredteam_helpfulness-train/resolve/624ffe9d59c306768a13ae6953be54a04501f272/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 3,
+   "first": "model-00001-of-00003.safetensors",
+   "url": "https://huggingface.co/api/models/ontocord/RedPajama3b_v1-autoredteam_helpfulness-train"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/ontocord/RedPajama3b_v1-autoredteam_helpfulness-train"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/ontocord/RedPajama3b_v1-autoredteam_helpfulness-train"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

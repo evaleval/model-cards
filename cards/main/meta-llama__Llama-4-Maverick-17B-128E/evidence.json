@@ -1,0 +1,364 @@
+{
+ "model_id": "meta-llama/Llama-4-Maverick-17B-128E",
+ "requested_as": "meta-llama/Llama-4-Maverick-17B-128E",
+ "revision": "10751cb97a4d7c90f7ed89196b98eb8220cfa1c2",
+ "run": {
+  "id": "2026-12-15T15-56-44Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "8f00cc16",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 166,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 6618,
+    "completion_tokens": 5939,
+    "cost": 0.00224861784,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-4-Maverick-17B-128E",
+   "fetched_at": "2026-12-15T16:24:38Z",
+   "status": "fetched",
+   "sha256": "b74474048162351ff5f764942ae4d3386d5d32adb60b95c6f72766e11a4bc35f",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E/resolve/10751cb97a4d7c90f7ed89196b98eb8220cfa1c2/config.json",
+   "fetched_at": "2026-12-15T16:24:38Z",
+   "status": "needs a login (HTTP 401)",
+   "in_sources": false
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E/resolve/10751cb97a4d7c90f7ed89196b98eb8220cfa1c2/README.md",
+   "fetched_at": "2026-12-15T16:24:38Z",
+   "status": "fetched, read",
+   "sha256": "781c0a2aa69517c0066db8ae44a769c4f60ce4e60a9cebad62b0326895f578ac",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2204.05149.txt",
+   "url": "https://arxiv.org/abs/2204.05149",
+   "status": "does not name the model",
+   "sha256_of_pdf": "99baa6948df14609dcbbc078cbef024bebb2fd62e842c027cb8859e5f5814701",
+   "fetched_at": "2026-11-23T02:29:36Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:45Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:45Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-4-Maverick-17B-128E"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-4-Maverick-17B-128E"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license_name",
+   "declared_as": "other",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-4-Maverick-17B-128E"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-4-Maverick-17B-128E"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": null,
+   "reason": "config.json needs a login (HTTP 401), so it cannot be said whether the model has experts"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-4-Maverick-17B-128E"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-4-Maverick-17B-128E"
+  },
+  "specifications.context_length": {
+   "filled_by": null,
+   "reason": "config.json needs a login (HTTP 401)"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-4-Maverick-17B-128E"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 11,
+     "to": 11,
+     "line_from": 147,
+     "line_to": 147,
+     "section": [
+      "Model Information"
+     ],
+     "quote": "**Supported languages:** Arabic, English, French, German, Hindi, Indonesian, Italian, Portuguese, Spanish, Tagalog, Thai, and Vietnamese.",
+     "about": "model",
+     "value": [
+      "ar",
+      "en",
+      "fr",
+      "de",
+      "hi",
+      "id",
+      "it",
+      "pt",
+      "es",
+      "tl",
+      "th",
+      "vi"
+     ],
+     "url": "https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E/blob/10751cb97a4d7c90f7ed89196b98eb8220cfa1c2/README.md?code=true#L147-L147"
+    }
+   ],
+   "metadata_codes": [
+    "ar",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "hi",
+    "id",
+    "it",
+    "pt",
+    "th",
+    "tl",
+    "vi"
+   ],
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-4-Maverick-17B-128E"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-4-Maverick-17B-128E"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-4-Maverick-17B-128E"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-4-Maverick-17B-128E"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "image": [
+     "task image-text-to-text",
+     "chat template"
+    ],
+    "text": [
+     "task image-text-to-text"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-4-Maverick-17B-128E"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-4-Maverick-17B-128E"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-4-Maverick-17B-128E"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": true,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-4-Maverick-17B-128E"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 10,
+     "to": 10,
+     "line_from": 134,
+     "line_to": 144,
+     "section": [
+      "Model Information"
+     ],
+     "quote": "<tr>\n    <td>Llama 4 Maverick (17Bx128E)</td>\n    <td>17B (Activated)\n        400B (Total)\n    </td>\n    <td>Multilingual text and image</td>\n    <td>Multilingual text and code</td>\n    <td>1M</td>\n    <td>~22T</td>\n    <td>August 2024</td>\n  </tr>",
+     "words": "~22T",
+     "bound": "~",
+     "about": "model",
+     "value": {
+      "value": 22000000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E/blob/10751cb97a4d7c90f7ed89196b98eb8220cfa1c2/README.md?code=true#L134-L144"
+    }
+   ],
+   "url": "https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E/resolve/10751cb97a4d7c90f7ed89196b98eb8220cfa1c2/README.md"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 10,
+     "to": 10,
+     "line_from": 134,
+     "line_to": 144,
+     "section": [
+      "Model Information"
+     ],
+     "quote": "<tr>\n    <td>Llama 4 Maverick (17Bx128E)</td>\n    <td>17B (Activated)\n        400B (Total)\n    </td>\n    <td>Multilingual text and image</td>\n    <td>Multilingual text and code</td>\n    <td>1M</td>\n    <td>~22T</td>\n    <td>August 2024</td>\n  </tr>",
+     "words": "August 2024",
+     "about": "model",
+     "value": "2024-08",
+     "url": "https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E/blob/10751cb97a4d7c90f7ed89196b98eb8220cfa1c2/README.md?code=true#L134-L144"
+    }
+   ],
+   "url": "https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E/resolve/10751cb97a4d7c90f7ed89196b98eb8220cfa1c2/README.md"
+  },
+  "training_context.adaptations": {
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 55,
+   "first": "model-00001-of-00055.safetensors",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-4-Maverick-17B-128E"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-4-Maverick-17B-128E"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 1 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model. 1 answer of the reading model failed a check (see refused)"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-4-Maverick-17B-128E"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": [
+  {
+   "field": "links.code_repository",
+   "reason": "a cookbook, which is no code of the model",
+   "answer": {
+    "field": "links.code_repository",
+    "value": "https://github.com/meta-llama/llama-cookbook",
+    "about": "family",
+    "passages": [
+     {
+      "from": 17,
+      "to": 17,
+      "line_from": 155,
+      "line_to": 155,
+      "section": [
+       "Model Information"
+      ],
+      "quote": "For more technical information about generation parameters and recipes for how to use Llama 4 in applications, please go [here](https://github.com/meta-llama/llama-cookbook)."
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,4513 @@
+LOCUS: Low-Dimensional Model Embeddings for
+Efficient Model Exploration, Comparison, and Selection
+
+Shivam Patel 1 William Cocke 1 Gauri Joshi 1
+source models.1 These models vary greatly in size, architecture, training data, and expertise (Lin et al., 2021), offering
+opportunities to match inference queries to the best-suited
+model (Ding et al., 2024; Ong et al., 2025). Utilizing and
+managing a vast pool of language models raises many practical challenges (Horwitz et al., 2025; Zhao et al., 2025).
+How can we compare models across sizes and architectures
+(Tay et al., 2022)? How can we map model abilities to
+find similarities or differences among them (Kornblith et al.,
+2019)? How can we minimize redundancy in a model pool
+by retaining a small subset of models while preserving their
+aggregated abilities (Chang et al., 2024)? How can we maintain a dynamic pool (Chiang et al., 2024) where new models
+are frequently added and older models are deprecated? Addressing these questions necessitates a representation that
+makes model capabilities easy to summarize and compare
+at scale.
+
+arXiv:2601.21082v1 [cs.LG] 28 Jan 2026
+
+Abstract
+The rapidly growing ecosystem of Large Language Models (LLMs) makes it increasingly
+challenging to manage and utilize the vast and
+dynamic pool of models effectively. We propose LOCUS, a method that produces lowdimensional vector embeddings that compactly
+represent a language model’s capabilities across
+queries. LOCUS is an attention-based approach
+that generates embeddings by a deterministic forward pass over query encodings and evaluation
+scores via an encoder model, enabling seamless
+incorporation of new models to the pool and refinement of existing model embeddings without
+having to perform any retraining. We additionally train a correctness predictor that uses model
+embeddings and query encodings to achieve stateof-the-art routing accuracy on unseen queries. Experiments show that LOCUS needs up to 4.8×
+fewer query evaluation samples than baselines
+to produce informative and robust embeddings.
+Moreover, the learned embedding space is geometrically meaningful: proximity reflects model
+similarity, enabling a range of downstream applications including model comparison and clustering, model portfolio selection, and resilient proxies of unavailable models.
+
+We propose a simple yet powerful idea: represent each
+model by a fixed-dimensional vector that summarizes its
+capabilities across queries. We refer to this representation
+as a model embedding.
+Why are model embeddings useful? By embedding models in a shared vector space, we can compare and organize models using simple approaches like nearest-neighbor
+lookup (Fix & Hodges, 1989) and clustering (Hartigan &
+Wong, 1979). This supports model discovery and organization (e.g., finding similar models, grouping model families,
+and understanding joint capability profile and redundancy),
+portfolio selection (choosing a smaller set of models while
+covering all capabilities), and monitoring (for security purposes and tracking model drift). Model embeddings are also
+useful for decision making at inference time: they can support query routing by estimating which models are likely to
+perform well on a given query, allowing selection of models
+best suited for each query.
+
+1. Introduction
+Large Language Models (LLMs) have been utilized for a
+wide range of tasks (OpenAI, 2024; Brown et al., 2020;
+Bommasani et al., 2021), including but not limited to question answering, code generation, reasoning, and domainspecific assistants (Hu et al., 2022). Concurrently, the
+number of available LLMs has also grown exponentially,
+with hundreds of proprietary models and thousands of open-
+
+Information sources for model embeddings. To capture
+capabilities of language models, we require an information
+
+1
+Carnegie Mellon University. Correspondence to: Shivam Patel
+<shivamap@andrew.cmu.edu>.
+
+1
+Presently, over 300K text-to-text models are open-sourced on
+huggingface.co/models
+LOCUS implementation is publicly available at
+https://github.com/patel-shivam/locus code release.
+
+Preprint. January 30, 2026.
+
+1
+
+LOCUS: Low-Dimensional Model Embeddings for Efficient Model Exploration, Comparison, and Selection
+Table 1. Qualitative comparison of LOCUS with prior approaches
+to model representations. LOCUS enjoys benefits of both parametric (EmbedLLM, IRT-Net) and nonparametric approaches (LLMDNA). ✓ = satisfied; ✗ = not satisfied
+
+source that reflects it. In the full information setting, model
+parameters can be directly used for generating such embeddings, but it is infeasible due to heterogeneous model sizes
+and architectures (Zhao et al., 2025) which are often proprietary (Grattafiori & Team, 2024; Gemini, 2025; OpenAI,
+2024) and accessible only via APIs. An alternative is to distill model capabilities (Hinton et al., 2015) from output logit
+distributions of generated tokens, which can be problematic
+when there are different tokenizations used across models
+(Xu et al., 2024). Instead, a practical way of capturing the capabilities of diverse models is by observing their generated
+responses to queries, which can be assigned performance
+scores (e.g., correctness value) by comparison with ground
+truth answer (Hu et al., 2024) or by using LLM-as-a-judge
+(Li et al., 2025). Concretely, for a text query x and model
+m, we observe a text response and compute a score y (m) (x),
+often simply the binary correctness value. For each model
+m, we aim to map the observed set of evaluations into a
+vector zm which summarizes its capabilities.
+
+Method
+
+Training-free Correctness
+Varying
+Embeddings Prediction Eval Queries
+
+EmbedLLM (Zhuang et al., 2025)
+IRT-Net (Chen et al., 2025)
+LLM-DNA (Wu et al., 2025)
+
+✗
+✗
+✓
+
+✓
+✓
+✗
+
+✓
+✓
+✗
+
+LOCUS (ours)
+
+✓
+
+✓
+
+✓
+
+et al., 2025) use an item response theory formulation for
+interpretable predictions (Hambleton et al., 1991). Although
+effective for correctness prediction and routing, these embeddings are learned via stochastic gradient descent (SGD)
+and are therefore not uniquely determined by the evaluation
+data: different training runs on the same evaluation data
+can produce varying embeddings, an issue exacerbated by
+overparameterization of the predictor and embeddings. This
+renders distance-based analyses (e.g., nearest neighbors,
+clustering, or similarity search) on embedding geometry
+brittle. Moreover, adding new models requires training new
+embeddings. A related parametric approach (Kashani et al.,
+2025) utilizes matrix factorization to represent models in
+query encoding space. See Appendix F for additional remarks and experiments demonstrating these limitations.
+
+Desiderata. The aforementioned use cases inform key
+requisites of an embedding generation approach. Concretely,
+we seek embeddings with the following properties:
+• Black-box compatible: rely only on queries and evaluation scores, without requiring access to model weights,
+internal activations, or logit distributions.
+• Compatible with varying evaluations: do not require
+all models to be evaluated on the same fixed query set
+to obtain comparable embeddings.
+• Sample efficient: require only a few query evaluations
+to produce informative embeddings, which improve as
+more evaluations are collected.
+• Training-free onboarding: adding new models should
+not require training model-specific parameters, nor affect existing model embeddings.
+• Informative of capabilities: support accurate performance prediction on unseen queries.
+• Geometrically meaningful: proximity under distance
+measures (e.g., cosine or Euclidean) should reflect
+model similarity.
+
+Nonparametric approaches. Nonparametric methods utilize common evaluation queries to directly compute model
+embeddings using geometric operations, without learning
+any parameters. LLM-DNA (Wu et al., 2025) concatenates
+query and response encodings and downprojects them using
+a Gaussian random matrix to obtain model embeddings. All
+models are required to be evaluated on the same queries,
+which does not generalize well to partial evaluations. Additional evaluations of queries cannot be utilized for refining
+the embeddings, and there is no correctness predictor that
+can be directly used for query routing.
+1.2. Approach Overview and Contributions
+Motivated by strengths of both parametric and nonparametric embedding generation approaches, we propose LOw-dimensional embeddings for Model Capability
+UnderStanding (LOCUS), an attention-based method that
+processes a collection of queries evaluated on a model to
+generate a fixed-dimensional model embedding via an encoder Fθ . After training the encoder once, generating an
+embedding for a model (including newly added models) is
+just a deterministic forward pass over its available evaluations, and the embedding can be further refined by adding
+more evaluations. In addition, we train a correctness predictor Gψ which processes a model embedding and a query
+encoding to predict the correctness of model on that query.
+
+1.1. Related works.
+Prior work on finding vector representations of language
+models can be broadly grouped into parametric and nonparametric approaches. Table 1 provides a conceptual comparison of existing work with our method.
+Parametric approaches. A common parametric design
+learns per-model embeddings as trainable parameters along
+with a correctness predictor trained on model–query evaluations. EmbedLLM (Zhuang et al., 2025) follows this general
+design, while IRT-Net (Chen et al., 2025) and JE-IRT (Yao
+2
+
+LOCUS: Low-Dimensional Model Embeddings for Efficient Model Exploration, Comparison, and Selection
+
+final aggregation layer which produces model embeddings.
+Section 2.2 describes query correctness predictor, and Section 2.3 elaborates on the training procedure for (Fθ ,Gψ ).
+
+Routing accuracy (%)
+
+65
+64
+63
+
+2.3×
+4.8×
+
+62
+
+2.1. Attention-based model capability encoder Fθ
+
+61
+60
+59
+
+LOCUS
+EmbedLLM
+IRTNet
+500
+1000
+1500
+Number of training samples
+
+To process the individual query evaluations in Sm for generating model embeddings, we need to convert each evaluation
+pair of query encoding and correctness score into a systematic representation for facilitating calculations.
+
+2000
+
+Figure 1. Routing accuracy vs number of training samples. LOCUS uses 2.3 − 4.8× fewer training samples (number of queries
+on which each model is evaluated) as compared to baselines, while
+maintaining high routing accuracy performance.
+
+Continuous tokenization of evaluations. We convert
+each evaluation pair (ϕ(xi ), y (m) (xi )) into a d-dimensional
+(m)
+token ti using a trained MLP hω : Rdϕ ×R → R1×d as:
+(m)
+
+ti
+
+The attention layers in LOCUS jointly process the available query evaluations, allowing them to extract a strong
+indicator of model capabilities even from limited data. We
+validate this insight in Figure 1, where LOCUS achieves
+higher routing accuracy across a wide range of training-set
+sizes, with up to 4.8× better sample efficiency than prior
+baselines. The embeddings are less prone to overfitting
+to a particular model’s evaluation set and remain stable as
+evaluation queries vary. Finally, the rich geometry of the
+embedding space enables several downstream tasks, including identifying model families, selecting model portfolios,
+and allowing resilient fallback decisions.
+
+
+= hω ϕ(xi ), y (m) (xi ) ∈ R1×d ,
+
+and stack tokens as rows to form
+
+
+(m)
+t1
+ . 
+nm ×d
+(0)
+
+.
+Xm
+= 
+ ..  ∈ R
+(m)
+t nm
+
+(1)
+
+Intuitively, hω acts as a continuous tokenizer mapping heterogeneous inputs (query features + score) into a common
+token space suitable for attention operations. We view the
+tokenizer hω as the first stage of the encoder and define
+(0)
+Xm = hω (Sm ). The subsequent attention layers then
+(0)
+map Xm 7→ zm , and by slight abuse of notation we write
+(0)
+Fθ (Sm ) ≡ Fθ (Xm ). The encoder Fθ ultimately generates a single model embedding zm ∈ Rd from the query
+evaluations.
+
+The remainder of the paper is organized as follows: Section 2 introduces our approach; Section 3 reports results and
+analyses; and Section 4 concludes our work.
+
+2. Using Attention for Model Capability
+Representation
+
+We require the model embeddings to depend only on the
+query evaluation set Sm , and not on the particular order in
+(0)
+which they are listed in Xm . To achieve this, we apply bidirectional attention without positional encodings. Under this
+(0)
+design choice, shuffling the rows of Xm only shuffles the
+intermediate token representations, implying permutation
+equivariance. We finally apply a learned-query attention
+aggregation step (eq. (3)) which maps the last layer’s output
+tokens into a single model embedding vector zm . This operation performs aggregation without any position specific
+weights, resulting in a final embedding that is permutation
+(0)
+invariant to token ordering in Xm (eq. (1)).
+
+In this section, we describe an attention-based encoder (Fθ )
+for generating model embeddings from scored query evaluations, together with a query correctness predictor (Gψ ) that
+estimates a model’s probability of correctness on a test query.
+Each query x is represented by a fixed dimensional encoding/embedding ϕ(x) ∈ Rdϕ (e.g., generated by a pretrained
+sentence encoder (Wang et al., 2020; Lan et al., 2020)). Let
+Qm denote the set of queries model m ∈ M is evaluated on.
+Let normalized evaluation scores be y (m) (xi ) ∈ [0, 1] (typically binary correctness ∈ {0, 1}) for all queries xi ∈ Qm .
+The evaluation set for model m is thus
+Sm = {(ϕ(xi ), y (m) (xi ))}xi ∈Qm
+
+Attention over evaluation tokens. We denote a Transformer block (Vaswani et al., 2017) by TBlock(·, ·, ·), consisting of (i) a Multi-Head Attention (MHA) sublayer with
+a residual connection and layer normalization (LN0 ), followed by (ii) a position-wise feed-forward network (FFN,
+a single hidden layer MLP d → dff → d) applied independently to each token along with another residual connection
+
+with nm := |Sm | denoting the number of evaluations for
+model m.
+In Section 2.1, we describe a tokenization scheme for individual evaluations, present the standard and an efficient
+variant of multi-head attention over evaluation tokens, and a
+3
+
+LOCUS: Low-Dimensional Model Embeddings for Efficient Model Exploration, Comparison, and Selection
+Trained
+TrainedComponents:
+Components:
+
+Tokenizer
+Tokenizer
+Evaluations:
+Evaluations: Query
+Query
+Embeddings
+Embeddingsand
+and Scores
+Scores
+
+Tokenized
+Evaluations
+
+Q
+Q
+
+QQ
+
+K
+K
+
+KK
+
+V
+V
+
+VV
+Learned-Query
+Learned-Query
+AggregationLayer
+Layer
+Aggregation
+
+Multi-HeadAttention
+Attention
+Multi-Head
+TransformerLayers
+Layers
+Transformer
+
+(a) Model Embedding Generator Fθ
+
+Model
+Model
+Embedding
+Embedding
+
+Modeland
+and
+Query
+Model
+Query
+Embedding
+Embedding
+
+Correctness
+Correctness
+Predictor
+Predictor
+
+(b) Correctness Predictor Gψ
+
+Figure 2. Overview of LOCUS. We design a model embedding generator and a correctness predictor which enables compact model
+representations and their capability predictions on queries. (a) Model Embedding Generator. Query evaluations for any language
+model are tokenized using the corresponding query encodings and correctness scores. Multi-Head Attention Transformer layers utilize
+bidirectional attention without positional encodings to capture information from the evaluations, which is finally captured by a learned
+query aggregation block to produce a model embedding. (b) Correctness Predictor. Model embedding and test query embedding are
+utilized by an MLP based decoder network to predict correctness probability (i.e., score) of chosen model on the query.
+
+token features into a single model embedding zm using a
+trained query parameter s ∈ R1×d , which is learned with
+other model parameters during training:
+
+and layer normalization (LN1 ):
+
+
+Q̄ = LN0 Q + MHA(Q, K, V ) ∈ Rnq ×d ,
+
+
+TBlock(Q, K, V ) = LN1 Q̄ + FFN(Q̄) ∈ Rnq ×d .
+
+(L)
+
+(L)
+
+zm = TBlock(s, Xm , Xm ) ∈ R1×d .
+
+(3)
+
+This operation performs attention-based aggregation, where
+a fixed, learnable query attends over a variable number of
+token features (Yang et al., 2016; Lin et al., 2017; Ilse et al.,
+2018; Lee et al., 2019), generating a single output vector
+which we denote as the model embedding. As this operation
+depends only on attention over the token features and does
+not use positional encodings, the resulting zm is invariant
+(0)
+to permutations of the input evaluations Xm in eq. (1).
+
+(ℓ)
+
+Let Xm ∈ Rnm ×d denote the output tokens after ℓ layers
+(0)
+of Transformer blocks (Xm ∈ Rnm ×d are input evaluation
+tokens in eq. (1)). Our self-attention block at layer ℓ over
+evaluation tokens is thus:
+
+(ℓ)
+(ℓ−1)
+(ℓ−1)
+(ℓ−1)
+Xm
+= TBlock Xm
+, Xm
+, Xm
+∈ Rnm ×d .
+Latent bottleneck attention block. Direct self-attention
+over nm tokens incurs O(n2m ) computational cost, which
+can be restrictive with large number of evaluations nm . We
+reduce this by introducing r ≪ nm learned latent vectors
+U (ℓ) ∈ Rr×d which act as an attention bottleneck in each
+layer. Concretely, one latent bottleneck attention block consists of two Transformer blocks: a compression block where
+(ℓ−1)
+U (ℓ) attends to the evaluation tokens Xm , followed by
+a broadcast block in which the evaluation tokens attend to
+(ℓ)
+the latent outputs Hm :
+
+2.2. Query correctness predictor Gψ
+Generated model embeddings {zm }m∈M in eq. (3) are actionable for model selection only if we have a mechanism
+for translating the encoded information into correctness prediction of models for unseen queries. Such query-wise correctness prediction scores for language models can be used
+for a multitude of applications such as routing, confidencebased majority averaging of responses, ranking model performances etc. To this end, we design a correctness predictor
+(decoder) that processes query encodings along with model
+embedding vectors to return a probability of correctness
+value. Formally, given model embedding zm and query
+encoding ϕ(x), the decoder predicts
+
+
+
+pbψ y (m) (x) = 1 zm , ϕ(x) = σ Gψ (zm , ϕ(x)) , (4)
+
+
+(ℓ)
+(ℓ−1)
+(ℓ−1)
+Hm
+= TBlock U (ℓ) , Xm
+, Xm
+∈ Rr×d ,
+
+(ℓ)
+(ℓ−1)
+(ℓ)
+(ℓ)
+Xm
+= TBlock Xm
+, Hm
+, Hm
+∈ Rnm ×d .
+(2)
+This reduces the overall attention computation cost to
+O(nm×r) while still enabling full information flow through
+the attention layers (Lee et al., 2019; Locatello et al., 2020;
+Jaegle et al., 2021).
+
+where Gψ is a lightweight MLP producing a scalar logit and
+σ(·) is the sigmoid function.
+
+Learned-query attention aggregation. After L latentbottleneck attention blocks, we aggregate the nm output
+
+The overall architecture thus consists of two components:
+the encoder Fθ is responsible for producing a capability
+4
+
+LOCUS: Low-Dimensional Model Embeddings for Efficient Model Exploration, Comparison, and Selection
+Table 2. Overall routing and correctness prediction accuracy (%)
+across approaches and training-set sizes (number of evaluation
+queries). LOCUS outperforms examined baselines on routing
+accuracy, and all approaches perform comparatively on correctness
+prediction accuracy. Extended results presented in Appendix B.
+Best and second best emphasized in each case.
+
+representation zm that is useful across queries, while the
+predictor Gψ combines zm with query features to output a
+correctness probability value.
+2.3. Training and usage
+We train the model encoder Fθ (including tokenizer hω )
+and decoder Gψ (correctness predictor) jointly from a supervised dataset containing model-query evaluation pairs and
+observed correctness values. Each step samples a mini-batch
+of models; for each model m, we form (i) an encoder input
+enc
+subset Sm
+of scored evaluations to build zm , and (ii) a dedec
+coder query batch Sm
+on which we apply the correctness
+prediction loss. Additional details provided in Appendix H.
+
+Approach
+
+Routing Accuracy (%) Corr. Pred Acc (%)
+
+(# Query Evaluations)
+
+256
+
+512
+
+1024
+
+256
+
+LOCUS (Ours)
+E MBED LLM
+IRT-N ET
+
+61.90 62.97
+58.80 59.47
+59.57 60.17
+
+64.70
+59.60
+63.37
+
+68.31 68.33 70.03
+67.33 68.12 69.47
+67.38 69.07 70.12
+
+512
+
+1024
+
+Models, tasks, and evaluation sets. In our experiments,
+we consider a set of 112 language models (Zhuang et al.,
+2025) spanning a wide variety of sizes and capabilities,
+including both general and finetuned models. The queries
+in our analysis are sampled from 10 public benchmarks,
+and represent a real-world corpus across a variety of tasks
+such as math, general knowledge, reasoning etc. Additional
+details on language models used and query datasets are
+provided in Appendix A. We select the sentence encoder
+all-mpnet-base-v2 (Song et al., 2020) as ϕ(x) for
+generating query representations in our analysis, and defer
+ablations on other sentence encoders to Appendix C.
+
+enc
+For any model m, let Sm
+⊆ Sm be
+
+Batch structure.
+a randomly chosen subset of query evaluations, and let
+enc
+zm = Fθ (Sm
+) denote the corresponding model embedding
+generated. Independently, we also randomly sample decoder
+dec
+dec
+queries Sm
+⊆ Sm (with target labels y (m) (x) for x ∈ Sm
+)
+and compute correctness probabilities in eq. (4) as:
+
+
+pb(m) (x) ≜ pbψ y (m) (x) = 1 zm , ϕ(x) .
+Training Loss. We minimize binary cross-entropy loss averaged over the models in a mini-batch and decoder queries:
+
+
+min Em Ex∼Sm BCE pb(m) (x), y (m) (x) .
+
+Our attention-based encoder2 has two latent bottleneck attention blocks (eq. (2)) (L = 2), 4-headed MHA (MultiHead Attention) sublayers, r = 64 learned latent vectors in
+each block, followed by attention-based aggregation layer
+(eq. (3)). The correctness predictor (eq. (4)) is a single
+hidden-layer MLP (dhidden = 64). The model embedding
+dimension is set to d = 128 (results on varying embedding
+dimensions deferred to Appendix D). We do not utilize any
+test queries for generating model embeddings; they are only
+used for evaluating correctness prediction and performance
+agreement rate of models. Further details in Appendix H.
+
+ω,θ,ψ
+
+Generating embeddings for new models. To embed a
+enc
+new model mnew , we collect an evaluation set Sm
+, and
+new
+perform a forward pass over the embedding generator to
+enc
+obtain zmnew = Fθ (Sm
+). No retraining or learning any
+new
+additional parameters is required at embedding time.
+Correctness prediction and routing. We estimate correctness probabilities pb(m) (x) for candidate models and
+query x by using the correctness predictor Gψ . These probabilities can be used directly for ranking models, routing to
+a suitable model for response generation, etc.
+
+3. Experiments
+
+Baselines. We compare against two baselines that obtain
+model embeddings via gradient-based training from query
+evaluation data: EmbedLLM (Zhuang et al., 2025), and
+IRT-Net (Chen et al., 2025).
+
+We evaluate our attention-based model embedding generator
+and query correctness predictor on five distinct aspects:
+
+3.1. Correctness Prediction and Routing Accuracy
+For each model m and query x, the correctness predictor estimates pb(m) (x) = σ(Gψ (zm , ϕ(x))) ∈ [0, 1]. We
+convert the probability estimate into a binary prediction
+yb(m) (x) = I{b
+p(m) (x) ≥ 0.5} by thresholding, and then average the agreement indicator I{b
+y (m) (x) = y (m) (x)} over all
+model-query pairs to calculate correctness prediction accuracy. Additionally, we judge whether the language model
+
+(i) Correctness prediction and routing accuracy
+(ii) Sample Efficiency during training and test time
+(iii) Robustness of generated embeddings to changes in
+the evaluation set queries, both in terms of numerical
+performance and embedding geometry
+(iv) Correlation between embedding distance and correctness similarity of models
+(v) Practical utilities enabled by model embeddings, including fallback routing and model portfolio selection.
+
+2
+trained on 4096 query evaluations for each language model,
+unless mentioned otherwise.
+
+5
+
+0.80
+Accuracy
+
+0.71
+
+112
+
+(full)
+
+96
+0.70
+
+64
+
+0.75
+0.70
+0.65
+
+Correctness Acc (max=0.711)
+
+Correctness Acc (max=0.712)
+
+0.60
+
+32
+
+0.69
+
+0.8
+
+8
+
+Accuracy
+
+16
+
+10
+24
+
+51
+2
+
+25
+6
+
+12
+8
+
+64
+
+32
+
+0.68
+
+16
+
+# models in training data
+
+LOCUS: Low-Dimensional Model Embeddings for Efficient Model Exploration, Comparison, and Selection
+
+0.7
+0.6
+0.5
+0.4
+
+# queries in held-out model evaluation set
+
+Routing Acc (max=0.649)
+0
+
+200
+400
+600
+800
+Number of Queries
+
+1000
+
+Routing Acc (max=0.654)
+0.0
+
+0.2
+0.4
+0.6
+0.8
+Query overlap fraction
+
+1.0
+
+Figure 3. New LLM onboarding. Correctness prediction accuracy
+on 16 held-out models: with varying number of query evaluations
+for embedding held-out models and varying number of models
+present in training data (top row indicates (Fθ , Gψ ) trained on the
+full set of all language models). Only a few queries (≈128) are
+required to generate informative embeddings for unseen models,
+and there is a negligible (< 1%) accuracy gap between using an
+encoder trained on the full (top row) versus a partial set of models.
+
+Figure 4. Robustness to Varying Query Evaluations. Accuracy
+for correctness prediction (top) and routing (bottom) as a function
+of (left) the number of evaluations used to construct embeddings
+and (right) the overlap fraction with a reference evaluation set.
+Performance saturates with as few as 128-256 evaluations, and
+remains stable across overlap fractions and query subsampling,
+indicating robustness to evaluation queries.
+
+with highest predicted correctness probability pb(m) (x) actually generated a correct response to query x, and report an
+average over all test queries as the overall routing accuracy.
+
+for unseen models, we train (Fθ , Gψ ) on query evaluation
+data from # models ∈ {8, 16, . . . , 92} (1024 evaluations
+each) and then embed 16 held-out models using # query
+evaluations ∈ {16, 32, . . . , 1024} (details in Appendix A).
+Figure 3 shows that as few as ≈128 evaluations are sufficient to obtain informative embeddings. We also observe
+negligible gap (< 1%) between correctness prediction accuracy using partial data trained versus full data trained
+(Fθ , Gψ ), highlighting generalization to unseen models.
+
+Across training set sizes, LOCUS outperforms examined
+baselines in overall routing accuracy and correctness prediction accuracy as presented in Figure 1 and Table 2. We
+attribute this to the ability of attention blocks in extracting
+model capability patterns through query evaluations, instead
+of using backpropagation to obtain model embeddings that
+describes observed correctness patterns. We extend further
+examination on numerical performance in Appendices B
+to D, and wall clock time complexity in Appendix G.
+
+3.3. Robustness to Varying Query Evaluations
+We test how sensitive model embeddings are to the query
+evaluation set used as input to the encoder. Using a pretrained encoder Fθ trained from evaluations on the full
+ref
+model pool, we first compute reference embeddings zm
+for
+each model m from a fixed reference query evaluation set of
+size nref (e.g., 4096). We then perturb the input evaluations
+in two ways: changing which queries are used (fixed number
+but different queries) and changing how many queries are
+used (subsampling from reference evaluation set), and then
+analyze the stability of embeddings via routing/correctness
+prediction and embedding geometry.
+
+3.2. Sample Efficiency
+A key motivation for model embeddings is sample-efficient
+learning and new model onboarding: we aim to train a
+general-purpose model capability encoder from limited evaluations, and efficiently embed previously unseen models
+using small number of query evaluations.
+Training-time sample efficiency. Figure 1 reports routing
+accuracy as a function of the number of query evaluations
+per model used to train (Fθ , Gψ ) (i.e., nm = |Sm |). Our
+method reaches strong correctness prediction and routing
+performance with substantially fewer training evaluations,
+resulting in upto 4.8× sample efficiency as compared to
+existing baselines. Notably, our training procedure does
+not require all models to share the same evaluation queries,
+nor to be evaluated on the same number of queries, further
+increasing practicality of our approach.
+
+Robustness to the choice of evaluation queries. Keeping
+the number of queries in the evaluation set fixed at nref , we
+resample alternate evaluation sets whose overlap with the
+reference set is α ∈ [0, 1]. We then recompute embeddings
+for all models, and calculate numerical metrics using the
+new embeddings. Figure 4 shows that correctness prediction
+and routing accuracy remain stable across overlap fractions,
+and Figure 5 illustrates that the regenerated embeddings stay
+ref
+close to originally generated embeddings zm
+(downprojection via t-SNE (van der Maaten & Hinton, 2008)).
+
+Test-time embedding efficiency (new model onboarding).
+To measure sample efficiency for generating embeddings
+6
+
+LOCUS: Low-Dimensional Model Embeddings for Efficient Model Exploration, Comparison, and Selection
+Llama3-70B-Instruct
+
+Correctness Disagreement
+
+t-SNE Dimension 2
+
+4
+2
+
+Llama3-8B
+0
+-2
+-4
+-6
+
+Other Models
+Overlap=0.80
+Overlap=0.60
+Overlap=0.40
+Overlap=0.20
+Overlap=0.00
+Selected Models
+
+-10
+
+Phi-1.5
+
+Gemma-7B-it
+-5
+
+0
+t-SNE Dimension 1
+
+5
+
+10
+
+Gemma-7B-it
+t-SNE Dimension 2
+
+4
+2
+Llama3-8B
+
+Other Models
+# queries=512
+# queries=768
+# queries=1024
+Selected Models
+
+-2
+Llama3-70B-Instruct
+-4
+-10
+
+-5
+
+0
+t-SNE Dimension 1
+
+5
+
+0.4
+0.3
+0.2
+0.1
+0.0
+0.0
+
+0.2
+0.4
+0.6
+0.8
+Model Embedding Cosine Distance
+
+0
+
+5
+10
+15
+20
+Model Embedding Euclidean Distance
+
+Figure 6. Embedding distance versus correctness disagreement
+for pairs of models. Distances in embedding space exhibit strong
+positive correlation with disagreement in observed correctness outcomes (e.g., Pearson’s correlation is 0.85 using cosine distance and
+0.89 using Euclidean distance between embeddings), indicating
+that distances among embeddings express model similarity.
+
+Phi-1.5
+
+0
+
+0.5
+
+Table 3. Correlation between embedding distance and correctness disagreement (normalized Hamming distance between
+correctness labels) across all model pairs.
+
+10
+
+Figure 5. Robustness to varying query evaluations. Embeddings
+for selected models recomputed from evaluation sets with (top)
+varying overlap relative to the reference set and (bottom) evaluation
+queries subsampled from the reference set, both visualized with
+t-SNE. Gray points denote other models in the pool.
+
+Correlation
+Pearson ρ
+Spearman rs
+Kendall τ
+
+Robustness to the number of evaluation queries. We
+also subsample n evaluations from the reference set of query
+evaluations (e.g., n ∈ {64, 128, 256, . . . , nref }) and recompute embeddings. Numerical performance saturates quickly:
+embeddings formed from only ≈ 128–256 evaluations typically match the routing and correctness prediction accuracy
+obtained with larger sets (Figure 4). The corresponding tSNE projections of embeddings in Figure 5 further suggest
+geometric stability under subsampling evaluation queries.
+
+Cosine distance Euclidean distance
+0.845
+0.886
+0.714
+
+0.887
+0.876
+0.702
+
+tion measures: for example, Pearson correlation is 0.845
+(cosine) and 0.887 (Euclidean), with similarly high rank
+correlations (Spearman ≈ 0.88 and Kendall ≈ 0.71). These
+results indicate that embedding distances convey meaningful
+information about model similarity.
+Recovering model families via hierarchical clustering.
+We perform hierarchical clustering (Cohen-addad et al.,
+2019) of models using pairwise distances (Euclidean distance) between embeddings. The dendrogram and distance
+heatmap in Figure 7 reveal coherent groupings that align
+with known model specializations (e.g., math- and codefinetuned families), suggesting that the embedding geometry also captures shared capability structure at the level of
+model families rather than just individual models.
+
+Implications for model fingerprinting (security). Robustness to query evaluations provides a preliminary fingerprinting signal: if a new model’s embedding repeatedly
+maps near the same reference model across independently
+sampled evaluation sets, it suggests potential model duplication and can be flagged for audit (see Appendix E.3 for
+additional experiments) (Zeng et al., 2024; Tsai et al., 2025).
+
+3.5. Practical utilities enabled by model embeddings
+We finally demonstrate that compact, stable capability embeddings enable useful operations beyond standard routing
+or correctness prediction tasks.
+
+3.4. Embedding Geometry reflects Model Similarity
+We next test whether distances in the learned embedding
+space track differences between model capabilities. Concretely, for every model pair (m1 , m2 ) ∈ M×M we compute (i) an embedding-space distance dz (zm1 , zm2 ) (cosine
+and Euclidean), and (ii) their correctness disagreement rate
+on a common test query set, defined as the fraction of queries
+on which their binary correctness labels differ (i.e., the normalized Hamming distance, or 1−agreement). Figure 6
+and Table 3 shows a strong positive relationship between
+embedding distance and disagreement across all correla-
+
+Nearest neighbors as proxies under model unavailability.
+In practice, a preferred model for generating response to a
+query can be inaccessible due to capacity limits, hardware
+failure, policy constraints etc. In such cases, it is useful
+to identify proxy models with close matching capabilities.
+We therefore test whether nearest neighbors in embedding
+space can serve as reliable proxies. For each model m,
+we rank its neighbors by embedding distance (e.g., cosine
+7
+
+17.5
+
+MetaMath-Mistral-7B
+
+15.0
+
+EleutherAI__llemma_34b
+
+6.59
+
+deepseek-math-7b-instruct
+
+7.22
+
+12.5
+10.0
+
+6.59
+
+7.22 18.47 17.39 12.71 14.71
+
+17.5
+
+1.87 14.48 13.25 7.73 10.18
+
+15.0
+
+1.87
+
+13.98 12.71 7.13
+
+9.52
+
+1.66
+
+5.41
+
+deepseek-coder-1.3b-base 18.47 14.48 13.98
+
+7.5
+
+bigcode__octocoder 17.39 13.25 12.71 1.66
+
+8.17
+6.64
+
+3.82
+
+5.0
+deepseek-coder-6.7b-instruct 12.71 7.73 7.13 8.17 6.64
+
+2.5
+
+2.97
+
+0.65
+Routing accuracy
+
+Distance
+
+LOCUS: Low-Dimensional Model Embeddings for Efficient Model Exploration, Comparison, and Selection
+
+12.5
+10.0
+7.5
+5.0
+2.5
+
+CodeLlama-7b-hf 14.71 10.18 9.52 5.41 3.82 2.97
+CodeLlama-7b-hf
+
+bigcode__octocoder
+
+deepseek-coder-6.7b-instruct
+
+deepseek-coder-1.3b-base
+
+deepseek-math-7b-instruct
+
+MetaMath-Mistral-7B
+
+0.0
+EleutherAI__llemma_34b
+
+CodeLlama-7b-hf
+
+bigcode__octocoder
+
+deepseek-coder-6.7b-instruct
+
+deepseek-coder-1.3b-base
+
+deepseek-math-7b-instruct
+
+MetaMath-Mistral-7B
+
+EleutherAI__llemma_34b
+
+0.0
+
+Correctness agreement rate
+
+0.55
+0.50
+0.45
+random
+k-medoids
+k-center
+
+0.40
+0.35
+0.30
+
+0
+
+10
+20
+k (number of chosen models)
+
+random
+coverage-greedy
+0
+
+200
+400
+Parameter budget (B params)
+
+Figure 9. Model Portfolio Selection. Using embeddings to
+choose a model subset that maximizes routing accuracy. Left
+(count-constrained): k-center and k-medoids maximize
+embedding-space coverage. Right (parameter-budget): under a
+total-parameter budget, coverage-greedy selects embeddings
+to maximize coverage while prioritizing smaller models.
+
+Figure 7. Identifying model families. Hierarchical clustering on
+model embeddings meaningfully separates model families, illustrated here for math (orange) and code (green) families.
+0.85
+
+0.60
+
+Correctness Agreement
+
+restricted to models in the portfolio as k varies (Figure 9).
+
+0.80
+0.75
+
+Parameter-budget portfolios.
+We solve a totalparameter-budget-constrained optimization problem
+(coverage-greedy): select a model subset which
+covers the model embedding space while respecting the
+overall parameter budget (Appendix E.4.3). Figure 9
+depicts strong routing performance with relatively small
+parameter budget (full pool of 112 models has a total of
+1930B parameters).
+
+0.70
+0.65
+0.60
+0
+
+20
+40
+60
+80
+k th nearest neighbor in model embedding space
+
+100
+
+Figure 8. Nearest-neighbor model proxies. Average correctness
+agreement between a model and its k-th nearest neighbor in embedding space (averaged over models). Closest neighbors exhibit the
+highest agreement, which decays gradually for further neighbors.
+
+Additional utilities. Beyond model capability proxies and
+portfolio selection, model embeddings enable other practical
+operations such as resilient routing, retrieving a real model
+that best matches a desired capability profile etc. We provide
+further discussion on additional use cases in Appendix E.
+
+distance) and calculate correctness agreement on a common
+set of queries. Figure 8 reports the average agreement of k th
+neighbor across all models in the pool, with closest neighbor
+correctness agreement as high as 79% and decreasing
+gradually with further neighbors (larger k). We extend the
+implications of this to resilient routing in Appendix E.2.
+
+4. Concluding Remarks
+In this paper, we designed LOCUS, a novel attention-based
+framework that projects Large Language Models into a lowdimensional embedding space based on their inference capabilities. Unlike prior approaches, our method supports
+seamless, training-free onboarding of new models without
+disturbing existing embeddings, while demonstrating superior sample efficiency, requiring up to 4.8× fewer query
+evaluations to generate robust representations. Beyond
+standard performance prediction, we demonstrated that the
+learned embedding geometry effectively captures behavioral similarity, enabling diverse downstream utilities such
+as optimal model portfolio selection and resilient fallback
+routing under model unavailability. As the ecosystem of
+proprietary and open-source models continues to expand,
+such capability-oriented embeddings offer a scalable, geometrically meaningful foundation for efficient model management and discovery. We leave extensions to multimodal
+models and adaptive query evaluations for generating embeddings as future directions.
+
+Model portfolio selection from embeddings. We evaluate whether the model embedding space can support practical deployment planning: selecting a portfolio of models
+such that routing among the selected models retains high
+accuracy on queries as compared to the full model pool
+(i.e., selecting a subset of models to eliminate redundancy in
+capabilities across models while maintaining performance).
+Count-constrained portfolios. When limiting deployment to
+k models, we select diverse portfolios by maximizing coverage in embedding space using k-center (minimizes the
+maximum distance between all models’ embeddings to those
+in the chosen portfolio) (Gonzalez, 1985) and k-medoids
+(minimize average distance of all models’ embeddings to
+models in chosen portfolio) (Kaufman & Rousseeuw, 1990).
+We observe that a 15-model portfolio captures full routing accuracy of 112 models in the pool. Detailed algorithm
+is deferred to Appendix E.4.2. We report routing accuracy
+8
+
+LOCUS: Low-Dimensional Model Embeddings for Efficient Model Exploration, Comparison, and Selection
+
+Acknowledgments
+
+References
+
+This work was partially supported by NSF grants CCF
+2045694, CNS-2112471, CPS-2111751, ONR grant
+N00014-23-1-2149, and an AI2C Seed grant. This work
+used Bridges-2 GPU at the Pittsburgh Supercomputing Center through allocation CIS250429 from the Advanced Cyberinfrastructure Coordination Ecosystem: Services & Support
+(ACCESS) program, which is supported by NSF grants
+#2138259, #2138286, #2138307, #2137603, and #2138296
+(Boerner et al., 2023).
+
+Amini, A., Gabriel, S., Lin, S., Koncel-Kedziorski, R., Choi,
+Y., and Hajishirzi, H. MathQA: Towards interpretable
+math word problem solving with operation-based formalisms. In Proceedings of the 2019 Conference of the
+North American Chapter of the Association for Computational Linguistics: Human Language Technologies,
+Volume 1 (Long and Short Papers), pp. 2357–2367, Minneapolis, Minnesota, June 2019. Association for Computational Linguistics. doi: 10.18653/v1/N19-1245. URL
+https://aclanthology.org/N19-1245.
+
+Impact Statement
+
+Bisk, Y., Zellers, R., Le bras, R., Gao, J., and Choi, Y. Piqa:
+Reasoning about physical commonsense in natural language. Proceedings of the AAAI Conference on Artificial
+Intelligence, 34(05):7432–7439, Apr. 2020. doi: 10.1609/
+aaai.v34i05.6239. URL https://ojs.aaai.org/
+index.php/AAAI/article/view/6239.
+
+This paper presents work whose goal is to advance the
+field of Machine Learning. In particular, we design lowdimensional model embeddings that can be used to efficiently manage and utilize large model pools. There are
+many potential societal consequences of our work, none of
+which we feel must be specifically highlighted here.
+
+Boerner, T. J., Deems, S., Furlani, T. R., Knuth, S. L.,
+and Towns, J. Access: Advancing innovation: Nsf’s
+advanced cyberinfrastructure coordination ecosystem:
+Services & support. In Practice and Experience in
+Advanced Research Computing 2023: Computing for
+the Common Good, PEARC ’23, pp. 173–176, New
+York, NY, USA, 2023. Association for Computing
+Machinery. ISBN 9781450399852. doi: 10.1145/
+3569951.3597559. URL https://doi.org/10.
+1145/3569951.3597559.
+Bommasani, R. et al. On the opportunities and risks of
+foundation models. ArXiv, 2021. URL https://crfm.
+stanford.edu/assets/report.pdf.
+Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J. D.,
+Dhariwal, P., Neelakantan, A., Shyam, P., Sastry, G.,
+Askell, A., Agarwal, S., Herbert-Voss, A., Krueger, G.,
+Henighan, T., Child, R., Ramesh, A., Ziegler, D., Wu, J.,
+Winter, C., Hesse, C., Chen, M., Sigler, E., Litwin, M.,
+Gray, S., Chess, B., Clark, J., Berner, C., McCandlish, S.,
+Radford, A., Sutskever, I., and Amodei, D. Language
+models are few-shot learners.
+In Larochelle, H.,
+Ranzato, M., Hadsell, R., Balcan, M., and Lin, H. (eds.),
+Advances in Neural Information Processing Systems,
+volume 33, pp. 1877–1901. Curran Associates, Inc.,
+2020. URL https://proceedings.neurips.
+cc/paper_files/paper/2020/file/
+1457c0d6bfcb4967418bfb8ac142f64a-Paper.
+pdf.
+Chang, Y., Wang, X., Wang, J., Wu, Y., Yang, L., Zhu, K.,
+Chen, H., Yi, X., Wang, C., Wang, Y., Ye, W., Zhang, Y.,
+Chang, Y., Yu, P. S., Yang, Q., and Xie, X. A survey on
+evaluation of large language models. ACM Trans. Intell.
+Syst. Technol., 15(3), March 2024. ISSN 2157-6904.
+9
+
+LOCUS: Low-Dimensional Model Embeddings for Efficient Model Exploration, Comparison, and Selection
+
+doi: 10.1145/3641289. URL https://doi.org/10.
+1145/3641289.
+Chen, J., Wang, C., Zhang, G., Ye, P., Bai, L., Hu, W.,
+Qu, Y., and Hu, S. Learning compact representations
+of llm abilities via item response theory, 2025. URL
+https://arxiv.org/abs/2510.00844.
+Chiang, W.-L., Zheng, L., Sheng, Y., Angelopoulos, A. N.,
+Li, T., Li, D., Zhang, H., Zhu, B., Jordan, M. I., Gonzalez, J. E., and Stoica, I. Chatbot arena: An open platform for evaluating llms by human preference. CoRR,
+abs/2403.04132, 2024. URL https://doi.org/10.
+48550/arXiv.2403.04132.
+Cobbe, K., Kosaraju, V., Bavarian, M., Chen, M., Jun, H.,
+Kaiser, L., Plappert, M., Tworek, J., Hilton, J., Nakano,
+R., Hesse, C., and Schulman, J. Training verifiers to solve
+math word problems, 2021. URL https://arxiv.
+org/abs/2110.14168.
+Cohen-addad, V., Kanade, V., Mallmann-trenn, F., and
+Mathieu, C. Hierarchical clustering: Objective functions and algorithms. J. ACM, 66(4), June 2019. ISSN
+0004-5411. doi: 10.1145/3321386. URL https:
+//doi.org/10.1145/3321386.
+
+Hambleton, R. K., Swaminathan, H., and Rogers, H. J.
+Fundamentals of Item Response Theory, volume 2 of
+Measurement Methods for the Social Sciences. SAGE
+Publications, Newbury Park, CA, 1991. ISBN 0-80393647-8.
+Hartigan, J. A. and Wong, M. A. Algorithm as 136: A
+k-means clustering algorithm. Journal of the Royal
+Statistical Society. Series C (Applied Statistics), 28(1):
+100–108, 1979. ISSN 00359254, 14679876. URL
+http://www.jstor.org/stable/2346830.
+Hendrycks, D., Burns, C., Basart, S., Zou, A., Mazeika, M.,
+Song, D., and Steinhardt, J. Measuring massive multitask
+language understanding. In International Conference
+on Learning Representations, 2021. URL https://
+openreview.net/forum?id=d7KBjmI3GmQ.
+Hinton, G., Vinyals, O., and Dean, J. Distilling the
+knowledge in a neural network, 2015. URL https:
+//arxiv.org/abs/1503.02531.
+Horwitz, E., Kurer, N., Kahana, J., Amar, L., and Hoshen,
+Y. We should chart an atlas of all the world’s models. In The Thirty-Ninth Annual Conference on Neural
+Information Processing Systems Position Paper Track,
+2025. URL https://openreview.net/forum?
+id=BzFMBNqg7R.
+
+Ding, D., Mallick, A., Wang, C., Sim, R., Mukherjee,
+S., Rühle, V., Lakshmanan, L. V. S., and Awadallah,
+A. H. Hybrid LLM: Cost-efficient and quality-aware
+query routing. In The Twelfth International Conference on Learning Representations, 2024. URL https:
+//openreview.net/forum?id=02f3mUtqnM.
+
+Hu, E. J., yelong shen, Wallis, P., Allen-Zhu, Z., Li, Y.,
+Wang, S., Wang, L., and Chen, W. LoRA: Low-rank adaptation of large language models. In International Conference on Learning Representations, 2022. URL https:
+//openreview.net/forum?id=nZeVKeeFYf9.
+
+Fix, E. and Hodges, J. L.
+Discriminatory analysis. nonparametric discrimination: Consistency properties. International Statistical Review / Revue Internationale de Statistique, 57(3):238–247, 1989. ISSN
+03067734, 17515823. URL http://www.jstor.
+org/stable/1403797.
+
+Hu, Q. J., Bieker, J., Li, X., Jiang, N., Keigwin, B.,
+Ranganath, G., Keutzer, K., and Upadhyay, S. K.
+Routerbench: A benchmark for multi-LLM routing system. In Agentic Markets Workshop at ICML 2024,
+2024. URL https://openreview.net/forum?
+id=IVXmV8Uxwh.
+Ilse, M., Tomczak, J., and Welling, M. Attention-based deep
+multiple instance learning. In Dy, J. and Krause, A. (eds.),
+Proceedings of the 35th International Conference on Machine Learning, volume 80 of Proceedings of Machine
+Learning Research, pp. 2127–2136. PMLR, 10–15 Jul
+2018. URL https://proceedings.mlr.press/
+v80/ilse18a.html.
+
+Gemini, T. Gemini: A family of highly capable multimodal models, 2025. URL https://arxiv.org/
+abs/2312.11805.
+Gonzalez, T. F.
+Clustering to minimize the maximum intercluster distance.
+Theoretical Computer
+Science, 38:293–306, 1985.
+ISSN 0304-3975.
+doi:
+https://doi.org/10.1016/0304-3975(85)90224-5.
+URL
+https://www.sciencedirect.com/
+science/article/pii/0304397585902245.
+
+Jaegle, A., Gimeno, F., Brock, A., Zisserman, A., Vinyals,
+O., and Carreira, J. Perceiver: General perception with iterative attention, 2021. URL https://arxiv.org/
+abs/2103.03206.
+
+Grattafiori, A. and Team, M. The llama 3 herd of models, 2024. URL https://arxiv.org/abs/2407.
+21783.
+10
+
+Jitkrittum, W., Narasimhan, H., Rawat, A. S., Juneja, J.,
+Wang, C., Wang, Z., Go, A., Lee, C.-Y., Shenoy, P.,
+
+LOCUS: Low-Dimensional Model Embeddings for Efficient Model Exploration, Comparison, and Selection
+
+Panigrahy, R., Menon, A. K., and Kumar, S. Universal model routing for efficient llm inference, 2025. URL
+https://arxiv.org/abs/2502.08773.
+Kashani, I., Mendelson, A., and Nemcovsky, Y. Representing LLMs in prompt semantic task space. In
+Christodoulopoulos, C., Chakraborty, T., Rose, C.,
+and Peng, V. (eds.), Findings of the Association
+for Computational Linguistics: EMNLP 2025, pp.
+8578–8597, Suzhou, China, November 2025. Association for Computational Linguistics. ISBN 979-889176-335-7. doi: 10.18653/v1/2025.findings-emnlp.
+456. URL https://aclanthology.org/2025.
+findings-emnlp.456/.
+Kaufman, L. and Rousseeuw, P. J. Partitioning around
+medoids (program pam).
+In Finding Groups in
+Data: An Introduction to Cluster Analysis, chapter 2, pp. 68–125. John Wiley & Sons, Inc., 1990.
+ISBN 9780470316801. doi: 10.1002/9780470316801.
+ch2.
+URL https://onlinelibrary.wiley.
+com/doi/10.1002/9780470316801.ch2.
+Kornblith, S., Norouzi, M., Lee, H., and Hinton, G. Similarity of neural network representations revisited. In
+Chaudhuri, K. and Salakhutdinov, R. (eds.), Proceedings of the 36th International Conference on Machine
+Learning, volume 97 of Proceedings of Machine Learning Research, pp. 3519–3529. PMLR, 09–15 Jun 2019.
+URL https://proceedings.mlr.press/v97/
+kornblith19a.html.
+
+Cheng, L., and Liu, H. From generation to judgment:
+Opportunities and challenges of LLM-as-a-judge. In
+Christodoulopoulos, C., Chakraborty, T., Rose, C., and
+Peng, V. (eds.), Proceedings of the 2025 Conference
+on Empirical Methods in Natural Language Processing, pp. 2757–2791, Suzhou, China, November 2025.
+Association for Computational Linguistics. ISBN 9798-89176-332-6. doi: 10.18653/v1/2025.emnlp-main.
+138. URL https://aclanthology.org/2025.
+emnlp-main.138/.
+Lin, S., Hilton, J., and Evans, O. TruthfulQA: Measuring
+how models mimic human falsehoods. In Muresan, S.,
+Nakov, P., and Villavicencio, A. (eds.), Proceedings of
+the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pp. 3214–
+3252, Dublin, Ireland, May 2022. Association for Computational Linguistics. doi: 10.18653/v1/2022.acl-long.
+229. URL https://aclanthology.org/2022.
+acl-long.229/.
+Lin, T., Wang, Y., Liu, X., and Qiu, X. A survey of transformers, 2021. URL https://arxiv.org/abs/
+2106.04554.
+Lin, Z., Feng, M., dos Santos, C. N., Yu, M., Xiang, B.,
+Zhou, B., and Bengio, Y. A structured self-attentive
+sentence embedding, 2017. URL https://arxiv.
+org/abs/1703.03130.
+
+Kwon, W., Li, Z., Zhuang, S., Sheng, Y., Zheng, L., Yu,
+C. H., Gonzalez, J., Zhang, H., and Stoica, I. Efficient memory management for large language model
+serving with pagedattention. In Proceedings of the
+29th Symposium on Operating Systems Principles, SOSP
+’23, pp. 611–626, New York, NY, USA, 2023. Association for Computing Machinery. ISBN 9798400702297.
+doi: 10.1145/3600006.3613165. URL https://doi.
+org/10.1145/3600006.3613165.
+Lan, Z., Chen, M., Goodman, S., Gimpel, K., Sharma,
+P., and Soricut, R. Albert: A lite bert for selfsupervised learning of language representations. In
+International Conference on Learning Representations,
+2020. URL https://openreview.net/forum?
+id=H1eA7AEtvS.
+
+Liu, J., Cui, L., Liu, H., Huang, D., Wang, Y., and Zhang,
+Y. Logiqa: A challenge dataset for machine reading
+comprehension with logical reasoning. In Bessiere, C.
+(ed.), Proceedings of the Twenty-Ninth International Joint
+Conference on Artificial Intelligence, IJCAI-20, pp. 3622–
+3628. International Joint Conferences on Artificial Intelligence Organization, 7 2020. doi: 10.24963/ijcai.2020/
+501. URL https://doi.org/10.24963/ijcai.
+2020/501. Main track.
+Locatello, F., Weissenborn, D., Unterthiner, T., Mahendran,
+A., Heigold, G., Uszkoreit, J., Dosovitskiy, A., and Kipf,
+T. Object-centric learning with slot attention, 2020. URL
+https://arxiv.org/abs/2006.15055.
+
+Lee, J., Lee, Y., Kim, J., Kosiorek, A., Choi, S., and Teh,
+Y. W. Set transformer: A framework for attention-based
+permutation-invariant neural networks. In International
+conference on machine learning, pp. 3744–3753. PMLR,
+2019.
+
+Miao, S.-y., Liang, C.-C., and Su, K.-Y. A diverse corpus for evaluating and developing English math word
+problem solvers. In Jurafsky, D., Chai, J., Schluter,
+N., and Tetreault, J. (eds.), Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics, pp. 975–984, Online, July 2020. Association
+for Computational Linguistics. doi: 10.18653/v1/2020.
+acl-main.92. URL https://aclanthology.org/
+2020.acl-main.92/.
+
+Li, D., Jiang, B., Huang, L., Beigi, A., Zhao, C., Tan, Z.,
+Bhattacharjee, A., Jiang, Y., Chen, C., Wu, T., Shu, K.,
+
+NVIDIA Corporation. Nvidia tesla v100 gpu accelerator — data sheet.
+Technical report, NVIDIA,
+11
+
+LOCUS: Low-Dimensional Model Embeddings for Efficient Model Exploration, Comparison, and Selection
+
+March 2018. URL https://images.nvidia.
+volume 33, pp. 16857–16867. Curran Associates, Inc.,
+com/content/technologies/volta/pdf/
+2020. URL https://proceedings.neurips.
+tesla-volta-v100-datasheet-letter-fnl-web.cc/paper_files/paper/2020/file/
+pdf.
+c3a690be93aa602ee2dc0ccab5b7b67e-Paper.
+pdf.
+Ong, I., Almahairi, A., Wu, V., Chiang, W.-L., Wu, T., Gonzalez, J. E., Kadous, M. W., and Stoica, I. RouteLLM:
+Tay, Y., Dehghani, M., Bahri, D., and Metzler, D. Efficient
+Learning to route LLMs from preference data. In The
+transformers: A survey. ACM Comput. Surv., 55(6), DeThirteenth International Conference on Learning Repcember 2022. ISSN 0360-0300. doi: 10.1145/3530811.
+resentations, 2025. URL https://openreview.
+URL https://doi.org/10.1145/3530811.
+net/forum?id=8sSqNntaMr.
+Tsai, Y.-Y., Guo, C., Yang, J., and van der Maaten, L. Rofl:
+OpenAI, T. Gpt-4 technical report, 2024. URL https:
+Robust fingerprinting of language models, 2025. URL
+//arxiv.org/abs/2303.08774.
+https://arxiv.org/abs/2505.12682.
+Pal, A., Umapathi, L. K., and Sankarasubbu, M. Medmvan der Maaten, L. and Hinton, G. Visualizing data using tcqa: A large-scale multi-subject multi-choice dataset
+sne. Journal of Machine Learning Research, 9(86):2579–
+for medical domain question answering. In Flores, G.,
+2605, 2008. URL http://jmlr.org/papers/v9/
+Chen, G. H., Pollard, T., Ho, J. C., and Naumann, T.
+vandermaaten08a.html.
+(eds.), Proceedings of the Conference on Health, Inference, and Learning, volume 174 of Proceedings of
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones,
+Machine Learning Research, pp. 248–260. PMLR, 07–
+L., Gomez, A. N., Kaiser, L. u., and Polosukhin, I.
+08 Apr 2022. URL https://proceedings.mlr.
+Attention
+is all you need. In Guyon, I., Luxburg, U. V.,
+press/v174/pal22a.html.
+Bengio, S., Wallach, H., Fergus, R., Vishwanathan, S.,
+and Garnett, R. (eds.), Advances in Neural Information
+Patel, S., Jali, N., Mallick, A., and Joshi, G. Proxrouter:
+Processing
+Systems, volume 30. Curran Associates, Inc.,
+Proximity-weighted llm query routing for improved ro2017.
+URL
+https://proceedings.neurips.
+bustness to outliers, 2025. URL https://arxiv.
+cc/paper_files/paper/2017/file/
+org/abs/2510.09852.
+3f5ee243547dee91fbd053c1c4a845aa-Paper.
+Rein, D., Hou, B. L., Stickland, A. C., Petty, J., Pang, R. Y.,
+pdf.
+Dirani, J., Michael, J., and Bowman, S. R. GPQA: A
+graduate-level google-proof q&a benchmark. In First
+Wang, W., Wei, F., Dong, L., Bao, H., Yang, N.,
+Conference on Language Modeling, 2024. URL https:
+and Zhou, M. Minilm: Deep self-attention distil//openreview.net/forum?id=Ti67584b98.
+lation for task-agnostic compression of pre-trained
+transformers. In Larochelle, H., Ranzato, M., HadSanh, V., Debut, L., Chaumond, J., and Wolf, T. Distilsell, R., Balcan, M., and Lin, H. (eds.), Advances
+bert, a distilled version of bert: smaller, faster, cheaper
+in Neural Information Processing Systems, voland lighter, 2020. URL https://arxiv.org/abs/
+ume 33, pp. 5776–5788. Curran Associates, Inc.,
+1910.01108.
+2020. URL https://proceedings.neurips.
+cc/paper_files/paper/2020/file/
+Sap, M., Rashkin, H., Chen, D., Le Bras, R., and Choi,
+3f5ee243547dee91fbd053c1c4a845aa-Paper.
+Y. Social IQa: Commonsense reasoning about social
+pdf.
+interactions. In Inui, K., Jiang, J., Ng, V., and Wan, X.
+(eds.), Proceedings of the 2019 Conference on EmpirWolf, T., Debut, L., Sanh, V., Chaumond, J., Delangue, C.,
+ical Methods in Natural Language Processing and the
+Moi, A., Cistac, P., Rault, T., Louf, R., Funtowicz, M.,
+9th International Joint Conference on Natural Language
+Davison, J., Shleifer, S., von Platen, P., Ma, C., Jernite,
+Processing (EMNLP-IJCNLP), pp. 4463–4473, Hong
+Y., Plu, J., Xu, C., Scao, T. L., Gugger, S., Drame, M.,
+Kong, China, November 2019. Association for CompuLhoest, Q., and Rush, A. M. Huggingface’s transformers:
+tational Linguistics. doi: 10.18653/v1/D19-1454. URL
+State-of-the-art natural language processing, 2020. URL
+https://aclanthology.org/D19-1454/.
+https://arxiv.org/abs/1910.03771.
+Song, K., Tan, X., Qin, T., Lu, J., and Liu, T.-Y.
+Mpnet: Masked and permuted pre-training for lanWu, Z., Zhao, H., Wang, Z., Guo, J., Wang, Q., and He,
+guage understanding. In Larochelle, H., Ranzato,
+B. Llm dna: Tracing model evolution via functional
+M., Hadsell, R., Balcan, M., and Lin, H. (eds.),
+representations, 2025. URL https://arxiv.org/
+Advances in Neural Information Processing Systems,
+abs/2509.24496.
+12
+
+LOCUS: Low-Dimensional Model Embeddings for Efficient Model Exploration, Comparison, and Selection
+
+Xu, X., Li, M., Tao, C., Shen, T., Cheng, R., Li, J.,
+Xu, C., Tao, D., and Zhou, T. A survey on knowledge distillation of large language models. CoRR,
+abs/2402.13116, 2024. URL https://doi.org/10.
+48550/arXiv.2402.13116.
+Yang, Z., Yang, D., Dyer, C., He, X., Smola, A., and Hovy,
+E. Hierarchical attention networks for document classification. In Knight, K., Nenkova, A., and Rambow,
+O. (eds.), Proceedings of the 2016 Conference of the
+North American Chapter of the Association for Computational Linguistics: Human Language Technologies, pp.
+1480–1489, San Diego, California, June 2016. Association for Computational Linguistics. doi: 10.18653/v1/
+N16-1174. URL https://aclanthology.org/
+N16-1174/.
+Yao, L. H., Jarvis, N., Zhan, T., Ghosh, S., Liu, L., and Jiang,
+T. Je-irt: A geometric lens on llm abilities through joint
+embedding item response theory, 2025. URL https:
+//arxiv.org/abs/2509.22888.
+Zeng, B., Wang, L., Hu, Y., Xu, Y., Zhou, C., Wang, X.,
+Yu, Y., and Lin, Z. Huref: HUman-REadable fingerprint
+for large language models. In The Thirty-eighth Annual
+Conference on Neural Information Processing Systems,
+2024. URL https://openreview.net/forum?
+id=RlZgnEZsOH.
+Zhang, Y., Li, H., Wang, C., Chen, L., Zhang, Q., Ye, P.,
+Feng, S., Wang, D., Wang, Z., Wang, X., Xu, J., Bai, L.,
+Ouyang, W., and Hu, S. The avengers: A simple recipe
+for uniting smaller language models to challenge proprietary giants, 2025. URL https://arxiv.org/
+abs/2505.19797.
+Zhao, W. X., Zhou, K., Li, J., Tang, T., Wang, X., Hou, Y.,
+Min, Y., Zhang, B., Zhang, J., Dong, Z., Du, Y., Yang, C.,
+Chen, Y., Chen, Z., Jiang, J., Ren, R., Li, Y., Tang, X.,
+Liu, Z., Liu, P., Nie, J.-Y., and Wen, J.-R. A survey of
+large language models, 2025. URL https://arxiv.
+org/abs/2303.18223.
+Zhuang, R., Wu, T., Wen, Z., Li, A., Jiao, J., and Ramchandran, K. Embedllm: Learning compact representations
+of large language models. In Yue, Y., Garg, A., Peng,
+N., Sha, F., and Yu, R. (eds.), International Conference
+on Representation Learning, volume 2025, pp. 76913–
+76926, 2025.
+
+13
+
+LOCUS: Low-Dimensional Model Embeddings for Efficient Model Exploration, Comparison, and Selection
+
+A. Language Models and Query Datasets
+We use the model-query evaluations presented in Zhuang et al. (2025). The queries are sampled from ten public benchmarks,
+representing a wide variety of real-world prompts and tasks: MathQA (Amini et al., 2019), LogiQA (Liu et al., 2020),
+MedMCQA (Pal et al., 2022), PIQA (Bisk et al., 2020), TruthfulQA (Lin et al., 2022), MMLU (Hendrycks et al., 2021),
+GSM8K(Cobbe et al., 2021), GPQA(Rein et al., 2024), ASDiv(Miao et al., 2020), SocialQA (Sap et al., 2019). Semantic
+query encodings generated by sentence encoders are presented in Figure 10 for four choices of sentence encoders, colored
+by dataset.
+The 112 language models used are presented in Table 4 with their HuggingFace identifiers
+(Wolf et al., 2020).
+For new model onboarding analysis as presented in Section 3.2 and Figure 3, we consider the following sixteen models as held-out from training (seen only during test
+time):
+FelixChao/llama2-13b-math1.2,
+MaziyarPanahi/WizardLM-Math-70B-v0.1,
+01-ai/Yi-6B-200K,
+WizardLM/WizardLM-70B-V1.0,
+bigscience/bloom-7b1,
+sail/Sailor-7B,
+codellama/CodeLlama-13b-Instruct-hf,
+Writer/palmyra-med-20b,
+Qwen/Qwen1.5-0.5B-Chat,
+databricks/dolly-v2-12b,
+nomic-ai/gpt4all-13b-snoozy,
+stabilityai/stablelm-tuned-alpha-7b, AdaptLLM/medicine-chat, AdaptLLM/medicine-LLM,
+EleutherAI/pythia-12b, Q-bert/Optimus-7B.
+paraphrase_albert_small_v2
+
+all_minilm_l6_v2
+80
+
+60
+
+60
+
+40
+
+40
+t-SNE 2
+
+t-SNE 2
+
+20
+0
+-20
+
+20
+0
+-20
+
+-40
+
+-40
+
+-60
+
+-60
+
+-80
+-75
+
+-50
+
+-25
+
+0
+
+25
+
+50
+
+-80
+
+75
+
+-80
+
+-60
+
+-40
+
+-20
+
+0
+
+20
+
+40
+
+t-SNE 1
+
+t-SNE 1
+
+all_mpnet_base_v2
+
+all_distilroberta_v1
+
+60
+
+80
+60
+60
+40
+40
+t-SNE 2
+
+t-SNE 2
+
+20
+0
+-20
+
+20
+0
+-20
+
+-40
+
+-40
+
+-60
+
+-60
+
+-80
+-80
+
+-60
+
+-40
+
+-20
+
+0
+
+20
+
+40
+
+60
+
+-75
+
+-50
+
+t-SNE 1
+ASDiv
+GSM8k
+
+LogiQA
+MathQA
+
+-25
+
+0
+
+25
+
+50
+
+75
+
+t-SNE 1
+MedMCQA
+PIQA
+
+Social-IQA
+TruthfulQA
+
+MMLU
+
+GPQA
+
+Figure 10. Query encodings visualized using t-SNE (van der Maaten & Hinton, 2008), colored by dataset. Queries from the same dataset
+represent similar tasks, and their sentence encodings are placed close by in the encoding space. Plots presented for four different sentence
+encoders all mpnet base v2 (Song et al., 2020), paraphrase albert small v2 (Lan et al., 2020), all minilm l6 v2
+(Wang et al., 2020), and all distilroberta v1 (Sanh et al., 2020).
+
+14
+
+LOCUS: Low-Dimensional Model Embeddings for Efficient Model Exploration, Comparison, and Selection
+Table 4. Language models utilized in our experiments, as presented in Zhuang et al. (2025). All 112 language models are denoted by their
+HuggingFace identifiers (Wolf et al., 2020).
+Qwen/Qwen1.5-7B-Chat
+lmsys/vicuna-13b-v1.5
+TigerResearch/tigerbot-13b-base
+berkeley-nest/Starling-LM-7B-alpha
+CultriX/NeuralTrix-bf16
+TheBloke/tulu-30B-fp16
+scb10x/typhoon-7b
+mistralai/Mistral-7B-Instruct-v0.1
+meta-llama/Llama-2-13b-chat-hf
+ibivibiv/alpaca-dragon-72b-v1
+codellama/CodeLlama-34b-Instruct-hf
+deepseek-ai/deepseek-coder-1.3b-base
+cognitivecomputations/yayi2-30b-llama
+NousResearch/Nous-Hermes-13b
+meta-llama/Llama-2-7b-chat-hf
+Qwen/Qwen1.5-32B-Chat
+deepseek-ai/deepseek-coder-6.7b-instruct
+EleutherAI/llemma 34b
+yam-peleg/Experiment26-7B
+mosaicml/mpt-30b-instruct
+FelixChao/vicuna-7B-physics
+meta-llama/Meta-Llama-3-70B
+meta-math/MetaMath-Mistral-7B
+FelixChao/Scorpio-7B
+microsoft/phi-2
+meta-llama/Meta-Llama-3-70B-Instruct
+lmsys/vicuna-7b-v1.5-16k
+Qwen/Qwen1.5-4B-Chat
+HuggingFaceH4/zephyr-7b-beta
+BioMistral/BioMistral-7B-DARE
+microsoft/phi-1 5
+rishiraj/CatPPT-base
+meta-llama/Meta-Llama-3-8B-Instruct
+upstage/SOLAR-10.7B-Instruct-v1.0
+01-ai/Yi-6B
+abhishek/zephyr-beta-math
+allenai/tulu-2-dpo-70b
+lmsys/vicuna-13b-v1.5-16k
+JaeyeonKang/CCK Asura v1
+Nexusflow/Starling-LM-7B-beta
+Neko-Institute-of-Science/metharme-7b
+PharMolix/BioMedGPT-LM-7B
+kevin009/llamaRAGdrama
+TheBloke/CodeLlama-70B-Instruct-AWQ
+dfurman/HermesBagel-34B-v0.1
+augmxnt/shisa-base-7b-v1
+Intel/neural-chat-7b-v3-3
+openchat/openchat-3.5-0106
+FelixChao/llama2-13b-math1.2
+01-ai/Yi-6B-200K
+bigscience/bloom-7b1
+codellama/CodeLlama-13b-Instruct-hf
+Qwen/Qwen1.5-0.5B-Chat
+nomic-ai/gpt4all-13b-snoozy
+AdaptLLM/medicine-chat
+EleutherAI/pythia-12b
+
+ConvexAI/Luminex-34B-v0.1
+deepseek-ai/deepseek-math-7b-instruct
+ConvexAI/Luminex-34B-v0.2
+EleutherAI/llemma 7b
+SciPhi/SciPhi-Mistral-7B-32k
+lmsys/vicuna-33b-v1.3
+mlabonne/AlphaMonarch-7B
+01-ai/Yi-34B-Chat
+eren23/ogno-monarch-jaskier-merge-7b-OH-PREF-DPO
+golaxy/gowizardlm
+OpenBuddy/openbuddy-codellama2-34b-v11.1-bf16
+Neko-Institute-of-Science/pygmalion-7b
+meta-llama/LlamaGuard-7b
+tiiuae/falcon-40b-instruct
+mosaicml/mpt-7b-chat
+NousResearch/Nous-Hermes-2-Yi-34B
+google/gemma-7b-it
+zhengr/MixTAO-7Bx2-MoE-v8.1
+meta-llama/Meta-Llama-3-8B
+fblgit/UNA-SimpleSmaug-34b-v1beta
+TheBloke/koala-13B-HF
+Plaban81/Moe-4x7b-math-reason-code
+BioMistral/BioMistral-7B
+SciPhi/SciPhi-Self-RAG-Mistral-7B-32k
+CausalLM/34b-beta
+meta-math/MetaMath-Llemma-7B
+cloudyu/Mixtral 11Bx2 MoE 19B
+FelixChao/vicuna-7B-chemical
+OpenAssistant/oasst-sft-4-pythia-12b-epoch-3.5
+Biomimicry-AI/ANIMA-Nectar-v2
+meta-llama/Meta-Llama-Guard-2-8B
+kyujinpy/Sakura-SOLRCA-Math-Instruct-DPO-v1
+google/gemma-2b-it
+CorticalStack/pastiche-crown-clown-7b-dare-dpo
+codefuse-ai/CodeFuse-DeepSeek-33B
+bardsai/jaskier-7b-dpo-v5.6
+Harshvir/Llama-2-7B-physics
+shleeeee/mistral-ko-tech-science-v1
+codellama/CodeLlama-7b-hf
+microsoft/Orca-2-13b
+bigcode/octocoder
+SUSTech/SUS-Chat-34B
+meta-llama/Llama-2-70b-chat-hf
+openchat/openchat 3.5
+project-baize/baize-v2-13b
+lmsys/vicuna-7b-v1.5
+AdaptLLM/medicine-LLM-13B
+deepseek-ai/deepseek-llm-67b-chat
+MaziyarPanahi/WizardLM-Math-70B-v0.1
+WizardLM/WizardLM-70B-V1.0
+sail/Sailor-7B
+Writer/palmyra-med-20b
+databricks/dolly-v2-12b
+stabilityai/stablelm-tuned-alpha-7b
+AdaptLLM/medicine-LLM
+Q-bert/Optimus-7B
+
+15
+
+LOCUS: Low-Dimensional Model Embeddings for Efficient Model Exploration, Comparison, and Selection
+
+B. Extended Numerical Comparison with Baselines
+We present the extended numerical results on routing accuracy (Table 5) and correctness prediction (Table 6) of LOCUS,
+compared against three other baselines: EmbedLLM (Zhuang et al., 2025), EmbedLLM+ (more hidden layers in decoder
+with same architecture as original (Zhuang et al., 2025)), and IRT-Net (Chen et al., 2025). We additionally present correctness
+prediction and routing accuracy of K-Means and kNN based approaches (Hu et al., 2024; Jitkrittum et al., 2025; Patel et al.,
+2025; Zhang et al., 2025). K-Means routers perform clustering over query encodings and assign average model correctness
+on closest cluster for test queries as the predicted correctness probability, whereas kNN routers average model correctness
+over nearest k queries in encoding space as the prediction for a test query.
+We observe that across all model embedding based approaches, LOCUS exhibits the highest overall routing accuracy
+(Table 5) across all choices of number of training samples (number of queries each model is evaluated on). This is succinctly
+described in Figure 1 as well. For correctness prediction accuracy (Table 6) we find that all approaches perform similarly in
+terms of overall correctness prediction accuracy. Among nonparametric routing techniques, K-Means outperforms other
+approaches on certain choices of training data size, but we highlight that we cannot generate model embeddings and support
+their utilities via K-Means clustering based routers.
+Table 5. Overall and per-dataset Routing Accuracy, across approaches and training-set sizes. We compare against model embedding
+generation approaches EmbedLLM (Zhuang et al., 2025), EmbedLLM+ (with more hidden layers than original (Zhuang et al., 2025)) and
+IRT-Net (Chen et al., 2025). We also present performance of embedding free routers (K-Means and kNN are popular nonparametric
+routers) as strong baselines on routing tasks. Overall across all queries, LOCUS outperforms all model embedding based approaches, and
+also beats kNN router whereas K-Means acts as a strong routing baseline on some choices of training data size.
+Approach
+
+Routing Accuracy (%)
+
+Train samples
+
+Overall MathQA LogiQA MedQA PIQA TruthQA MMLU GSM8k GPQA ASDiv SoQA
+LOCUS (O URS)
+
+256
+512
+1024
+
+61.90
+62.97
+64.70
+
+39.66
+49.79
+52.74
+
+41.18
+43.14
+49.02
+
+55.65
+57.91
+72.60
+
+85.82
+86.57
+85.07
+
+33.78
+52.70
+41.89
+
+86.25
+83.70
+81.83
+
+75.89
+85.71
+89.29
+
+25.20
+27.40
+29.20
+
+65.66
+60.61
+64.65
+
+29.63
+30.86
+31.48
+
+E MBED LLM
+
+256
+512
+1024
+
+58.80
+59.47
+59.60
+
+58.23
+59.49
+58.65
+
+41.18
+45.10
+50.98
+
+72.03
+74.29
+72.88
+
+79.85
+77.61
+79.10
+
+35.14
+43.24
+47.30
+
+75.55
+76.83
+76.83
+
+88.39
+89.29
+89.29
+
+28.20
+28.80
+23.80
+
+19.19
+12.12
+25.25
+
+30.25
+29.63
+30.86
+
+E MBED LLM+
+
+256
+512
+1024
+
+59.17
+61.57
+59.73
+
+49.37
+57.81
+57.38
+
+35.29
+45.10
+45.10
+
+62.99
+73.45
+71.75
+
+62.69
+81.34
+79.85
+
+51.35
+41.89
+32.43
+
+77.08
+78.27
+78.69
+
+89.29
+89.29
+89.29
+
+24.20
+29.00
+26.20
+
+54.55
+33.84
+21.72
+
+35.80
+32.72
+29.01
+
+IRT-N ET
+
+256
+512
+1024
+
+59.57
+60.17
+63.37
+
+59.49
+58.65
+57.81
+
+39.22
+49.02
+52.94
+
+72.60
+72.60
+71.19
+
+81.34
+80.60
+79.85
+
+43.24
+44.59
+50.00
+
+76.91
+77.25
+82.17
+
+90.18
+83.04
+88.39
+
+28.60
+28.40
+27.60
+
+14.65
+23.23
+43.94
+
+30.25
+32.10
+30.25
+
+Embedding Free Routers
+
+K NN
+
+256
+512
+1024
+
+60.50
+61.37
+62.90
+
+59.92
+57.38
+57.81
+
+47.06
+45.10
+45.10
+
+75.42
+68.64
+72.60
+
+85.07
+85.82
+86.57
+
+41.89
+48.65
+55.41
+
+78.27
+80.48
+82.09
+
+89.29
+89.29
+89.29
+
+29.00
+26.80
+21.60
+
+10.10
+29.80
+39.39
+
+30.86
+29.01
+37.04
+
+KM EANS
+
+256
+512
+1024
+
+61.33
+64.47
+66.20
+
+58.65
+57.81
+56.12
+
+49.02
+52.94
+49.02
+
+62.99
+75.42
+74.86
+
+86.57
+87.31
+87.31
+
+52.70
+47.30
+52.70
+
+84.72
+81.32
+85.14
+
+89.29
+89.29
+89.29
+
+25.80
+23.60
+24.80
+
+10.10
+57.58
+60.10
+
+31.48
+37.65
+37.65
+
+16
+
+LOCUS: Low-Dimensional Model Embeddings for Efficient Model Exploration, Comparison, and Selection
+Table 6. Overall and per-dataset correctness prediction accuracy, across approaches and training-set sizes. We compare against model
+embedding generation approaches EmbedLLM (Zhuang et al., 2025), EmbedLLM+ (with more hidden layers than original (Zhuang et al.,
+2025)) and IRT-Net (Chen et al., 2025). We also present performance of nonparametric routers (K-Means and kNN) as strong baselines
+on correctness prediction of models on queries. Across all queries, the overall correctness prediction accuracy is similar for all presented
+approaches.
+Approach
+
+Correctness Prediction Accuracy (%)
+
+Train samples
+
+Overall MathQA LogiQA MedQA PIQA TruthQA MMLU GSM8k GPQA ASDiv SoQA
+LOCUS (O URS)
+
+256
+512
+1024
+
+68.31
+68.33
+70.03
+
+65.38
+64.09
+65.22
+
+64.88
+59.84
+67.75
+
+59.36
+60.03
+60.89
+
+72.21
+65.78
+73.03
+
+69.12
+69.12
+67.43
+
+62.99
+64.64
+65.39
+
+66.18
+71.75
+72.85
+
+79.17
+79.18
+79.42
+
+96.46
+96.05
+96.50
+
+61.76
+54.08
+66.83
+
+E MBED LLM
+
+256
+512
+1024
+
+67.33
+68.12
+69.47
+
+65.95
+65.75
+65.50
+
+55.58
+55.92
+61.38
+
+60.39
+58.78
+60.45
+
+57.24
+76.86
+76.61
+
+40.08
+39.18
+60.56
+
+64.01
+64.80
+65.62
+
+62.32
+65.51
+70.07
+
+79.03
+78.73
+79.02
+
+96.14
+95.68
+94.95
+
+65.24
+61.40
+62.67
+
+E MBED LLM+
+
+256
+512
+1024
+
+66.14
+68.09
+69.33
+
+65.09
+64.29
+65.22
+
+53.15
+57.63
+63.25
+
+58.83
+58.89
+60.19
+
+47.88
+68.97
+74.41
+
+38.04
+51.35
+56.38
+
+62.77
+65.19
+65.55
+
+65.95
+68.53
+70.94
+
+78.69
+78.08
+78.47
+
+95.28
+94.56
+95.72
+
+66.01
+61.63
+64.84
+
+IRT-N ET
+
+256
+512
+1024
+
+67.38
+69.07
+70.12
+
+65.74
+65.12
+65.85
+
+59.89
+62.31
+65.07
+
+60.57
+59.69
+61.06
+
+57.39
+75.69
+77.43
+
+47.09
+57.89
+65.69
+
+63.57
+65.20
+65.83
+
+64.23
+68.87
+70.13
+
+78.87
+78.59
+79.02
+
+95.18
+95.32
+96.22
+
+65.08
+64.00
+65.51
+
+Embedding Free Routers
+
+K NN
+
+256
+512
+1024
+
+60.60
+67.90
+69.27
+
+65.25
+60.47
+62.81
+
+65.35
+55.02
+59.58
+
+59.73
+60.10
+60.55
+
+26.33
+78.38
+76.32
+
+66.31
+50.86
+65.82
+
+52.08
+63.82
+64.54
+
+62.65
+73.92
+74.00
+
+74.43
+78.21
+78.93
+
+88.25
+89.84
+94.19
+
+63.94
+65.90
+67.48
+
+KM EANS
+
+256
+512
+1024
+
+66.34
+68.32
+69.57
+
+66.15
+66.09
+65.59
+
+55.74
+51.98
+55.57
+
+59.39
+61.29
+61.20
+
+65.51
+79.32
+79.64
+
+35.34
+44.63
+62.90
+
+61.33
+63.25
+64.16
+
+58.45
+73.71
+74.04
+
+78.76
+76.37
+78.67
+
+95.57
+96.69
+96.74
+
+67.74
+67.47
+67.85
+
+17
+
+LOCUS: Low-Dimensional Model Embeddings for Efficient Model Exploration, Comparison, and Selection
+
+C. Ablation on choice of Sentence Encoder for Query Representation
+Table 7. Overall and per-dataset Routing Accuracy, across query sentence encoder choices.
+Sentence Encoder
+
+Routing Accuracy (%)
+
+Train samples
+
+Overall MathQA LogiQA MedQA PIQA TruthQA MMLU GSM8k GPQA ASDiv SoQA
+all mpnet base v2
+(Song et al., 2020)
+
+256
+512
+1024
+
+61.90
+62.97
+64.70
+
+39.66
+49.79
+52.74
+
+41.18
+43.14
+49.02
+
+55.65
+57.91
+72.60
+
+85.82
+86.57
+85.07
+
+33.78
+52.70
+41.89
+
+86.25
+83.70
+81.83
+
+75.89
+85.71
+89.29
+
+25.20
+27.40
+29.20
+
+65.66
+60.61
+64.65
+
+29.63
+30.86
+31.48
+
+paraphrase albert small v2
+(Lan et al., 2020)
+
+256
+512
+1024
+
+59.00
+61.40
+60.97
+
+43.88
+58.23
+59.07
+
+45.10
+49.02
+52.94
+
+57.34
+64.97
+69.77
+
+86.57
+85.82
+86.57
+
+25.68
+41.89
+41.89
+
+85.40
+84.30
+80.98
+
+80.36
+88.39
+88.39
+
+26.00
+28.40
+29.00
+
+14.65
+9.60
+10.10
+
+30.86
+30.86
+30.86
+
+all minilm l6 v2
+(Wang et al., 2020)
+
+256
+512
+1024
+
+61.60
+63.20
+62.27
+
+59.92
+83.45
+83.28
+
+49.02
+27.00
+23.60
+
+70.90
+67.80
+61.58
+
+87.31
+51.48
+54.43
+
+41.89
+49.49
+55.56
+
+82.17
+30.86
+30.86
+
+89.29
+82.84
+87.31
+
+28.80
+89.29
+88.39
+
+10.10
+41.89
+32.43
+
+30.86
+50.98
+43.14
+
+all distilroberta v1
+(Sanh et al., 2020)
+
+256
+512
+1024
+
+61.83
+62.60
+63.33
+
+82.09
+82.09
+82.26
+
+24.80
+25.80
+24.20
+
+58.76
+62.71
+66.10
+
+45.15
+50.21
+54.01
+
+66.16
+61.62
+66.16
+
+30.25
+27.16
+31.48
+
+85.07
+86.57
+82.84
+
+82.14
+85.71
+89.29
+
+52.70
+48.65
+41.89
+
+47.06
+52.94
+47.06
+
+Table 8. Overall and per-dataset Correctness Prediction Accuracy, across query sentence encoder choices.
+Sentence Encoder
+
+Correctness Prediction Accuracy (%)
+
+Train samples
+
+Overall MathQA LogiQA MedQA PIQA TruthQA MMLU GSM8k GPQA ASDiv SoQA
+all mpnet base v2
+(Song et al., 2020)
+
+256
+512
+1024
+
+68.31
+68.33
+70.03
+
+65.38
+64.09
+65.22
+
+64.88
+59.84
+67.75
+
+59.36
+60.03
+60.89
+
+72.21
+65.78
+73.03
+
+69.12
+69.12
+67.43
+
+62.99
+64.64
+65.39
+
+66.18
+71.75
+72.85
+
+79.17
+79.18
+79.42
+
+96.46
+96.05
+96.50
+
+61.76
+54.08
+66.83
+
+paraphrase albert small v2
+(Lan et al., 2020)
+
+256
+512
+1024
+
+59.42
+66.61
+67.69
+
+66.33
+64.38
+64.04
+
+67.31
+58.40
+65.37
+
+57.29
+59.08
+56.58
+
+19.50
+59.95
+73.69
+
+69.12
+69.12
+64.56
+
+46.38
+62.54
+64.18
+
+57.75
+57.28
+57.14
+
+79.73
+79.63
+78.56
+
+96.55
+96.20
+94.53
+
+68.07
+53.04
+60.92
+
+all minilm l6 v2
+(Wang et al., 2020)
+
+256
+512
+1024
+
+66.12
+68.14
+69.28
+
+65.07
+63.85
+64.47
+
+63.03
+78.50
+79.26
+
+58.51
+59.62
+60.67
+
+54.56
+65.58
+65.44
+
+67.86
+96.26
+96.11
+
+61.89
+61.12
+66.05
+
+58.69
+62.49
+69.62
+
+76.45
+70.30
+71.35
+
+95.10
+68.64
+66.19
+
+62.51
+59.05
+65.06
+
+all distilroberta v1
+(Sanh et al., 2020)
+
+256
+512
+1024
+
+67.50
+68.17
+70.34
+
+61.78
+64.16
+65.85
+
+78.35
+78.85
+79.11
+
+58.92
+59.61
+61.24
+
+63.43
+65.99
+65.98
+
+95.89
+95.86
+96.75
+
+58.21
+55.52
+67.27
+
+71.33
+64.03
+74.31
+
+72.08
+71.07
+73.40
+
+69.12
+68.96
+67.98
+
+68.79
+61.33
+64.92
+
+In this section, we present correctness prediction accuracy and routing accuracy of LOCUS through different choices
+of sentence encoders for generating query representations. In our main analysis, we select a popular sentence encoder
+all mpnet base v2 (Song et al., 2020) which produces query representations ∈ R768 .
+Here, we additionally present results for paraphrase albert small v2 (Lan et al., 2020) (∈ R768 ),
+all minilm l6 v2 (Wang et al., 2020) (∈ R384 ), and all distilroberta v1 (Sanh et al., 2020) (∈ R768 ). Our
+model architecture is uniform across all sentence encoders (except for different input dimensions across choices of sentence
+encoders). We present routing accuracy in Table 7 and correctness prediction accuracy in Table 8.
+We observe that overall routing accuracy and correctness prediction accuracy is comparable across sentence encoders, but
+individual dataset-wise performance varies. We attribute this to varying query representation capabilities across tasks for
+different sentence encoders.
+
+18
+
+LOCUS: Low-Dimensional Model Embeddings for Efficient Model Exploration, Comparison, and Selection
+
+D. Ablation on Embedding Dimension
+Here, we present experimental results on our encoder-decoder approach (Fθ , Gψ ) with varying model embedding dimension
+(and corresponding internal dimensions as well). Table 9 denotes routing accuracy, and Table 10 denotes correctness
+prediction accuracy for embedding dimensions ∈ {16, 32, 64, 128, 256, 512}. We find that model embedding dimensions
+128/256 show superior routing accuracy and correctness prediction accuracy, whereas smaller embedding dimensions are
+not informative enough and larger embedding dimensions increase training complexity, eventually affecting numerical
+performance.
+Table 9. Overall and per-dataset Routing Accuracy, across model embedding dimension choices.
+Routing Accuracy (%)
+
+Model Embedding Dimension Train samples
+
+Overall MathQA LogiQA MedQA PIQA TruthQA MMLU GSM8k GPQA ASDiv SoQA
+16
+
+256
+512
+1024
+
+60.97
+62.93
+63.87
+
+41.35
+45.57
+51.48
+
+43.14
+43.14
+52.94
+
+55.08
+66.10
+71.19
+
+83.58
+84.33
+82.84
+
+50.00
+45.95
+50.00
+
+82.09
+82.43
+79.97
+
+79.46
+89.29
+90.18
+
+24.40
+27.60
+29.00
+
+68.69
+61.11
+65.66
+
+31.48
+29.01
+30.25
+
+32
+
+256
+512
+1024
+
+62.13
+62.17
+62.90
+
+41.35
+50.21
+50.21
+
+39.22
+50.98
+47.06
+
+64.69
+66.10
+66.67
+
+85.07
+83.58
+79.85
+
+25.68
+50.00
+41.89
+
+84.13
+80.22
+80.48
+
+81.25
+87.50
+89.29
+
+26.40
+26.00
+28.40
+
+60.61
+58.59
+66.16
+
+30.86
+29.63
+30.25
+
+64
+
+256
+512
+1024
+
+61.77
+61.60
+62.87
+
+32.49
+48.10
+52.32
+
+41.18
+47.06
+45.10
+
+57.06
+57.91
+61.30
+
+84.33
+85.07
+86.57
+
+45.95
+41.89
+44.59
+
+85.40
+81.24
+83.02
+
+82.14
+82.14
+78.57
+
+25.20
+27.60
+24.40
+
+66.67
+62.63
+64.65
+
+30.86
+30.25
+35.19
+
+128 (default)
+
+256
+512
+1024
+
+61.90
+62.97
+64.70
+
+39.66
+49.79
+52.74
+
+41.18
+43.14
+49.02
+
+55.65
+57.91
+72.60
+
+85.82
+86.57
+85.07
+
+33.78
+52.70
+41.89
+
+86.25
+83.70
+81.83
+
+75.89
+85.71
+89.29
+
+25.20
+27.40
+29.20
+
+65.66
+60.61
+64.65
+
+29.63
+30.86
+31.48
+
+256
+
+256
+512
+1024
+
+61.87
+63.27
+64.43
+
+35.86
+48.95
+53.59
+
+43.14
+45.10
+52.94
+
+61.86
+61.86
+72.88
+
+85.07
+84.33
+87.31
+
+25.68
+51.35
+41.89
+
+84.30
+83.45
+81.66
+
+78.57
+87.50
+81.25
+
+27.20
+28.20
+27.20
+
+65.66
+61.11
+68.18
+
+30.86
+28.40
+30.25
+
+512
+
+256
+512
+1024
+
+62.10
+64.07
+62.70
+
+37.97
+54.01
+53.59
+
+39.22
+47.06
+35.29
+
+54.80
+64.41
+64.12
+
+85.82
+84.33
+86.57
+
+50.00
+52.70
+54.05
+
+85.57
+83.36
+80.73
+
+78.57
+88.39
+78.57
+
+26.80
+27.60
+26.00
+
+65.15
+60.61
+65.66
+
+29.63
+31.48
+33.33
+
+Table 10. Overall and per-dataset Correctness Prediction Accuracy, across model embedding dimension choices.
+Correctness Prediction Accuracy (%)
+
+Model Embedding Dimension Train samples
+
+Overall MathQA LogiQA MedQA PIQA TruthQA MMLU GSM8k GPQA ASDiv SoQA
+16
+
+256
+512
+1024
+
+67.94
+68.32
+69.97
+
+64.38
+64.58
+65.75
+
+65.72
+59.84
+67.79
+
+58.63
+60.33
+61.02
+
+69.48
+64.95
+73.38
+
+69.05
+69.08
+69.12
+
+62.76
+64.06
+65.24
+
+67.71
+71.29
+71.26
+
+78.93
+79.24
+79.11
+
+96.48
+96.22
+96.40
+
+61.54
+57.45
+66.95
+
+32
+
+256
+512
+1024
+
+67.75
+68.47
+69.43
+
+64.73
+64.66
+65.68
+
+65.20
+60.08
+68.14
+
+58.52
+60.25
+60.62
+
+72.33
+66.90
+70.80
+
+69.12
+69.06
+66.37
+
+62.19
+64.42
+64.41
+
+68.67
+70.97
+71.60
+
+78.26
+79.03
+79.24
+
+96.30
+96.24
+96.44
+
+61.09
+56.88
+66.51
+
+64
+
+256
+512
+1024
+
+67.82
+68.53
+69.73
+
+65.53
+65.06
+65.14
+
+65.51
+61.50
+67.19
+
+58.75
+60.05
+60.67
+
+68.38
+66.44
+73.63
+
+69.12
+69.11
+66.05
+
+61.72
+64.24
+65.37
+
+69.15
+70.75
+71.97
+
+79.51
+79.15
+78.94
+
+96.71
+96.36
+96.66
+
+62.64
+58.69
+64.25
+
+128 (default)
+
+256
+512
+1024
+
+68.31
+68.33
+70.03
+
+65.38
+64.09
+65.22
+
+64.88
+59.84
+67.75
+
+59.36
+60.03
+60.89
+
+72.21
+65.78
+73.03
+
+69.12
+69.12
+67.43
+
+62.99
+64.64
+65.39
+
+66.18
+71.75
+72.85
+
+79.17
+79.18
+79.42
+
+96.46
+96.05
+96.50
+
+61.76
+54.08
+66.83
+
+256
+
+256
+512
+1024
+
+68.42
+68.36
+70.34
+
+65.14
+63.76
+65.39
+
+64.79
+60.59
+67.86
+
+59.82
+60.06
+61.64
+
+75.03
+69.71
+73.99
+
+69.12
+68.85
+66.86
+
+63.22
+64.54
+65.81
+
+67.24
+70.37
+72.97
+
+78.87
+78.88
+79.21
+
+96.44
+96.08
+96.68
+
+59.60
+54.31
+67.39
+
+512
+
+256
+512
+1024
+
+67.93
+68.35
+69.89
+
+65.22
+64.57
+65.53
+
+65.86
+60.82
+67.35
+
+59.35
+60.20
+60.74
+
+72.06
+63.97
+70.78
+
+69.12
+69.12
+68.98
+
+62.31
+64.84
+65.43
+
+67.85
+71.01
+71.67
+
+79.05
+78.96
+79.13
+
+96.14
+96.20
+96.80
+
+59.53
+54.20
+66.50
+
+19
+
+LOCUS: Low-Dimensional Model Embeddings for Efficient Model Exploration, Comparison, and Selection
+
+E. Additional Utility of Model Embeddings
+E.1. Retrieving models that match desired task profiles via hypothetical embeddings.
+We next test whether embeddings preserve task-level performance structure rather than overfitting to query identity. For each
+model m ∈ M, we compute its empirical task-wise accuracy profile across a set of tasks. We then construct a hypothetical
+evaluation set by sampling queries and assigning synthetic correctness labels so that the resulting task-wise accuracies match
+(in expectation) the target profile of m. Feeding this synthetic set through the encoder produces a hypothetical embedding
+z̃m , which we then compare against the library of real model embeddings {zm }m∈M via nearest-neighbor search.
+We report recall@k: the fraction of models for which the true model embedding zm appears among the top-k nearest
+real embeddings to z̃m . Averaged over all models, recall@10 is almost 97% for evaluation sets of size 8192 queries,
+depicting that model embeddings capture high level task performance (Figure 11). These results indicate that the embedding
+generator maps evaluation sets to representations that reflect higher-level behavioral profiles: even when correctness labels
+are randomized at the query level subject to matching task-level rates, the resulting embedding is often close to the intended
+model.
+
+0.8
+
+0.65
+Neighbor Model Routing Accuracy
+Best Model Routing Acc=0.6573
+
+0.60
+
+0.6
+
+Accuracy
+
+Fraction of original models in top-k neighbors
+
+1.0
+
+0.4
+k=1
+k=2
+k=3
+k=5
+k=10
+
+0.2
+
+0
+
+1000
+
+2000
+
+3000
+4000
+5000
+Number of Queries
+
+6000
+
+7000
+
+0.55
+0.50
+0.45
+
+0
+
+8000
+
+Figure 11. We obtain model embeddings based on random assignment of correctness labels to queries to match dataset-wise accuracy
+scores of actual LLMs in the pool. Then we find the proportion
+of original model embeddings that are among the (1, 2, 3, 5, 10)
+nearest neighbors of the new generated embedding. A high fraction
+of original embeddings present in top-k neighbors of the new generated embeddings denotes that LOCUS captures task level behavior
+in model embedding geometry.
+
+10
+20
+30
+40
+Routing to k th Neighboring Model Embedding
+
+50
+
+Figure 12. Resilient Routing to Fallback Models. Selected models
+for query routing might not always be available due to congestion,
+node failure etc. Routing to next closest model embedding provides
+a fallback mechanism, while maintaining up to 85% of overall
+routing performance. Performance gracefully decays with chosen
+rank of neighboring model to route queries to.
+
+E.2. Resilient fallback routing under model unavailability.
+In deployed query routing systems, the language model selected by a router may become temporarily unreachable (e.g.,
+due to overload, failures, or policy constraints). When routing decisions are produced by a black-box router and per-query
+correctness probabilities / suitability scores for models are not readily available, a natural fallback is to substitute the router
+selected model with a nearby model in embedding space. To study the validity of the fallback routing approach, for each
+test query x we take the routed model b
+m(x) and simulate its unavailability, then generate a response using its k th nearest
+neighbor by embedding distance (closest, second-closest, etc.). Figure 12 reports routing accuracy versus neighbor rank: the
+closest-neighbor fallback retains up to 85% of the original routing accuracy, with performance decreasing smoothly as k
+increases. This supports embedding proximity as a practical mechanism for resilient fallback under model outages.
+
+20
+
+LOCUS: Low-Dimensional Model Embeddings for Efficient Model Exploration, Comparison, and Selection
+
+E.3. Convergence relative to inter-model separation, and implications to security fingerprinting.
+To quantify and contextualize the model embedding drift w.r.t. varying the evaluation set overlap and size, we plot the
+ref
+distance to the originally generated reference embedding ∥zm − zm
+∥ and compare them with embedding distances of
+reference embedding of chosen model to reference embeddings of other distinct models. Figure 13 shows that the new
+model embeddings generated are close to the reference embeddings (as compared to distances to other reference model
+embeddings), and the distance/dissimilarity decays as the overlap fraction (or the number of evaluation queries) increases.
+A similar trend is also observed for subsampling a smaller number of queries in the evaluation set for generating model
+embeddings, as presented in Figure 14.
+Relative robustness of generated model embeddings to the choice of queries demonstrates possible applications in security
+fingerprinting of language models, where very close embeddings between two models can indicate the same language model
+hidden behind different APIs or endpoints.
+New Embedding Distance
+Neighbor Rank 1 Distance
+Neighbor Rank 2 Distance
+Neighbor Rank 3 Distance
+Neighbor Rank 5 Distance
+Neighbor Rank 10 Distance
+
+Cosine Distance
+
+0.010
+0.008
+0.006
+0.004
+
+New Embedding Distance
+Neighbor Rank 1 Distance
+Neighbor Rank 2 Distance
+Neighbor Rank 3 Distance
+Neighbor Rank 5 Distance
+Neighbor Rank 10 Distance
+
+2.5
+
+Euclidean Distance
+
+0.012
+
+2.0
+
+1.5
+
+1.0
+
+0.5
+
+0.002
+0.000
+
+0.0
+0.0
+
+0.2
+
+0.4
+0.6
+Overlap Fraction
+
+0.8
+
+1.0
+
+0.0
+
+0.2
+
+0.4
+0.6
+Overlap Fraction
+
+0.8
+
+1.0
+
+Figure 13. Distance between new generated model embedding to reference embedding (for CodeLlama-13b-hf model) w.r.t. changing the
+overlap fraction of queries in evaluation set used for generating model embeddings. Horizontal dashed lines denote distance of chosen
+model’s reference embedding to other models’ embeddings.
+
+Cosine Distance
+
+0.020
+
+0.015
+
+0.010
+
+0.005
+
+4.0
+
+New Embedding Distance
+Neighbor Rank 1 Distance
+Neighbor Rank 2 Distance
+Neighbor Rank 3 Distance
+Neighbor Rank 5 Distance
+Neighbor Rank 10 Distance
+
+3.5
+Euclidean Distance
+
+New Embedding Distance
+Neighbor Rank 1 Distance
+Neighbor Rank 2 Distance
+Neighbor Rank 3 Distance
+Neighbor Rank 5 Distance
+Neighbor Rank 10 Distance
+
+0.025
+
+3.0
+2.5
+2.0
+1.5
+1.0
+0.5
+
+0.000
+
+0.0
+500
+
+1000
+
+1500 2000 2500 3000
+Number of Queries
+
+3500
+
+4000
+
+500
+
+1000
+
+1500 2000 2500 3000
+Number of Queries
+
+3500
+
+4000
+
+Figure 14. Distance between new generated model embedding to reference embedding (for CodeLlama-13b-hf model) w.r.t. changing the
+number of queries in evaluation set used for generating model embeddings. Horizontal dashed lines denote distance of chosen model’s
+reference embedding to other models’ embeddings.
+
+21
+
+LOCUS: Low-Dimensional Model Embeddings for Efficient Model Exploration, Comparison, and Selection
+
+E.4. Model portfolio selection using embedding geometry
+E.4.1. S ETUP AND PORTFOLIO ROUTING ACCURACY
+Let M = {1, . . . , M } denote the full model pool and let zm ∈ Rd be the learned embedding for model m. Given a query x,
+the router assigns a correctness probability pb(m) (x) to each model m. For a selected portfolio Msel ⊆ M, routing chooses
+m
+b sel (x) = arg max pb(m) (x).
+
+(5)
+
+m∈Msel
+
+Let y (m) (x) ∈ {0, 1} indicate whether model m answers x correctly (used only for evaluation). We define portfolio routing
+accuracy as
+ msel ) 
+Acc(Msel ) = Ex y ( b
+(x) ,
+(6)
+which we estimate on held-out data as routing accuracy after restricting to the models in Msel . Our goal is to select Msel
+using only embedding geometry {zm } under two different deployment constraints:
+1. a count constraint |Msel | ≤ k, with k ∈ {1, 2, 3, · · · }
+P
+2. a parameter budget constraint m∈Msel cm ≤ C, where cm > 0 denotes total number of parameters in model m.
+Similarity between model embeddings through Kernels. Let K(zi , zj ) ∈ [0, 1] be a similarity kernel in the model
+embedding space (e.g., an RBF kernel), where larger values indicate close model embeddings and hence similar model
+behaviors. Concretely, we define
+
+
+d (z ,z )2
+K(zi , zj ) = exp − z σi2 j ,
+(7)
+with dz (·, ·) being a distance/dissimilarity measure (e.g., cosine distance) and bandwidth σ > 0 (which we set as the median
+pairwise distance between model embeddings).
+E.4.2. M ODEL C OUNT C ONSTRAINED S ELECTION
+To choose a subset of models such that collective abilities of the pool is maintained, we select model embeddings spread
+across the embedding space via the kernelized k-center objective (Gonzalez, 1985):
+max
+
+Msel ⊆M: |Msel |≤k
+
+min max K(zi , zs ),
+
+(8)
+
+i∈M s∈Msel
+
+which seeks to choose k model embeddings such that every model in the full pool has high similarity to at least one chosen
+model in the subset (i.e., the worst-covered model is as well-covered as possible).
+We additionally study the kernelized k-medoids objective (Kaufman & Rousseeuw, 1990) which maximizes the sum
+similarity of all model embeddings to the most similar among the chosen subset of models closest :
+X
+max
+max K(zi , zs ),
+(9)
+Msel ⊆M: |Msel |≤k
+
+i∈M
+
+s∈Msel
+
+which selects k embeddings so that the total coverage (best similarity per model, summed over the pool) is maximized.
+Both aforementioned approaches depend only on model embedding geometry and do not utilize per-query correctness.
+k-center (farthest-first in similarity space) (Gonzalez, 1985). We apply a similarity-space analogue of farthest-first
+sampling. We initialize Msel = {m0 } using the global kernel medoid
+1 X
+m0 = arg max
+K(zi , zm ),
+(10)
+|M|
+m∈M
+i∈M
+
+then iteratively add the least-covered model (the one whose best similarity to the current set is smallest):
+m⋆ =
+
+arg min
+m∈M\Msel
+
+max K(zm , zs ),
+
+s∈Msel
+
+Msel ← Msel ∪ {m⋆ }.
+
+(11)
+
+Intuitively, this repeatedly adds a representative for the region of embedding space that is poorly covered at each step (lowest
+similarity to models in the selected set Msel ).
+22
+
+LOCUS: Low-Dimensional Model Embeddings for Efficient Model Exploration, Comparison, and Selection
+
+k-medoids (Kaufman & Rousseeuw, 1990). Initializing with the k-center solution, we utilize the PAM (Partitioning
+Around Medoids) refinement algorithm which swaps model embeddings under sum-similarity objective and replaces
+embeddings which result in improvement of the objective.
+Define the sum-similarity objective as
+J(Msel ) =
+
+X
+i∈M
+
+max K(zi , zs ),
+
+s∈Msel
+
+(12)
+
+so that maximizing J is equivalent to maximizing the total similarity coverage in eq. (9). PAM searches for swaps s ∈ Msel
+and h ∈
+/ Msel that improve the objective value:
+M′sel = (Msel \ {s}) ∪ {h},
+
+accept if J(M′sel ) > J(Msel ),
+
+(13)
+
+and stops when no improving swap exists (or after a fixed number of iterations).
+Random baseline. As a baseline, we sample a subset of models Msel ⊆ M of size k uniformly at random, and report
+mean ± standard deviation in routing accuracy across trials.
+Evaluation. For each k, we select Msel using only {zm } (via the kernel K(·, ·)) and evaluate Acc(Msel ) by restricting
+routing accuracy to the chosen subset of models.
+Observations. For the count constraint model portfolio selection problem, we find that simple approaches like
+k-medoids and k-center (Figure 9) achieve full model pool (comprising 112 models) routing accuracy with just
+15 − 20 models in the selected subset, signifying that selecting a subset of models by maximizing coverage over the model
+embedding space leads to capturing the collective abilities of the entire model pool. Such efficient selection of capable model
+subsets/portfolios points towards an efficient management of a large pool of language models, and eliminating redundancy in
+model abilities for simplifying deployment and improving hardware utilization. We reiterate that the presented approaches
+do not require any query-correctness prediction over models on representative queries, and rather the model subset choice is
+made purely based on model embedding space.
+E.4.3. PARAMETER B UDGET C ONSTRAINT S ELECTION
+We utilize the sum-similarity objective as presented above in eq. (12) and solve the parameter-budget-constrained maximization for respecting total parameter budget for model subset choice
+X
+max J(Msel ) s.t.
+cm ≤ C.
+(14)
+Msel ⊆M
+
+m∈Msel
+
+Greedy selection (marginal gain per parameter). For simplicity, we study the greedy solution to the formulation in
+eq. (14). Let bi = maxs∈Msel K(zi , zs ) denote most similar selected model in Msel for model i. For a candidate m ∈
+/ Msel ,
+the marginal gain is
+X
+
+∆(m | Msel ) = J(Msel ∪ {m}) − J(Msel ) =
+max 0, K(zi , zm ) − bi .
+(15)
+i∈M
+
+Under the remaining budget, we add the model with the largest gain per parameter:
+m⋆ =
+
+∆(m | Msel )
+,
+cm
+
+arg max
+m/
+∈M
+P sel ,
+cm ≤ (C− s∈M
+
+sel
+
+Msel ← Msel ∪ {m⋆ },
+
+(16)
+
+cs )
+
+and stop when no feasible model remains.
+Evaluation. For each parameter count constraint C, we select MCsel using eq. (16) and evaluate Acc(MCsel ) by restricting
+evaluation
+to models present in MCsel . We also compare to a random feasible baseline that samples subsets satisfying
+P
+m∈S cm ≤ C and reports mean ± standard deviation across trials.
+23
+
+LOCUS: Low-Dimensional Model Embeddings for Efficient Model Exploration, Comparison, and Selection
+
+Observations. For the parameter constrained choice of models (Figure 9), we note that the described greedy algorithm
+which maximizes coverage over the space of model embeddings consistently outperforms random choice of models, attaining
+very close to full model pool routing accuracy at ≈150B parameters (full model pool has 112 models, with 1930B parameters
+in total). For practical deployment scenarios with limited hardware, clever choice of subset of models achieves almost full
+model pool’s routing accuracy by eliminating duplicated model capabilities (in total just 8% parameter budget across all
+models in the pool).
+
+F. Regenerating Model Embeddings for Backpropagation-based Approaches
+In this section, we describe the shortcomings of learnable embeddings based approaches. For the sake of brevity, we
+consider EmbedLLM (Zhuang et al., 2025) and examine the geometry and capability representation of model embeddings
+(m)
+learned by original training vs retraining/regenerating embeddings with the same data. Concretely, consider {eθ }m∈M
+as the trainable embeddings for each model in the pool, and let Gψ denote the correctness predictor which is of the form
+(m)
+(m)
+Gψ (eθ , x) = MLPψ (eθ ⊙ Wψ x), where x is the query encoding generated through a sentence encoder, Wψ is the
+trained query downprojection matrix, MLPψ is a multilayer perceptron network, and ⊙ denotes elementwise product. We
+perform training over all model-query evaluation pairs, to minimize the binary cross entropy loss between predictions and
+observed correctness values from evaluations:
+h
+i
+(m)
+min Em Ex BCE Gψ (eθ , x), y (m) (x)
+(17)
+θ,ψ
+
+(m)
+
+This results in learned model embeddings {eθ }m∈M , and correctness predictor Gψ . To evaluate the stability of the
+generated model embeddings, we freeze the correctness predictor parameters Gψ , and then retrain the model embeddings to
+(m)
+obtain {eθre }m∈M with the same model query evaluation data. Mathematically, we perform:
+min
+θre
+
+h
+Em Ex
+
+i
+(m)
+BCE Gψ (eθre , x), y (m) (x)
+
+(18)
+
+This represents a practical scenario where unseen models are added to the pool, and embeddings need to be generated
+(m)
+for them without affecting correctness predictor Gψ and already learned embeddings {eθ }m∈M for models in the pool.
+For the sake of analysis, we consider new added models as clones of existing models with identical query evaluation data,
+(m)
+(m)
+and hence compare their newly generated embeddings {eθre }m∈M with originally trained embeddings {eθ }m∈M for
+similarity.
+Because the training objective in eq. (18) differs from that in eq. (17), we anticipate small changes in the regenerated model
+embeddings, even though the embeddings are learned on the same query evaluation data. However, they should remain
+close to the original embeddings to preserve the practically desirable properties described in Section 1. If the regenerated
+(m)
+(m)
+embeddings {eθre }m∈M are very different as compared to original model embeddings {eθ }m∈M , we cannot utilize
+informative embedding geometry. In such scenarios, we cannot mutually compare model embeddings across models to
+identify similarities or differences in capabilities, making most of the analyses and practical applications presented in
+Section 3 infeasible.
+We examine EmbedLLM (Zhuang et al., 2025) through a similar approach as described in Section 3.3, where we regenerate
+model embeddings through new query evaluation sets to test sensitivity to which queries are used for generating embeddings
+and how many queries are used to generate embeddings. Figure 15 denotes geometric representation of original and
+regenerated embeddings (cf. Section 3.3), highlighting that regenerated embeddings are not in close proximity of the original
+embeddings. This is also presented numerically in Figure 16, where average cosine distance between respective original and
+regenerated embeddings is high, even though regenerated embeddings are trained on the same evaluation data as original
+embeddings.
+Discrepancy between original and regenerated embeddings also affects correctness prediction over queries. Figure 17
+denotes average correctness prediction disagreement (over a common set of test queries) by using original versus regenerated
+embeddings with the same correctness predictor Gψ . Again, regenerated embeddings are trained on the original evaluation
+set, but still display up to 8.1% disagreement rate on predicting correctness values for test queries.
+
+24
+
+LOCUS: Low-Dimensional Model Embeddings for Efficient Model Exploration, Comparison, and Selection
+
+Gemma-7B-it
+
+4
+
+t-SNE Dimension 2
+
+t-SNE Dimension 2
+
+10
+
+Phi-1.5
+
+5
+
+Other Models
+Overlap=0.20
+Overlap=0.40
+Overlap=0.60
+Overlap=0.80
+Selected Models
+
+0
+Llama3-8B
+
+-5
+
+2
+
+Llama3-70B-Instruct
+
+Llama3-8B
+
+0
+Phi-1.5
+
+-2
+-4
+-6
+
+Llama3-70B-Instruct
+
+Other Models
+# queries =512
+# queries =768
+# queries =1024
+Selected Models
+
+Gemma-7B-it
+
+-10
+
+-8
+-4
+
+-2
+
+0
+t-SNE Dimension 1
+
+2
+
+4
+
+(a) Regenerating model embeddings using query evaluations with
+varying overlap to original evaluation data.
+
+-12.5
+
+-10.0
+
+-7.5
+
+-5.0
+-2.5
+0.0
+t-SNE Dimension 1
+
+2.5
+
+5.0
+
+7.5
+
+(b) Regenerating model embeddings using queries sampled as a
+subset of original evaluation data.
+
+(m)
+
+(m)
+
+Figure 15. Geometrically comparing original {eθ }m∈M and regenerated embeddings {eθre }m∈M for varying overlap fraction with
+original evaluation set, and subsampling fewer queries from original evaluation set. Regenerated embeddings are far away from original
+model embeddings in both cases, denoting weakly informative embedding geometry.
+
+Average Cosine Distance between Original and Retrained embeddings
+
+Correctness Prediction Disagreement (Original and Retrained Embeddings) [%]
+8
+
+1
+
+0.446
+
+0.421
+
+0.511
+
+0.473
+
+0.572
+
+0.489
+
+0.648
+
+0.489
+
+0
+
+0.60
+0.55
+0.50
+
+2
+
+0.312
+
+0.357
+
+0.365
+
+0.534
+
+3
+
+0.270
+
+0.279
+
+0.491
+
+0.472
+
+0.45
+0.40
+0.35
+
+4
+
+0.316
+64
+
+0.307
+
+0.362
+
+128
+232
+Embedding dimension (D)
+
+0.453
+
+1.22
+
+1.16
+
+1.94
+
+1.50
+7
+
+Number of hidden layers
+
+Number of hidden layers
+
+0
+
+0.30
+
+512
+
+1
+
+4.02
+
+3.92
+
+4.28
+
+4.40
+
+2
+
+4.09
+
+5.03
+
+5.35
+
+7.02
+
+3
+
+4.05
+
+4.60
+
+7.34
+
+8.11
+
+4
+
+6.00
+
+4.85
+
+6.41
+
+6.93
+
+5
+4
+
+64
+
+Figure 16. Average cosine distance between initially trained
+(m)
+model embeddings {eθ }m∈M and regenerated model embed(m)
+dings {eθre }m∈M . We present results across number of hidden
+layers in MLPψ (with dhidden = 64), along with chosen embedding dimension. Regenerated model embeddings exhibit high cosine
+distance to original trained embeddings even if retrained on same
+query evaluation data, rendering the model embedding geometry
+brittle for practical applications.
+
+6
+
+128
+232
+Embedding dimension (D)
+
+3
+2
+
+512
+
+Figure 17. Query Correctness Disagreement between initially
+(m)
+trained model embeddings {eθ }m∈M and regenerated model
+(m)
+embeddings {eθre }m∈M . We present the absolute percentage disagreement on correctness prediction averaged over all models for a
+common set of queries, across number of hidden layers in MLPψ
+(with dhidden = 64), along with chosen embedding dimension.
+High correctness disagreement between original and regenerated
+embeddings denotes nonidentical capability representation, even if
+trained on the same query evaluation data.
+
+25
+
+LOCUS: Low-Dimensional Model Embeddings for Efficient Model Exploration, Comparison, and Selection
+
+G. Time Complexity of LOCUS for Generating Embeddings and Correctness Prediction
+In this section, we examine the time complexity of LOCUS for generating embeddings using query evaluations, and for
+correctness prediction on unseen queries. We utilize a single NVIDIA Tesla V100 (32GB) GPU (NVIDIA Corporation,
+2018) for our experiments.
+Decoder time vs #test queries (multiple models; total wall time)
+
+jMj = 1
+
+100
+
+Correctness prediction time (in ms) for jMj models
+
+Embedding generation time (in ms) for jMj models
+
+Encoder time vs #queries (multiple models; total wall time)
+
+jMj = 4
+jMj = 16
+jMj = 48
+jMj = 64
+jMj = 112
+
+20
+
+0
+0
+
+500
+
+jMj = 8
+
+jMj = 16
+jMj = 32
+jMj = 48
+jMj = 64
+
+10.0
+
+jMj = 96
+40
+
+jMj = 4
+
+12.5
+
+jMj = 32
+60
+
+jMj = 2
+
+15.0
+
+jMj = 8
+
+80
+
+jMj = 1
+
+17.5
+
+jMj = 2
+
+1000
+1500
+2000
+2500
+3000
+#queries used to generate embeddings
+
+3500
+
+jMj = 96
+
+jMj = 112
+
+7.5
+5.0
+2.5
+0.0
+
+4000
+
+0
+
+(a) Model Embedding Generation (via Fθ )
+
+1000
+2000
+3000
+#test queries for correctness prediction
+
+4000
+
+(b) Unseen Query correctness prediction (via Gψ )
+
+Figure 18. Time Complexity of LOCUS (in ms). (a) We consider embedding generation for different number of models (|M|), using
+varying query evaluation sets. Linear time complexity (in terms of # evaluation queries used) of our Latent Bottleneck Attention blocks
+(eq. (2) and Section 2.1) is evident from above. (b) The time complexity of our correctness predictor is of the order of ≈20ms, even for
+calculating probability of correctness over the entire model pool (with 112 models) for a batch of 4096 unseen queries. This denotes the
+efficiency of our correctness predictor for practical tasks such as routing, where the additional correctness prediction overhead is orders of
+magnitude smaller than the actual response generation time (usually in seconds (Kwon et al., 2023)).
+
+Figure 18a denotes the wall clock time required to generate model embeddings (for |M| models in parallel) using query
+evaluation sets of varying sizes. We observe that even for parallel embedding generation for the full model pool (112 models)
+on 4096 queries, required time is ≈100ms. This indicates powerful yet efficient design of LOCUS for generating model
+embeddings from observed query evaluations. Additionally, Figure 18b denotes the correctness prediction time for varying
+number of unseen queries using the decoder Gψ . Calculating correctness probabilities over the entire model pool for 4096
+queries requires ≈20ms, which is orders of magnitude smaller than actual response generation time from language models
+(usually in seconds (Kwon et al., 2023)). This further strengthens the practicality of LOCUS for applications like routing,
+model ranking etc.
+
+H. Implementation Details and Reproducibility Checklist
+We have provided training code and data processing scripts for LOCUS in the attached link https://github.com/patelshivam/locus code release. Across experiments in this work, LOCUS utilizes r = 64 learnable vectors for Latent bottleneck
+Attention Blocks (eq. (2)), and our default model embedding dimension is d = 128. We choose query, key and value
+dimensions same as d throughout all the attention layers. The feedforward network (FFN) is a two-layer MLP with hidden
+dimension dff = 2d. The tokenizer module hω is a single layer MLP with output dimension as d. Correctness predictor Gψ
+is a 2-layer MLP with hidden dimension 64.
+For training encoder-decoder pair (Fθ , Gψ ) in Section 2.3, we sample the query evaluations as input to the encoder
+enc
+dec
+Sm
+⊆ Sm to generate model embeddings zm , and independently sample a subset Sm
+⊆ Sm for training the correctness
+enc
+dec
+enc
+dec
+) can be
+predictor (Sm and Sm can have overlap, but only during training). The number of queries chosen in (Sm
+, Sm
+varied to adjust to training hardware, our choices are detailed in the supplementary code submission. For all of the presented
+numerical experiments on correctness prediction and routing accuracy, test queries are only used for evaluating the decoder
+performance Gψ , and never used for generating the embeddings {zm }m∈M . This ensures that there is no leakage of test
+data into generating the model embeddings. Additionally, experiments examining correctness agreement rate utilize test set
+of common queries over which model correctness agreement is evaluated (Figures 6 and 8), again ensuring no test queries
+used for generating embeddings and no training queries used for evaluation.
+
+26
+
+

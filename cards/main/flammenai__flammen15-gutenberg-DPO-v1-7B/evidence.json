@@ -1,0 +1,269 @@
+{
+ "model_id": "flammenai/flammen15-gutenberg-DPO-v1-7B",
+ "requested_as": "flammenai/flammen15-gutenberg-DPO-v1-7B",
+ "revision": "c77d47a236400c87d61d15ff41b4c5503a0abd86",
+ "run": {
+  "id": "2026-12-15T15-56-58Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "f569d729",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 21,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 1923,
+    "completion_tokens": 250,
+    "cost": 0.00022545096,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/flammenai/flammen15-gutenberg-DPO-v1-7B",
+   "fetched_at": "2026-12-15T16:11:45Z",
+   "status": "fetched",
+   "sha256": "dcfd8c4527a27dee6f8e98313032f985d489f55d80a0f6f0ccca37de627f73e3",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/flammenai/flammen15-gutenberg-DPO-v1-7B/resolve/c77d47a236400c87d61d15ff41b4c5503a0abd86/config.json",
+   "fetched_at": "2026-12-15T16:11:45Z",
+   "status": "fetched",
+   "sha256": "5d844d652f36c5dd3d7d9d93f77891a3d30ace87605388e98d321b86163801d4",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/flammenai/flammen15-gutenberg-DPO-v1-7B/resolve/c77d47a236400c87d61d15ff41b4c5503a0abd86/README.md",
+   "fetched_at": "2026-12-15T16:11:45Z",
+   "status": "fetched, read",
+   "sha256": "76f70ad26bed7e1096b28db5fc335eb6f10c7c327ef12f7d2f385b6378194b18",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:59Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:59Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/flammenai/flammen15-gutenberg-DPO-v1-7B"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/flammenai/flammen15-gutenberg-DPO-v1-7B"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/flammenai/flammen15-gutenberg-DPO-v1-7B"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/flammenai/flammen15-gutenberg-DPO-v1-7B"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "declared_but_not_listed": [
+    "nbeerbower/flammen15-mistral-7B"
+   ],
+   "url": "https://huggingface.co/api/models/flammenai/flammen15-gutenberg-DPO-v1-7B"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/flammenai/flammen15-gutenberg-DPO-v1-7B/resolve/c77d47a236400c87d61d15ff41b4c5503a0abd86/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/flammenai/flammen15-gutenberg-DPO-v1-7B"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/flammenai/flammen15-gutenberg-DPO-v1-7B"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/flammenai/flammen15-gutenberg-DPO-v1-7B/resolve/c77d47a236400c87d61d15ff41b4c5503a0abd86/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/flammenai/flammen15-gutenberg-DPO-v1-7B"
+  },
+  "specifications.languages": {
+   "filled_by": null,
+   "reason": "neither the metadata nor the text of the README names a language for this model"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/flammenai/flammen15-gutenberg-DPO-v1-7B"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/flammenai/flammen15-gutenberg-DPO-v1-7B"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/flammenai/flammen15-gutenberg-DPO-v1-7B"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/flammenai/flammen15-gutenberg-DPO-v1-7B"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/flammenai/flammen15-gutenberg-DPO-v1-7B"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/flammenai/flammen15-gutenberg-DPO-v1-7B"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 3,
+     "to": 3,
+     "line_from": 109,
+     "line_to": 109,
+     "section": [
+      "flammen15-gutenberg-DPO-v1-7B"
+     ],
+     "quote": "A Mistral 7B LLM built from merging pretrained models and finetuning on [Jon Durbin](https://huggingface.co/jondurbin)'s [Gutenberg DPO set](https://huggingface.co/datasets/jondurbin/gutenberg-dpo-v0.1).",
+     "about": "model",
+     "value": [
+      "aligned"
+     ],
+     "url": "https://huggingface.co/flammenai/flammen15-gutenberg-DPO-v1-7B/blob/c77d47a236400c87d61d15ff41b4c5503a0abd86/README.md?code=true#L109-L109"
+    }
+   ],
+   "url": "https://huggingface.co/flammenai/flammen15-gutenberg-DPO-v1-7B/resolve/c77d47a236400c87d61d15ff41b4c5503a0abd86/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 3,
+   "first": "model-00001-of-00003.safetensors",
+   "url": "https://huggingface.co/api/models/flammenai/flammen15-gutenberg-DPO-v1-7B"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/flammenai/flammen15-gutenberg-DPO-v1-7B"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/flammenai/flammen15-gutenberg-DPO-v1-7B"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

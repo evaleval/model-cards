@@ -1,0 +1,79 @@
+{
+ "identity": {
+  "model_id": "grimjim/Magnolia-v3-12B",
+  "revision": "b93104eefc85fc527b87973f79e28d149eb5135e",
+  "developed_by": "grimjim",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-12-11"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "TheDrummer/Rocinante-12B-v1.1",
+    "relationship": "merge"
+   },
+   {
+    "id": "grimjim/magnum-consolidatum-v1-12b",
+    "relationship": "merge"
+   },
+   {
+    "id": "grimjim/magnum-twilight-12b",
+    "relationship": "merge"
+   },
+   {
+    "id": "grimjim/mistralai-Mistral-Nemo-Base-2407",
+    "relationship": "merge"
+   },
+   {
+    "id": "grimjim/mistralai-Mistral-Nemo-Instruct-2407",
+    "relationship": "merge"
+   },
+   {
+    "id": "nbeerbower/Mistral-Nemo-Prism-12B",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 12247782400,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:17:02Z",
+  "registry_revision": "f84e8aec"
+ }
+}

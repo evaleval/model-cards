@@ -1,0 +1,320 @@
+{
+ "model_id": "zai-org/glm-4-9b",
+ "requested_as": "zai-org/glm-4-9b",
+ "revision": "8cd2b585357ba9e702647ac4e6fa4fafe5cc7bee",
+ "run": {
+  "id": "2026-12-15T15-56-48Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "4db84a19",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 17,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 2211,
+    "completion_tokens": 1526,
+    "cost": 0.00062881896,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/zai-org/glm-4-9b",
+   "fetched_at": "2026-12-15T16:48:20Z",
+   "status": "fetched",
+   "sha256": "f146c370ea78244007805b1c34c41750cb5df1ce03af1951165ecdeccca64a81",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/zai-org/glm-4-9b/resolve/8cd2b585357ba9e702647ac4e6fa4fafe5cc7bee/config.json",
+   "fetched_at": "2026-12-15T16:48:20Z",
+   "status": "fetched",
+   "sha256": "7286156f4dac3fe67c8fbbfe7e69611a6f79c6c84ad27da3a64f91113577e027",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/zai-org/glm-4-9b/resolve/8cd2b585357ba9e702647ac4e6fa4fafe5cc7bee/README.md",
+   "fetched_at": "2026-12-15T16:48:20Z",
+   "status": "fetched, read",
+   "sha256": "8fb3a82508954d7575d6fce73d46b41de68298863e24638a37e90607502cfcc5",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2406.12793.txt",
+   "url": "https://arxiv.org/abs/2406.12793",
+   "status": "names the model",
+   "sha256_of_pdf": "cdaafe84e614c44e639cba702a686b0a1caf0bd3e49d9155ad5e8f13256a422d",
+   "fetched_at": "2026-12-15T01:01:25Z",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:49Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:49Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/zai-org/glm-4-9b"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/zai-org/glm-4-9b"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license_name",
+   "declared_as": "other",
+   "url": "https://huggingface.co/api/models/zai-org/glm-4-9b"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/zai-org/glm-4-9b"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/zai-org/glm-4-9b/resolve/8cd2b585357ba9e702647ac4e6fa4fafe5cc7bee/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/zai-org/glm-4-9b"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/zai-org/glm-4-9b"
+  },
+  "specifications.context_length": {
+   "filled_by": null,
+   "reason": "config.json has no context key"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/zai-org/glm-4-9b"
+  },
+  "specifications.languages": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "metadata_codes": [
+    "zh",
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/zai-org/glm-4-9b"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/zai-org/glm-4-9b"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/zai-org/glm-4-9b"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/zai-org/glm-4-9b"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/zai-org/glm-4-9b"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/zai-org/glm-4-9b"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 12,
+     "to": 12,
+     "line_from": 42,
+     "line_to": 42,
+     "section": [
+      "GLM-4-9B"
+     ],
+     "quote": "**本仓库是 GLM-4-9B 的基座版本，支持`8K`上下文长度。**",
+     "about": "model",
+     "value": [
+      "pretrained-only"
+     ],
+     "url": "https://huggingface.co/zai-org/glm-4-9b/blob/8cd2b585357ba9e702647ac4e6fa4fafe5cc7bee/README.md?code=true#L42-L42"
+    }
+   ],
+   "url": "https://huggingface.co/zai-org/glm-4-9b/resolve/8cd2b585357ba9e702647ac4e6fa4fafe5cc7bee/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 10,
+   "first": "model-00001-of-00010.safetensors",
+   "url": "https://huggingface.co/api/models/zai-org/glm-4-9b"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/zai-org/glm-4-9b"
+  },
+  "links.tech_report": {
+   "filled_by": "checked",
+   "papers": [
+    {
+     "arxiv_id": "2406.12793",
+     "url": "https://arxiv.org/abs/2406.12793",
+     "named_as": "GLM-4-9B",
+     "search": "exact name of the repository"
+    }
+   ]
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model. 1 answer of the reading model failed a check (see refused)"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/zai-org/glm-4-9b"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": [
+  {
+   "field": "specifications.languages",
+   "reason": "left out, because neither the English name of the language nor the code stands in the passage: ja, ko, de",
+   "answer": {
+    "field": "specifications.languages",
+    "from": 4,
+    "to": 4,
+    "starts": "GLM-4-9B 是智谱 AI 推出的最新一代预训练模型",
+    "about": "family",
+    "value": [
+     "ja",
+     "ko",
+     "de"
+    ]
+   }
+  },
+  {
+   "field": "links.code_repository",
+   "reason": "not a repository under a GitHub account with the developers' name",
+   "answer": {
+    "field": "links.code_repository",
+    "value": "https://github.com/THUDM/GLM-4",
+    "about": "model",
+    "passages": [
+     {
+      "from": 11,
+      "to": 11,
+      "line_from": 40,
+      "line_to": 40,
+      "section": [
+       "GLM-4-9B"
+      ],
+      "quote": "更多推理代码和依赖信息，请访问我们的 [github](https://github.com/THUDM/GLM-4) 。"
+     }
+    ]
+   }
+  }
+ ]
+}

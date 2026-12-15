@@ -1,0 +1,71 @@
+{
+ "identity": {
+  "model_id": "nbeerbower/Stella-mistral-nemo-12B-v2",
+  "revision": "11246cd21035faf4659e009d210662f678255b2f",
+  "developed_by": "nbeerbower",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2024-09-07"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "nbeerbower/Lyra-Gutenberg-mistral-nemo-12B",
+    "relationship": "merge"
+   },
+   {
+    "id": "nbeerbower/mistral-nemo-bophades-12B",
+    "relationship": "merge"
+   },
+   {
+    "id": "nbeerbower/mistral-nemo-gutenberg-12B-v3",
+    "relationship": "merge"
+   },
+   {
+    "id": "nbeerbower/mistral-nemo-gutenberg-12B-v4",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 12247782400,
+  "context_length": 1024000,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:32:52Z",
+  "registry_revision": "f84e8aec"
+ }
+}

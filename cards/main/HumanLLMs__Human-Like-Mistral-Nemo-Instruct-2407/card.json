@@ -1,0 +1,68 @@
+{
+ "identity": {
+  "model_id": "HumanLLMs/Human-Like-Mistral-Nemo-Instruct-2407",
+  "revision": "0ff937a2beb31b15dc07a2255ddb067300fc15a1",
+  "developed_by": "HumanLLMs",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-10-06"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "mistralai/Mistral-Nemo-Instruct-2407",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 12247782400,
+  "context_length": 1024000,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "HumanLLMs/Human-Like-DPO-Dataset"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned",
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2501.05032"
+  ],
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:17:00Z",
+  "registry_revision": "f84e8aec"
+ }
+}

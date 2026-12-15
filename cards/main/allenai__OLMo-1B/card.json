@@ -1,0 +1,65 @@
+{
+ "identity": {
+  "model_id": "allenai/OLMo-1B",
+  "revision": "344d48f1ef038097ed9471da33ddf2721e59f474",
+  "developed_by": "allenai",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-01-26"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "hf_olmo",
+  "num_parameters": 1176764416,
+  "context_length": 2048,
+  "precision": [
+   "F32"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": true,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": [
+   "allenai/dolma"
+  ],
+  "training_data_size": {
+   "value": 3000000000000,
+   "unit": "tokens"
+  },
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2402.00838"
+  ],
+  "code_repository": [
+   "https://github.com/allenai/OLMo"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T15:59:57Z",
+  "registry_revision": "f84e8aec"
+ }
+}

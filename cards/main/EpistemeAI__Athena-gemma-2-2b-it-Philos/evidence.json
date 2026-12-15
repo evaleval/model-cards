@@ -1,0 +1,318 @@
+{
+ "model_id": "EpistemeAI/Athena-gemma-2-2b-it-Philos",
+ "requested_as": "EpistemeAI/Athena-gemma-2-2b-it-Philos",
+ "revision": "b05f58efb8edcc93daba790e82ce8782f2f38810",
+ "run": {
+  "id": "2026-12-15T15-56-54Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "0614ff3c",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 75,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 4084,
+    "completion_tokens": 1080,
+    "cost": 0.00068124896,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/EpistemeAI/Athena-gemma-2-2b-it-Philos",
+   "fetched_at": "2026-12-15T16:08:05Z",
+   "status": "fetched",
+   "sha256": "9df2fc6390a5b862a9e124dc8116fb161252d00683bd938b9ad1a33eab0d1a3b",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/EpistemeAI/Athena-gemma-2-2b-it-Philos/resolve/b05f58efb8edcc93daba790e82ce8782f2f38810/config.json",
+   "fetched_at": "2026-12-15T16:08:05Z",
+   "status": "needs a login (HTTP 401)",
+   "in_sources": false
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/EpistemeAI/Athena-gemma-2-2b-it-Philos/resolve/b05f58efb8edcc93daba790e82ce8782f2f38810/README.md",
+   "fetched_at": "2026-12-15T16:08:06Z",
+   "status": "fetched, read",
+   "sha256": "e18551daf36c695778e4f9bed55946b93699f7af23313482ba804ed80071c32e",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:55Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:55Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/EpistemeAI/Athena-gemma-2-2b-it-Philos"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/EpistemeAI/Athena-gemma-2-2b-it-Philos"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/EpistemeAI/Athena-gemma-2-2b-it-Philos"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/EpistemeAI/Athena-gemma-2-2b-it-Philos"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "url": "https://huggingface.co/api/models/EpistemeAI/Athena-gemma-2-2b-it-Philos"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": null,
+   "reason": "config.json needs a login (HTTP 401), so it cannot be said whether the model has experts"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/EpistemeAI/Athena-gemma-2-2b-it-Philos"
+  },
+  "specifications.num_parameters": {
+   "filled_by": null,
+   "reason": "the Hub record has no counts of the stored tensors"
+  },
+  "specifications.context_length": {
+   "filled_by": null,
+   "reason": "config.json needs a login (HTTP 401)"
+  },
+  "specifications.precision": {
+   "filled_by": null,
+   "reason": "the Hub record has no counts of the stored tensors"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 5,
+     "to": 5,
+     "line_from": 116,
+     "line_to": 117,
+     "section": [
+      "Original Model description"
+     ],
+     "quote": "They are text-to-text, decoder-only large language models, available in English,\nwith open weights for both pre-trained variants and instruction-tuned variants.",
+     "about": "family",
+     "value": [
+      "en"
+     ],
+     "url": "https://huggingface.co/EpistemeAI/Athena-gemma-2-2b-it-Philos/blob/b05f58efb8edcc93daba790e82ce8782f2f38810/README.md?code=true#L116-L117"
+    },
+    {
+     "from": 59,
+     "to": 59,
+     "line_from": 354,
+     "line_to": 355,
+     "section": [
+      "Original Model description",
+      "Inputs and outputs"
+     ],
+     "quote": "*   **Output:** Generated English-language text in response to the input, such\n    as an answer to a question, or a summary of a document.",
+     "about": "model",
+     "value": [
+      "en"
+     ],
+     "url": "https://huggingface.co/EpistemeAI/Athena-gemma-2-2b-it-Philos/blob/b05f58efb8edcc93daba790e82ce8782f2f38810/README.md?code=true#L354-L355"
+    }
+   ],
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/EpistemeAI/Athena-gemma-2-2b-it-Philos"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/EpistemeAI/Athena-gemma-2-2b-it-Philos"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/EpistemeAI/Athena-gemma-2-2b-it-Philos"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/EpistemeAI/Athena-gemma-2-2b-it-Philos"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/EpistemeAI/Athena-gemma-2-2b-it-Philos"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/EpistemeAI/Athena-gemma-2-2b-it-Philos"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/EpistemeAI/Athena-gemma-2-2b-it-Philos"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/EpistemeAI/Athena-gemma-2-2b-it-Philos"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 2,
+     "to": 2,
+     "line_from": 111,
+     "line_to": 111,
+     "section": [
+      "Description",
+      "Gemma 2 2b instruct is the SFT fine tuned with reasoning, philosophy, science, and math dataset."
+     ],
+     "quote": "#### Gemma 2 2b instruct is the SFT fine tuned with reasoning, philosophy, science, and math dataset.",
+     "about": "model",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/EpistemeAI/Athena-gemma-2-2b-it-Philos/blob/b05f58efb8edcc93daba790e82ce8782f2f38810/README.md?code=true#L111-L111"
+    },
+    {
+     "from": 9,
+     "to": 9,
+     "line_from": 126,
+     "line_to": 126,
+     "section": [
+      "Original Model description",
+      "Training data"
+     ],
+     "quote": "Athena-Gemma 2 2b instruct was SFT tuned by EpistemeAI's own high level reasoning, how-to-code, basic, and advance python codes alpaca dataset.",
+     "about": "model",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/EpistemeAI/Athena-gemma-2-2b-it-Philos/blob/b05f58efb8edcc93daba790e82ce8782f2f38810/README.md?code=true#L126-L126"
+    }
+   ],
+   "url": "https://huggingface.co/EpistemeAI/Athena-gemma-2-2b-it-Philos/resolve/b05f58efb8edcc93daba790e82ce8782f2f38810/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 2,
+   "first": "pytorch_model-00001-of-00002.bin",
+   "url": "https://huggingface.co/api/models/EpistemeAI/Athena-gemma-2-2b-it-Philos"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/EpistemeAI/Athena-gemma-2-2b-it-Philos"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/EpistemeAI/Athena-gemma-2-2b-it-Philos"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

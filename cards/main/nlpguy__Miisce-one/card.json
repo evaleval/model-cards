@@ -1,0 +1,67 @@
+{
+ "identity": {
+  "model_id": "nlpguy/Miisce-one",
+  "revision": "c32e07ad0f4d9dcc0f0806c7b6a6dc013e0a5cfe",
+  "developed_by": "nlpguy",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2025-02-10"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "sthenno/tempesthenno-kto-0205-ckpt80",
+    "relationship": "merge"
+   },
+   {
+    "id": "sthenno/tempesthenno-nuslerp-0124",
+    "relationship": "merge"
+   },
+   {
+    "id": "sthenno/tempesthenno-ppo-ckpt40",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 14765947904,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:26:44Z",
+  "registry_revision": "f84e8aec"
+ }
+}

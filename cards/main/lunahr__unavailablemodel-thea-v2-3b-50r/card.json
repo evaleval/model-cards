@@ -1,0 +1,64 @@
+{
+ "identity": {
+  "model_id": "lunahr/unavailablemodel-thea-v2-3b-50r",
+  "revision": "8a045d803c70573d78278e323db640ab004bbc97",
+  "developed_by": "lunahr",
+  "model_type": "text-generation",
+  "license": "llama3.2",
+  "release_date": "2024-12-13"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "lunahr/Hermes-3-Llama-3.2-3B-abliterated",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": null,
+  "architecture_family": "llama",
+  "num_parameters": 3212749824,
+  "context_length": null,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "KingNish/reasoning-base-20k",
+   "lunahr/thea-name-overrides"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "manual"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:25:31Z",
+  "registry_revision": "f84e8aec"
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "identity": {
+  "model_id": "paperinstruments/Ultramarine-1-Flash",
+  "revision": "3ae53ec5a484bf09d9cbddbbf0bd5f8a72f53027",
+  "developed_by": "paperinstruments",
+  "model_type": "image-text-to-text",
+  "license": "ultramarine-1-flash-license",
+  "release_date": "2026-10-22"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "zai-org/GLM-5.3-Flash",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": null,
+  "architecture_family": "glm5_next",
+  "num_parameters": 321323031390,
+  "context_length": null,
+  "precision": [
+   "F8_E4M3",
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text",
+   "image",
+   "audio",
+   "video"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": true,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "auto"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": [
+   "https://github.com/paper-instruments/feather-train"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:37:00Z",
+  "registry_revision": "f84e8aec"
+ }
+}

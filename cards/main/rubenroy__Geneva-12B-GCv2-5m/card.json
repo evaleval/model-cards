@@ -1,0 +1,71 @@
+{
+ "identity": {
+  "model_id": "rubenroy/Geneva-12B-GCv2-5m",
+  "revision": "857f83b4043a3e28203a6b6bff19f0fad4cc1c83",
+  "developed_by": "rubenroy",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2025-02-01"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "mistralai/Mistral-Nemo-Instruct-2407",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 12247782400,
+  "context_length": 1024000,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en",
+   "fr",
+   "de",
+   "es",
+   "it",
+   "pt",
+   "ru",
+   "zh",
+   "ja"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": [
+   "rubenroy/GammaCorpus-v2-5m"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:35:08Z",
+  "registry_revision": "f84e8aec"
+ }
+}

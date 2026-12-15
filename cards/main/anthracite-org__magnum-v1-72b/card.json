@@ -1,0 +1,67 @@
+{
+ "identity": {
+  "model_id": "anthracite-org/magnum-v1-72b",
+  "revision": "c4a7165fb5c39ac4f28c19d9111752c090ff57b9",
+  "developed_by": "anthracite-org",
+  "model_type": "text-generation",
+  "license": "tongyi-qianwen",
+  "release_date": "2024-06-17"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Qwen/Qwen2-72B-Instruct",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 72706203648,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en",
+   "zh"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": {
+   "value": 55000000,
+   "unit": "tokens"
+  },
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:01:39Z",
+  "registry_revision": "f84e8aec"
+ }
+}

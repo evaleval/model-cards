@@ -1,0 +1,288 @@
+{
+ "model_id": "VAGOsolutions/SauerkrautLM-Gemma-2b",
+ "requested_as": "VAGOsolutions/SauerkrautLM-Gemma-2b",
+ "revision": "f9d5575c23da96f33ce77dea3b0776746b9469bc",
+ "run": {
+  "id": "2026-12-15T15-56-52Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "5b0f5ae7",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 150,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 5794,
+    "completion_tokens": 385,
+    "cost": 0.00064449896,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/VAGOsolutions/SauerkrautLM-Gemma-2b",
+   "fetched_at": "2026-12-15T16:48:54Z",
+   "status": "fetched",
+   "sha256": "18cef6108b87128525edbead2cdbd563d8ca6fa813d27a313d3759184d84d800",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/VAGOsolutions/SauerkrautLM-Gemma-2b/resolve/f9d5575c23da96f33ce77dea3b0776746b9469bc/config.json",
+   "fetched_at": "2026-12-15T16:48:54Z",
+   "status": "fetched",
+   "sha256": "5199070bdd2c4a124a1aee001b98fce5da0606935bb81c5b84e9282aa1b5e7b0",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/VAGOsolutions/SauerkrautLM-Gemma-2b/resolve/f9d5575c23da96f33ce77dea3b0776746b9469bc/README.md",
+   "fetched_at": "2026-12-15T16:48:54Z",
+   "status": "fetched, read",
+   "sha256": "0773886aa325867d0a081d9840283e38d71d1e79845758ec8e47392d0abe09ff",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:53Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:53Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/VAGOsolutions/SauerkrautLM-Gemma-2b"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/VAGOsolutions/SauerkrautLM-Gemma-2b"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license_name",
+   "declared_as": "other",
+   "url": "https://huggingface.co/api/models/VAGOsolutions/SauerkrautLM-Gemma-2b"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/VAGOsolutions/SauerkrautLM-Gemma-2b"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/VAGOsolutions/SauerkrautLM-Gemma-2b/resolve/f9d5575c23da96f33ce77dea3b0776746b9469bc/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/VAGOsolutions/SauerkrautLM-Gemma-2b"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/VAGOsolutions/SauerkrautLM-Gemma-2b"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/VAGOsolutions/SauerkrautLM-Gemma-2b/resolve/f9d5575c23da96f33ce77dea3b0776746b9469bc/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/VAGOsolutions/SauerkrautLM-Gemma-2b"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 35,
+     "to": 35,
+     "line_from": 51,
+     "line_to": 51,
+     "section": [
+      "Table of Contents",
+      "Model Details"
+     ],
+     "quote": "- **Language(s):** German, English",
+     "about": "model",
+     "value": [
+      "de",
+      "en"
+     ],
+     "url": "https://huggingface.co/VAGOsolutions/SauerkrautLM-Gemma-2b/blob/f9d5575c23da96f33ce77dea3b0776746b9469bc/README.md?code=true#L51-L51"
+    }
+   ],
+   "metadata_codes": [
+    "de",
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/VAGOsolutions/SauerkrautLM-Gemma-2b"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/VAGOsolutions/SauerkrautLM-Gemma-2b"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/VAGOsolutions/SauerkrautLM-Gemma-2b"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/VAGOsolutions/SauerkrautLM-Gemma-2b"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/VAGOsolutions/SauerkrautLM-Gemma-2b"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/VAGOsolutions/SauerkrautLM-Gemma-2b"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 8,
+     "to": 8,
+     "line_from": 26,
+     "line_to": 26,
+     "section": [
+      "VAGO solutions SauerkrautLM-Gemma-2b (alpha)"
+     ],
+     "quote": "- Fintuned with **SFT**",
+     "about": "model",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/VAGOsolutions/SauerkrautLM-Gemma-2b/blob/f9d5575c23da96f33ce77dea3b0776746b9469bc/README.md?code=true#L26-L26"
+    }
+   ],
+   "url": "https://huggingface.co/VAGOsolutions/SauerkrautLM-Gemma-2b/resolve/f9d5575c23da96f33ce77dea3b0776746b9469bc/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 2,
+   "first": "model-00001-of-00002.safetensors",
+   "url": "https://huggingface.co/api/models/VAGOsolutions/SauerkrautLM-Gemma-2b"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/VAGOsolutions/SauerkrautLM-Gemma-2b"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/VAGOsolutions/SauerkrautLM-Gemma-2b"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

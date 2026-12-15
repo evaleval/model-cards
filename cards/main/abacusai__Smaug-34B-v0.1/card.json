@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "abacusai/Smaug-34B-v0.1",
+  "revision": "7701f9c9de8a5b0e0d36d3db207e99028d9734d0",
+  "developed_by": "abacusai",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-01-25"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "jondurbin/bagel-34b-v0.2",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 34388917248,
+  "context_length": 200000,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2402.13228"
+  ],
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T15:59:19Z",
+  "registry_revision": "f84e8aec"
+ }
+}

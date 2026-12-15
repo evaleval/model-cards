@@ -1,0 +1,272 @@
+{
+ "model_id": "dphn/dolphin-2.9.3-Yi-1.5-34B-32k",
+ "requested_as": "dphn/dolphin-2.9.3-Yi-1.5-34B-32k",
+ "revision": "ff4eee6438194a670a95dff3118b5231eb568610",
+ "run": {
+  "id": "2026-12-15T15-56-48Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "2e94549c",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 74,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 7887,
+    "completion_tokens": 2419,
+    "cost": 0.00144760896,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/dphn/dolphin-2.9.3-Yi-1.5-34B-32k",
+   "fetched_at": "2026-12-15T16:07:43Z",
+   "status": "fetched",
+   "sha256": "c87a82ff6abcf6df78fdef3adf5fcc415830ed77c86865180c5db06b4c51c778",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/dphn/dolphin-2.9.3-Yi-1.5-34B-32k/resolve/ff4eee6438194a670a95dff3118b5231eb568610/config.json",
+   "fetched_at": "2026-12-15T16:07:44Z",
+   "status": "fetched",
+   "sha256": "c9b4439d2f9041c88b16dfe2a178a06b0007fd659847540b63073beb023d92d9",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/dphn/dolphin-2.9.3-Yi-1.5-34B-32k/resolve/ff4eee6438194a670a95dff3118b5231eb568610/README.md",
+   "fetched_at": "2026-12-15T16:07:44Z",
+   "status": "fetched, read",
+   "sha256": "098421cf87edf4fc13d5d0c7c787770b12b68517496f5cbfdcae0881b51ea28d",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:49Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:49Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/dphn/dolphin-2.9.3-Yi-1.5-34B-32k"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/dphn/dolphin-2.9.3-Yi-1.5-34B-32k"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/dphn/dolphin-2.9.3-Yi-1.5-34B-32k"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/dphn/dolphin-2.9.3-Yi-1.5-34B-32k"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model",
+   "declared_but_not_listed": [
+    "01-ai/Yi-1.5-34B-32k"
+   ]
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/dphn/dolphin-2.9.3-Yi-1.5-34B-32k/resolve/ff4eee6438194a670a95dff3118b5231eb568610/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/dphn/dolphin-2.9.3-Yi-1.5-34B-32k"
+  },
+  "specifications.num_parameters": {
+   "filled_by": null,
+   "reason": "the Hub record has no counts of the stored tensors"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/dphn/dolphin-2.9.3-Yi-1.5-34B-32k/resolve/ff4eee6438194a670a95dff3118b5231eb568610/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": null,
+   "reason": "the Hub record has no counts of the stored tensors"
+  },
+  "specifications.languages": {
+   "filled_by": null,
+   "reason": "neither the metadata nor the text of the README names a language for this model"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/dphn/dolphin-2.9.3-Yi-1.5-34B-32k"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/dphn/dolphin-2.9.3-Yi-1.5-34B-32k"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/dphn/dolphin-2.9.3-Yi-1.5-34B-32k"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/dphn/dolphin-2.9.3-Yi-1.5-34B-32k"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/dphn/dolphin-2.9.3-Yi-1.5-34B-32k"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/dphn/dolphin-2.9.3-Yi-1.5-34B-32k"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/dphn/dolphin-2.9.3-Yi-1.5-34B-32k"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/dphn/dolphin-2.9.3-Yi-1.5-34B-32k"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 29,
+     "to": 29,
+     "line_from": 64,
+     "line_to": 471,
+     "section": [
+      "Dolphin 2.9.3 Yi 1.5 34b 32k 🐬",
+      "Training"
+     ],
+     "quote": "```yaml\nbase_model: 01-ai/Yi-1.5-34B-32k\nmodel_type: LlamaForCausalLM\ntokenizer_type: LlamaTokenizer\ntrust_remote_code: true\n\n# load_in_8bit: false\nload_in_4bit: true\n# strict: false\n\nadapter: qlora\nlora_modules_to_save: [embed_tokens, lm_head]\n\nlora_r: 32\nlora_alpha: 16\nlora_dropout: 0.05\nlora_target_linear: false\nlora_fan_in_fan_out:\n\ndatasets:\n  - path: /workspace/datasets/dolphin-2.9.3/dolphin201-sharegpt2.jsonl\n    type: sharegpt\n    conversation: chatml\n  - path: /workspace/datasets/dolphin-2.9.3/SystemChat_filtered_sharegpt.jsonl\n    type: sharegpt\n    conversation: chatml\n  - path: /workspace/datasets/dolphin-2.9.3/SystemChat_multilingual_sharegpt.jsonl\n    type: sharegpt\n    conversation: chatml\n  - path: /workspace/datasets/dolphin-2.9.3/dolphin-coder-translate-sharegpt2.jsonl\n    type: sharegpt\n    conversation: chatml\n  - path: /workspace/datasets/dolphin-2.9.3/dolphin-coder-codegen-sharegpt2.jsonl\n    type: sharegpt\n    conversation: chatml\n  - path: /workspace/datasets/dolphin-2.9.3/m-a-p_Code-Feedback-sharegpt-unfiltered.jsonl\n    type: sharegpt\n    conversation: chatml\n  - path: /workspace/datasets/dolphin-2.9.3/m-a-p_CodeFeedback-Filtered-Instruction-sharegpt-unfiltered.jsonl\n    type: sharegpt\n    conversation: chatml\n  - path: /workspace/datasets/dolphin-2.9.3/not_samantha_norefusals.jsonl\n    type: sharegpt\n    conversation: chatml\n  - path: /workspace/datasets/dolphin-2.9.3/Orca-Math-resort-unfiltered.jsonl\n    type: sharegpt\n    conversation: chatml\n  - path: /workspace/datasets/dolphin-2.9.3/agent_instruct_react_unfiltered.jsonl\n    type: sharegpt  \n    conversation: chatml\n  - path: /workspace/datasets/dolphin-2.9.3/toolbench_instruct_j1s1_3k_unfiltered.jsonl\n    type: sharegpt  \n    conversation: chatml\n  - path: /workspace/datasets/dolphin-2.9.3/toolbench_negative_unfiltered.jsonl\n    type: sharegpt\n    conversation: chatml\n  - path: /workspace/datasets/dolphin-2.9.3/toolbench_react_10p_unfiltered.jsonl\n    type: sharegpt\n    conversation: chatml\n  - path: /workspace/datasets/dolphin-2.9.3/toolbench_tflan_cot_30p_unfiltered.jsonl\n    type: sharegpt\n    conversation: chatml\n  - path: /workspace/datasets/dolphin-2.9.3/openhermes200k_unfiltered.jsonl\n    type: sharegpt \n    conversation: chatml\n\nchat_template: chatml\n\ndataset_prepared_path: dolphin-2.9.3-yi34b-prepared\nval_set_size: 0.01\noutput_dir: ./dolphin-2.9.3-out\n\nsequence_len: 8192\nsample_packing: true\npad_to_sequence_len: true\n\nwandb_project: dolphin-2.9.3-yi-1.5-34b\nwandb_watch:\nwandb_run_id:\nwandb_log_model:\n\ngradient_accumulation_steps: 8\nmicro_batch_size: 1\nnum_epochs: 3\noptimizer: adamw_8bit\nlr_scheduler: cosine\nlearning_rate: 1e-5\n\ntrain_on_inputs: false\ngroup_by_length: false\nbf16: auto\nfp16:\ntf32: false\n\ngradient_checkpointing: true\ngradient_checkpointing_kwargs:\n  use_reentrant: false\nearly_stopping_patience:\nlogging_steps: 1\nxformers_attention:\nflash_attention: true\n\nwarmup_steps: 10\n# evals_per_epoch: 4\neval_table_size:\nsaves_per_epoch: 4\nsave_total_limit: 2\nsave_steps:\ndebug:\ndeepspeed: /workspace/axolotl/deepspeed_configs/zero3_bf16.json\nweight_decay: 0.05\nfsdp:\nfsdp_config:\nspecial_tokens:\n  bos_token: \"<|startoftext|>\"\n  eos_token: \"<|im_end|>\"\n  pad_token: \"<unk>\"\n  unk_token: \"<unk>\"\ntokens:\n  - \"<|im_start|>\"\n\n#unfrozen_parameters:\nlora_target_modules:\n  # input_layernorm layers\n  # - model.layers.0.input_layernorm\n  # - model.layers.1.input_layernorm\n  # - model.layers.2.input_layernorm\n  # - model.layers.3.input_layernorm\n  # - model.layers.4.input_layernorm\n  # - model.layers.5.input_layernorm\n  # - model.layers.6.input_layernorm\n  # - model.layers.7.input_layernorm\n  # - model.layers.8.input_layernorm\n  # - model.layers.9.input_layernorm\n  # - model.layers.10.input_layernorm\n  # - model.layers.11.input_layernorm\n  # - model.layers.12.input_layernorm\n  # - model.layers.13.input_layernorm\n  # - model.layers.14.input_layernorm\n  # - model.layers.15.input_layernorm\n  # - model.layers.16.input_layernorm\n  # - model.layers.17.input_layernorm\n  # - model.layers.18.input_layernorm\n  # - model.layers.19.input_layernorm\n  # - model.layers.20.input_layernorm\n  # - model.layers.21.input_layernorm\n  # - model.layers.22.input_layernorm\n  # - model.layers.23.input_layernorm\n  # - model.layers.24.input_layernorm\n  # - model.layers.25.input_layernorm\n  # - model.layers.26.input_layernorm\n  # - model.layers.27.input_layernorm\n  # - model.layers.28.input_layernorm\n  # - model.layers.29.input_layernorm\n  - lm_head\n  # mlp.down_proj layers\n  - model.layers.44.mlp.down_proj\n  - model.layers.45.mlp.down_proj\n  - model.layers.46.mlp.down_proj\n  - model.layers.47.mlp.down_proj\n  - model.layers.43.mlp.down_proj\n  - model.layers.48.mlp.down_proj\n  - model.layers.49.mlp.down_proj\n  - model.layers.42.mlp.down_proj\n  - model.layers.50.mlp.down_proj\n  - model.layers.41.mlp.down_proj\n  - model.layers.51.mlp.down_proj\n  - model.layers.52.mlp.down_proj\n  - model.layers.39.mlp.down_proj\n  - model.layers.40.mlp.down_proj\n  - model.layers.53.mlp.down_proj\n  - model.layers.54.mlp.down_proj\n  - model.layers.38.mlp.down_proj\n  - model.layers.56.mlp.down_proj\n  - model.layers.55.mlp.down_proj\n  - model.layers.37.mlp.down_proj\n  - model.layers.36.mlp.down_proj\n  - model.layers.57.mlp.down_proj\n  - model.layers.35.mlp.down_proj\n  - model.layers.12.mlp.down_proj\n  - model.layers.13.mlp.down_proj\n  - model.layers.16.mlp.down_proj\n  - model.layers.14.mlp.down_proj\n  - model.layers.11.mlp.down_proj\n  - model.layers.34.mlp.down_proj\n  - model.layers.17.mlp.down_proj\n  # mlp.gate_proj layers\n  - model.layers.57.mlp.gate_proj\n  - model.layers.58.mlp.gate_proj\n  - model.layers.56.mlp.gate_proj\n  - model.layers.55.mlp.gate_proj\n  - model.layers.54.mlp.gate_proj\n  - model.layers.35.mlp.gate_proj\n  - model.layers.34.mlp.gate_proj\n  - model.layers.53.mlp.gate_proj\n  - model.layers.26.mlp.gate_proj\n  - model.layers.52.mlp.gate_proj\n  - model.layers.25.mlp.gate_proj\n  - model.layers.33.mlp.gate_proj\n  - model.layers.51.mlp.gate_proj\n  - model.layers.18.mlp.gate_proj\n  - model.layers.32.mlp.gate_proj\n  - model.layers.36.mlp.gate_proj\n  - model.layers.24.mlp.gate_proj\n  - model.layers.17.mlp.gate_proj\n  - model.layers.23.mlp.gate_proj\n  - model.layers.31.mlp.gate_proj\n  - model.layers.50.mlp.gate_proj\n  - model.layers.19.mlp.gate_proj\n  - model.layers.15.mlp.gate_proj\n  - model.layers.27.mlp.gate_proj\n  - model.layers.37.mlp.gate_proj\n  - model.layers.14.mlp.gate_proj\n  - model.layers.39.mlp.gate_proj\n  - model.layers.11.mlp.gate_proj\n  - model.layers.29.mlp.gate_proj\n  - model.layers.28.mlp.gate_proj\n  # mlp.up_proj layers\n  - model.layers.21.mlp.up_proj\n  - model.layers.48.mlp.up_proj\n  - model.layers.49.mlp.up_proj\n  - model.layers.24.mlp.up_proj\n  - model.layers.47.mlp.up_proj\n  - model.layers.25.mlp.up_proj\n  - model.layers.23.mlp.up_proj\n  - model.layers.50.mlp.up_proj\n  - model.layers.14.mlp.up_proj\n  - model.layers.46.mlp.up_proj\n  - model.layers.26.mlp.up_proj\n  - model.layers.27.mlp.up_proj\n  - model.layers.20.mlp.up_proj\n  - model.layers.13.mlp.up_proj\n  - model.layers.51.mlp.up_proj\n  - model.layers.28.mlp.up_proj\n  - model.layers.45.mlp.up_proj\n  - model.layers.22.mlp.up_proj\n  - model.layers.52.mlp.up_proj\n  - model.layers.12.mlp.up_proj\n  - model.layers.29.mlp.up_proj\n  - model.layers.44.mlp.up_proj\n  - model.layers.53.mlp.up_proj\n  - model.layers.11.mlp.up_proj\n  - model.layers.42.mlp.up_proj\n  - model.layers.30.mlp.up_proj\n  - model.layers.43.mlp.up_proj\n  - model.layers.19.mlp.up_proj\n  - model.layers.54.mlp.up_proj\n  - model.layers.40.mlp.up_proj\n  - model.embed_tokens\n  # model.norm layers\n  # post_attention_layernorm layers\n  # - model.layers.0.post_attention_layernorm\n  # - model.layers.1.post_attention_layernorm\n  # - model.layers.2.post_attention_layernorm\n  # - model.layers.3.post_attention_layernorm\n  # - model.layers.4.post_attention_layernorm\n  # - model.layers.5.post_attention_layernorm\n  # - model.layers.6.post_attention_layernorm\n  # - model.layers.7.post_attention_layernorm\n  # - model.layers.8.post_attention_layernorm\n  # - model.layers.9.post_attention_layernorm\n  # - model.layers.10.post_attention_layernorm\n  # - model.layers.11.post_attention_layernorm\n  # - model.layers.12.post_attention_layernorm\n  # - model.layers.13.post_attention_layernorm\n  # - model.layers.14.post_attention_layernorm\n  # - model.layers.15.post_attention_layernorm\n  # - model.layers.16.post_attention_layernorm\n  # - model.layers.17.post_attention_layernorm\n  # - model.layers.18.post_attention_layernorm\n  # - model.layers.19.post_attention_layernorm\n  # - model.layers.20.post_attention_layernorm\n  # - model.layers.21.post_attention_layernorm\n  # - model.layers.22.post_attention_layernorm\n  # - model.layers.23.post_attention_layernorm\n  # - model.layers.24.post_attention_layernorm\n  # - model.layers.25.post_attention_layernorm\n  # - model.layers.26.post_attention_layernorm\n  # - model.layers.27.post_attention_layernorm\n  # - model.layers.28.post_attention_layernorm\n  # - model.layers.29.post_attention_layernorm\n  # self_attn.k_proj layers\n  - model.layers.55.self_attn.k_proj\n  - model.layers.51.self_attn.k_proj\n  - model.layers.53.self_attn.k_proj\n  - model.layers.56.self_attn.k_proj\n  - model.layers.54.self_attn.k_proj\n  - model.layers.57.self_attn.k_proj\n  - model.layers.52.self_attn.k_proj\n  - model.layers.59.self_attn.k_proj\n  - model.layers.49.self_attn.k_proj\n  - model.layers.48.self_attn.k_proj\n  - model.layers.47.self_attn.k_proj\n  - model.layers.41.self_attn.k_proj\n  - model.layers.58.self_attn.k_proj\n  - model.layers.40.self_attn.k_proj\n  - model.layers.46.self_attn.k_proj\n  - model.layers.44.self_attn.k_proj\n  - model.layers.50.self_attn.k_proj\n  - model.layers.43.self_attn.k_proj\n  - model.layers.39.self_attn.k_proj\n  - model.layers.42.self_attn.k_proj\n  - model.layers.45.self_attn.k_proj\n  - model.layers.33.self_attn.k_proj\n  - model.layers.37.self_attn.k_proj\n  - model.layers.17.self_attn.k_proj\n  - model.layers.24.self_attn.k_proj\n  - model.layers.21.self_attn.k_proj\n  - model.layers.25.self_attn.k_proj\n  - model.layers.23.self_attn.k_proj\n  - model.layers.35.self_attn.k_proj\n  - model.layers.20.self_attn.k_proj\n  # self_attn.o_proj layers\n  - model.layers.53.self_attn.o_proj\n  - model.layers.55.self_attn.o_proj\n  - model.layers.54.self_attn.o_proj\n  - model.layers.42.self_attn.o_proj\n  - model.layers.52.self_attn.o_proj\n  - model.layers.51.self_attn.o_proj\n  - model.layers.50.self_attn.o_proj\n  - model.layers.1.self_attn.o_proj\n  - model.layers.40.self_attn.o_proj\n  - model.layers.37.self_attn.o_proj\n  - model.layers.34.self_attn.o_proj\n  - model.layers.36.self_attn.o_proj\n  - model.layers.41.self_attn.o_proj\n  - model.layers.35.self_attn.o_proj\n  - model.layers.46.self_attn.o_proj\n  - model.layers.27.self_attn.o_proj\n  - model.layers.33.self_attn.o_proj\n  - model.layers.30.self_attn.o_proj\n  - model.layers.43.self_attn.o_proj\n  - model.layers.39.self_attn.o_proj\n  - model.layers.17.self_attn.o_proj\n  - model.layers.28.self_attn.o_proj\n  - model.layers.48.self_attn.o_proj\n  - model.layers.31.self_attn.o_proj\n  - model.layers.29.self_attn.o_proj\n  - model.layers.38.self_attn.o_proj\n  - model.layers.47.self_attn.o_proj\n  - model.layers.56.self_attn.o_proj\n  - model.layers.32.self_attn.o_proj\n  - model.layers.4.self_attn.o_proj\n  # self_attn.q_proj layers\n  - model.layers.1.self_attn.q_proj\n  - model.layers.3.self_attn.q_proj\n  - model.layers.4.self_attn.q_proj\n  - model.layers.5.self_attn.q_proj\n  - model.layers.2.self_attn.q_proj\n  - model.layers.0.self_attn.q_proj\n  - model.layers.6.self_attn.q_proj\n  - model.layers.8.self_attn.q_proj\n  - model.layers.7.self_attn.q_proj\n  - model.layers.10.self_attn.q_proj\n  - model.layers.36.self_attn.q_proj\n  - model.layers.11.self_attn.q_proj\n  - model.layers.9.self_attn.q_proj\n  - model.layers.35.self_attn.q_proj\n  - model.layers.28.self_attn.q_proj\n  - model.layers.34.self_attn.q_proj\n  - model.layers.27.self_attn.q_proj\n  - model.layers.14.self_attn.q_proj\n  - model.layers.29.self_attn.q_proj\n  - model.layers.12.self_attn.q_proj\n  - model.layers.33.self_attn.q_proj\n  - model.layers.30.self_attn.q_proj\n  - model.layers.24.self_attn.q_proj\n  - model.layers.32.self_attn.q_proj\n  - model.layers.37.self_attn.q_proj\n  - model.layers.20.self_attn.q_proj\n  - model.layers.15.self_attn.q_proj\n  - model.layers.16.self_attn.q_proj\n  - model.layers.26.self_attn.q_proj\n  - model.layers.31.self_attn.q_proj\n  # self_attn.v_proj layers\n  - model.layers.7.self_attn.v_proj\n  - model.layers.8.self_attn.v_proj\n  - model.layers.9.self_attn.v_proj\n  - model.layers.10.self_attn.v_proj\n  - model.layers.12.self_attn.v_proj\n  - model.layers.13.self_attn.v_proj\n  - model.layers.14.self_attn.v_proj\n  - model.layers.15.self_attn.v_proj\n  - model.layers.16.self_attn.v_proj\n  - model.layers.17.self_attn.v_proj\n  - model.layers.21.self_attn.v_proj\n  - model.layers.23.self_attn.v_proj\n  - model.layers.39.self_attn.v_proj\n  - model.layers.46.self_attn.v_proj\n  - model.layers.48.self_attn.v_proj\n  - model.layers.49.self_attn.v_proj\n  - model.layers.51.self_attn.v_proj\n  - model.layers.52.self_attn.v_proj\n  - model.layers.53.self_attn.v_proj\n  - model.layers.54.self_attn.v_proj\n  - model.layers.55.self_attn.v_proj\n  - model.layers.56.self_attn.v_proj\n  - model.layers.22.self_attn.v_proj\n  - model.layers.18.self_attn.v_proj\n  - model.layers.50.self_attn.v_proj\n  - model.layers.47.self_attn.v_proj\n  - model.layers.44.self_attn.v_proj\n  - model.layers.45.self_attn.v_proj\n  - model.layers.57.self_attn.v_proj\n  - model.layers.41.self_attn.v_proj\n  \n\n```",
+     "about": "model",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/dphn/dolphin-2.9.3-Yi-1.5-34B-32k/blob/ff4eee6438194a670a95dff3118b5231eb568610/README.md?code=true#L64-L471"
+    }
+   ],
+   "url": "https://huggingface.co/dphn/dolphin-2.9.3-Yi-1.5-34B-32k/resolve/ff4eee6438194a670a95dff3118b5231eb568610/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 15,
+   "first": "pytorch_model-00001-of-00015.bin",
+   "url": "https://huggingface.co/api/models/dphn/dolphin-2.9.3-Yi-1.5-34B-32k"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/dphn/dolphin-2.9.3-Yi-1.5-34B-32k"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/dphn/dolphin-2.9.3-Yi-1.5-34B-32k"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

@@ -1,0 +1,335 @@
+{
+ "model_id": "EpistemeAI2/Fireball-Alpaca-Llama3.1.03-8B-Philos",
+ "requested_as": "EpistemeAI2/Fireball-Alpaca-Llama3.1.03-8B-Philos",
+ "revision": "4df2c3ca218690ab60bc323d3ba0f9c3a1bad8e4",
+ "run": {
+  "id": "2026-12-15T15-56-46Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "88095542",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 127,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 5275,
+    "completion_tokens": 9454,
+    "cost": 0.00324775528,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/EpistemeAI2/Fireball-Alpaca-Llama3.1.03-8B-Philos",
+   "fetched_at": "2026-12-15T16:08:23Z",
+   "status": "fetched",
+   "sha256": "65004d936c1a2dcca26d3d7cb6ef15f1652f3eb0063543a02edf102c2584a225",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/EpistemeAI2/Fireball-Alpaca-Llama3.1.03-8B-Philos/resolve/4df2c3ca218690ab60bc323d3ba0f9c3a1bad8e4/config.json",
+   "fetched_at": "2026-12-15T16:08:23Z",
+   "status": "needs a login (HTTP 401)",
+   "in_sources": false
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/EpistemeAI2/Fireball-Alpaca-Llama3.1.03-8B-Philos/resolve/4df2c3ca218690ab60bc323d3ba0f9c3a1bad8e4/README.md",
+   "fetched_at": "2026-12-15T16:08:23Z",
+   "status": "fetched, read",
+   "sha256": "02d83341b7b704b26d627e5a4a5d5ca1d70940d13c656c91c0b28a21fe0d513f",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:47Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:47Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/EpistemeAI2/Fireball-Alpaca-Llama3.1.03-8B-Philos"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/EpistemeAI2/Fireball-Alpaca-Llama3.1.03-8B-Philos"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/EpistemeAI2/Fireball-Alpaca-Llama3.1.03-8B-Philos"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/EpistemeAI2/Fireball-Alpaca-Llama3.1.03-8B-Philos"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model",
+   "declared_but_not_listed": [
+    "unsloth/meta-llama-3.1-8b-instruct-bnb-4bit"
+   ]
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": null,
+   "reason": "config.json needs a login (HTTP 401), so it cannot be said whether the model has experts"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/EpistemeAI2/Fireball-Alpaca-Llama3.1.03-8B-Philos"
+  },
+  "specifications.num_parameters": {
+   "filled_by": null,
+   "reason": "the Hub record has no counts of the stored tensors"
+  },
+  "specifications.context_length": {
+   "filled_by": null,
+   "reason": "config.json needs a login (HTTP 401)"
+  },
+  "specifications.precision": {
+   "filled_by": null,
+   "reason": "the Hub record has no counts of the stored tensors"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 12,
+     "to": 12,
+     "line_from": 97,
+     "line_to": 97,
+     "section": [
+      "Original Model card"
+     ],
+     "quote": "**Supported languages:** English, German, French, Italian, Portuguese, Hindi, Spanish, and Thai.",
+     "about": "family",
+     "value": [
+      "en",
+      "de",
+      "fr",
+      "it",
+      "pt",
+      "hi",
+      "es",
+      "th"
+     ],
+     "url": "https://huggingface.co/EpistemeAI2/Fireball-Alpaca-Llama3.1.03-8B-Philos/blob/4df2c3ca218690ab60bc323d3ba0f9c3a1bad8e4/README.md?code=true#L97-L97"
+    }
+   ],
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/EpistemeAI2/Fireball-Alpaca-Llama3.1.03-8B-Philos"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/EpistemeAI2/Fireball-Alpaca-Llama3.1.03-8B-Philos"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/EpistemeAI2/Fireball-Alpaca-Llama3.1.03-8B-Philos"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/EpistemeAI2/Fireball-Alpaca-Llama3.1.03-8B-Philos"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/EpistemeAI2/Fireball-Alpaca-Llama3.1.03-8B-Philos"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/EpistemeAI2/Fireball-Alpaca-Llama3.1.03-8B-Philos"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/EpistemeAI2/Fireball-Alpaca-Llama3.1.03-8B-Philos"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": true,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/EpistemeAI2/Fireball-Alpaca-Llama3.1.03-8B-Philos"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model. What it states about a base model does not count",
+   "about_a_base_model": [
+    {
+     "from": 9,
+     "to": 9,
+     "line_from": 50,
+     "line_to": 69,
+     "section": [
+      "Original Model card"
+     ],
+     "quote": "<tr>\n   <td rowspan=\"3\" >Llama 3.1 (text only)\n   </td>\n   <td rowspan=\"3\" >A new mix of publicly available online data.\n   </td>\n   <td>8B\n   </td>\n   <td>Multilingual Text\n   </td>\n   <td>Multilingual Text and code\n   </td>\n   <td>128k\n   </td>\n   <td>Yes\n   </td>\n   <td rowspan=\"3\" >15T+\n   </td>\n   <td rowspan=\"3\" >December 2023\n   </td>\n  </tr>",
+     "words": "15T+",
+     "bound": "+",
+     "about": "base",
+     "value": {
+      "value": 15000000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/EpistemeAI2/Fireball-Alpaca-Llama3.1.03-8B-Philos/blob/4df2c3ca218690ab60bc323d3ba0f9c3a1bad8e4/README.md?code=true#L50-L69"
+    }
+   ]
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model. What it states about a base model does not count. The README speaks of a cutoff, so the chat template does not count",
+   "about_a_base_model": [
+    {
+     "from": 9,
+     "to": 9,
+     "line_from": 50,
+     "line_to": 69,
+     "section": [
+      "Original Model card"
+     ],
+     "quote": "<tr>\n   <td rowspan=\"3\" >Llama 3.1 (text only)\n   </td>\n   <td rowspan=\"3\" >A new mix of publicly available online data.\n   </td>\n   <td>8B\n   </td>\n   <td>Multilingual Text\n   </td>\n   <td>Multilingual Text and code\n   </td>\n   <td>128k\n   </td>\n   <td>Yes\n   </td>\n   <td rowspan=\"3\" >15T+\n   </td>\n   <td rowspan=\"3\" >December 2023\n   </td>\n  </tr>",
+     "words": "December 2023",
+     "about": "base",
+     "value": "2023-12",
+     "url": "https://huggingface.co/EpistemeAI2/Fireball-Alpaca-Llama3.1.03-8B-Philos/blob/4df2c3ca218690ab60bc323d3ba0f9c3a1bad8e4/README.md?code=true#L50-L69"
+    }
+   ],
+   "chat_template": {
+    "value": null,
+    "filled_by": null,
+    "reason": "the chat template names a cutoff, but it could not be compared with the base model unsloth/meta-llama-3.1-8b-instruct-bnb-4bit",
+    "line": "cutting knowledge date: december 2023"
+   }
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 7,
+     "to": 7,
+     "line_from": 25,
+     "line_to": 26,
+     "section": [
+      "Original Model card"
+     ],
+     "quote": "**SFT Supervised Fine tuning**:\nSupervised fine tuning with synthetic dataset of philosophy, math, coding and various topics with 3 epochs with update dataset.",
+     "about": "model",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/EpistemeAI2/Fireball-Alpaca-Llama3.1.03-8B-Philos/blob/4df2c3ca218690ab60bc323d3ba0f9c3a1bad8e4/README.md?code=true#L25-L26"
+    }
+   ],
+   "url": "https://huggingface.co/EpistemeAI2/Fireball-Alpaca-Llama3.1.03-8B-Philos/resolve/4df2c3ca218690ab60bc323d3ba0f9c3a1bad8e4/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 4,
+   "first": "pytorch_model-00001-of-00004.bin",
+   "url": "https://huggingface.co/api/models/EpistemeAI2/Fireball-Alpaca-Llama3.1.03-8B-Philos"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/EpistemeAI2/Fireball-Alpaca-Llama3.1.03-8B-Philos"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/EpistemeAI2/Fireball-Alpaca-Llama3.1.03-8B-Philos"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

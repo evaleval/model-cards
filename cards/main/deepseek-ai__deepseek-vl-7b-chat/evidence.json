@@ -1,0 +1,336 @@
+{
+ "model_id": "deepseek-ai/deepseek-vl-7b-chat",
+ "requested_as": "deepseek-ai/deepseek-vl-7b-chat",
+ "revision": "6f16f00805f45b5249f709ce21820122eeb43556",
+ "run": {
+  "id": "2026-12-15T15-56-44Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "0028912f",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 27,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 2316,
+    "completion_tokens": 1184,
+    "cost": 0.00053856096,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl-7b-chat",
+   "fetched_at": "2026-12-15T16:04:52Z",
+   "status": "fetched",
+   "sha256": "a7d257738a43c46ed24b1b2af1bca35a99a8efb5cd13dbcb1dfe9274ee115898",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/deepseek-ai/deepseek-vl-7b-chat/resolve/6f16f00805f45b5249f709ce21820122eeb43556/config.json",
+   "fetched_at": "2026-12-15T16:04:53Z",
+   "status": "fetched",
+   "sha256": "3278cf13c1228736130f3d4c5064303423cd5f8303daf57b722e5fe8447adfd7",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/deepseek-ai/deepseek-vl-7b-chat/resolve/6f16f00805f45b5249f709ce21820122eeb43556/README.md",
+   "fetched_at": "2026-12-15T16:04:53Z",
+   "status": "fetched, read",
+   "sha256": "4202c9619528415ccfa2c7abfc8bebeed9079bf184172aa459455723c87e9fe7",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2403.05525.txt",
+   "url": "https://arxiv.org/abs/2403.05525",
+   "status": "names the model",
+   "sha256_of_pdf": "09e6a250407a046b156a0f97c81ac681b57983d89c8287ccdc77d51e379692b9",
+   "fetched_at": "2026-12-15T16:05:00Z",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:45Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:45Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl-7b-chat"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl-7b-chat"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license_name",
+   "declared_as": "other",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl-7b-chat"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl-7b-chat"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/deepseek-ai/deepseek-vl-7b-chat/resolve/6f16f00805f45b5249f709ce21820122eeb43556/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl-7b-chat"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl-7b-chat"
+  },
+  "specifications.context_length": {
+   "filled_by": null,
+   "reason": "config.json has no context key"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl-7b-chat"
+  },
+  "specifications.languages": {
+   "filled_by": null,
+   "reason": "neither the metadata nor the text of the README names a language for this model"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl-7b-chat"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl-7b-chat"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl-7b-chat"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "image": [
+     "task image-text-to-text",
+     "config.json"
+    ],
+    "text": [
+     "task image-text-to-text"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl-7b-chat"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl-7b-chat"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model. What it states about a base model does not count",
+   "about_a_base_model": [
+    {
+     "from": 9,
+     "to": 9,
+     "line_from": 23,
+     "line_to": 24,
+     "section": [
+      "1. Introduction",
+      "2. Model Summary"
+     ],
+     "quote": "DeepSeek-VL-7b-base uses the [SigLIP-L](https://huggingface.co/timm/ViT-L-16-SigLIP-384) and [SAM-B](https://huggingface.co/facebook/sam-vit-base) as the hybrid vision encoder supporting 1024 x 1024 image input \nand is constructed based on the DeepSeek-LLM-7b-base which is trained on an approximate corpus of 2T text tokens.",
+     "words": "2T",
+     "about": "base",
+     "value": {
+      "value": 2000000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/deepseek-ai/deepseek-vl-7b-chat/blob/6f16f00805f45b5249f709ce21820122eeb43556/README.md?code=true#L23-L24"
+    },
+    {
+     "from": 10,
+     "to": 10,
+     "line_from": 24,
+     "line_to": 24,
+     "section": [
+      "1. Introduction",
+      "2. Model Summary"
+     ],
+     "quote": "The whole DeepSeek-VL-7b-base model is finally trained around 400B vision-language tokens.",
+     "words": "400B",
+     "bound": "around",
+     "about": "base",
+     "value": {
+      "value": 400000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/deepseek-ai/deepseek-vl-7b-chat/blob/6f16f00805f45b5249f709ce21820122eeb43556/README.md?code=true#L24-L24"
+    }
+   ]
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 11,
+     "to": 11,
+     "line_from": 25,
+     "line_to": 25,
+     "section": [
+      "1. Introduction",
+      "2. Model Summary"
+     ],
+     "quote": "DeekSeel-VL-7b-chat is an instructed version based on [DeepSeek-VL-7b-base](https://huggingface.co/deepseek-ai/deepseek-vl-7b-base).",
+     "about": "model",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/deepseek-ai/deepseek-vl-7b-chat/blob/6f16f00805f45b5249f709ce21820122eeb43556/README.md?code=true#L25-L25"
+    }
+   ],
+   "url": "https://huggingface.co/deepseek-ai/deepseek-vl-7b-chat/resolve/6f16f00805f45b5249f709ce21820122eeb43556/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 3,
+   "first": "model-00001-of-00003.safetensors",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl-7b-chat"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl-7b-chat"
+  },
+  "links.tech_report": {
+   "filled_by": "checked",
+   "papers": [
+    {
+     "arxiv_id": "2403.05525",
+     "url": "https://arxiv.org/abs/2403.05525",
+     "named_as": "DeepSeek-VL\n7B Chat",
+     "search": "exact name of the repository"
+    }
+   ]
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 5,
+     "to": 5,
+     "line_from": 14,
+     "line_to": 14,
+     "section": [
+      "1. Introduction"
+     ],
+     "quote": "[**Github Repository**](https://github.com/deepseek-ai/DeepSeek-VL)",
+     "about": "model",
+     "value": "https://github.com/deepseek-ai/DeepSeek-VL",
+     "url": "https://huggingface.co/deepseek-ai/deepseek-vl-7b-chat/blob/6f16f00805f45b5249f709ce21820122eeb43556/README.md?code=true#L14-L14"
+    }
+   ],
+   "url": "https://huggingface.co/deepseek-ai/deepseek-vl-7b-chat/resolve/6f16f00805f45b5249f709ce21820122eeb43556/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/deepseek-ai/deepseek-vl-7b-chat"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

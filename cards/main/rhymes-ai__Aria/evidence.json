@@ -1,0 +1,300 @@
+{
+ "model_id": "rhymes-ai/Aria",
+ "requested_as": "rhymes-ai/Aria",
+ "revision": "53a09c77895d7025efa6239ea71cf1a8991064e8",
+ "run": {
+  "id": "2026-12-15T15-56-48Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "28a6ddcd",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 39,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 3063,
+    "completion_tokens": 768,
+    "cost": 0.00048946296,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/rhymes-ai/Aria",
+   "fetched_at": "2026-12-15T16:39:26Z",
+   "status": "fetched",
+   "sha256": "d3fada4ca158d31b3f7e87f1bb4cf4ed59a3efb513d451eefe2a98d02ba04389",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/rhymes-ai/Aria/resolve/53a09c77895d7025efa6239ea71cf1a8991064e8/config.json",
+   "fetched_at": "2026-12-15T16:39:27Z",
+   "status": "fetched",
+   "sha256": "8b327ecd7c2c33ed9d81a00dfb5c89ed7ee4747a0a7e1b1fbb790806a45660dc",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/rhymes-ai/Aria/resolve/53a09c77895d7025efa6239ea71cf1a8991064e8/README.md",
+   "fetched_at": "2026-12-15T16:39:27Z",
+   "status": "fetched, read",
+   "sha256": "3846630419369e50a4dc5e57ac310b83ceb74ac5ac28105a2bf799221802f065",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:49Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:49Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/rhymes-ai/Aria"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/rhymes-ai/Aria"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/rhymes-ai/Aria"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/rhymes-ai/Aria"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "url": "https://huggingface.co/api/models/rhymes-ai/Aria"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "expert counts of the configuration",
+   "expert_keys": {
+    "text_config.moe_num_experts": 64,
+    "text_config.num_experts_per_tok": 6
+   },
+   "url": "https://huggingface.co/rhymes-ai/Aria/resolve/53a09c77895d7025efa6239ea71cf1a8991064e8/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/rhymes-ai/Aria"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/rhymes-ai/Aria"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "text_config.max_position_embeddings",
+   "url": "https://huggingface.co/rhymes-ai/Aria/resolve/53a09c77895d7025efa6239ea71cf1a8991064e8/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/rhymes-ai/Aria"
+  },
+  "specifications.languages": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/rhymes-ai/Aria"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/rhymes-ai/Aria"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/rhymes-ai/Aria"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/rhymes-ai/Aria"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "image": [
+     "task image-text-to-text",
+     "config.json",
+     "chat template"
+    ],
+    "text": [
+     "task image-text-to-text"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/rhymes-ai/Aria"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/rhymes-ai/Aria"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/rhymes-ai/Aria"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/rhymes-ai/Aria"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 12,
+   "first": "model-00001-of-00012.safetensors",
+   "url": "https://huggingface.co/api/models/rhymes-ai/Aria"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/rhymes-ai/Aria"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the name of the model is too short to be searched for in a paper"
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 10,
+     "to": 10,
+     "line_from": 32,
+     "line_to": 35,
+     "section": [
+      "Aria Model Card",
+      "Key features"
+     ],
+     "quote": "<p align=\"center\">\n🔗 <a href=\"https://rhymes.ai/\" target=\"_blank\"> Try Aria!</a> · 📖 <a href=\"https://www.rhymes.ai/blog-details/aria-first-open-multimodal-native-moe-model\" target=\"_blank\">Blog</a> · 📌 <a href=\"https://arxiv.org/pdf/2410.05993\" target=\"_blank\">Paper</a> \n · ⭐ <a href=\"https://github.com/rhymes-ai/Aria\" target=\"_blank\">GitHub</a> · 🟣 <a href=\"https://discord.com/invite/u8HxU23myj\" target=\"_blank\"> Discord </a>\n</p>",
+     "about": "model",
+     "value": "https://github.com/rhymes-ai/Aria",
+     "url": "https://huggingface.co/rhymes-ai/Aria/blob/53a09c77895d7025efa6239ea71cf1a8991064e8/README.md?code=true#L32-L35"
+    },
+    {
+     "from": 36,
+     "to": 36,
+     "line_from": 155,
+     "line_to": 156,
+     "section": [
+      "Aria Model Card",
+      "Quick Start",
+      "Advanced Inference and Fine-tuning"
+     ],
+     "quote": "We provide a [codebase](https://github.com/rhymes-ai/Aria) for more advanced usage of Aria,\nincluding vllm inference, cookbooks, and fine-tuning on custom datasets.",
+     "about": "model",
+     "value": "https://github.com/rhymes-ai/Aria",
+     "url": "https://huggingface.co/rhymes-ai/Aria/blob/53a09c77895d7025efa6239ea71cf1a8991064e8/README.md?code=true#L155-L156"
+    }
+   ],
+   "url": "https://huggingface.co/rhymes-ai/Aria/resolve/53a09c77895d7025efa6239ea71cf1a8991064e8/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/rhymes-ai/Aria"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

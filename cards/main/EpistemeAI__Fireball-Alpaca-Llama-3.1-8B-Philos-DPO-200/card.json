@@ -1,0 +1,72 @@
+{
+ "identity": {
+  "model_id": "EpistemeAI/Fireball-Alpaca-Llama-3.1-8B-Philos-DPO-200",
+  "revision": "f9e7109b8f5489e61fc26248215ad0cae93802e8",
+  "developed_by": "EpistemeAI",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-09-16"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "EpistemeAI2/Fireball-Alpaca-Llama3.1-8B-Philos",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": null,
+  "architecture_family": "llama",
+  "num_parameters": 8030261248,
+  "context_length": null,
+  "precision": [
+   "F16"
+  ],
+  "languages": [
+   "en",
+   "de",
+   "fr",
+   "it",
+   "pt",
+   "hi",
+   "es",
+   "th"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": [
+   "HuggingFaceH4/ultrafeedback_binarized"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "auto"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:08:34Z",
+  "registry_revision": "f84e8aec"
+ }
+}

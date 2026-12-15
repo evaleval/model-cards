@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "zelk12/MT-Gen3-gemma-2-9B",
+  "revision": "425cf0c8b8db10ef4447ed340adf34dfb077cd81",
+  "developed_by": "zelk12",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2024-11-28"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "zelk12/MT-Gen3-GB-gemma-2-9B",
+    "relationship": "merge"
+   },
+   {
+    "id": "zelk12/MT-Gen3-IMMMUMA-gemma-2-9B",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "gemma2",
+  "num_parameters": 10159209984,
+  "context_length": 8192,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:44:52Z",
+  "registry_revision": "f84e8aec"
+ }
+}

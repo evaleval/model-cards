@@ -1,0 +1,61 @@
+{
+ "identity": {
+  "model_id": "deepseek-ai/DeepSeek-V3.2-Speciale",
+  "revision": "c562883eda916fd699a44bbf1f4987a53b96008b",
+  "developed_by": "deepseek",
+  "model_type": "text-generation",
+  "license": "mit",
+  "release_date": "2025-11-28"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "deepseek-ai/DeepSeek-V3.2-Exp-Base",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "mixture-of-experts",
+  "architecture_family": "deepseek_v32",
+  "num_parameters": 685355329792,
+  "context_length": 163840,
+  "precision": [
+   "F8_E4M3"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": [
+   "https://github.com/deepseek-ai/DeepSeek-V3.2-Exp"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:06:00Z",
+  "registry_revision": "f84e8aec"
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "identity": {
+  "model_id": "shivam9980/mistral-7b-news-cnn-merged",
+  "revision": "7105d51f48afa7d9bc48d7428dabbbf4a78a7788",
+  "developed_by": "shivam9980",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-03-18"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "unsloth/mistral-7b-instruct-v0.2-bnb-4bit",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": null,
+  "architecture_family": null,
+  "num_parameters": null,
+  "context_length": null,
+  "precision": null,
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "shivam9980/CNN-english-news"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:36:30Z",
+  "registry_revision": "f84e8aec"
+ }
+}

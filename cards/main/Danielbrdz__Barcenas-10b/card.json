@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "Danielbrdz/Barcenas-10b",
+  "revision": "71884e96b88f6c86fca3a528ddf71c7745cb1d76",
+  "developed_by": "Danielbrdz",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2025-01-04"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "tiiuae/Falcon3-10B-Instruct",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 10305653760,
+  "context_length": 32768,
+  "precision": [
+   "F16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": [
+   "yahma/alpaca-cleaned"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:05:07Z",
+  "registry_revision": "f84e8aec"
+ }
+}

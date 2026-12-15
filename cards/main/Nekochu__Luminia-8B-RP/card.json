@@ -1,0 +1,94 @@
+{
+ "identity": {
+  "model_id": "Nekochu/Luminia-8B-RP",
+  "revision": "bfdbc93c18d1f68f514991de9b7142bfa936e937",
+  "developed_by": "Nekochu",
+  "model_type": null,
+  "license": "apache-2.0",
+  "release_date": "2024-09-13"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "meta-llama/Llama-3.1-8B-Instruct",
+    "relationship": "adapter"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 8030261248,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "peft",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "Nekochu/Luminia-mixture",
+   "UnfilteredAI/DAN",
+   "mpingale/mental-health-chat-dataset",
+   "Amod/mental_health_counseling_conversations",
+   "heliosbrahma/mental_health_chatbot_dataset",
+   "victunes/nart-100k-synthetic-buddy-mixed-names",
+   "Falah/Mental_health_dataset4Fine_Tuning",
+   "EmoCareAI/Psych8k",
+   "samhog/psychology-10k",
+   "Doctor-Shotgun/no-robots-sharegpt",
+   "Gryphe/Opus-WritingPrompts",
+   "NobodyExistsOnTheInternet/ToxicQAFinal",
+   "meseca/opus-instruct-9k",
+   "PJMixers/grimulkan_theory-of-mind-ShareGPT",
+   "CapybaraPure/Decontaminated-ShareGPT",
+   "MinervaAI/Aesir-Preview",
+   "Epiculous/Gnosis",
+   "Norquinal/claude_multiround_chat_30k",
+   "Locutusque/hercules-v5.0",
+   "G-reen/Duet-v0.5",
+   "cgato/SlimOrcaDedupCleaned",
+   "Gryphe/Sonnet3.5-SlimOrcaDedupCleaned",
+   "ChaoticNeutrals/Synthetic-Dark-RP",
+   "ChaoticNeutrals/Synthetic-RP",
+   "ChaoticNeutrals/Luminous_Opus",
+   "kalomaze/Opus_Instruct_25k"
+  ],
+  "training_data_size": {
+   "value": 600000000,
+   "unit": "bytes"
+  },
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned",
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:25:40Z",
+  "registry_revision": "f84e8aec"
+ }
+}

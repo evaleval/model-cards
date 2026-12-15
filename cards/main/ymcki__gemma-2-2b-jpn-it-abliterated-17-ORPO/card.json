@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "ymcki/gemma-2-2b-jpn-it-abliterated-17-ORPO",
+  "revision": "8f4e5be95204a622252d1593454bb3fe47c33179",
+  "developed_by": "ymcki",
+  "model_type": "text-generation",
+  "license": "gemma",
+  "release_date": "2024-10-18"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "google/gemma-2-2b-jpn-it",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "gemma2",
+  "num_parameters": 2614346496,
+  "context_length": 8192,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "mlabonne/orpo-dpo-mix-40k"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:46:32Z",
+  "registry_revision": "f84e8aec"
+ }
+}

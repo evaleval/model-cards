@@ -1,0 +1,65 @@
+{
+ "identity": {
+  "model_id": "bamec66557/MISCHIEVOUS-12B-Mix_III_IV_V",
+  "revision": "525117744d63f3b44e3dfd50b43db899739f9952",
+  "developed_by": "bamec66557",
+  "model_type": "text-generation",
+  "license": "mit",
+  "release_date": "2024-12-19"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "bamec66557/MISCHIEVOUS-12B-Mix_0.4v",
+    "relationship": "merge"
+   },
+   {
+    "id": "bamec66557/MISCHIEVOUS-12B-Mix_III_ex_V",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 12247802880,
+  "context_length": 1024000,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:01:09Z",
+  "registry_revision": "f84e8aec"
+ }
+}

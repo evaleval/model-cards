@@ -1,0 +1,66 @@
+{
+ "identity": {
+  "model_id": "prithivMLmods/Tulu-MathLingo-8B",
+  "revision": "0fb551a24dfe1a576e2c5118a7581588d339a2e7",
+  "developed_by": "prithivMLmods",
+  "model_type": "text-generation",
+  "license": "creativeml-openrail-m",
+  "release_date": "2024-12-23"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "allenai/Llama-3.1-Tulu-3-8B",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 8030326784,
+  "context_length": 131072,
+  "precision": [
+   "F16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": [
+   "microsoft/orca-math-word-problems-200k"
+  ],
+  "training_data_size": null,
+  "data_cutoff": "2023-12",
+  "adaptations": [
+   "instruction-tuned",
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:34:26Z",
+  "registry_revision": "f84e8aec"
+ }
+}

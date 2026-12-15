@@ -1,0 +1,67 @@
+{
+ "identity": {
+  "model_id": "allenai/OLMoE-1B-7B-0924",
+  "revision": "6d84c48581ece794365f2b8e9cfb043c68ade9c5",
+  "developed_by": "allenai",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-07-20"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "mixture-of-experts",
+  "architecture_family": "olmoe",
+  "num_parameters": 6919161856,
+  "context_length": 4096,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": [
+   "allenai/OLMoE-mix-0924"
+  ],
+  "training_data_size": {
+   "value": 100000000000,
+   "unit": "tokens"
+  },
+  "data_cutoff": null,
+  "adaptations": [
+   "pretrained-only"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2409.02060"
+  ],
+  "code_repository": [
+   "https://github.com/allenai/OLMo"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T15:58:38Z",
+  "registry_revision": "f84e8aec"
+ }
+}

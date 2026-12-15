@@ -1,0 +1,65 @@
+{
+ "identity": {
+  "model_id": "wzhouad/gemma-2-9b-it-WPO-HB",
+  "revision": "5934cb2faf589341e96e2e79aec82b2d4b7be252",
+  "developed_by": "wzhouad",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2024-08-08"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "google/gemma-2-9b-it",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "gemma2",
+  "num_parameters": 9241705984,
+  "context_length": 8192,
+  "precision": [
+   "F32"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "wzhouad/gemma-2-ultrafeedback-hybrid"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": [
+   "https://github.com/wzhouad/WPO"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:46:30Z",
+  "registry_revision": "f84e8aec"
+ }
+}

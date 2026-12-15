@@ -1,0 +1,71 @@
+{
+ "identity": {
+  "model_id": "mergekit-community/mergekit-ties-rraxdhv",
+  "revision": "27862d9e4e53426ab3274b316b5af3381c562e6d",
+  "developed_by": "mergekit-community",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2025-01-26"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "anthracite-org/magnum-v3-9b-customgemma2",
+    "relationship": "merge"
+   },
+   {
+    "id": "flammenai/Mahou-1.3-gemma2-9B",
+    "relationship": "merge"
+   },
+   {
+    "id": "rtzr/ko-gemma-2-9b-it",
+    "relationship": "merge"
+   },
+   {
+    "id": "unsloth/gemma-2-9b-it",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "gemma2",
+  "num_parameters": 9241705984,
+  "context_length": 8192,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:29:22Z",
+  "registry_revision": "f84e8aec"
+ }
+}

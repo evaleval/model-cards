@@ -1,0 +1,66 @@
+{
+ "identity": {
+  "model_id": "YeonwooSung/Neos-Phi-3-14B-v0.1",
+  "revision": "bbd6eaff7f4b669665c900ceaf30000da5839f5b",
+  "developed_by": "YeonwooSung",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-11-27"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "microsoft/Phi-3-medium-4k-instruct",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "phi3",
+  "num_parameters": 13959715840,
+  "context_length": 4096,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": true,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "mlabonne/orpo-dpo-mix-40k"
+  ],
+  "training_data_size": {
+   "value": 5000,
+   "unit": "examples"
+  },
+  "data_cutoff": null,
+  "adaptations": [
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:50:06Z",
+  "registry_revision": "f84e8aec"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "identity": {
+  "model_id": "athirdpath/Llama-3.1-Instruct_NSFW-pretrained_e1-plus_reddit",
+  "revision": "47ee831ac3ef1320c20fce028c77e34961b560f8",
+  "developed_by": "athirdpath",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-07-30"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "athirdpath/Llama-3.1-Instruct_NSFW-pretrained_e1",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 8030261248,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:00:10Z",
+  "registry_revision": "f84e8aec"
+ }
+}

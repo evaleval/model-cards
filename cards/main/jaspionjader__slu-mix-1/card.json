@@ -1,0 +1,103 @@
+{
+ "identity": {
+  "model_id": "jaspionjader/slu-mix-1",
+  "revision": "e5dab5ddf9d0a1a6176a59bdc4bed670534132d0",
+  "developed_by": "jaspionjader",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2025-02-02"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "jaspionjader/Kosmos-EVAA-Franken-v36-8B",
+    "relationship": "merge"
+   },
+   {
+    "id": "jaspionjader/Kosmos-EVAA-Franken-v37-8B",
+    "relationship": "merge"
+   },
+   {
+    "id": "jaspionjader/Kosmos-EVAA-PRP-v33-8B",
+    "relationship": "merge"
+   },
+   {
+    "id": "jaspionjader/Kosmos-EVAA-immersive-sof-v44-8B",
+    "relationship": "merge"
+   },
+   {
+    "id": "jaspionjader/Kosmos-EVAA-mix-v35-8B",
+    "relationship": "merge"
+   },
+   {
+    "id": "jaspionjader/f-2-8b",
+    "relationship": "merge"
+   },
+   {
+    "id": "jaspionjader/f-5-8b",
+    "relationship": "merge"
+   },
+   {
+    "id": "jaspionjader/f-8-8b",
+    "relationship": "merge"
+   },
+   {
+    "id": "jaspionjader/kstc-5-8b",
+    "relationship": "merge"
+   },
+   {
+    "id": "jaspionjader/slu-29",
+    "relationship": "merge"
+   },
+   {
+    "id": "jaspionjader/slu-32",
+    "relationship": "merge"
+   },
+   {
+    "id": "jaspionjader/slu-33",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 8030261248,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:22:33Z",
+  "registry_revision": "f84e8aec"
+ }
+}

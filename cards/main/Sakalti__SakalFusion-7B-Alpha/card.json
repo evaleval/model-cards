@@ -1,0 +1,93 @@
+{
+ "identity": {
+  "model_id": "Sakalti/SakalFusion-7B-Alpha",
+  "revision": "367c44f83f4c8e9af581428921bb4d459acb6b5e",
+  "developed_by": "Sakalti",
+  "model_type": "text-generation",
+  "license": null,
+  "release_date": "2025-01-13"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Qwen/Qwen2.5-7B",
+    "relationship": "merge"
+   },
+   {
+    "id": "rombodawg/Rombos-LLM-V2.5-Qwen-7b",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 7615616512,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en",
+   "zh",
+   "fr",
+   "es",
+   "pt",
+   "de",
+   "it",
+   "ru",
+   "ja",
+   "ko",
+   "vi",
+   "th",
+   "ar",
+   "fa",
+   "he",
+   "tr",
+   "cs",
+   "pl",
+   "hi",
+   "bn",
+   "ur",
+   "id",
+   "ms",
+   "lo",
+   "my",
+   "ceb",
+   "km",
+   "tl",
+   "nl"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T16:43:39Z",
+  "registry_revision": "f84e8aec"
+ }
+}

@@ -1,0 +1,280 @@
+{
+ "model_id": "TencentARC/MetaMath-Mistral-Pro",
+ "requested_as": "TencentARC/MetaMath-Mistral-Pro",
+ "revision": "3835d38de15ed2a04c32aca879b782fc50e390bf",
+ "run": {
+  "id": "2026-12-15T15-56-52Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "7f7acd74",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 43,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 2308,
+    "completion_tokens": 587,
+    "cost": 0.00036225896,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/TencentARC/MetaMath-Mistral-Pro",
+   "fetched_at": "2026-12-15T16:46:33Z",
+   "status": "fetched",
+   "sha256": "4b2f23d493f73b182ce7ef046681c2bba8f63375c41dcf3693ec2c3a18d5a877",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/TencentARC/MetaMath-Mistral-Pro/resolve/3835d38de15ed2a04c32aca879b782fc50e390bf/config.json",
+   "fetched_at": "2026-12-15T16:46:33Z",
+   "status": "fetched",
+   "sha256": "9b90f1e253b75666987a164af2041a79be02bcfd7300c723b873db31c0464eab",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/TencentARC/MetaMath-Mistral-Pro/resolve/3835d38de15ed2a04c32aca879b782fc50e390bf/README.md",
+   "fetched_at": "2026-12-15T16:46:34Z",
+   "status": "fetched, read",
+   "sha256": "0163bf7f9f4c3c7e056e112dea20c85870742cdb21ff1398c4ea327c9dc6e6af",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2401.02415.txt",
+   "url": "https://arxiv.org/abs/2401.02415",
+   "status": "names the model",
+   "sha256_of_pdf": "645ae101c557b488338b02cfaae21d56f1d9be906dea8c9f17c168cd08273d16",
+   "fetched_at": "2026-12-15T16:30:05Z",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T15:56:53Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T15:56:53Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/TencentARC/MetaMath-Mistral-Pro"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/TencentARC/MetaMath-Mistral-Pro"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/TencentARC/MetaMath-Mistral-Pro"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/TencentARC/MetaMath-Mistral-Pro"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/TencentARC/MetaMath-Mistral-Pro/resolve/3835d38de15ed2a04c32aca879b782fc50e390bf/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/TencentARC/MetaMath-Mistral-Pro"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/TencentARC/MetaMath-Mistral-Pro"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/TencentARC/MetaMath-Mistral-Pro/resolve/3835d38de15ed2a04c32aca879b782fc50e390bf/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/TencentARC/MetaMath-Mistral-Pro"
+  },
+  "specifications.languages": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/TencentARC/MetaMath-Mistral-Pro"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/TencentARC/MetaMath-Mistral-Pro"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/TencentARC/MetaMath-Mistral-Pro"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/TencentARC/MetaMath-Mistral-Pro"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/TencentARC/MetaMath-Mistral-Pro"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/TencentARC/MetaMath-Mistral-Pro"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/TencentARC/MetaMath-Mistral-Pro"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 4,
+   "first": "model-00001-of-00004.safetensors",
+   "url": "https://huggingface.co/api/models/TencentARC/MetaMath-Mistral-Pro"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/TencentARC/MetaMath-Mistral-Pro"
+  },
+  "links.tech_report": {
+   "filled_by": "checked",
+   "papers": [
+    {
+     "arxiv_id": "2401.02415",
+     "url": "https://arxiv.org/abs/2401.02415",
+     "named_as": "MetaMath-Mistral-Pro",
+     "search": "exact name of the repository"
+    }
+   ]
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 2,
+     "to": 2,
+     "line_from": 13,
+     "line_to": 14,
+     "section": [],
+     "quote": "View the project page:\nhttps://github.com/TencentARC/LLaMA-Pro",
+     "about": "model",
+     "value": "https://github.com/TencentARC/LLaMA-Pro",
+     "url": "https://huggingface.co/TencentARC/MetaMath-Mistral-Pro/blob/3835d38de15ed2a04c32aca879b782fc50e390bf/README.md?code=true#L13-L14"
+    }
+   ],
+   "url": "https://huggingface.co/TencentARC/MetaMath-Mistral-Pro/resolve/3835d38de15ed2a04c32aca879b782fc50e390bf/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/TencentARC/MetaMath-Mistral-Pro"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}
