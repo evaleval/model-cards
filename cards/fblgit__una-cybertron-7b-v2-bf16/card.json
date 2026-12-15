@@ -1,0 +1,61 @@
+{
+ "identity": {
+  "model_id": "fblgit/una-cybertron-7b-v2-bf16",
+  "revision": "7ab101a153740aec39e95ec02831c56f4eab7910",
+  "developed_by": "fblgit",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2023-12-02"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 7241732096,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": [
+   "fblgit/tree-of-knowledge",
+   "Open-Orca/SlimOrca-Dedup",
+   "allenai/ultrafeedback_binarized_cleaned"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned",
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:53:42Z",
+  "registry_revision": "f84e8aec"
+ }
+}

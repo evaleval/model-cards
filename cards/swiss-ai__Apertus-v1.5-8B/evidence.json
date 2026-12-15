@@ -1,0 +1,350 @@
+{
+ "model_id": "swiss-ai/Apertus-v1.5-8B",
+ "requested_as": "swiss-ai/Apertus-v1.5-8B",
+ "revision": "1519de0ae7f3d114879291810a58259966f64c99",
+ "run": {
+  "id": "2026-12-15T00-51-21Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "9558979b",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 137,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 6431,
+    "completion_tokens": 1612,
+    "cost": 0.00054445272,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/swiss-ai/Apertus-v1.5-8B",
+   "fetched_at": "2026-12-15T01:00:02Z",
+   "status": "fetched",
+   "sha256": "c4c82b39966d271002b8d668b03cc020a2bf76641c08827b97865486c510112c",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/swiss-ai/Apertus-v1.5-8B/resolve/1519de0ae7f3d114879291810a58259966f64c99/config.json",
+   "fetched_at": "2026-12-15T01:00:02Z",
+   "status": "needs a login (HTTP 401)",
+   "in_sources": false
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/swiss-ai/Apertus-v1.5-8B/resolve/1519de0ae7f3d114879291810a58259966f64c99/README.md",
+   "fetched_at": "2026-12-15T01:00:02Z",
+   "status": "fetched, read",
+   "sha256": "fa725b6c757cea9798e45a1693668eeb5ed52c457b03fa48382067d85b710b0c",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2610.15542.txt",
+   "url": "https://arxiv.org/abs/2610.15542",
+   "status": "names the model",
+   "sha256_of_pdf": "58ee7b8de54e6287129e4a63710e24f0c9c8abf209aaab6d586c1536402f280e",
+   "fetched_at": "2026-11-30T21:51:41Z",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:21Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T00:51:22Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/swiss-ai/Apertus-v1.5-8B"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/swiss-ai/Apertus-v1.5-8B"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/swiss-ai/Apertus-v1.5-8B"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/swiss-ai/Apertus-v1.5-8B"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": null,
+   "reason": "config.json needs a login (HTTP 401), so it cannot be said whether the model has experts"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/swiss-ai/Apertus-v1.5-8B"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/swiss-ai/Apertus-v1.5-8B"
+  },
+  "specifications.context_length": {
+   "filled_by": null,
+   "reason": "config.json needs a login (HTTP 401)"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/swiss-ai/Apertus-v1.5-8B"
+  },
+  "specifications.languages": {
+   "filled_by": null,
+   "reason": "neither the metadata nor the text of the README names a language for this model"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/swiss-ai/Apertus-v1.5-8B"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/swiss-ai/Apertus-v1.5-8B"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/swiss-ai/Apertus-v1.5-8B"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "image": [
+     "task image-text-to-text",
+     "chat template"
+    ],
+    "text": [
+     "task image-text-to-text"
+    ],
+    "audio": [
+     "chat template"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/swiss-ai/Apertus-v1.5-8B"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/swiss-ai/Apertus-v1.5-8B"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [
+    "enable_thinking"
+   ],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/swiss-ai/Apertus-v1.5-8B"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": true,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/swiss-ai/Apertus-v1.5-8B"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 27,
+     "to": 27,
+     "line_from": 45,
+     "line_to": 45,
+     "section": [
+      "Apertus 1.5",
+      "Model Summary"
+     ],
+     "quote": "The released models are the result of continued pretraining of Apertus 1.0, adding a multimodal mix of 4T tokens to the 8B model and 2T tokens to the 70B model.",
+     "words": "4T",
+     "about": "model",
+     "value": {
+      "value": 4000000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/swiss-ai/Apertus-v1.5-8B/blob/1519de0ae7f3d114879291810a58259966f64c99/README.md?code=true#L45-L45"
+    }
+   ],
+   "about_a_base_model": [
+    {
+     "from": 115,
+     "to": 115,
+     "line_from": 313,
+     "line_to": 313,
+     "section": [
+      "Apertus 1.5",
+      "Training",
+      "Model"
+     ],
+     "quote": "- **Pretraining tokens:** 17T for the 70B model, 19T for the 8B model",
+     "words": "19T",
+     "about": "base",
+     "value": {
+      "value": 19000000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/swiss-ai/Apertus-v1.5-8B/blob/1519de0ae7f3d114879291810a58259966f64c99/README.md?code=true#L313-L313"
+    }
+   ],
+   "url": "https://huggingface.co/swiss-ai/Apertus-v1.5-8B/resolve/1519de0ae7f3d114879291810a58259966f64c99/README.md"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 29,
+     "to": 29,
+     "line_from": 45,
+     "line_to": 45,
+     "section": [
+      "Apertus 1.5",
+      "Model Summary"
+     ],
+     "quote": "Our improved post-training recipe enhances the models' instruction-following and tool-use capabilities and, for the first time, allows developers to enable a thinking mode to improve the models' performance on reasoning tasks.",
+     "about": "model",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/swiss-ai/Apertus-v1.5-8B/blob/1519de0ae7f3d114879291810a58259966f64c99/README.md?code=true#L45-L45"
+    }
+   ],
+   "url": "https://huggingface.co/swiss-ai/Apertus-v1.5-8B/resolve/1519de0ae7f3d114879291810a58259966f64c99/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 6,
+   "first": "model-apertus-model-00001-of-00004.safetensors",
+   "url": "https://huggingface.co/api/models/swiss-ai/Apertus-v1.5-8B"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/swiss-ai/Apertus-v1.5-8B"
+  },
+  "links.tech_report": {
+   "filled_by": "checked",
+   "papers": [
+    {
+     "arxiv_id": "2610.15542",
+     "url": "https://arxiv.org/abs/2610.15542",
+     "named_as": "Apertus-v1.5-8B",
+     "search": "exact name of the repository"
+    }
+   ]
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 49,
+     "to": 49,
+     "line_from": 70,
+     "line_to": 70,
+     "section": [
+      "Apertus 1.5",
+      "How to Use",
+      "vLLM"
+     ],
+     "quote": "In the meantime, you can use our modified version of [vLLM](https://github.com/swiss-ai/vllm/tree/a601a9d998ddeb488f0c17e8512874b116aa7658) and [transformers](https://github.com/swiss-ai/transformers/tree/3797303dda74844e3d1f8977ff5518bb91f818b4) to run the models.",
+     "about": "model",
+     "value": "https://github.com/swiss-ai/transformers",
+     "url": "https://huggingface.co/swiss-ai/Apertus-v1.5-8B/blob/1519de0ae7f3d114879291810a58259966f64c99/README.md?code=true#L70-L70"
+    }
+   ],
+   "url": "https://huggingface.co/swiss-ai/Apertus-v1.5-8B/resolve/1519de0ae7f3d114879291810a58259966f64c99/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/swiss-ai/Apertus-v1.5-8B"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

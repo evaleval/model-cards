@@ -1,0 +1,306 @@
+{
+ "model_id": "google/diffusiongemma-26B-A4B-it",
+ "requested_as": "google/diffusiongemma-26B-A4B-it",
+ "revision": "cd40195554d3cfcb56f34b9adfb66efc790ed5b6",
+ "run": {
+  "id": "2026-12-15T00-51-23Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "2c0186df",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 199,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 6010,
+    "completion_tokens": 732,
+    "cost": 0.00076768496,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/google/diffusiongemma-26B-A4B-it",
+   "fetched_at": "2026-12-15T00:54:13Z",
+   "status": "fetched",
+   "sha256": "d8f33c850ea677e07e20b11bf360bffa923f1a91d4e2e2a86dc6e474ea203c80",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/google/diffusiongemma-26B-A4B-it/resolve/cd40195554d3cfcb56f34b9adfb66efc790ed5b6/config.json",
+   "fetched_at": "2026-12-15T00:54:13Z",
+   "status": "fetched",
+   "sha256": "13b11d2fe87302cc2332c64eb9eb4ac305d9b8a123ffe9c5cb5b1920fc70c506",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/google/diffusiongemma-26B-A4B-it/resolve/cd40195554d3cfcb56f34b9adfb66efc790ed5b6/README.md",
+   "fetched_at": "2026-12-15T00:54:13Z",
+   "status": "fetched, read",
+   "sha256": "b736314d5556a37a3842a8f7501c440fbca0ffa2518298acbb4a220772312823",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:23Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T00:51:24Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/google/diffusiongemma-26B-A4B-it"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/google/diffusiongemma-26B-A4B-it"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/google/diffusiongemma-26B-A4B-it"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/google/diffusiongemma-26B-A4B-it"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "expert counts of the configuration",
+   "expert_keys": {
+    "text_config.num_experts": 128
+   },
+   "url": "https://huggingface.co/google/diffusiongemma-26B-A4B-it/resolve/cd40195554d3cfcb56f34b9adfb66efc790ed5b6/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/google/diffusiongemma-26B-A4B-it"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/google/diffusiongemma-26B-A4B-it"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "text_config.max_position_embeddings",
+   "url": "https://huggingface.co/google/diffusiongemma-26B-A4B-it/resolve/cd40195554d3cfcb56f34b9adfb66efc790ed5b6/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/google/diffusiongemma-26B-A4B-it"
+  },
+  "specifications.languages": {
+   "filled_by": null,
+   "reason": "neither the metadata nor the text of the README names a language for this model"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/google/diffusiongemma-26B-A4B-it"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/google/diffusiongemma-26B-A4B-it"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/google/diffusiongemma-26B-A4B-it"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "image": [
+     "task image-text-to-text",
+     "config.json",
+     "chat template"
+    ],
+    "text": [
+     "task image-text-to-text"
+    ],
+    "video": [
+     "chat template"
+    ],
+    "audio": [
+     "chat template"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/google/diffusiongemma-26B-A4B-it"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/google/diffusiongemma-26B-A4B-it"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [
+    "enable_thinking"
+   ],
+   "marks": [
+    "reasoning_content"
+   ],
+   "url": "https://huggingface.co/api/models/google/diffusiongemma-26B-A4B-it"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": true,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/google/diffusiongemma-26B-A4B-it"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 116,
+     "to": 116,
+     "line_from": 195,
+     "line_to": 195,
+     "section": [
+      "Data used for model training and how the data was processed.",
+      "Training Dataset"
+     ],
+     "quote": "Our pre-training dataset is a large-scale, diverse collection of data encompassing a wide range of domains and modalities, which includes web documents, code, images, audio, with a cutoff date of January 2025\\.",
+     "words": "January 2025",
+     "about": "model",
+     "value": "2025-01",
+     "url": "https://huggingface.co/google/diffusiongemma-26B-A4B-it/blob/cd40195554d3cfcb56f34b9adfb66efc790ed5b6/README.md?code=true#L195-L195"
+    }
+   ],
+   "url": "https://huggingface.co/google/diffusiongemma-26B-A4B-it/resolve/cd40195554d3cfcb56f34b9adfb66efc790ed5b6/README.md"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 37,
+     "to": 37,
+     "line_from": 57,
+     "line_to": 57,
+     "section": [
+      "Benchmark Results"
+     ],
+     "quote": "Evaluation results marked in the table are for instruction-tuned models, with the recommended Entropy Bound (EB) sampler (see Best Practices below).",
+     "about": "model",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/google/diffusiongemma-26B-A4B-it/blob/cd40195554d3cfcb56f34b9adfb66efc790ed5b6/README.md?code=true#L57-L57"
+    }
+   ],
+   "url": "https://huggingface.co/google/diffusiongemma-26B-A4B-it/resolve/cd40195554d3cfcb56f34b9adfb66efc790ed5b6/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 11,
+   "first": "model-00001-of-00011.safetensors",
+   "url": "https://huggingface.co/api/models/google/diffusiongemma-26B-A4B-it"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/google/diffusiongemma-26B-A4B-it"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/google/diffusiongemma-26B-A4B-it"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

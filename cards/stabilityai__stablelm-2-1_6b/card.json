@@ -1,0 +1,76 @@
+{
+ "identity": {
+  "model_id": "stabilityai/stablelm-2-1_6b",
+  "revision": "f499ead74c53749bd93cebc6ce8bc0d7bdf1eaef",
+  "developed_by": "stabilityai",
+  "model_type": "text-generation",
+  "license": "other",
+  "release_date": "2024-01-18"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "stablelm",
+  "num_parameters": 1644515328,
+  "context_length": 4096,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en",
+   "de",
+   "es",
+   "fr",
+   "it",
+   "nl",
+   "pt"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": [
+   "tiiuae/falcon-refinedweb",
+   "togethercomputer/RedPajama-Data-1T",
+   "uonlp/CulturaX",
+   "CarperAI/pilev2-dev",
+   "bigcode/starcoderdata",
+   "DataProvenanceInitiative/Commercially-Verified-Licenses"
+  ],
+  "training_data_size": {
+   "value": 2000000000000,
+   "unit": "tokens"
+  },
+  "data_cutoff": null,
+  "adaptations": [
+   "pretrained-only"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2402.17834"
+  ],
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T01:00:18Z",
+  "registry_revision": "f84e8aec"
+ }
+}

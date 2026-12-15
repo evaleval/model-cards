@@ -1,0 +1,93 @@
+{
+ "identity": {
+  "model_id": "aayanmishra-ml/Atlas-Flash-1.5B-Preview",
+  "revision": "160bf22e66b286a8ae7887a86fb21d7c49f7473e",
+  "developed_by": "aayanmishra-ml",
+  "model_type": "text-generation",
+  "license": "mit",
+  "release_date": "2025-01-26"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 1777088000,
+  "context_length": 131072,
+  "precision": [
+   "F16"
+  ],
+  "languages": [
+   "en",
+   "zh",
+   "fr",
+   "es",
+   "pt",
+   "de",
+   "it",
+   "ru",
+   "ja",
+   "ko",
+   "vi",
+   "th",
+   "ar",
+   "fa",
+   "he",
+   "tr",
+   "cs",
+   "pl",
+   "hi",
+   "bn",
+   "ur",
+   "id",
+   "ms",
+   "lo",
+   "my",
+   "ceb",
+   "km",
+   "tl",
+   "nl"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": true,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "BAAI/TACO",
+   "codeparrot/apps",
+   "rubenroy/GammaCorpus-v1-70k-UNFILTERED"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:51:20Z",
+  "registry_revision": "f84e8aec"
+ }
+}

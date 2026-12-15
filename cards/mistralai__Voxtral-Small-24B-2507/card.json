@@ -1,0 +1,71 @@
+{
+ "identity": {
+  "model_id": "mistralai/Voxtral-Small-24B-2507",
+  "revision": "da5b42409f279fdd92febee0511a6c32828569c1",
+  "developed_by": "mistralai",
+  "model_type": "audio-text-to-text",
+  "license": "apache-2.0",
+  "release_date": "2025-07-01"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "mistralai/Mistral-Small-24B-Base-2501",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "voxtral",
+  "num_parameters": 24261800960,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en",
+   "fr",
+   "de",
+   "es",
+   "it",
+   "pt",
+   "nl",
+   "hi"
+  ],
+  "library": "vllm",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text",
+   "audio"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2507.13264"
+  ],
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:57:53Z",
+  "registry_revision": "f84e8aec"
+ }
+}

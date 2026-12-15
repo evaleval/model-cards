@@ -1,0 +1,94 @@
+{
+ "identity": {
+  "model_id": "spow12/ChatWaifu_12B_v2.0",
+  "revision": "d751b5f056d1fe0d57c3afacfa1804452de878eb",
+  "developed_by": "spow12",
+  "model_type": "text-generation",
+  "license": "cc-by-nc-4.0",
+  "release_date": "2024-10-10"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Elizezen/Himeyuri-v0.1-12B",
+    "relationship": "merge"
+   },
+   {
+    "id": "Epiculous/Crimson_Dawn-v0.2",
+    "relationship": "merge"
+   },
+   {
+    "id": "Gryphe/Pantheon-RP-1.6.1-12b-Nemo",
+    "relationship": "merge"
+   },
+   {
+    "id": "Sao10K/MN-12B-Lyra-v4",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 12247782400,
+  "context_length": 1024000,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en",
+   "ja"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "roleplay4fun/aesir-v1.1",
+   "kalomaze/Opus_Instruct_3k",
+   "Gryphe/Sonnet3.5-SlimOrcaDedupCleaned",
+   "Aratako/Synthetic-JP-EN-Coding-Dataset-567k",
+   "Aratako/Synthetic-Japanese-Roleplay-gpt-4o-mini-39.6k-formatted",
+   "Aratako/Synthetic-Japanese-Roleplay-NSFW-Claude-3.5s-15.3k-formatted",
+   "Aratako_Rosebleu_1on1_Dialogues_RP",
+   "SkunkworksAI/reasoning-0.01",
+   "jondurbin_gutenberg_dpo",
+   "nbeerbower_gutenberg2_dpo",
+   "jondurbi_py_dpo",
+   "jondurbin_truthy_dpo",
+   "flammenai_character_roleplay_DPO",
+   "kyujinpy_orca_math_dpo",
+   "argilla_Capybara_Preferences",
+   "antiven0m_physical_reasoning_dpo",
+   "aixsatoshi_Swallow_MX_chatbot_DPO"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T01:01:00Z",
+  "registry_revision": "f84e8aec"
+ }
+}

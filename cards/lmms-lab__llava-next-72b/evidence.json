@@ -1,0 +1,390 @@
+{
+ "model_id": "lmms-lab/llava-next-72b",
+ "requested_as": "lmms-lab/llava-next-72b",
+ "revision": "412be716ff513f84dedc8bff8047cbb6a47fa194",
+ "run": {
+  "id": "2026-12-15T00-51-23Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "87c6cae2",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 35,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 2457,
+    "completion_tokens": 1225,
+    "cost": 0.00056443296,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/lmms-lab/llava-next-72b",
+   "fetched_at": "2026-12-15T00:56:31Z",
+   "status": "fetched",
+   "sha256": "60b794c83f159959e3fb1a6cd2618e4035d5303ab1f678ae56a8601c2baff484",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/lmms-lab/llava-next-72b/resolve/412be716ff513f84dedc8bff8047cbb6a47fa194/config.json",
+   "fetched_at": "2026-12-15T00:56:32Z",
+   "status": "fetched",
+   "sha256": "4cd39e7566b49d670f6a1304be4f12c2083994169070fb7ea157f26a1cec65b0",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/lmms-lab/llava-next-72b/resolve/412be716ff513f84dedc8bff8047cbb6a47fa194/README.md",
+   "fetched_at": "2026-12-15T00:56:32Z",
+   "status": "fetched, read",
+   "sha256": "661f739d3675299f5130eaa2cfeacc593621e019a7636f7da51089c94078c193",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:23Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T00:51:24Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/lmms-lab/llava-next-72b"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/lmms-lab/llava-next-72b"
+  },
+  "identity.license": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no license"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/lmms-lab/llava-next-72b"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/lmms-lab/llava-next-72b/resolve/412be716ff513f84dedc8bff8047cbb6a47fa194/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/lmms-lab/llava-next-72b"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/lmms-lab/llava-next-72b"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/lmms-lab/llava-next-72b/resolve/412be716ff513f84dedc8bff8047cbb6a47fa194/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/lmms-lab/llava-next-72b"
+  },
+  "specifications.languages": {
+   "filled_by": null,
+   "reason": "neither the metadata nor the text of the README names a language for this model"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/lmms-lab/llava-next-72b"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/lmms-lab/llava-next-72b"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/lmms-lab/llava-next-72b"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/lmms-lab/llava-next-72b"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/lmms-lab/llava-next-72b"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/lmms-lab/llava-next-72b"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/lmms-lab/llava-next-72b"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 25,
+     "to": 25,
+     "line_from": 104,
+     "line_to": 104,
+     "section": [
+      "LLaVA Model Card",
+      "Training Details",
+      "Training Data"
+     ],
+     "quote": "- 558K filtered image-text pairs from LAION/CC/SBU, captioned by BLIP.",
+     "words": "558K",
+     "about": "model",
+     "value": {
+      "value": 558000,
+      "unit": "examples"
+     },
+     "url": "https://huggingface.co/lmms-lab/llava-next-72b/blob/412be716ff513f84dedc8bff8047cbb6a47fa194/README.md?code=true#L104-L104"
+    }
+   ],
+   "url": "https://huggingface.co/lmms-lab/llava-next-72b/resolve/412be716ff513f84dedc8bff8047cbb6a47fa194/README.md"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 3,
+     "to": 3,
+     "line_from": 9,
+     "line_to": 9,
+     "section": [
+      "LLaVA Model Card",
+      "Model Details"
+     ],
+     "quote": "Model type: LLaVA is an open-source chatbot trained by fine-tuning LLM on multimodal instruction-following data.",
+     "about": "model",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/lmms-lab/llava-next-72b/blob/412be716ff513f84dedc8bff8047cbb6a47fa194/README.md?code=true#L9-L9"
+    }
+   ],
+   "url": "https://huggingface.co/lmms-lab/llava-next-72b/resolve/412be716ff513f84dedc8bff8047cbb6a47fa194/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 30,
+   "first": "model-00001-of-00030.safetensors",
+   "url": "https://huggingface.co/api/models/lmms-lab/llava-next-72b"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/lmms-lab/llava-next-72b"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model. 1 answer of the reading model failed a check (see refused)"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/lmms-lab/llava-next-72b"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": [
+  {
+   "field": "training_context.training_data_size",
+   "reason": "no word for the unit examples stands in the passage",
+   "answer": {
+    "field": "training_context.training_data_size",
+    "from": 26,
+    "to": 26,
+    "starts": "- 158K GPT-generated multimodal instruction-following",
+    "about": "model",
+    "value": {
+     "amount": "158K",
+     "unit": "examples"
+    }
+   }
+  },
+  {
+   "field": "training_context.training_data_size",
+   "reason": "no word for the unit examples stands in the passage",
+   "answer": {
+    "field": "training_context.training_data_size",
+    "from": 27,
+    "to": 27,
+    "starts": "- 500K academic-task-oriented VQA data",
+    "about": "model",
+    "value": {
+     "amount": "500K",
+     "unit": "examples"
+    }
+   }
+  },
+  {
+   "field": "training_context.training_data_size",
+   "reason": "no word for the unit examples stands in the passage",
+   "answer": {
+    "field": "training_context.training_data_size",
+    "from": 28,
+    "to": 28,
+    "starts": "- 50K GPT-4V data mixture.",
+    "about": "model",
+    "value": {
+     "amount": "50K",
+     "unit": "examples"
+    }
+   }
+  },
+  {
+   "field": "training_context.training_data_size",
+   "reason": "no word for the unit examples stands in the passage",
+   "answer": {
+    "field": "training_context.training_data_size",
+    "from": 29,
+    "to": 29,
+    "starts": "- 40K ShareGPT data.",
+    "about": "model",
+    "value": {
+     "amount": "40K",
+     "unit": "examples"
+    }
+   }
+  },
+  {
+   "field": "training_context.training_data_size",
+   "reason": "no word for the unit examples stands in the passage",
+   "answer": {
+    "field": "training_context.training_data_size",
+    "from": 30,
+    "to": 30,
+    "starts": "- 20K COCO Caption data.",
+    "about": "model",
+    "value": {
+     "amount": "20K",
+     "unit": "examples"
+    }
+   }
+  },
+  {
+   "field": "links.code_repository",
+   "reason": "not a repository under a GitHub account with the developers' name",
+   "answer": {
+    "field": "links.code_repository",
+    "value": "https://github.com/LLaVA-VL/LLaVA-NeXT",
+    "about": "model",
+    "passages": [
+     {
+      "from": 7,
+      "to": 7,
+      "line_from": 15,
+      "line_to": 15,
+      "section": [
+       "LLaVA Model Card",
+       "Model Details",
+       "Model Description"
+      ],
+      "quote": "**Repository:** https://github.com/LLaVA-VL/LLaVA-NeXT"
+     }
+    ]
+   }
+  }
+ ]
+}

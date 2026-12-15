@@ -1,0 +1,290 @@
+{
+ "model_id": "inclusionAI/Ling-3.0-flash-VL",
+ "requested_as": "inclusionAI/Ling-3.0-flash-VL",
+ "revision": "a360ff90144a86ba1843bc1661a38a87cc4ef226",
+ "run": {
+  "id": "2026-12-15T00-51-25Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "a299cdfb",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 65,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 3493,
+    "completion_tokens": 621,
+    "cost": 0.00048838496,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-3.0-flash-VL",
+   "fetched_at": "2026-12-15T00:56:46Z",
+   "status": "fetched",
+   "sha256": "aa9d6d7600baaadeb8f2ec69f2a2e3b87ca83b05b7bbc69e1c2f783756f2193a",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/inclusionAI/Ling-3.0-flash-VL/resolve/a360ff90144a86ba1843bc1661a38a87cc4ef226/config.json",
+   "fetched_at": "2026-12-15T00:56:46Z",
+   "status": "fetched",
+   "sha256": "5bf44c150dda0ae11975dc923174eed9118b903bada8cd2a158b13a2266a108a",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/inclusionAI/Ling-3.0-flash-VL/resolve/a360ff90144a86ba1843bc1661a38a87cc4ef226/README.md",
+   "fetched_at": "2026-12-15T00:56:46Z",
+   "status": "fetched, read",
+   "sha256": "8b8f8fdc078f03dffb504f7de70b9cf4daf607b9c9a2865f271dd3185df72f44",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:25Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T00:51:26Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-3.0-flash-VL"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-3.0-flash-VL"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-3.0-flash-VL"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-3.0-flash-VL"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "expert counts of the configuration",
+   "expert_keys": {
+    "text_config.num_experts_per_tok": 8,
+    "text_config.num_experts": 512
+   },
+   "url": "https://huggingface.co/inclusionAI/Ling-3.0-flash-VL/resolve/a360ff90144a86ba1843bc1661a38a87cc4ef226/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-3.0-flash-VL"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-3.0-flash-VL"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "text_config.max_position_embeddings",
+   "url": "https://huggingface.co/inclusionAI/Ling-3.0-flash-VL/resolve/a360ff90144a86ba1843bc1661a38a87cc4ef226/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-3.0-flash-VL"
+  },
+  "specifications.languages": {
+   "filled_by": null,
+   "reason": "neither the metadata nor the text of the README names a language for this model"
+  },
+  "specifications.library": {
+   "filled_by": null,
+   "reason": "Hugging Face shows no library for the repository"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-3.0-flash-VL"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-3.0-flash-VL"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "image": [
+     "task image-text-to-text",
+     "config.json",
+     "chat template"
+    ],
+    "text": [
+     "task image-text-to-text"
+    ],
+    "video": [
+     "chat template"
+    ],
+    "audio": [
+     "chat template"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-3.0-flash-VL"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-3.0-flash-VL"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [
+    "detailed thinking",
+    "enable_thinking"
+   ],
+   "marks": [
+    "</think>",
+    "<think>",
+    "reasoning_content"
+   ],
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-3.0-flash-VL"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": true,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-3.0-flash-VL"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 64,
+   "first": "model-00000-of-00064.safetensors",
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-3.0-flash-VL"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-3.0-flash-VL"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 50,
+     "to": 50,
+     "line_from": 104,
+     "line_to": 116,
+     "section": [
+      "Quickstart",
+      "vLLM",
+      "Environment Preparation"
+     ],
+     "quote": "```bash\npip install uv\n\nuv venv ~/my_ling_env\n\nsource ~/my_ling_env/bin/activate\n\ngit clone https://github.com/inclusionAI/vllm-ling-v3.git\n\ncd vllm-ling-v3\n\nVLLM_USE_PRECOMPILED=1 uv pip install --editable . --torch-backend=auto\n```",
+     "about": "model",
+     "value": "https://github.com/inclusionAI/vllm-ling-v3",
+     "url": "https://huggingface.co/inclusionAI/Ling-3.0-flash-VL/blob/a360ff90144a86ba1843bc1661a38a87cc4ef226/README.md?code=true#L104-L116"
+    }
+   ],
+   "url": "https://huggingface.co/inclusionAI/Ling-3.0-flash-VL/resolve/a360ff90144a86ba1843bc1661a38a87cc4ef226/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-3.0-flash-VL"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

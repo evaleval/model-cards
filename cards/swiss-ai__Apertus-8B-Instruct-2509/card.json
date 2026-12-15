@@ -1,0 +1,66 @@
+{
+ "identity": {
+  "model_id": "swiss-ai/Apertus-8B-Instruct-2509",
+  "revision": "b946d40447b2b597999b9c86d44bee0b452c919f",
+  "developed_by": "swiss-ai-initiative",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2025-08-13"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "swiss-ai/Apertus-8B-2509",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "apertus",
+  "num_parameters": 8053338176,
+  "context_length": 65536,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": true,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": "2024-04",
+  "adaptations": [
+   "instruction-tuned",
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2509.14233"
+  ],
+  "code_repository": [
+   "https://github.com/swiss-ai/pretrain-data"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T01:00:38Z",
+  "registry_revision": "f84e8aec"
+ }
+}

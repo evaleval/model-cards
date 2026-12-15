@@ -1,0 +1,330 @@
+{
+ "model_id": "microsoft/phi-1_5",
+ "requested_as": "microsoft/phi-1_5",
+ "revision": "77aa61eeac94fbf33d492b9f2744c98b42d5b5eb",
+ "run": {
+  "id": "2026-12-15T00-51-29Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "1cbe05e1",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 71,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 2930,
+    "completion_tokens": 1145,
+    "cost": 0.00058726696,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/microsoft/phi-1_5",
+   "fetched_at": "2026-12-15T00:57:40Z",
+   "status": "fetched",
+   "sha256": "58ec172664dbc2113d699028a476a341c7175516743ab31f8dc029a765d6ba31",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/microsoft/phi-1_5/resolve/77aa61eeac94fbf33d492b9f2744c98b42d5b5eb/config.json",
+   "fetched_at": "2026-12-15T00:57:41Z",
+   "status": "fetched",
+   "sha256": "2fe52126434075e8a23aca5bfed8cca8aff7051779e6f11c76de9e9e9923dcef",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/microsoft/phi-1_5/resolve/77aa61eeac94fbf33d492b9f2744c98b42d5b5eb/README.md",
+   "fetched_at": "2026-12-15T00:57:41Z",
+   "status": "fetched, read",
+   "sha256": "0d640531410e28088c51bc12c4b59e95fccac487099635459b75920fb000530c",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2309.05463.txt",
+   "url": "https://arxiv.org/abs/2309.05463",
+   "status": "does not name the model",
+   "sha256_of_pdf": "a3d7c7677fed61c6acb442d54f753cf179307c65545af60b1eee917c29c24d7f",
+   "fetched_at": "2026-12-15T00:57:48Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:30Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T00:51:30Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/microsoft/phi-1_5"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/microsoft/phi-1_5"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/microsoft/phi-1_5"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/microsoft/phi-1_5"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/microsoft/phi-1_5/resolve/77aa61eeac94fbf33d492b9f2744c98b42d5b5eb/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/microsoft/phi-1_5"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/microsoft/phi-1_5"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/microsoft/phi-1_5/resolve/77aa61eeac94fbf33d492b9f2744c98b42d5b5eb/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/microsoft/phi-1_5"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 40,
+     "to": 40,
+     "line_from": 119,
+     "line_to": 119,
+     "section": [
+      "Limitations of Phi-1.5"
+     ],
+     "quote": "* Language Limitations: The model is primarily designed to understand standard English.",
+     "about": "model",
+     "value": [
+      "en"
+     ],
+     "url": "https://huggingface.co/microsoft/phi-1_5/blob/77aa61eeac94fbf33d492b9f2744c98b42d5b5eb/README.md?code=true#L119-L119"
+    }
+   ],
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/microsoft/phi-1_5"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/microsoft/phi-1_5"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/microsoft/phi-1_5"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/microsoft/phi-1_5"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/microsoft/phi-1_5"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/microsoft/phi-1_5"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states several values for this model, and no rule picks one ({\"unit\": \"tokens\", \"value\": 150000000000}, {\"unit\": \"tokens\", \"value\": 30000000000})",
+   "passages": [
+    {
+     "from": 50,
+     "to": 50,
+     "line_from": 130,
+     "line_to": 130,
+     "section": [
+      "Training",
+      "Model"
+     ],
+     "quote": "* Dataset size: 30B tokens",
+     "words": "30B",
+     "about": "model",
+     "value": {
+      "value": 30000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/microsoft/phi-1_5/blob/77aa61eeac94fbf33d492b9f2744c98b42d5b5eb/README.md?code=true#L130-L130"
+    },
+    {
+     "from": 51,
+     "to": 51,
+     "line_from": 131,
+     "line_to": 131,
+     "section": [
+      "Training",
+      "Model"
+     ],
+     "quote": "* Training tokens: 150B tokens",
+     "words": "150B",
+     "about": "model",
+     "value": {
+      "value": 150000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/microsoft/phi-1_5/blob/77aa61eeac94fbf33d492b9f2744c98b42d5b5eb/README.md?code=true#L131-L131"
+    }
+   ]
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 16,
+     "to": 16,
+     "line_from": 27,
+     "line_to": 27,
+     "section": [
+      "Intended Uses"
+     ],
+     "quote": "Note that Phi-1.5, being a base model, often produces irrelevant text following the main answer.",
+     "about": "model",
+     "value": [
+      "pretrained-only"
+     ],
+     "url": "https://huggingface.co/microsoft/phi-1_5/blob/77aa61eeac94fbf33d492b9f2744c98b42d5b5eb/README.md?code=true#L27-L27"
+    }
+   ],
+   "url": "https://huggingface.co/microsoft/phi-1_5/resolve/77aa61eeac94fbf33d492b9f2744c98b42d5b5eb/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 1,
+   "first": "model.safetensors",
+   "url": "https://huggingface.co/api/models/microsoft/phi-1_5"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/microsoft/phi-1_5"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 1 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/microsoft/phi-1_5"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

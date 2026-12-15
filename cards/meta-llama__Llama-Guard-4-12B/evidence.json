@@ -1,0 +1,310 @@
+{
+ "model_id": "meta-llama/Llama-Guard-4-12B",
+ "requested_as": "meta-llama/Llama-Guard-4-12B",
+ "revision": "87acb4b94e930c3d679e6e7ee9d57e2feab9ea71",
+ "run": {
+  "id": "2026-12-15T00-51-19Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "b2e7ea85",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 109,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 4568,
+    "completion_tokens": 655,
+    "cost": 0.00060373096,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-Guard-4-12B",
+   "fetched_at": "2026-12-15T00:56:13Z",
+   "status": "fetched",
+   "sha256": "dc7a407c8aa95d51a22f26e99959b7712639c8723bf5e26b852214bbe4d369b2",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/meta-llama/Llama-Guard-4-12B/resolve/87acb4b94e930c3d679e6e7ee9d57e2feab9ea71/config.json",
+   "fetched_at": "2026-12-15T00:56:13Z",
+   "status": "needs a login (HTTP 401)",
+   "in_sources": false
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/meta-llama/Llama-Guard-4-12B/resolve/87acb4b94e930c3d679e6e7ee9d57e2feab9ea71/README.md",
+   "fetched_at": "2026-12-15T00:56:13Z",
+   "status": "fetched, read",
+   "sha256": "50da205cb878643efa43cb6d585173d7de5c8ffa260eef5ed31ed4acad4a3e14",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2503.05731.txt",
+   "url": "https://arxiv.org/abs/2503.05731",
+   "status": "does not name the model",
+   "sha256_of_pdf": "c49f18e164aa2172fdc378c751b188fd7c047f29e58f0a722c2e3bc5d71ce63c",
+   "fetched_at": "2026-12-15T00:56:18Z",
+   "in_sources": false
+  },
+  {
+   "name": "arxiv-2407.21783.txt",
+   "url": "https://arxiv.org/abs/2407.21783",
+   "status": "does not name the model",
+   "sha256_of_pdf": "481f1599468f95a07d05e97fafe55bbe786dc1624c6f881bcb4c7d14c933d083",
+   "fetched_at": "2026-12-15T00:56:21Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:19Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T00:51:20Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-Guard-4-12B"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-Guard-4-12B"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license_name",
+   "declared_as": "other",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-Guard-4-12B"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-Guard-4-12B"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": null,
+   "reason": "config.json needs a login (HTTP 401), so it cannot be said whether the model has experts"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-Guard-4-12B"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-Guard-4-12B"
+  },
+  "specifications.context_length": {
+   "filled_by": null,
+   "reason": "config.json needs a login (HTTP 401)"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-Guard-4-12B"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 8,
+     "to": 8,
+     "line_from": 94,
+     "line_to": 94,
+     "section": [
+      "Llama Guard 4 Model Card",
+      "Model Details"
+     ],
+     "quote": "Specifically, it combines the capabilities of the previous Llama Guard 3-8B and Llama Guard 3-11B-vision models by supporting English and multilingual text prompts (on the languages [supported by Llama Guard 3](https://github.com/meta-llama/PurpleLlama/blob/main/Llama-Guard3/8B/MODEL_CARD.md#evaluation)) as well as mixed text-and-image prompts for image understanding.",
+     "about": "model",
+     "value": [
+      "en"
+     ],
+     "url": "https://huggingface.co/meta-llama/Llama-Guard-4-12B/blob/87acb4b94e930c3d679e6e7ee9d57e2feab9ea71/README.md?code=true#L94-L94"
+    }
+   ],
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-Guard-4-12B"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-Guard-4-12B"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-Guard-4-12B"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-Guard-4-12B"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "image": [
+     "task image-text-to-text",
+     "chat template"
+    ],
+    "text": [
+     "task image-text-to-text"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-Guard-4-12B"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-Guard-4-12B"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-Guard-4-12B"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-Guard-4-12B"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 7,
+     "to": 7,
+     "line_from": 94,
+     "line_to": 94,
+     "section": [
+      "Llama Guard 4 Model Card",
+      "Model Details"
+     ],
+     "quote": "Llama Guard 4 was aligned to safeguard against the standardized MLCommons [hazards taxonomy](https://arxiv.org/abs/2503.05731) and designed to support multimodal Llama 4 capabilities within a single safety classifier.",
+     "about": "model",
+     "value": [
+      "aligned"
+     ],
+     "url": "https://huggingface.co/meta-llama/Llama-Guard-4-12B/blob/87acb4b94e930c3d679e6e7ee9d57e2feab9ea71/README.md?code=true#L94-L94"
+    }
+   ],
+   "url": "https://huggingface.co/meta-llama/Llama-Guard-4-12B/resolve/87acb4b94e930c3d679e6e7ee9d57e2feab9ea71/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 5,
+   "first": "model-00001-of-00005.safetensors",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-Guard-4-12B"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-Guard-4-12B"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 2 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/meta-llama/Llama-Guard-4-12B"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

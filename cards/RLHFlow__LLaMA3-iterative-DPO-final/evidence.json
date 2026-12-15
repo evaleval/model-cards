@@ -1,0 +1,319 @@
+{
+ "model_id": "RLHFlow/LLaMA3-iterative-DPO-final",
+ "requested_as": "RLHFlow/LLaMA3-iterative-DPO-final",
+ "revision": "8c929ad1d79e0b23685c1cbb9316b53356f08852",
+ "run": {
+  "id": "2026-12-15T00-51-17Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "70a84e50",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 65,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 3903,
+    "completion_tokens": 992,
+    "cost": 0.00063763896,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/RLHFlow/LLaMA3-iterative-DPO-final",
+   "fetched_at": "2026-12-15T00:59:48Z",
+   "status": "fetched",
+   "sha256": "d86b21ba551fac638f666a015bb4b8f7f87103be3de28c2be29bce826ec92d09",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/RLHFlow/LLaMA3-iterative-DPO-final/resolve/8c929ad1d79e0b23685c1cbb9316b53356f08852/config.json",
+   "fetched_at": "2026-12-15T00:59:48Z",
+   "status": "fetched",
+   "sha256": "7db6c82dc7fd5e90116366c263e888b524175319dd9ff171aae4662b654cda15",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/RLHFlow/LLaMA3-iterative-DPO-final/resolve/8c929ad1d79e0b23685c1cbb9316b53356f08852/README.md",
+   "fetched_at": "2026-12-15T00:59:49Z",
+   "status": "fetched, read",
+   "sha256": "1a51712a6ec3c4622d9f7bd2dfc976dfa0f868e04e1a1d0b6ee62eb38b013ec6",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2405.07863.txt",
+   "url": "https://arxiv.org/abs/2405.07863",
+   "status": "does not name the model",
+   "sha256_of_pdf": "f00f2a8e6a843fc308fcddfdf4ce44e3b30077e6a5a2f7e1440dfdb72e093a6c",
+   "fetched_at": "2026-11-30T14:46:20Z",
+   "in_sources": false
+  },
+  {
+   "name": "arxiv-2312.11456.txt",
+   "url": "https://arxiv.org/abs/2312.11456",
+   "status": "does not name the model",
+   "sha256_of_pdf": "9c7b9f33c52f2ebc1041f9f1482a8eabee2995fd7820ed1af454473bae821ef5",
+   "fetched_at": "2026-12-15T00:59:30Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:17Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T00:51:18Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/RLHFlow/LLaMA3-iterative-DPO-final"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/RLHFlow/LLaMA3-iterative-DPO-final"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/RLHFlow/LLaMA3-iterative-DPO-final"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/RLHFlow/LLaMA3-iterative-DPO-final"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/RLHFlow/LLaMA3-iterative-DPO-final/resolve/8c929ad1d79e0b23685c1cbb9316b53356f08852/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/RLHFlow/LLaMA3-iterative-DPO-final"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/RLHFlow/LLaMA3-iterative-DPO-final"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/RLHFlow/LLaMA3-iterative-DPO-final/resolve/8c929ad1d79e0b23685c1cbb9316b53356f08852/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/RLHFlow/LLaMA3-iterative-DPO-final"
+  },
+  "specifications.languages": {
+   "filled_by": null,
+   "reason": "neither the metadata nor the text of the README names a language for this model"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/RLHFlow/LLaMA3-iterative-DPO-final"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/RLHFlow/LLaMA3-iterative-DPO-final"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/RLHFlow/LLaMA3-iterative-DPO-final"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/RLHFlow/LLaMA3-iterative-DPO-final"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/RLHFlow/LLaMA3-iterative-DPO-final"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/RLHFlow/LLaMA3-iterative-DPO-final"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/RLHFlow/LLaMA3-iterative-DPO-final"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 6,
+     "to": 6,
+     "line_from": 11,
+     "line_to": 11,
+     "section": [
+      "LLaMA3-iterative-DPO-final",
+      "Introduction"
+     ],
+     "quote": "We release an unofficial checkpoint of a state-of-the-art instruct model of its class, **LLaMA3-iterative-DPO-final**.",
+     "about": "model",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/RLHFlow/LLaMA3-iterative-DPO-final/blob/8c929ad1d79e0b23685c1cbb9316b53356f08852/README.md?code=true#L11-L11"
+    },
+    {
+     "from": 21,
+     "to": 23,
+     "line_from": 29,
+     "line_to": 30,
+     "section": [
+      "LLaMA3-iterative-DPO-final",
+      "Training methods"
+     ],
+     "quote": "We have developed a simple and efficient online RLHF recipe for LLM instruct training. Our recipe is DPO-based and thus much cheaper and simpler to train and tune compared to PPO-based approaches.\nUnlike widely-used offline DPO, the online component of our approach effectively mitigates distribution shifts during policy optimization.",
+     "about": "model",
+     "value": [
+      "aligned"
+     ],
+     "url": "https://huggingface.co/RLHFlow/LLaMA3-iterative-DPO-final/blob/8c929ad1d79e0b23685c1cbb9316b53356f08852/README.md?code=true#L29-L30"
+    }
+   ],
+   "url": "https://huggingface.co/RLHFlow/LLaMA3-iterative-DPO-final/resolve/8c929ad1d79e0b23685c1cbb9316b53356f08852/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 4,
+   "first": "model-00001-of-00004.safetensors",
+   "url": "https://huggingface.co/api/models/RLHFlow/LLaMA3-iterative-DPO-final"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/RLHFlow/LLaMA3-iterative-DPO-final"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 2 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 4,
+     "to": 4,
+     "line_from": 8,
+     "line_to": 8,
+     "section": [
+      "LLaMA3-iterative-DPO-final"
+     ],
+     "quote": "* **Code**: https://github.com/RLHFlow/Online-RLHF",
+     "about": "model",
+     "value": "https://github.com/RLHFlow/Online-RLHF",
+     "url": "https://huggingface.co/RLHFlow/LLaMA3-iterative-DPO-final/blob/8c929ad1d79e0b23685c1cbb9316b53356f08852/README.md?code=true#L8-L8"
+    }
+   ],
+   "url": "https://huggingface.co/RLHFlow/LLaMA3-iterative-DPO-final/resolve/8c929ad1d79e0b23685c1cbb9316b53356f08852/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/RLHFlow/LLaMA3-iterative-DPO-final"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

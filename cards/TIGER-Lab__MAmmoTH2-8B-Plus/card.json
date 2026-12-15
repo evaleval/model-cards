@@ -1,0 +1,65 @@
+{
+ "identity": {
+  "model_id": "TIGER-Lab/MAmmoTH2-8B-Plus",
+  "revision": "4d5aebd54a39563e3ae464836f6316d3e7b51cc4",
+  "developed_by": "TIGER-Lab",
+  "model_type": "text-generation",
+  "license": "mit",
+  "release_date": "2024-05-06"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 8030261248,
+  "context_length": 8192,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "TIGER-Lab/WebInstructSub"
+  ],
+  "training_data_size": {
+   "value": 10000000,
+   "unit": "examples"
+  },
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2405.03548"
+  ],
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T01:01:32Z",
+  "registry_revision": "f84e8aec"
+ }
+}

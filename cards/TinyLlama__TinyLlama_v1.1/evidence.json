@@ -1,0 +1,399 @@
+{
+ "model_id": "TinyLlama/TinyLlama_v1.1",
+ "requested_as": "TinyLlama/TinyLlama_v1.1",
+ "revision": "ff3c701f2424c7625fdefb9dd470f45ef18b02d6",
+ "run": {
+  "id": "2026-12-15T00-51-29Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "8e50ddd2",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 64,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 3152,
+    "completion_tokens": 2067,
+    "cost": 0.00088009096,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/TinyLlama/TinyLlama_v1.1",
+   "fetched_at": "2026-12-15T01:01:45Z",
+   "status": "fetched",
+   "sha256": "430c06a5e3c63e3fca74e08ee621922e16ceeefc8481aec0bf9cec35db5268b5",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/TinyLlama/TinyLlama_v1.1/resolve/ff3c701f2424c7625fdefb9dd470f45ef18b02d6/config.json",
+   "fetched_at": "2026-12-15T01:01:46Z",
+   "status": "fetched",
+   "sha256": "7ef24df4204405995b8a3936355171b0d80f64fc3bc0ca5991158eaa5c75de50",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/TinyLlama/TinyLlama_v1.1/resolve/ff3c701f2424c7625fdefb9dd470f45ef18b02d6/README.md",
+   "fetched_at": "2026-12-15T01:01:46Z",
+   "status": "fetched, read",
+   "sha256": "0276c9ceb258798ccf71a26ad67ff2de8f5cb6d9305ebcf357d346ac52b125ac",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2401.02385.txt",
+   "url": "https://arxiv.org/abs/2401.02385",
+   "status": "names the model",
+   "sha256_of_pdf": "10a2e742ab000147d790421df1b2a93107256b61655d2a34ea897ea2714d822c",
+   "fetched_at": "2026-12-15T00:56:13Z",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:30Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T00:51:30Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/TinyLlama/TinyLlama_v1.1"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/TinyLlama/TinyLlama_v1.1"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/TinyLlama/TinyLlama_v1.1"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/TinyLlama/TinyLlama_v1.1"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/TinyLlama/TinyLlama_v1.1/resolve/ff3c701f2424c7625fdefb9dd470f45ef18b02d6/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/TinyLlama/TinyLlama_v1.1"
+  },
+  "specifications.num_parameters": {
+   "filled_by": null,
+   "reason": "the Hub record has no counts of the stored tensors"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/TinyLlama/TinyLlama_v1.1/resolve/ff3c701f2424c7625fdefb9dd470f45ef18b02d6/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": null,
+   "reason": "the Hub record has no counts of the stored tensors"
+  },
+  "specifications.languages": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/TinyLlama/TinyLlama_v1.1"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/TinyLlama/TinyLlama_v1.1"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/TinyLlama/TinyLlama_v1.1"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/TinyLlama/TinyLlama_v1.1"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/TinyLlama/TinyLlama_v1.1"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/TinyLlama/TinyLlama_v1.1"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/TinyLlama/TinyLlama_v1.1"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states several values for this model, and no rule picks one ({\"unit\": \"tokens\", \"value\": 1500000000000}, {\"unit\": \"tokens\", \"value\": 1850000000000}, {\"unit\": \"tokens\", \"value\": 2000000000000})",
+   "passages": [
+    {
+     "from": 9,
+     "to": 9,
+     "line_from": 22,
+     "line_to": 22,
+     "section": [
+      "TinyLlama-1.1B-v1.1",
+      "Overview"
+     ],
+     "quote": "In this project, rather than only training a single TinyLlama model, we first train TinyLlama on a corpus of 1.5 trillion tokens to obtain foundational language capabilities.",
+     "words": "1.5 trillion",
+     "about": "family",
+     "value": {
+      "value": 1500000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/TinyLlama/TinyLlama_v1.1/blob/ff3c701f2424c7625fdefb9dd470f45ef18b02d6/README.md?code=true#L22-L22"
+    },
+    {
+     "from": 16,
+     "to": 16,
+     "line_from": 28,
+     "line_to": 28,
+     "section": [
+      "TinyLlama-1.1B-v1.1",
+      "Pretraining"
+     ],
+     "quote": "We train our model with 2T tokens and divided our pretraining into 3 different stages: 1) basic pretraining, 2) continual pretraining with specific domain, and 3) cooldown .",
+     "words": "2T",
+     "about": "model",
+     "value": {
+      "value": 2000000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/TinyLlama/TinyLlama_v1.1/blob/ff3c701f2424c7625fdefb9dd470f45ef18b02d6/README.md?code=true#L28-L28"
+    },
+    {
+     "from": 19,
+     "to": 19,
+     "line_from": 32,
+     "line_to": 32,
+     "section": [
+      "TinyLlama-1.1B-v1.1",
+      "Pretraining",
+      "Basic pretraining"
+     ],
+     "quote": "The model was trained with 1.5T tokens during this basic pretraining period.",
+     "words": "1.5T",
+     "about": "model",
+     "value": {
+      "value": 1500000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/TinyLlama/TinyLlama_v1.1/blob/ff3c701f2424c7625fdefb9dd470f45ef18b02d6/README.md?code=true#L32-L32"
+    },
+    {
+     "from": 26,
+     "to": 26,
+     "line_from": 38,
+     "line_to": 38,
+     "section": [
+      "TinyLlama-1.1B-v1.1",
+      "Pretraining",
+      "Continual pretraining with specific domain"
+     ],
+     "quote": "After this sampling increasing stage, we continued pretraining the model with stable sampling strategy until reaching ~1.85T tokens.",
+     "words": "~1.85T",
+     "bound": "~",
+     "about": "model",
+     "value": {
+      "value": 1850000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/TinyLlama/TinyLlama_v1.1/blob/ff3c701f2424c7625fdefb9dd470f45ef18b02d6/README.md?code=true#L38-L38"
+    },
+    {
+     "from": 62,
+     "to": 62,
+     "line_from": 111,
+     "line_to": 111,
+     "section": [
+      "TinyLlama-1.1B-v1.1",
+      "Data",
+      "Eval"
+     ],
+     "quote": "| TinyLlama-1.1B-v1.1                       | 2T              | **61.47** | **36.80** | 59.43  | 32.68 | **55.47** | 55.99 | **73.56** | 53.63 |",
+     "words": "2T",
+     "about": "model",
+     "value": {
+      "value": 2000000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/TinyLlama/TinyLlama_v1.1/blob/ff3c701f2424c7625fdefb9dd470f45ef18b02d6/README.md?code=true#L111-L111"
+    }
+   ]
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 16,
+     "to": 16,
+     "line_from": 28,
+     "line_to": 28,
+     "section": [
+      "TinyLlama-1.1B-v1.1",
+      "Pretraining"
+     ],
+     "quote": "We train our model with 2T tokens and divided our pretraining into 3 different stages: 1) basic pretraining, 2) continual pretraining with specific domain, and 3) cooldown .",
+     "about": "model",
+     "value": [
+      "pretrained-only"
+     ],
+     "url": "https://huggingface.co/TinyLlama/TinyLlama_v1.1/blob/ff3c701f2424c7625fdefb9dd470f45ef18b02d6/README.md?code=true#L28-L28"
+    }
+   ],
+   "url": "https://huggingface.co/TinyLlama/TinyLlama_v1.1/resolve/ff3c701f2424c7625fdefb9dd470f45ef18b02d6/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 1,
+   "first": "pytorch_model.bin",
+   "url": "https://huggingface.co/api/models/TinyLlama/TinyLlama_v1.1"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/TinyLlama/TinyLlama_v1.1"
+  },
+  "links.tech_report": {
+   "filled_by": "checked",
+   "papers": [
+    {
+     "arxiv_id": "2401.02385",
+     "url": "https://arxiv.org/abs/2401.02385",
+     "named_as": "TinyLlama v1.1",
+     "search": "exact name of the repository"
+    }
+   ]
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model. 1 answer of the reading model failed a check (see refused)"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/TinyLlama/TinyLlama_v1.1"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": [
+  {
+   "field": "links.code_repository",
+   "reason": "not a repository under a GitHub account with the developers' name",
+   "answer": {
+    "field": "links.code_repository",
+    "value": "https://github.com/jzhang38/TinyLlama",
+    "about": "model",
+    "passages": [
+     {
+      "from": 2,
+      "to": 2,
+      "line_from": 11,
+      "line_to": 11,
+      "section": [
+       "TinyLlama-1.1B-v1.1"
+      ],
+      "quote": "- **Codebase:** [github.com/jzhang38/TinyLlama](https://github.com/jzhang38/TinyLlama)"
+     }
+    ]
+   }
+  }
+ ]
+}

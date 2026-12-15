@@ -1,0 +1,74 @@
+{
+ "identity": {
+  "model_id": "marin-community/marin-8b-instruct",
+  "revision": "0378f9c932bd64ca189d2f2ca5bd2fb076cba61d",
+  "developed_by": "marin-community",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2025-05-14"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "marin-community/marin-8b-base",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 8030261248,
+  "context_length": 4096,
+  "precision": [
+   "F32"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": null,
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "TIGER-Lab/AceCode-87K",
+   "bespokelabs/Bespoke-Stratos-17k",
+   "cognitivecomputations/dolphin-r1",
+   "tuenguyen/dolphin_r1_reasoning",
+   "facebook/natural_reasoning",
+   "open-r1/OpenThoughts-114k-math",
+   "HuggingFaceTB/smoltalk"
+  ],
+  "training_data_size": {
+   "value": 5300000000,
+   "unit": "tokens"
+  },
+  "data_cutoff": "2024-07",
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T01:01:43Z",
+  "registry_revision": "f84e8aec"
+ }
+}

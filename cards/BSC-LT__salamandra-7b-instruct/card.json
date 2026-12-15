@@ -1,0 +1,117 @@
+{
+ "identity": {
+  "model_id": "BSC-LT/salamandra-7b-instruct",
+  "revision": "a3ed5452fafb3698a0423b1a18bfb5888f4e611b",
+  "developed_by": "BSC-LT",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-09-30"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "BSC-LT/salamandra-7b",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 7768117248,
+  "context_length": 8192,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "bg",
+   "ca",
+   "cs",
+   "cy",
+   "da",
+   "de",
+   "el",
+   "en",
+   "es",
+   "et",
+   "eu",
+   "fi",
+   "fr",
+   "ga",
+   "gl",
+   "hr",
+   "hu",
+   "it",
+   "lt",
+   "lv",
+   "mt",
+   "nl",
+   "nn",
+   "oc",
+   "pl",
+   "pt",
+   "ro",
+   "ru",
+   "sk",
+   "sl",
+   "sr",
+   "sv",
+   "uk"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "oscar-corpus/colossal-oscar-1.0",
+   "HuggingFaceFW/fineweb-edu",
+   "joelniklaus/eurlex_resources",
+   "joelito/legal-mc4",
+   "projecte-aina/CATalog",
+   "UFRGS/brwac",
+   "community-datasets/hrwac",
+   "danish-foundation-models/danish-gigaword",
+   "HiTZ/euscrawl",
+   "PleIAs/French-PD-Newspapers",
+   "PleIAs/French-PD-Books",
+   "AI-team-UoA/greek_legal_code",
+   "HiTZ/latxa-corpus-v1.1",
+   "allenai/peS2o",
+   "pile-of-law/pile-of-law",
+   "PORTULAN/parlamento-pt",
+   "hoskinson-center/proof-pile",
+   "togethercomputer/RedPajama-Data-1T",
+   "bigcode/starcoderdata",
+   "bjoernp/tagesschau-2018-2023",
+   "EleutherAI/the_pile_deduplicated"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:52:29Z",
+  "registry_revision": "f84e8aec"
+ }
+}

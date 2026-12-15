@@ -1,0 +1,75 @@
+{
+ "identity": {
+  "model_id": "LiquidAI/LFM2.5-1.2B-Instruct",
+  "revision": "b9d816ab510f9a28dca37cb182e9da8b0226e13c",
+  "developed_by": "LiquidAI",
+  "model_type": "text-generation",
+  "license": "lfm1.0",
+  "release_date": "2026-01-06"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "LiquidAI/LFM2.5-1.2B-Base",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": [
+   "LiquidAI/LFM3-1.7B"
+  ]
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "lfm2",
+  "num_parameters": 1170340608,
+  "context_length": 128000,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en",
+   "ar",
+   "zh",
+   "fr",
+   "de",
+   "ja",
+   "ko",
+   "es"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": true,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": {
+   "value": 28000000000000,
+   "unit": "tokens"
+  },
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:55:10Z",
+  "registry_revision": "f84e8aec"
+ }
+}

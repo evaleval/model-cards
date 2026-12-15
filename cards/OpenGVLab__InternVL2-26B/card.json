@@ -1,0 +1,72 @@
+{
+ "identity": {
+  "model_id": "OpenGVLab/InternVL2-26B",
+  "revision": "46f37972e05604cc44a59f72334df220fa197a7b",
+  "developed_by": "OpenGVLab",
+  "model_type": "image-text-to-text",
+  "license": "mit",
+  "release_date": "2024-06-27"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "OpenGVLab/InternViT-6B-448px-V1-5",
+    "relationship": "merge"
+   },
+   {
+    "id": "internlm/internlm2-chat-20b",
+    "relationship": "merge"
+   }
+  ],
+  "successors": [
+   "OpenGVLab/InternVL2_5-26B"
+  ]
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "internvl_chat",
+  "num_parameters": 25514186112,
+  "context_length": null,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": true,
+  "conversational": true,
+  "input_modalities": [
+   "text",
+   "image"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2412.05271"
+  ],
+  "code_repository": [
+   "https://github.com/OpenGVLab/InternVL"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:58:52Z",
+  "registry_revision": "f84e8aec"
+ }
+}

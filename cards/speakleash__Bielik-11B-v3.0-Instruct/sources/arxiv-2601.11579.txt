@@ -1,0 +1,2658 @@
+arXiv:2601.11579v1 [cs.CL] 30 Dec 2025
+
+K RZYSZTOF O CIEPA
+Ł UKASZ F LIS
+R EMIGIUSZ K INAS
+K RZYSZTOF W RÓBEL
+A DRIAN G WO ŹDZIEJ
+
+BIELIK 11B V3: MULTILINGUAL LARGE
+LANGUAGE MODEL FOR EUROPEAN
+LANGUAGES
+
+Abstract
+
+We present Bielik 11B v3, a state-of-the-art language model highly optimized for the
+Polish language, while also maintaining strong capabilities in other European languages.
+This model extends the Mistral 7B v0.2 architecture, scaled to 11B parameters via
+depth up-scaling. Its development involved a comprehensive four-stage training pipeline:
+continuous pre-training, supervised fine-tuning (SFT), Direct Preference Optimization
+(DPO), and reinforcement learning.
+Comprehensive evaluations demonstrate that Bielik 11B v3 achieves exceptional
+performance. It significantly surpasses other specialized Polish language models and
+outperforms many larger models (with 2-6 times more parameters) on a wide range of
+tasks, from basic linguistic understanding to complex reasoning.
+The model’s parameter efficiency, combined with extensive quantization options,
+allows for effective deployment across diverse hardware configurations. Bielik 11B
+v3 not only advances AI capabilities for the Polish language but also establishes a
+new benchmark for developing resource-efficient, high-performance models for lessrepresented languages.
+
+Keywords
+
+Polish language model, European language model, natural language processing,
+transformer architecture, language model evaluation, instruction tuning
+
+2026/01/21; 01:01
+
+str.
+
+1/36
+
+Note
+This is a preliminary version; results and exposition may change.
+
+1. Introduction
+The development of large language models for underrepresented languages has gained significant momentum, with several initiatives targeting European languages. Our work builds upon
+our previous Bielik 11B v2 model [26] and complements our smaller Bielik v3 models [25].
+This effort aligns with broader European initiatives, including EuroLLM [22], which targets
+multilingual capabilities across EU languages, Apertus [12], focused on democratizing open
+LLMs for global language environments, and Polish-specific projects such as the PLLuM
+family [17].
+
+2. Model and Tokenizer
+This section provides an overview of the model architecture and tokenizer setup, explaining
+the main design principles and implementation configurations.
+
+2.1. Model Architecture
+Parameter
+
+Value
+
+Layers
+50
+Model Dimension
+4096
+Attention Heads
+32
+Key/Value Heads
+8
+Head Size
+128
+Intermediate Size
+14336
+Activation Function
+SwiGLU
+Vocabulary Size
+32128
+Positional Embeddings
+RoPE (θ = 1000000)
+Native Context Length
+32768
+Extended Context Length (YaRN) 131072
+Table 1
+Model architecture.
+
+The Bielik 11B v3 architecture is founded on the Transformer model [45], with its principal
+configuration parameters summarized in Table 1. The design integrates a suite of contemporary
+architectural and algorithmic improvements intended to enhance computational efficiency,
+stability, and overall model performance.
+Self-attention with causal masking [45] enables the network to dynamically allocate attention
+across different elements of the input sequence. The application of a causal mask constrains
+
+2026/01/21; 01:01
+
+str.
+
+2/36
+
+attention to preceding tokens, thereby preserving the autoregressive property critical for
+effective language modeling.
+Grouped-query attention (GQA) [1] provides a more resource-efficient variant of multihead attention by employing fewer key–value heads than query heads. This configuration
+substantially reduces both computational and memory overheads while maintaining comparable representational fidelity, thus facilitating more efficient processing of extended input
+sequences.
+SwiGLU activation [9, 38] combines the Swish nonlinearity with Gated Linear Units (GLU),
+offering improved gradient flow and optimization stability. Empirical evidence indicates
+that SwiGLU yields superior performance and trainability relative to conventional activation
+functions such as ReLU.
+Rotary Positional Embeddings (RoPE) [43] are employed to encode relative positional
+information within token representations. In contrast to absolute positional embeddings, RoPE
+provides enhanced generalization to longer sequences and improved modeling of positional
+dependencies, particularly in tasks sensitive to word order and spatial context.
+Root Mean Square Layer Normalization (RMSNorm) [14] normalizes activations based on
+their root mean square, rather than their mean and variance as in standard Layer Normalization.
+This approach yields marginally faster computation and greater numerical stability during
+training, contributing to overall model robustness.
+Pre-normalization applies layer normalization prior to the self-attention and feed-forward
+sublayers. This architectural choice enhances gradient flow throughout the network, resulting
+in improved convergence behavior and more consistent model performance.
+Building upon the substantial success of the previous Bielik 11B v2 [26] iteration, we
+adopted an identical, validated architectural approach. This strategic decision to leverage
+an existing, high-performing model structure, rather than commencing development from
+scratch, was fundamentally motivated by the imperative for efficient resource allocation. By
+concentrating our efforts on the linguistic and structural refinement of a proven base model,
+we achieved significant optimization in both time and computational resources.
+The resulting Bielik 11B v3 model is an adaptation of the Mistral 7B v0.2 model [13],
+meticulously scaled via the Depth Up-Scaling methodology [15], followed by a subsequent
+phase of continued pretraining. Specifically, we initiated the process with the original n = 32layer architecture. The up-scaling procedure involved duplicating the model’s existing layers,
+followed by the strategic excision of the final eight and initial eight layers at the central
+junction (m = 7), culminating in a s = 50-layer model, as schematically detailed in Figure
+1. This target of 50 layers was chosen to achieve a final model size of approximately 11
+billion parameters, which retains the crucial operational characteristic of being runnable on
+mainstream, consumer-grade GPUs equipped with up to 24 GB of VRAM.
+
+2.2. Tokenizer
+The tokenization efficiency is primarily assessed by the resulting token count for a given
+input sequence, where a reduction in this number typically correlates with faster and more
+resource-efficient text generation by the language model. The original tokenizer from the
+
+2026/01/21; 01:01
+
+str.
+
+3/36
+
+Figure 1. Depth up-scaling with n = 32, m = 7, and s = 50.
+
+Tokenizer
+EuroLLM 9B
+Mistral Small 3.2 24B
+APT3
+Qwen3
+APT4
+Llama2
+Mistral 7B v0.2
+
+Vocab
+size
+128000
+131072
+31980
+151669
+32000
+32000
+32000
+
+Avg
+tokens
+420
+462
+480
+499
+503
+554
+578
+
+Tokens
+437
+547
+344
+625
+375
+681
+747
+
+Polish
+CpT
+4.11
+3.28
+5.22
+2.87
+4.78
+2.63
+2.40
+
+TpW
+1.88
+2.36
+1.48
+2.69
+1.62
+2.94
+3.22
+
+Tokens
+404
+377
+615
+373
+631
+427
+408
+
+English
+CpT
+4.79
+5.14
+3.15
+5.19
+3.07
+4.53
+4.75
+
+TpW
+1.27
+1.19
+1.93
+1.17
+1.98
+1.34
+1.28
+
+Table 2: Comparison of token count, characters per token (CpT), and tokens per word (TpW)
+for the preamble of the Constitution of the Republic of Poland in Polish and English versions,
+processed by various tokenizers.
+Mistral 7B v0.2 model, however, was not specifically trained on or optimized for the Polish
+language.
+To establish a relevant baseline for comparative analysis, we selected the Preamble of the
+Constitution of the Republic of Poland as our benchmark text. This text was chosen for its
+comprehensive representation of formal Polish writing, and critically, because it possesses
+an official English translation, allowing for direct comparison. Table 2 provides a detailed
+comparison of key metrics, including token count, characters per token (CpT), and tokens per
+word (TpW), to illustrate the performance of different tokenizers when applied to both the
+Polish and English versions of the preamble.
+Ultimately, we elected to retain the original tokenizer derived from the Mistral 7B
+v0.2 model, which encompasses a base vocabulary of 32,000 tokens. The sole modification
+introduced was the necessary addition of special tokens required for the standardized chat
+template, increasing the total vocabulary size to 32,128 tokens, which aligns precisely with the
+tokenizer used in the preceding Bielik 11B v2.6 version [24]. The rationale for maintaining
+this specific tokenizer was twofold: first, the Bielik 11B v3 model is designed to support over
+30 languages; and second, the current tokenizer provides a satisfactory trade-off between
+tokenization efficiency for Polish and its performance across other supported languages,
+including English, while maintaining a relatively small vocabulary size.
+
+2026/01/21; 01:01
+
+str.
+
+4/36
+
+3. Pre-training
+The central objective of the pre-training phase was to substantially enhance the model’s
+linguistic proficiency, specifically targeting high levels of accuracy and fluency across Polish
+and other major European languages. To realize this goal, a heterogeneous corpus comprising
+high-quality textual data was employed. These materials underwent a rigorous preprocessing
+pipeline and comprehensive quality evaluation to ensure optimal standards for the training
+data utilized in the subsequent fine-tuning processes.
+
+3.1. Pre-training Data
+The pre-training phase for Bielik v3 involved a substantial expansion in both the volume
+and variety of training corpora compared to its predecessor, Bielik 11B v2 [26]. Specifically,
+the total token count was increased fivefold, encompassing a multilingual corpus across 32
+languages (detailed in Table 3). This newly curated dataset integrates a broad spectrum of
+high-quality sources, including:
+• Legal and Official Records: Court rulings, legislative acts, regulations, and official
+resolutions.
+• Academic and Press: Scientific literature from the Science Library and commercial
+press publications.
+• Public Discourse: Parliamentary proceedings and thematic web forums.
+• Cultural and Digital Repositories: Content from Wikipedia, Europeana, and public
+web domains.
+• Synthetic Data: Purpose-built datasets generated to augment training.
+A primary emphasis was placed on Polish and European contexts. This includes specialized efforts to capture regional nuances within Poland, such as the integration of Silesian and
+Kashubian Wikipedia editions. The collection also draws from established repositories like
+the Parliamentary Discourse Corpus (Korpus Dyskursu Parlamentarnego), the Science Library
+(Biblioteka Nauki), and various anonymized journals of laws and court gazettes.
+3.1.1. Data Processing and Quality Control
+To ensure the integrity of the model, we implemented a rigorous preprocessing pipeline. While
+the corpus includes copyright-protected materials and documents that may contain personal
+data, a robust anonymization mechanism is standard for all pipelines. This system identifies
+and removes sensitive identifiers, including PESEL numbers, phone numbers, email addresses,
+and URLs.
+Furthermore, we applied deduplication and quality-filtering heuristics to minimize redundancy. These measures are applied proportionally, adjusting for the specific licensing
+terms and the nature of the data source (e.g., API-based access versus public dumps). Detailed
+methodologies for these filtering processes are documented in the technical reports for our
+previous Bielik 11B v2 model [26] and our smaller Bielik v3 models [25].
+
+2026/01/21; 01:01
+
+str.
+
+5/36
+
+Language
+Polish
+English
+Dutch
+Portuguese
+Swedish
+German
+Spanish
+Italian
+Turkish
+French
+Czech
+Romanian
+Bosnian
+Finnish
+Hungarian
+Greek
+Ukrainian
+Slovenian
+Danish
+Russian
+Croatian
+Bulgarian
+Slovak
+Lithuanian
+Norwegian
+Estonian
+Latvian
+Albanian
+Serbian
+Belarusian
+Icelandic
+Serbo-Croatian
+
+Number of documents
+428.6M
+162.0M
+12.8M
+12.2M
+11.9M
+11.5M
+10.7M
+10.3M
+9.7M
+9.7M
+8.6M
+8.6M
+8.4M
+8.1M
+7.5M
+6.5M
+6.2M
+6.2M
+6.0M
+5.9M
+5.9M
+5.6M
+5.6M
+5.2M
+5.2M
+3.9M
+3.6M
+1.1M
+1.1M
+920.1K
+759.4K
+84.0K
+
+Share of dataset
+54.25%
+20.50%
+1.62%
+1.55%
+1.50%
+1.45%
+1.36%
+1.31%
+1.22%
+1.22%
+1.09%
+1.09%
+1.06%
+1.02%
+0.95%
+0.82%
+0.79%
+0.78%
+0.76%
+0.74%
+0.74%
+0.71%
+0.71%
+0.66%
+0.65%
+0.49%
+0.46%
+0.14%
+0.14%
+0.12%
+0.10%
+0.01%
+
+Table 3: Language distribution of documents used in pretraining the Bielik 11B v3 model
+
+3.1.2. Ethical Compliance and Data Rights
+Our curation process adheres to strict ethical and legal standards. We systematically monitor
+robots.txt files, meta-tag-based Text and Data Mining (TDM) reservations, and Terms of
+Service (ToS) declarations. Any source expressing a reservation of rights is excluded from the
+corpus.
+This exclusion policy is applied retroactively: should a data provider declare a reservation
+after initial collection, the relevant data is purged from all future iterations of the model. This
+
+2026/01/21; 01:01
+
+str.
+
+6/36
+
+protocol extends to our own publicly released datasets; if a manifest explicitly prohibits AI
+training, those datasets are excluded and the restriction is publicly recorded.
+3.1.3. Linguistic Distribution and Sources
+The dataset is predominantly Polish and English, supplemented by other European languages.
+The collection effort, which commenced in November 2022, remains an ongoing initiative.
+The final training mix involves a sophisticated blending of various web domains, further
+refined through deduplication. Key external resources utilized include:
+• CulturaX [23] and HPLT v2.0 [5] for multilingual depth.
+• FineWeb [30] and FineWeb-Edu [20] for high-quality web content.
+• SlimPajama-627B [41] and Common Crawl1 for large-scale general knowledge.
+
+3.2. Pre-training Stages
+The Bielik 11B v3 model was pre-trained through a three-stage process:
+1. General Stage: In the first pre-training stage, the model was trained on over 1 trillion
+tokens using a context length of 8, 192 tokens. During this stage, the models achieved
+full pre-training on language proficiency and general world knowledge, with training data
+covering multiple languages.
+2. Full Context Stage: To increase the context length to the full size of 32, 768 tokens,
+we optimized the pre-training corpus for this stage by increasing the proportion of long
+documents. Specifically, we selected only documents with a length exceeding 7, 168
+tokens. The models were further pre-trained with approximately 50 billion tokens at a
+context length of 32, 768 tokens. We also increased the learning rate at this stage back to
+the initial value of 2.5 × 10−5 .
+3. Long Context Stage: In the final pre-training stage, we introduced YARN [31] and
+collected a high-quality long context corpora to extend the model’s context length. The
+model was trained on over 1 billion tokens using a maximum context length of 65, 536
+tokens.
+At the conclusion of each stage, we merged selected recent checkpoints, which helped
+stabilize the model’s performance. The selection process involved choosing checkpoints that
+achieved the highest scores on evaluation benchmarks. We then created various combinations
+of these selected checkpoints for merging, subsequently evaluated the merged models using the
+same benchmarks, and finally chose the best-performing one for continuation of the training
+process.
+
+3.3. Pre-training Hyperparameters
+The optimization process for the model was driven by the AdamW optimizer [19]. We
+configured the optimizer with decay coefficients β1 = 0.9 and β2 = 0.95, alongside a weight
+decay coefficient of 0.1. To regulate the learning rate, we implemented a cosine decay schedule
+1 https://commoncrawl.org/
+
+2026/01/21; 01:01
+
+str.
+
+7/36
+
+that peaked at 2.5 × 10−5 and tapered to a minimum of 9 × 10−6 . This schedule was preceded
+by a linear warm-up phase spanning the initial 50 iterations. The entire training run was
+executed over a total of 270, 000 iterations, processing an aggregate of 1.1 trillion tokens.
+The training was divided into distinct phases to manage computational efficiency and
+context scaling:
+• Baseline Phase: Initial training was performed with a sequence length of 8, 192 tokens
+and a global batch size of 256. During this stage, tensor parallelism was not utilized.
+• Context Expansion Phase: To extend the model’s capabilities to 32, 768 and 65, 536
+tokens, we enabled tensor parallelism and integrated gradient checkpointing to manage
+memory constraints.
+Stability and efficiency were further ensured by setting a gradient clipping threshold of
+1.0 and utilizing mixed-precision training with the bfloat16 format.
+
+3.4. Pre-training Process Monitoring
+
+Figure 2. Average score of the Bielik 11B v3 model checkpoints during pretraining in the Open PL
+LLM benchmark
+
+To guarantee the desired quality throughout the pre-training execution, we diligently
+tracked the model’s performance evolution on the Open LLM PL [47] and Open LLM EN
+[3] benchmark suites. Maintaining performance on both of these benchmarks is crucial for
+preventing model degradation. Model checkpoints were captured at predefined intervals during
+training and subsequently subjected to performance evaluation, as shown in Figure 2. Our
+observations indicate that a decline in benchmark scores over the training period typically
+
+2026/01/21; 01:01
+
+str.
+
+8/36
+
+signals problems within the dataset and seldom proves reversible. Furthermore, a significant
+deterioration in either benchmark usually serves as an early indicator of wider model quality
+issues.
+The performance assessment, utilizing the specified benchmarks, was executed concurrently with the core training on an isolated cluster of compute nodes to avoid resource
+contention. This strategy facilitated the prompt identification of training anomalies, eliminating the need to wait for full epoch completion and thus yielding considerable efficiencies in
+computational resources.
+
+4. Post-training
+Following the initial pre-training phase, we executed a rigorous post-training pipeline designed
+to bolster the model’s capabilities in logical reasoning, mathematics, code generation, and
+complex instruction following. This stage followed a three-tier training protocol, mirroring
+the methodology developed for the smaller Bielik v3 model variants [25].
+
+4.1. Post-training Data
+To address the scarcity of high-quality instruction-tuning data for the Polish language, we
+developed a proprietary dataset that undergoes continuous expansion and refinement by human
+annotators. This corpus is manually curated through the formulation of diverse instructions
+and multi-turn dialogues, ensuring the content is culturally relevant and linguistically precise
+for Polish and other European languages.
+Furthermore, we utilized documents from the pre-training phase to synthesize instructions
+and dialogues via controlled prompting techniques. This approach ensures a broad representation of task types, inquiry styles, and domain-specific nuances. Throughout this synthetic
+generation process, we maintained a strict focus on factual consistency, linguistic naturalness,
+and structural clarity to match the standards of high-quality, human-authored data.
+
+4.2. Supervised Fine-Tuning
+The Supervised Fine-Tuning (SFT) stage is designed to achieve several critical objectives
+beyond basic task execution. It enables the model to identify and adapt to various registers and
+levels of formality, maintain long-range coherence in multi-turn conversations, and respond
+accurately to system-level prompts. Additionally, the model is trained to support structured
+outputs and function calling (tool use).
+To optimize the SFT process, we implemented the following technical strategies:
+• Constant Learning Rate and Weight Decay: Employed to maintain stable optimization
+throughout the epoch cycles.
+• Instruction Masking: We utilized a selective masking strategy where the loss function
+is calculated only on the model’s responses. By masking user instructions and control
+tokens [40], we ensured the gradient updates remained focused on content generation
+rather than predicting the prompt structure.
+
+2026/01/21; 01:01
+
+str.
+
+9/36
+
+• Sample Packing and FlexAttention: To maximize computational throughput, we
+employed sample packing to concatenate multiple sequences up to the maximum context window, significantly outperforming traditional padding methods [46]. We integrated FlexAttention [10] to generate attention masks dynamically, preventing
+cross-contamination between independent dialogues within a single packed sequence.
+• Selective Gradient Checkpointing: This was applied to specific layers to achieve an
+optimal balance between memory conservation and processing speed.
+• Checkpoint Merging: We performed weight averaging (merging) across various SFT
+training stages. This resulted in a final model that demonstrated superior evaluation
+performance compared to any individual intermediate checkpoint.
+4.2.1. Supervised Fine-Tuning Hyperparameters
+Optimization was performed using AdamW (β1 = 0.9, β2 = 0.95) with a weight decay of
+0.05. We maintained a constant learning rate of 5 × 10−6 following a 100-iteration linear
+warmup. The model was trained for 3 epochs on 20 million instructions and dialogues using a
+global batch size of 64 and a maximum sequence length of 32, 768 tokens. Training utilized
+bfloat16 mixed precision with a gradient clipping threshold of 1.0.
+
+4.3. Preference Learning
+To align the Bielik 11B v3 model with human expectations, we employed Direct Preference
+Optimization (DPO) and its variant, DPO-Positive (DPO-P), which proved highly effective
+in previous iterations of the Bielik series.
+4.3.1. Preference Dataset
+Compared to previous versions of the Bielik model, we introduced a series of substantial
+upgrades to our Polish preference instruction corpus and the associated response generation framework. We expanded the dataset to over 114, 000 examples, prioritizing a more
+sophisticated distribution of tasks.
+Key enhancements in the dataset composition include:
+• Domain Expansion: We integrated a higher volume of instructions focused on logical
+reasoning and mathematics.
+• Advanced Capabilities: The alignment categories were broadened to explicitly include
+function calling and tool-use scenarios.
+• Interaction Realism: To better simulate authentic user behavior, we incorporated an
+extensive collection of multi-turn conversational dialogues.
+For the generation of contrastive response pairs (preferred vs. rejected), we diversified
+our model ensemble. In addition to our legacy pipeline, we employed several state-of-the-art
+models, most notably DeepSeek-V3-0324 and Bielik 11B v2.6.
+Despite the increase in scale, our core philosophy regarding data integrity remains
+unchanged. We continue to employ a hybrid curation strategy that balances manual authorship
+and perturbation-based augmentation with automated safeguards. This strategy includes
+rigorous deduplication protocols, quality assessment via reward metamodels, and thorough
+
+2026/01/21; 01:01
+
+str.
+
+10/36
+
+manual audits. Collectively, these refinements ensure that the dataset provides a high-fidelity
+signal for downstream alignment and preference learning.
+4.3.2. DPO-P Hyperparameters
+The DPO-P phase utilized the AdamW optimizer with a constant learning rate of 5 × 10−7
+and 50 warmup iterations. Training was conducted over 3 epochs on the 114, 000 samples
+with a context window of 32, 768 tokens and a global batch size of 64. Consistent with the
+SFT phase, we employed bfloat16 mixed precision and a gradient clipping norm of 1.0.
+
+4.4. Reinforcement Learning
+In the final stage of our alignment pipeline, we utilized Reinforcement Learning (RL) to
+further sharpen the model’s analytical capabilities. We implemented Group Relative Policy
+Optimization (GRPO) [37] alongside its variant, Dr. GRPO [18]. The latter was specifically
+selected to improve token efficiency by mitigating the common issue where models artificially
+inflate response length to maximize rewards.
+The RL training was performed using the Volcano Engine Reinforcement Learning
+(VERL) framework [39], which provided a scalable and modular environment for our workflows. The training corpus consisted of 143k curated problems across logic, STEM, mathematics, and tool-use domains. Each sample was selected based on the availability of Reinforcement Learning from Verifiable Rewards (RLVR), ensuring that every problem had a definitive,
+checkable solution.
+To facilitate accurate reward modeling, we developed specialized verifiers tailored to the
+task type:
+• Mathematics: Rewards were granted based on the extraction of the correct final answer,
+which was required to be enclosed within a LATEX \boxed{...} command.
+• STEM: For multiple-choice questions, the verifier assessed whether the model selected
+the single correct option from the available choices.
+• Tool Use: The reward system validated whether the model invoked the appropriate
+function calls with the correct and expected arguments.
+The integration of Reinforcement Learning significantly boosted the model’s proficiency
+in mathematical tasks and broadly enhanced its general reasoning and problem-solving faculties. These results indicate that this training phase effectively generalizes across diverse
+domains, reinforcing the model’s ability to follow complex logical paths beyond simple
+instruction following.
+4.4.1. Reinforcement Learning Hyperparameters
+Our optimization configuration utilized a learning rate of 1 × 10−6 and a global batch size of
+128 (distributed as local batches of 16 per GPU). To maintain stability during policy updates
+and prevent catastrophic forgetting, we applied KL divergence regularization with a coefficient
+of 0.001, employing a low-variance KL loss formulation.
+
+2026/01/21; 01:01
+
+str.
+
+11/36
+
+5. Evaluation
+To comprehensively assess the capabilities of Bielik v3 models, we conducted extensive
+evaluations across multiple benchmarks covering diverse aspects of language understanding,
+generation, and reasoning. Our evaluation strategy encompasses both Polish-specific and
+multilingual benchmarks to demonstrate the models’ proficiency in handling various linguistic
+tasks.
+The models were evaluated on the following benchmarks:
+• Open PL LLM Leaderboard (Polish)
+• Polish EQ-Bench (Polish)
+• CPTUB Leaderboard (Polish)
+• Polish Medical Leaderboard (Polish)
+• Polish Linguistic and Cultural Competency Benchmark (PLCC) (Polish)
+• Open LLM Leaderboard
+• include-base-44
+• belebele
+• flores
+
+5.1. Open PL LLM Leaderboard
+The Open PL LLM Leaderboard [47, 27] provides a comprehensive assessment of language
+models across a diverse range of Polish NLP tasks. Built upon the foundation of Open LLM
+Leaderboard v1 [4], this benchmark evaluates core language understanding capabilities including sentiment classification, named entity recognition, topic categorization, reading comprehension, and question answering. The evaluation framework employs the lm-evaluation-harness
+toolkit [11] and primarily focuses on discrete task performance rather than conversational
+interaction abilities.
+Tasks:
+• polemo2: Sentiment analysis of online consumer reviews across four domains (medicine,
+hotels, products, university) with four-class labeling (positive, negative, neutral, ambiguous) [16]; metric: accuracy.
+• klej-ner: Named entity recognition in sentences containing single-type entities, classifying into six categories (no entity, place, person, organization, time, geographical name)
+[35]; metric: accuracy.
+• 8tags: Topic classification of social media headlines into eight categories (film, history,
+food, medicine, motorization, work, sport, technology) [8]; metric: accuracy.
+• belebele: Machine reading comprehension for question answering [2]; metric: accuracy.
+• dyk: Question answering based on human-annotated pairs from Wikipedia’s "Did You
+Know" section [21]; metric: binary F1.
+• ppc: Text similarity assessment using manually labeled sentence pairs (exact paraphrases,
+close paraphrases, non-paraphrases) [6]; metric: accuracy.
+• psc: Summarization of news articles [28]; metric: binary F1.
+
+2026/01/21; 01:01
+
+str.
+
+12/36
+
+• cbd: Text classification for cyberbullying and hate-speech detection [33]; metric: macro
+F1.
+• polqa: Open-domain question answering from the "Jeden z dziesi˛eciu" TV show, with
+and without context (abstractive QA/RAG) [36]; metric: accuracy, levenshtein.
+• poquad: Context-based extractive question answering (QA/RAG) [44]; metric: levenshtein.
+• eqbench: emotional intelligence benchmark [29]; metric: custom.
+The majority of benchmark tasks employ a multiple-choice format where models select
+from predefined answer options. Two distinct evaluation methodologies are applied:
+• Loglikelihood: Models select the option with the highest token probability from the
+available choices (e.g., A, B, C, D). This approach is particularly well-suited for evaluating
+base models without instruction tuning.
+• Generate: Models produce free-form text responses, testing their generation capabilities.
+Each task undergoes evaluation in both 0-shot (no examples provided) and 5-shot (five
+examples given) configurations, with final scores representing the average performance across
+all tasks, normalized against established baselines. Tables 4 and 5 present the results for base
+and instruction-tuned models, respectively.
+As shown in Table 4, the Bielik-11B-v3-Base-20250730 model achieves a score of 55.16,
+demonstrating competitive performance for a base model of its size. The instruction-tuned
+variant, Bielik-11B-v3.0-Instruct, significantly outperforms its base counterpart with a score
+of 65.93 (Table 5), ranking among the top models and surpassing several much larger models
+including Meta-Llama-3.1-70B-Instruct and Mixtral-8x22B-Instruct-v0.1.
+
+5.2. Polish EQ-Bench
+The Polish Emotional Intelligence Benchmark represents a culturally adapted Polish adaptation of the EQ-Bench framework [29]. This benchmark assesses language models’ ability to
+recognize, interpret, and reason about emotional states and interpersonal dynamics. The evaluation encompasses multiple facets of emotional intelligence, including emotion recognition in
+context, understanding of emotional implications, and sensitivity to nuanced affective states in
+conversational scenarios. Results are presented in Table 6.
+Bielik-11B-v3.0-Instruct achieves a score of 71.20 on the Polish EQ-Bench (Table 6),
+demonstrating strong emotional intelligence capabilities. While this represents a slight decrease compared to the previous version Bielik-11B-v2.6-Instruct (73.8), the v3.0 model
+maintains competitive performance, placing it among models with substantially larger parameter counts such as Llama-3.3-70B-Instruct (70.73) and Qwen2.5-32B-Instruct (71.15).
+
+5.3. Complex Polish Text Understanding Benchmark (CPTUB)
+CPTUB [42] presents a sophisticated evaluation framework targeting advanced comprehension
+capabilities in Polish language processing. In contrast to conventional benchmarks that primarily test literal interpretation, CPTUB probes deeper cognitive abilities including inference from
+context, pragmatic understanding, and reasoning under ambiguity. The benchmark structure
+encompasses two primary evaluation dimensions:
+
+2026/01/21; 01:01
+
+str.
+
+13/36
+
+Model
+Qwen2.5-72B
+Qwen2.5-32B
+Qwen-72B
+Qwen2.5-14B
+Meta-Llama-3-70B
+Qwen1.5-72B
+Meta-Llama-3.1-70B
+Mixtral-8x22B-v0.1
+Mistral-Small-24B-Base-2501
+Qwen1.5-32B
+Bielik-11B-v2
+Llama-4-Scout-17B-16E
+Bielik-11B-v3-Base-20250730
+Qwen2.5-7B
+EuroLLM-9B
+Qwen-7B
+SOLAR-10.7B-v1.0
+Mistral-Nemo-Base-2407
+internlm2-20b
+Bielik-4.5B-v3
+Meta-Llama-3.1-8B
+Meta-Llama-3-8B
+Qwen1.5-72B
+Mistral-7B-v0.3
+Mistral-7B-v0.2
+Qwen1.5-7B
+Bielik-7B-v0.1
+Qra-13b
+Llama-3.2-3B
+Qra-7b
+
+Parameters (B)
+
+Average
+
+72.7
+32.8
+72.7
+14.8
+70.6
+72.7
+70.6
+141.0
+24.0
+32.8
+11.2
+109.0
+11.2
+7.0
+9.2
+7.0
+10.7
+12.2
+20.0
+4.8
+8.0
+8.0
+72.3
+7.0
+7.0
+7.0
+7.2
+13.0
+3.0
+7.0
+
+67.38
+66.73
+66.02
+62.71
+62.07
+61.11
+60.87
+60.75
+59.90
+58.71
+58.14
+57.77
+55.16
+53.35
+50.03
+49.39
+47.54
+47.28
+47.15
+45.47
+43.77
+43.30
+39.51
+38.88
+38.81
+37.92
+34.34
+33.90
+31.89
+16.60
+
+Table 4: Open PL LLM Leaderboard results for base models (5-shot evaluation)
+• Implicatures: This component measures models’ competence in decoding non-literal
+meanings and contextual implications. It examines understanding of figurative language, ironic expressions, and idiomatic constructions through three distinct evaluation
+categories:
+– Sentiment: Assessing the ability to discern emotional valence that diverges from
+surface-level lexical content
+– Language understanding: Testing comprehension of communicative intent and
+pragmatic meaning
+– Phraseology: Evaluating knowledge of conventionalized multi-word expressions
+where compositional semantics fail
+
+2026/01/21; 01:01
+
+str.
+
+14/36
+
+• Tricky Questions: This section challenges models with adversarially constructed queries
+featuring logical paradoxes, semantic ill-formedness, contradictions, absurdist premises,
+and humorous misdirection. It specifically probes reasoning robustness and the model’s
+tendency to produce plausible-sounding but incorrect responses when confronted with
+problematic inputs.
+Table 7 presents the comprehensive results across all CPTUB evaluation categories.
+
+2026/01/21; 01:01
+
+str.
+
+15/36
+
+Model
+Mistral-Large-Instruct-2411
+Meta-Llama-3.1-405B-Instruct-FP8
+Mistral-Large-Instruct-2407
+Qwen2.5-72B-Instruct
+QwQ-32B-Preview
+Llama-3.3-70B-Instruct
+Bielik-11B-v3.0-Instruct
+Qwen2-72B-Instruct
+Bielik-11B-v2.3-Instruct
+Bielik-11B-v2.2-Instruct
+Meta-Llama-3.1-70B-Instruct
+Bielik-11B-v2.1-Instruct
+Mixtral-8x22B-Instruct-v0.1
+Bielik-11B-v2.0-Instruct
+Meta-Llama-3-70B-Instruct
+Bielik-11B-v2.6-Instruct
+Qwen3-32B
+Llama-4-Scout-17B-16E-Instruct
+Bielik-11B-v2.5-Instruct
+Mistral-Small-24B-Instruct-2501
+phi-4
+Qwen3-14B
+gemma-3-12b-it
+Mistral-Small-Instruct-2409
+Qwen2.5-32B-Instruct
+Qwen2.5-14B-Instruct
+aya-23-35B
+Bielik-4.5B-v3.0-Instruct
+gemma-3-27b-it
+Qwen3-8B
+Qwen3-4B
+Mistral-Nemo-Instruct-2407
+EuroLLM-22B-Instruct-Preview
+Qwen2.5-7B-Instruct
+EuroLLM-9B-Instruct
+GaMS-9B-Instruct
+Mistral-7B-Instruct-v0.3
+Apertus-8B-Instruct-2509
+Mistral-7B-Instruct-v0.2
+Bielik-7B-Instruct-v0.1
+gemma-2-9b-it
+Qwen2.5-3B-Instruct
+Mistral-7B-Instruct-v0.1
+Qwen2.5-1.5B-Instruct
+
+Parameters (B)
+
+Average
+
+123.0
+405.0
+123.0
+72.7
+32.8
+70.6
+11.2
+72.7
+11.2
+11.2
+70.6
+11.2
+141.0
+11.2
+70.6
+11.2
+32.8
+109.0
+11.2
+24.0
+14.7
+14.8
+12.0
+22.2
+32.8
+14.8
+35.0
+4.8
+27.0
+8.2
+4.0
+12.2
+22.0
+7.6
+9.0
+9.0
+7.2
+8.0
+7.2
+7.2
+9.0
+3.0
+7.0
+1.5
+
+69.84
+69.44
+69.11
+67.92
+67.01
+66.40
+65.93
+65.87
+65.71
+65.57
+65.49
+65.45
+65.23
+64.98
+64.45
+64.26
+64.24
+64.21
+63.95
+62.97
+62.57
+62.24
+62.20
+61.41
+61.21
+59.91
+56.37
+56.13
+55.92
+55.78
+55.49
+55.27
+55.17
+54.93
+50.07
+48.78
+47.74
+47.27
+45.95
+44.70
+42.12
+41.23
+33.11
+31.89
+
+Table 5: Open PL LLM Leaderboard results for instruction-tuned models (5-shot evaluation)
+
+2026/01/21; 01:01
+
+str.
+
+16/36
+
+Model
+
+Parameters (B)
+
+Score
+
+123.0
+123.0
+405.0
+Unknown
+Unknown
+11.2
+22.2
+70.6
+70.6
+685.0
+11.2
+72.7
+70.6
+11.2
+Unknown
+32.8
+11.2
+70.6
+70.6
+141.0
+14.8
+11.2
+11.2
+9.0
+12.2
+11.2
+12.2
+9.2
+4.8
+12.2
+46.7
+8.0
+46.7
+12.2
+
+78.07
+77.29
+77.23
+75.15
+74.59
+73.8
+72.85
+72.56
+72.53
+73.46
+72.00
+71.23
+71.21
+71.20
+71.15
+71.15
+70.86
+70.73
+69.99
+69.56
+69.17
+69.05
+68.24
+61.79
+61.76
+60.07
+55.20
+54.10
+53.58
+52.26
+47.29
+46.20
+45.22
+35.41
+
+†
+
+Mistral-Large-Instruct-2407
+Mistral-Large-Instruct-2411†
+Meta-Llama-3.1-405B-Instruct-FP8
+gpt-4o-2024-08-06
+gpt-4-turbo-2024-04-09
+Bielik-11B-v2.6-Instruct
+Mistral-Small-Instruct-2409
+Llama-PLLuM-70B-chat
+Meta-Llama-3.1-70B-Instruct
+DeepSeek-V3-0324
+Bielik-11B-v2.5-Instruct
+Qwen2-72B-Instruct
+Meta-Llama-3-70B-Instruct
+Bielik-11B-v3.0-Instruct
+gpt-4o-mini-2024-07-18
+Qwen2.5-32B-Instruct
+Bielik-11B-v2.3-Instruct
+Llama-3.3-70B-Instruct
+Llama-PLLuM-70B-instruct
+WizardLM-2-8x22B
+Qwen2.5-14B-Instruct
+Bielik-11B-v2.2-Instruct
+Bielik-11B-v2.0-Instruct
+glm-4-9b-chat
+Mistral-Nemo-Instruct-2407
+Bielik-11B-v2.1-Instruct
+pllum-12b-nc-chat-250715
+EuroLLM-9B-Instruct
+Bielik-4.5B-v3.0-Instruct
+PLLuM-12B-chat
+PLLuM-8x7B-nc-chat†
+Llama-PLLuM-8B-chat
+PLLuM-8x7B-chat
+PLLuM-12B-nc-chat†
+†
+
+Models with a non-commercial license.
+
+Table 6: Polish EQ-Bench results for various models.
+
+2026/01/21; 01:01
+
+str.
+
+17/36
+
+Model
+
+2026/01/21; 01:01
+
+gemini-2.0-flash-001
+DeepSeek-R1
+gemini-2.0-flash-lite-001
+DeepSeek-V3-0324
+Mistral-Large-Instruct-2411†
+Qwen2.5-72B-Instruct
+Mistral-Large-Instruct-2407†
+Llama-4-Maverick-17B-128E-Instruct
+gemma-3-27b-it
+Meta-Llama-3-70B-Instruct
+Qwen2.5-32B-Instruct
+Llama-4-Scout-17B-16E-Instruct
+Bielik-11B-v3.0-Instruct
+Mistral-Small-24B-Instruct-2501
+pllum-12b-nc-chat-250715†
+Bielik-11B-v2.6-Instruct
+Mixtral-8x22B-Instruct-v0.1
+Qwen2.5-14B-Instruct
+Llama-PLLuM-70B-chat
+Bielik-4.5B-v3.0-Instruct
+phi-4
+PLLuM-12B-chat
+PLLuM-8x7B-nc-instruct†
+Qwen2.5-7B-Instruct
+EuroLLM-9B-Instruct
+PLLuM-8x7B-nc-chat†
+Meta-Llama-3.1-8B-Instruct
+PLLuM-8x7B-chat
+Meta-Llama-3-8B-Instruct
+Llama-PLLuM-8B-chat
+Bielik-7B-Instruct-v0.1
+†
+
+Params (B)
+4.29
+685.0
+4.09
+685.0
+123.0
+72.7
+123.0
+402.0
+27.4
+70.6
+32.8
+109.0
+11.2
+23.6
+12.2
+11.2
+141.0
+14.8
+70.6
+4.8
+14.7
+12.2
+46.7
+7.62
+9.0
+46.7
+8.0
+46.7
+8.0
+8.0
+7.2
+
+Overall
+Average
+
+Implicatures
+Average
+
+Sentiment
+
+Language
+Understanding
+
+Phraseology
+
+4.39
+4.14
+4.17
+4.03
+4.00
+3.95
+3.93
+3.93
+3.81
+3.78
+3.75
+3.75
+3.73
+3.71
+3.67
+3.64
+3.56
+3.55
+3.53
+3.38
+3.30
+3.14
+3.11
+3.07
+3.15
+3.03
+3.01
+3.01
+3.00
+2.92
+2.88
+
+4.52
+4.14
+4.23
+4.03
+4.10
+3.99
+4.03
+3.99
+3.90
+3.81
+3.80
+3.94
+3.92
+3.80
+3.92
+3.82
+3.67
+3.62
+3.63
+3.68
+3.50
+3.32
+3.56
+3.23
+3.28
+3.44
+3.31
+3.41
+3.17
+3.14
+3.13
+
+4.32
+4.49
+4.05
+4.36
+4.33
+4.08
+4.23
+4.39
+3.88
+4.13
+3.81
+4.10
+3.88
+3.91
+4.36
+4.10
+3.78
+3.91
+3.94
+3.76
+3.72
+3.32
+3.88
+3.56
+3.37
+3.76
+3.97
+3.44
+3.33
+3.13
+3.59
+
+4.34
+4.35
+4.24
+4.20
+3.98
+3.97
+4.00
+4.11
+3.79
+3.82
+3.57
+3.81
+3.91
+3.60
+3.96
+3.94
+3.68
+3.57
+3.61
+3.61
+3.54
+3.21
+3.59
+3.03
+3.30
+3.48
+3.38
+3.45
+3.15
+2.93
+3.48
+
+3.99
+3.60
+3.85
+3.54
+3.99
+3.93
+3.86
+3.48
+4.03
+3.47
+4.04
+3.90
+3.96
+3.88
+3.46
+3.41
+3.55
+3.37
+3.35
+3.67
+3.24
+3.43
+3.22
+3.10
+3.17
+3.08
+2.58
+3.35
+3.04
+3.36
+2.32
+
+Tricky
+Questions
+4.12
+4.02
+3.72
+3.81
+3.65
+3.76
+3.53
+3.71
+3.59
+3.19
+3.19
+3.45
+2.90
+3.10
+3.24
+3.34
+3.21
+2.46
+2.72
+2.59
+1.76
+2.58
+2.75
+1.80
+2.11
+1.78
+2.48
+2.25
+2.16
+
+Models with a non-commercial license.
+
+Table 7: Complex Polish Text Understanding Benchmark (CPTUB) results across different evaluation categories
+
+s
+
+On CPTUB (Table 7), Bielik-11B-v3.0-Instruct achieves an overall average of 3.73,
+ranking competitively among models evaluated. The model performs particularly well on implicature understanding with an average of 3.92, demonstrating strong capabilities in language
+understanding (3.91), sentiment analysis (3.88), and phraseology (3.96). The tricky questions
+component yields a score of 3.19, reflecting the challenging nature of these adversarial queries.
+This performance places Bielik-11B-v3.0-Instruct ahead of several larger models including
+Qwen2.5-14B-Instruct and Mixtral-8x22B-Instruct-v0.1, while approaching the performance
+of frontier models with significantly higher parameter counts.
+
+5.4. Polish Medical Leaderboard
+The Polish Medical Leaderboard provides a domain-specific assessment of language models
+using authentic questions from the Polish State Specialization Examination (Państwowy
+Egzamin Specjalizacyjny, PES) spanning 2018-2022. This benchmark measures both medical
+domain knowledge and clinical reasoning abilities within the Polish healthcare context. The
+evaluation employs the speakleash/PES-2018-2022 dataset, derived from amu-cai/PES-20182022 [32], and tests models’ capacity to apply medical knowledge in scenarios similar to
+those encountered by medical professionals seeking board certification. Results are shown in
+Table 8.
+On the Polish Medical Leaderboard (Table 8), Bielik-11B-v3.0-Instruct achieves 50.21%,
+demonstrating substantial medical knowledge and clinical reasoning capabilities. This represents a significant improvement over the base model Bielik-11B-v3-Base-20250730 (45.86%),
+highlighting the effectiveness of instruction tuning for specialized domain tasks. These results
+demonstrate Bielik’s capability to handle domain-specific knowledge in the medical field when
+evaluated in Polish.
+
+5.5. Polish Linguistic and Cultural Competency Benchmark (PLCC)
+PLCC [7] extends evaluation beyond linguistic proficiency to encompass cultural knowledge
+deeply embedded in Polish society. This benchmark features 600 manually curated questions
+spanning six thematic domains: historical events, geographical knowledge, cultural traditions,
+artistic and entertainment heritage, grammatical correctness, and lexical richness.
+The evaluation probes understanding of culturally-specific references, including historical
+milestones, traditional customs, folklore narratives, literary works, and contemporary popular
+culture–all elements crucial for authentic communication and comprehension in Polish contexts. Question difficulty varies from widely recognized facts to regionally-specific knowledge,
+employing both multiple-choice and open-ended response formats that demand precise factual
+recall of dates, proper nouns, and conceptual relationships. Performance results are presented
+in Table 9.
+Bielik-11B-v3.0-Instruct achieves an exceptional score of 71.83% on PLCC (Table 9),
+demonstrating superior cultural and linguistic knowledge compared to other open-source models evaluated. This represents a substantial improvement over the previous Bielik-11B-v2.6Instruct (65.50%) and significantly surpasses much larger models including DeepSeek-V30324 (71.00%, 685B parameters), Llama-3.1-Tulu-3-405B (63.83%). These results underscore
+
+2026/01/21; 01:01
+
+str.
+
+19/36
+
+Model
+
+Parameters (B)
+
+Meta-Llama-3.1-405B-Instruct-FP8
+Mistral-Large-Instruct-2407†
+Qwen2.5-72B-Instruct
+Meta-Llama-3.1-70B-Instruct
+Qwen2-72B-Instruct
+Meta-Llama-3-70B-Instruct
+Qwen2.5-32B
+Qwen2.5-32B-Instruct
+Bielik-11B-v3.0-Instruct
+Qwen2.5-14B-Instruct
+Bielik-11B-v3-Base-20250730
+Bielik-11B-v2.6-Instruct
+Bielik-11B-v2.5-Instruct
+GLM-4-9b-chat
+Mistral-Small-Instruct-2409
+Bielik-4.5B-v3.0-Instruct
+Bielik-11B-v2.3-Instruct
+Bielik-11B-v2.1-Instruct
+Bielik-11B-v2.2-Instruct
+Qwen2.5-7B-Instruct
+Bielik-11B-v2.0-Instruct
+Meta-Llama-3.1-8B-Instruct
+Mistral-Nemo-Instruct-2407
+Bielik-11B-v2
+PLLuM-12B-nc-chat-250715†
+PLLuM-12B-chat
+EuroLLM-9B-Instruct
+Mistral-7B-Instruct-v0.3
+Bielik-7B-Instruct-v0.1
+†
+
+405.0
+123.0
+72.7
+70.6
+72.7
+70.6
+32.8
+32.8
+11.2
+14.8
+11.2
+11.2
+11.2
+9.0
+22.2
+4.8
+11.2
+11.2
+11.2
+7.6
+11.2
+8.0
+12.2
+11.2
+12.2
+12.2
+9.0
+7.0
+7.2
+
+Average (%)
+69.20
+64.28
+63.89
+61.75
+61.35
+57.51
+55.69
+54.52
+50.21
+49.60
+45.86
+44.88
+44.85
+44.54
+43.60
+43.55
+43.26
+43.16
+43.05
+42.69
+41.53
+40.60
+40.36
+39.98
+38.53
+36.51
+35.96
+31.24
+29.74
+
+Models with a non-commercial license.
+
+Table 8: Polish Medical Leaderboard results (5-shot setting) showing model performance on
+Polish Board Certification Examinations.
+Bielik’s particular strength in capturing Polish-specific cultural knowledge, a critical capability
+for applications requiring deep understanding of Polish context.
+
+5.6. Open LLM Leaderboard
+The Open LLM Leaderboard [3] serves as a comprehensive English-language evaluation suite,
+assessing models across diverse tasks including commonsense reasoning (ARC challenge,
+HellaSwag, WinoGrande), factual accuracy (TruthfulQA), broad knowledge (MMLU), and
+mathematical reasoning (GSM8K). This benchmark provides crucial insights into multilingual
+models’ English language capabilities, which is particularly important for European models
+
+2026/01/21; 01:01
+
+str.
+
+20/36
+
+like Bielik that aim to balance strong native language performance with English proficiency.
+Tables 10 and 11 present results for base and instruction-tuned models, respectively.
+
+2026/01/21; 01:01
+
+str.
+
+21/36
+
+Model
+Gemini-3.0-Pro-Preview
+Gemini-2.5-Pro-Exp-03-25
+Claude-3.7-Sonnet
+GPT-5.1-2025-11-13 (default reasoning)
+Gemini-2.0-Flash-Experimental
+O4-Mini-2025-04-16
+Bielik-11B-v3.0-Instruct
+Kimi-K2-Thinking
+Claude-Sonnet-4.5
+DeepSeek-v3-0324
+GLM-4.6
+Grok-4-Fast
+Gemini-Pro-1.5
+PLLuM-12B-nc-chat-250715†
+DeepSeek-v3
+PLLuM-8x7B-nc-chat†
+Bielik-11B-v2.6-Instruct
+GPT-4.1-mini-2025-04-14
+Llama-3.1-405B
+PLLuM-12B-nc-chat†
+Llama-PLLuM-70B-chat
+Llama-4-Maverick
+Command-A-03-2025†
+Mistral-Large-2407†
+PLLuM-8x7B-chat
+WizardLM-2-8x22B
+Qwen-Max
+Command-R-Plus-08-2024†
+Mixtral-8x22B
+Llama-3.3-70B
+Gemma-3-27B
+PLLuM-12B-chat
+Bielik-7B-Instruct-v0.1
+Mistral-Small-3.1-24B-2503
+Llama-3.0-70B
+Gemma-2-27B
+Llama-4-Scout
+Bielik-4.5B-v3.0-Instruct
+EuroLLM-9B
+Qwen-2.5-72B
+Mistral-Small-24B-2501
+Llama-PLLuM-8B-chat
+Qwen3-32B
+Mixtral-8x7B
+GPT-OSS-20b
+Qwen-2.5-32B
+Gemma-2-9B
+Phi-4
+Bielik-1.5B-v3.0-Instruct
+Qwen-2.5-14B
+Mistral-Nemo
+Mistral-7B-v0.3
+†
+
+Parameters (B)
+Unknown
+Unknown
+Unknown
+Unknown
+Unknown
+Unknown
+11.2
+1000
+Unknown
+685.0
+355
+Unknown
+Unknown
+12.2
+685.0
+46.7
+11.2
+Unknown
+405.0
+12.2
+70.6
+402.0
+111.0
+123.0
+46.7
+141.0
+Unknown
+Unknown
+141.0
+70.6
+27.4
+12.2
+7.2
+24.0
+70.0
+27.0
+109.0
+4.8
+9.0
+72.7
+24.0
+8.0
+32.8
+46.7
+20
+32.8
+9.0
+14.7
+1.6
+14.8
+12.2
+7.2
+
+Average Score (%)
+95.83
+89.50
+81.50
+77.83
+74.17
+72.83
+71.83
+71.67
+71.00
+71.00
+70.67
+70.17
+69.67
+69.67
+69.17
+68.17
+65.50
+62.17
+60.00
+59.50
+58.50
+58.17
+56.17
+54.17
+54.17
+51.50
+50.83
+50.17
+49.83
+48.83
+47.33
+47.00
+46.67
+43.33
+43.00
+42.67
+41.50
+41.47
+41.00
+39.17
+39.00
+38.50
+37.67
+35.33
+32.3
+30.50
+29.17
+29.17
+27.50
+26.67
+23.00
+21.83
+
+Models with a non-commercial license.
+
+Table 9: Polish Linguistic and Cultural Competency Benchmark (PLCC) results for opensource models. Closed proprietary models have been excluded from this comparison.
+2026/01/21; 01:01
+
+str.
+
+22/36
+
+Model
+
+AVG
+
+arc_challenge
+
+hellaswag
+
+truthfulqa_mc2
+
+mmlu
+
+winogrande
+
+gsm8k
+
+Bielik-11B-v3
+Qwen1.5-14B
+Bielik-11B-v2
+Qwen-14B
+Meta-Llama-3-8B
+Bielik-4.5B-v3
+Mistral-7B-v0.1
+Mistral-7B-v0.2
+Bielik-7B-v0.1
+
+68.45
+66.70
+65.87
+65.86
+62.62
+61.02
+60.97
+60.37
+49.98
+
+61.43
+56.57
+60.58
+58.28
+60.24
+51.19
+59.98
+60.84
+45.22
+
+81.38
+81.08
+79.84
+83.99
+82.23
+73.01
+83.31
+83.08
+67.92
+
+47.65
+52.06
+46.13
+49.43
+42.93
+45.63
+42.15
+41.76
+47.16
+
+67.55
+69.36
+63.06
+67.70
+66.70
+61.32
+64.16
+63.62
+43.20
+
+78.53
+73.48
+77.82
+76.80
+78.45
+71.35
+78.37
+78.22
+66.85
+
+74.15
+67.63
+67.78
+58.98
+45.19
+63.61
+37.83
+34.72
+29.49
+
+Table 10: Open LLM Leaderboard results for base models
+
+2026/01/21; 01:01
+s
+
+Model
+
+AVG
+
+arc_challenge
+
+hellaswag
+
+truthfulqa_mc2
+
+mmlu
+
+winogrande
+
+gsm8k
+
+SOLAR-10.7B-Instruct-v1.0
+Phi-3-medium-4k-instruct
+Bielik-11B-v3.0-Instruct
+Bielik-11B-v2.5-Instruct
+Bielik-11B-v2.6-Instruct
+Bielik-11B-v2.2-Instruct
+Bielik-11B-v2.3-Instruct
+Bielik-11B-v2.1-Instruct
+openchat-3.5-0106-gemma
+Bielik-11B-v2.0-Instruct
+Meta-Llama-3-8B-Instruct
+Mistral-7B-Instruct-v0.2
+Bielik-4.5B-v3-Instruct
+gemma-7b
+Qwen1.5-32B-Chat
+Qwen1.5-14B-Chat
+Qwen1.5-7B-Chat
+Mistral-7B-Instruct-v0.1
+Bielik-7B-Instruct-v0.1
+
+74.20
+73.45
+72.45
+71.42
+71.10
+69.86
+69.82
+69.82
+69.42
+68.04
+66.87
+65.71
+64.89
+64.29
+62.95
+62.27
+55.15
+54.96
+51.26
+
+71.08
+67.32
+64.59
+61.95
+62.54
+59.90
+59.30
+59.56
+64.68
+58.62
+60.75
+63.14
+56.06
+61.09
+66.04
+58.70
+55.89
+54.52
+47.53
+
+88.16
+85.76
+81.96
+80.71
+80.56
+80.16
+80.11
+80.20
+81.08
+78.65
+78.55
+84.88
+73.90
+82.47
+85.49
+82.27
+78.56
+75.63
+68.91
+
+71.43
+57.71
+54.25
+53.17
+53.43
+58.34
+57.42
+59.35
+54.93
+54.65
+51.65
+68.26
+50.79
+44.91
+66.95
+60.36
+53.54
+56.28
+46.18
+
+66.21
+77.83
+71.11
+67.44
+67.53
+64.34
+64.57
+64.18
+64.69
+63.71
+67.07
+60.78
+63.66
+66.03
+74.99
+68.57
+61.65
+55.38
+49.47
+
+83.58
+72.69
+77.19
+79.72
+78.77
+75.30
+76.24
+75.06
+78.30
+76.32
+74.51
+77.19
+71.19
+78.45
+77.19
+73.09
+67.72
+73.72
+65.51
+
+64.75
+79.38
+85.60
+85.52
+83.78
+81.12
+81.27
+80.59
+72.86
+76.27
+68.69
+40.03
+73.69
+52.77
+7.05
+30.63
+13.57
+14.25
+29.95
+
+Table 11: Open LLM Leaderboard results for selected instruction-tuned models
+
+2026/01/21; 01:01
+s
+
+On English language tasks (Tables 10 and 11), Bielik models demonstrate solid crosslingual capabilities. The base Bielik-11B-v2 reaches 65.87 average score. For instruction-tuned
+models, Bielik-11B-v3.0-Instruct scores 72.45 average, with particularly strong performance
+on GSM8K (85.60) and ARC challenge (64.59), indicating robust mathematical and reasoning
+capabilities.
+
+5.7. INCLUDE-base-44
+INCLUDE [34] is a comprehensive knowledge- and reasoning-centric benchmark designed to
+evaluate multilingual language models across 44 languages in realistic deployment scenarios.
+The benchmark comprises 22,637 four-option multiple-choice questions extracted from academic and professional examinations, covering 57 topics across diverse domains including
+STEM (Biology, Chemistry, Physics, Mathematics, Computer Science), Arts & Humanities
+(History, Philosophy, Literature, Visual Arts, Law), Social Sciences (Sociology, Economics,
+Psychology), Health-oriented Education (Medicine), and professional certifications (driving
+licenses, medical licenses, professional certifications).
+A distinguishing feature of INCLUDE is its emphasis on regional knowledge and cultural
+context. Questions are categorized as either "agnostic" (universally applicable) or "region
+implicit/explicit" (requiring cultural or geographical knowledge specific to particular regions).
+This design enables assessment of models’ ability to handle not only universal knowledge but
+also culturally-specific content essential for deployment in diverse linguistic communities. For
+our evaluation, we focus on a subset of 20 European languages from the full benchmark to
+assess Bielik’s performance across its target linguistic region. The benchmark evaluation is
+presented in Table 12.
+On INCLUDE-base-44 (Table 12), Bielik-11B-v3-Instruct achieves the highest scores
+among all evaluated models, with 64.8 overall average across European languages and 69.0
+on Polish-specific tasks. This demonstrates superior balanced multilingual performance, surpassing Qwen2.5-14B-Instruct (61.7 average, 58.9 Polish) despite having fewer parameters.
+Notably, Bielik’s Polish-specific score (69.0) substantially exceeds its multilingual average
+(64.8), reflecting the model’s particular strength in its primary target language while maintaining robust cross-lingual capabilities. The base model Bielik-11B-v3 also shows strong
+performance (60.6 average, 63.9 Polish), outperforming several instruction-tuned models
+including Llama-3.1-8B-Instruct and EuroLLM-9B-Instruct. Compared to the previous version, Bielik-11B-v2 achieved 44.8 average with 53.5 on Polish tasks, showing significant
+improvement in v3.
+
+5.8. Belebele Reading Comprehension
+Belebele [2] is a massively multilingual reading comprehension benchmark spanning 122 language variants. The benchmark consists of multiple-choice reading comprehension questions
+derived from the FLORES-200 dataset, where models must demonstrate understanding of short
+passages by correctly answering questions about their content. For our evaluation, we assess
+performance across 28 European language variants to evaluate Bielik’s reading comprehension
+capabilities across its target linguistic region. Results are presented in Table 13.
+
+2026/01/21; 01:01
+
+str.
+
+25/36
+
+Model
+Bielik-11B-v3-Instruct
+Qwen2.5-14B-Instruct
+Bielik-11B-v3
+phi-4
+Apertus-8B-Instruct-2509
+Llama-3.1-8B-Instruct
+EuroLLM-9B-Instruct
+Qwen2.5-7B-Instruct
+Mistral-Nemo-Instruct-2407
+Bielik-11B-v2.6-Instruct
+Mistral-Nemo-Base-2407
+EuroLLM-9B
+aya-expanse-8b
+Mistral-7B-Instruct-v0.2
+Bielik-11B-v2
+pllum-12b-nc-chat-250715
+Mistral-7B-v0.2
+pllum-12b-nc-base-250715
+Bielik-4.5B-v3
+PLLuM-12B-base-250801
+Llama-PLLuM-8B-base-250801
+
+Params (B)
+
+AVG
+
+Polish
+
+11
+14
+11
+15
+8
+8
+9
+7
+12
+11
+12
+9
+8
+7
+11
+12
+7
+12
+4.5
+12
+8
+
+64.8
+61.7
+60.6
+58.8
+57.9
+55.3
+55.1
+54.4
+53.2
+51.5
+51.2
+49.2
+45.3
+45.3
+44.8
+44.2
+41.8
+37.8
+35.9
+35.5
+30.0
+
+69.0
+58.9
+63.9
+49.6
+49.6
+53.8
+52.0
+52.2
+48.4
+59.3
+44.9
+45.6
+46.4
+44.7
+53.5
+60.6
+37.2
+52.7
+48.7
+44.5
+37.2
+
+Table 12: INCLUDE-base-44 benchmark results showing average performance across European languages (20 language subset) and Polish-specific scores.
+On Belebele (Table 13), Bielik-11B-v3.0-Instruct achieves 82.98 average across European
+languages, representing a substantial improvement over the previous version Bielik-11B-v2.6Instruct (68.67). This score places Bielik second overall, closely following Qwen2.5-14BInstruct (85.91) and ahead of the larger phi-4 15B model (81.71). The strong performance
+on this benchmark confirms Bielik’s robust reading comprehension abilities across multiple
+European languages.
+
+5.9. FLORES Machine Translation
+FLORES (FLORES-200) is a widely-used machine translation benchmark covering 200
+languages, designed to evaluate translation quality across diverse linguistic families. The
+benchmark measures translation performance using BLEU scores, which assess n-gram
+overlap between model-generated translations and human reference translations. For Bielik
+evaluation, we assess translation performance across 20 European language pairs, focusing on
+bidirectional translations between Polish and other European languages, as well as translations
+among European languages. This evaluation provides insights into the model’s multilingual
+translation capabilities across its target linguistic region. Results are shown in Table 14.
+
+2026/01/21; 01:01
+
+str.
+
+26/36
+
+Model
+
+Params (B)
+
+Score
+
+14
+11
+15
+7
+12
+9
+8
+9
+11
+8
+
+85.91
+82.98
+81.71
+74.60
+74.14
+72.40
+69.58
+69.05
+68.67
+59.04
+
+Qwen2.5-14B-Instruct
+Bielik-11B-v3.0-Instruct
+phi-4
+Qwen2.5-7B
+Mistral-Nemo-Instruct-2407
+cjvt/GaMS-9B-Instruct
+Apertus-8B-Instruct-2509
+EuroLLM-9B-Instruct
+Bielik-11B-v2.6-Instruct
+Apertus-8B-2509
+
+Table 13: Belebele benchmark results showing model performance on reading comprehension
+across European languages (28 language subset).
+Model
+∗
+
+EuroLLM-9B-Instruct
+Bielik-11B-v3.0-Instruct
+Bielik-11B-v3
+phi-4 (15B)
+Mistral-Nemo-Instruct-2407
+Bielik-11B-v2.6-Instruct
+Qwen2.5-14B-Instruct
+Bielik-11B-v2
+Qwen2.5-7B-Instruct
+∗
+
+Params (B)
+
+AVG
+
+to Polish
+
+from Polish
+
+9
+11
+11
+15
+12
+11
+14
+11
+7
+
+20.61
+19.22
+17.85
+15.58
+14.35
+13.58
+13.24
+11.25
+11.34
+
+19.28
+18.54
+17.60
+14.55
+13.37
+15.77
+12.55
+14.86
+10.43
+
+21.95
+19.91
+18.11
+16.61
+15.33
+11.38
+13.93
+7.64
+12.26
+
+EuroLLM was trained on FLORES dataset
+
+Table 14: FLORES machine translation benchmark results showing translation performance
+across European languages (20 language pairs) measured by BLEU scores.
+On FLORES translation tasks (Table 14), Bielik-11B-v3.0-Instruct achieves an average
+BLEU score of 19.22 across European language pairs, ranking second only to EuroLLM9B-Instruct (20.61), which was trained on FLORES data. Notably, Bielik demonstrates
+balanced bidirectional translation capabilities with 18.54 BLEU for translation to Polish and
+19.91 for translation from Polish. This represents a significant improvement over Bielik-11Bv2.6-Instruct (13.58 average), particularly in the from-Polish direction where v3.0 achieves
+19.91 versus v2.6’s 11.38. The base model Bielik-11B-v3 also shows strong translation
+performance (17.85 average), substantially outperforming larger models like phi-4 15B (15.58)
+and Qwen2.5-14B-Instruct (13.24).
+
+5.10. Summary of Evaluation Results
+The comprehensive evaluation demonstrates that Bielik-11B-v3.0-Instruct achieves stateof-the-art performance among open-source models of comparable size, with particularly
+
+2026/01/21; 01:01
+
+str.
+
+27/36
+
+exceptional results on Polish-specific benchmarks. The model excels in cultural knowledge
+(PLCC: 71.83%, ranking first among all open-source models), general Polish language understanding (Open PL LLM Leaderboard: 65.93), and reading comprehension (Belebele: 82.98).
+Strong performance is also observed in specialized domains including medical knowledge
+(50.21%), complex text understanding (CPTUB: 3.73), and emotional intelligence (EQ-Bench:
+71.20).
+Importantly, Bielik maintains competitive English language capabilities (Open LLM
+Leaderboard: 72.45) and demonstrates robust machine translation performance (FLORES:
+19.22 BLEU), confirming its effectiveness as a multilingual European model. Across benchmarks, Bielik-11B-v3.0-Instruct frequently outperforms models with 2-6× more parameters,
+demonstrating exceptional parameter efficiency.
+
+6. Limitations and Biases
+The Bielik v3 series of models may produce factually incorrect output and should not be relied
+upon to generate completely accurate information in all contexts. These models were trained
+on diverse public datasets, and despite our extensive efforts to clean and filter the training data,
+they may occasionally generate content that is biased, offensive, or factually inaccurate. Users
+should apply appropriate caution and verification when deploying these models, particularly
+in sensitive or high-stakes applications.
+
+7. Conclusion
+We have presented Bielik 11B v3, a state-of-the-art multilingual language model optimized for
+Polish while maintaining strong capabilities across European languages. This work represents
+a significant advancement in developing high-performance language models for underrepresented languages through efficient scaling and comprehensive training methodologies.
+Our main contributions include: (1) a depth up-scaling approach that achieves 11 billion
+parameters while remaining deployable on consumer-grade hardware; (2) a substantially
+expanded multilingual pre-training corpus spanning 32 languages with over 1.1 trillion tokens,
+representing a fivefold increase over our previous version; (3) a sophisticated four-stage training pipeline incorporating continuous pre-training, supervised fine-tuning, Direct Preference
+Optimization with the DPO-Positive variant, and reinforcement learning through Group Relative Policy Optimization; and (4) comprehensive evaluation across nine diverse benchmarks
+demonstrating exceptional performance on Polish-specific tasks while maintaining competitive
+multilingual capabilities.
+The evaluation results demonstrate that Bielik 11B v3 achieves exceptional parameter efficiency, frequently outperforming models with 2-6 times more parameters. On Polish-specific
+benchmarks, the model establishes new standards: it ranks first among open-source models
+on the Polish Linguistic and Cultural Competency Benchmark (71.83%), achieves 65.93 on
+the Open PL LLM Leaderboard, and scores 82.98 on Belebele reading comprehension across
+European languages. Notably, the model demonstrates balanced multilingual capabilities,
+scoring 64.8 on INCLUDE-base-44 across European languages while excelling on English
+
+2026/01/21; 01:01
+
+str.
+
+28/36
+
+benchmarks (72.45 average on Open LLM Leaderboard, with particularly strong mathematical
+reasoning performance of 85.60 on GSM8K).
+Compared to the previous Bielik 11B v2 series, version 3 shows substantial improvements
+across most benchmarks, particularly in multilingual translation capabilities (FLORES: 19.22
+vs. 11.25 BLEU) and reading comprehension (Belebele: 82.98 vs. 68.67). The model maintains competitive performance on specialized tasks including medical knowledge assessment
+(50.21%) and complex text understanding (CPTUB: 3.73), demonstrating its versatility across
+diverse domains.
+These results confirm that high-quality, resource-efficient language models can be developed for less-represented languages without sacrificing performance. The model’s design
+prioritizes accessibility, with quantization support enabling deployment across diverse hardware configurations, from enterprise servers to consumer GPUs. This democratization of
+access is crucial for advancing AI capabilities beyond dominant languages.
+Future research directions include exploring larger model variants to further push performance boundaries, extending language coverage to additional European and global languages,
+developing domain-specific adaptations for legal, medical, and scientific applications, and
+investigating multimodal extensions incorporating vision and speech capabilities. Additionally, we aim to conduct more extensive ablation studies to better understand the individual
+contributions of each training stage and to optimize the training pipeline further.
+
+Acknowledgements
+We gratefully acknowledge Polish high-performance computing infrastructure PLGrid (HPC
+Center: ACK Cyfronet AGH) for providing computer facilities and support within computational grant no. PLG/2024/016951.
+The model could not have been created without the commitment and work of the entire SpeakLeash team, whose contribution is invaluable. Thanks to the hard work of many
+individuals, it was possible to gather a large amount of content in Polish and establish collaboration between the open-science SpeakLeash project and the HPC center: ACK Cyfronet
+AGH. Individuals who contributed to the creation of the model through their commitment to
+the open-science SpeakLeash project: Sebastian Kondracki, Marek Magryś, Igor Ciuciura,
+Szymon Baczyński, Dominika Basaj, Kuba Sołtys, Karol Jezierski, Jan Sowa, Anna Przybył,
+Agnieszka Ratajska, Witold Wydmański, Katarzyna Starosławska, Izabela Babis, Nina Babis,
+and many other wonderful researchers and enthusiasts of the AI world.
+
+References
+[1] Ainslie J., Lee-Thorp J., de Jong M., Zemlyanskiy Y., Lebron F., Sanghai S.: GQA:
+Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints.
+In: H. Bouamor, J. Pino, K. Bali, eds., Proceedings of the 2023 Conference on Empirical
+Methods in Natural Language Processing, pp. 4895–4901. Association for Computational
+Linguistics, Singapore, 2023. URL http://dx.doi.org/10.18653/v1/2023.
+emnlp-main.298.
+
+2026/01/21; 01:01
+
+str.
+
+29/36
+
+[2] Bandarkar L., Liang D., Muller B., Artetxe M., Shukla S.N., Husa D., Goyal N., Krishnan
+A., Zettlemoyer L., Khabsa M.: The Belebele Benchmark: a Parallel Reading Comprehension Dataset in 122 Language Variants. In: Proceedings of the 62nd Annual Meeting
+of the Association for Computational Linguistics (Volume 1: Long Papers), pp. 749–775.
+Association for Computational Linguistics, Bangkok, Thailand and virtual meeting, 2024.
+URL https://aclanthology.org/2024.acl-long.44.
+[3] Beeching E., Fourrier C., Habib N., Han S., Lambert N., Rajani N., Sanseviero O.,
+Tunstall L., Wolf T.: Open LLM Leaderboard. https://huggingface.co/spa
+ces/open-llm-leaderboard-old/open_llm_leaderboard, 2023.
+[4] Beeching E., Fourrier C., Habib N., Han S., Lambert N., Rajani N., Sanseviero O.,
+Tunstall L., Wolf T.: Open LLM Leaderboard (2023-2024). https://huggingfac
+e.co/spaces/open-llm-leaderboard-old/open_llm_leaderboard,
+2023.
+[5] Burchell L., de Gibert O., Arefyev N., Aulamo M., Bañón M., Chen P., Fedorova M.,
+Guillou L., Haddow B., Hajič J., Helcl J., Henriksson E., Klimaszewski M., Komulainen
+V., Kutuzov A., Kytöniemi J., Laippala V., Mæhlum P., Malik B., Mehryary F., Mikhailov
+V., Moghe N., Myntti A., O’Brien D., Oepen S., Pal P., Piha J., Pyysalo S., RamírezSánchez G., Samuel D., Stepachev P., Tiedemann J., Variš D., Vojtěchová T., ZaragozaBernabeu J.: An Expanded Massive Multilingual Dataset for High-Performance Language
+Technologies (HPLT), 2025. URL https://arxiv.org/abs/2503.10267.
+[6] Dadas S.: Training Effective Neural Sentence Encoders from Automatically Mined
+Paraphrases. In: 2022 IEEE International Conference on Systems, Man, and Cybernetics
+(SMC), pp. 371–378. 2022. URL http://dx.doi.org/10.1109/SMC53654.
+2022.9945218.
+[7] Dadas S., Gr˛ebowiec M., Perełkiewicz M., Poświata R.: Evaluating Polish linguistic and
+cultural competency in large language models, 2025. URL https://arxiv.org/
+abs/2503.00995.
+[8] Dadas S., Perełkiewicz M., Poświata R.: Evaluation of Sentence Representations in
+Polish. In: N. Calzolari, F. Béchet, P. Blache, K. Choukri, C. Cieri, T. Declerck, S. Goggi,
+H. Isahara, B. Maegaard, J. Mariani, H. Mazo, A. Moreno, J. Odijk, S. Piperidis, eds.,
+Proceedings of the Twelfth Language Resources and Evaluation Conference, pp. 1674–
+1680. European Language Resources Association, Marseille, France, 2020. ISBN 97910-95546-34-4. URL https://aclanthology.org/2020.lrec-1.207.
+[9] Dauphin Y.N., Fan A., Auli M., Grangier D.: Language Modeling with Gated Convolutional Networks. In: D. Precup, Y.W. Teh, eds., Proceedings of the 34th International
+Conference on Machine Learning, ICML 2017, Sydney, NSW, Australia, 6-11 August
+2017, Proceedings of Machine Learning Research, vol. 70, pp. 933–941. PMLR, 2017.
+URL http://proceedings.mlr.press/v70/dauphin17a.html.
+
+2026/01/21; 01:01
+
+str.
+
+30/36
+
+[10] Dong J., Feng B., Guessous D., Liang Y., He H.: Flex Attention: A Programming Model
+for Generating Optimized Attention Kernels, 2024. URL https://arxiv.org/ab
+s/2412.05496.
+[11] Gao L., Tow J., Abbasi B., Biderman S., Black S., DiPofi A., Foster C., Golding L.,
+Hsu J., Le Noac’h A., Li H., McDonell K., Muennighoff N., Ociepa C., Phang J.,
+Reynolds L., Schoelkopf H., Skowron A., Sutawika L., Tang E., Thite A., Wang B.,
+Wang K., Zou A.: A framework for few-shot language model evaluation, 2024. URL
+http://dx.doi.org/10.5281/zenodo.12608602.
+[12] Hernández-Cano A., Hägele A., Huang A.H., Romanou A., Solergibert A.J., Pasztor B.,
+Messmer B., Garbaya D., Ďurech E.F., Hakimi I., Giraldo J.G., Ismayilzada M., Foroutan
+N., Moalla S., Chen T., Sabolčec V., Xu Y., Aerni M., AlKhamissi B., Marinas I.A.,
+Amani M.H., Ansaripour M., Badanin I., Benoit H., Boros E., Browning N., Bösch F.,
+Böther M., Canova N., Challier C., Charmillot C., Coles J., Deriu J., Devos A., Drescher
+L., Dzenhaliou D., Ehrmann M., Fan D., Fan S., Gao S., Gila M., Grandury M., Hashemi
+D., Hoyle A., Jiang J., Klein M., Kucharavy A., Kucherenko A., Lübeck F., Machacek
+R., Manitaras T., Marfurt A., Matoba K., Matrenok S., Mendonça H., Mohamed F.R.,
+Montariol S., Mouchel L., Najem-Meyer S., Ni J., Oliva G., Pagliardini M., Palme
+E., Panferov A., Paoletti L., Passerini M., Pavlov I., Poiroux A., Ponkshe K., Ranchin
+N., Rando J., Sauser M., Saydaliev J., Sayfiddinov M.A., Schneider M., Schuppli S.,
+Scialanga M., Semenov A., Shridhar K., Singhal R., Sotnikova A., Sternfeld A., Tarun
+A.K., Teiletche P., Vamvas J., Yao X., Ilic H.Z.A., Klimovic A., Krause A., Gulcehre C.,
+Rosenthal D., Ash E., Tramèr F., VandeVondele J., Veraldi L., Rajman M., Schulthess
+T., Hoefler T., Bosselut A., Jaggi M., Schlag I.: Apertus: Democratizing Open and
+Compliant LLMs for Global Language Environments. https://arxiv.org/abs/
+2509.14233, 2025.
+[13] Jiang A.Q., Sablayrolles A., Mensch A., Bamford C., Chaplot D.S., de las Casas D.,
+Bressand F., Lengyel G., Lample G., Saulnier L., Lavaud L.R., Lachaux M.A., Stock
+P., Scao T.L., Lavril T., Wang T., Lacroix T., Sayed W.E.: Mistral 7B, 2023. URL
+https://arxiv.org/abs/2310.06825.
+[14] Jiang Z., Gu J., Zhu H., Pan D.Z.: Pre-RMSNorm and Pre-CRMSNorm Transformers:
+Equivalent and Efficient Pre-LN Transformers. In: A. Oh, T. Naumann, A. Globerson,
+K. Saenko, M. Hardt, S. Levine, eds., Advances in Neural Information Processing Systems
+36: Annual Conference on Neural Information Processing Systems 2023, NeurIPS 2023,
+New Orleans, LA, USA, December 10 - 16, 2023. 2023. URL http://papers.nip
+s.cc/paper_files/paper/2023/hash/8f1bacee31caf990a4f08d84f
+0ccb322-Abstract-Conference.html.
+[15] Kim S., Kim D., Park C., Lee W., Song W., Kim Y., Kim H., Kim Y., Lee H., Kim J., Ahn
+C., Yang S., Lee S., Park H., Gim G., Cha M., Lee H., Kim S.: SOLAR 10.7B: Scaling
+Large Language Models with Simple yet Effective Depth Up-Scaling. In: Y. Yang,
+A. Davani, A. Sil, A. Kumar, eds., Proceedings of the 2024 Conference of the North
+
+2026/01/21; 01:01
+
+str.
+
+31/36
+
+American Chapter of the Association for Computational Linguistics: Human Language
+Technologies (Volume 6: Industry Track), pp. 23–35. Association for Computational
+Linguistics, Mexico City, Mexico, 2024. URL https://aclanthology.org/2
+024.naacl-industry.3.
+[16] Kocoń J., Miłkowski P., Zaśko-Zielińska M.: Multi-Level Sentiment Analysis of PolEmo
+2.0: Extended Corpus of Multi-Domain Consumer Reviews. In: M. Bansal, A. Villavicencio, eds., Proceedings of the 23rd Conference on Computational Natural Language
+Learning (CoNLL), pp. 980–991. Association for Computational Linguistics, Hong Kong,
+China, 2019. URL http://dx.doi.org/10.18653/v1/K19-1092.
+[17] Kocoń J., Piasecki M., Janz A., Ferdinan T., Radliński Ł., Koptyra B., Oleksy M., Woźniak S., Walkowiak P., Wojtasik K., Moska J., Naskr˛et T., Walkowiak B., Gniewkowski
+M., Szyc K., Motyka D., Banach D., Dalasiński J., Rudnicka E., Alberski B., Walkowiak
+T., Szcz˛esny A., Markiewicz M., Bernaś T., Mazur H., Żyta K., Tykierko M., Chodak G.,
+Kajdanowicz T., Kazienko P., Karlińska A., Seweryn K., Kołos A., Chrab ˛
+aszcz M., Lorenc
+K., Krasnod˛ebska A., Wilczek A., Dziewulska K., Betscher P., Cieślińska Z., Kowol K.,
+Mikoś D., Trzciński M., Krutul D., Kozłowski M., Dadas S., Poświata R., Perełkiewicz
+M., Gr˛ebowiec M., Kazuła M., Białas M., Roszko R., Roszko D., Vaičenonėnienė J.,
+Utka A., Levchuk P., Kowalski P., Prawdzic-Jankowska I., Ogrodniczuk M., Borys
+M., Bulińska A., Gumienna W., Kieraś W., Komosińska D., Krasnowska-Kieraś K.,
+Kobyliński Ł., Lewandowska M., Łaziński M., Ł ˛
+atkowski M., Mastalerz D., Milewicz
+B., Mykowiecka A.A., Peljak-Łapińska A., Penno S., Przybysz Z., Rudolf M., Rybak
+P., Saputa K., Tomaszewska A., Wawer A., Woliński M., Wołoszyn J., Wróblewska A.,
+Żuk B., Żarnecki F., Kaczyński K., Cichosz A., Deckert Z., Garnys M., Grabarczyk I.,
+Janowski W., Karasińska S., Kujawiak A., Misztela P., Szymańska M., Walkusz K., Siek
+I., Kwiatkowski J., P˛ezik P.: PLLuM: A Family of Polish Large Language Models, 2025.
+URL https://arxiv.org/abs/2511.03823.
+[18] Liu Z., Chen C., Li W., Qi P., Pang T., Du C., Lee W.S., Lin M.: Understanding R1-ZeroLike Training: A Critical Perspective, 2025. URL https://arxiv.org/abs/25
+03.20783.
+[19] Loshchilov I., Hutter F.: Decoupled Weight Decay Regularization. In: 7th International
+Conference on Learning Representations, ICLR 2019, New Orleans, LA, USA, May 6-9,
+2019. OpenReview.net, 2019. URL https://openreview.net/forum?id=Bk
+g6RiCqY7.
+[20] Lozhkov A., Ben Allal L., von Werra L., Wolf T.: FineWeb-Edu: the Finest Collection of
+Educational Content, 2024. URL http://dx.doi.org/10.57967/hf/2497.
+[21] Marcinczuk M., Ptak M., Radziszewski A., Piasecki M.: Open dataset for development of
+Polish Question Answering systems. In: Proceedings of the 6th Language & Technology
+Conference: Human Language Technologies as a Challenge for Computer Science and
+Linguistics, Wydawnictwo Poznanskie, Fundacja Uniwersytetu im. Adama Mickiewicza.
+2013.
+
+2026/01/21; 01:01
+
+str.
+
+32/36
+
+[22] Martins P.H., Fernandes P., Alves J., Guerreiro N.M., Rei R., Alves D.M., Pombal J.,
+Farajian A., Faysse M., Klimaszewski M., Colombo P., Haddow B., de Souza J.G.,
+Birch A., Martins A.F.: EuroLLM: Multilingual Language Models for Europe. In:
+Procedia Computer Science, vol. 255, pp. 53–62, 2025. ISSN 1877-0509. URL http:
+//dx.doi.org/https://doi.org/10.1016/j.procs.2025.02.260.
+Proceedings of the Second EuroHPC user day.
+[23] Nguyen T., Nguyen C.V., Lai V.D., Man H., Ngo N.T., Dernoncourt F., Rossi R.A.,
+Nguyen T.H.: CulturaX: A Cleaned, Enormous, and Multilingual Dataset for Large
+Language Models in 167 Languages. In: N. Calzolari, M.Y. Kan, V. Hoste, A. Lenci,
+S. Sakti, N. Xue, eds., Proceedings of the 2024 Joint International Conference on
+Computational Linguistics, Language Resources and Evaluation (LREC-COLING 2024),
+pp. 4226–4237. ELRA and ICCL, Torino, Italia, 2024. URL https://aclantholo
+gy.org/2024.lrec-main.377.
+[24] Ociepa K., Flis Ł., Kinas R., Gwoździej A., Wróbel K., SpeakLeash Team, Cyfronet
+Team: Bielik-11B-v2.6-Instruct model card, 2025. URL https://huggingface.
+co/speakleash/Bielik-11B-v2.6-Instruct. Accessed: 2025-12-30.
+[25] Ociepa K., Flis Ł., Kinas R., Wróbel K., Gwoździej A.: Bielik v3 Small: Technical
+Report. URL https://arxiv.org/abs/2505.02550.
+[26] Ociepa K., Flis Ł., Wróbel K., Gwoździej A., Kinas R.: Bielik 11B v2 Technical Report,
+2025. URL https://arxiv.org/abs/2505.02410.
+[27] Ociepa K., Flis Ł., Wróbel K., Gwoździej A., Kinas R.: BIELIK 7B V0.1: POLISH
+LANGUAGE MODEL - DEVELOPMENT, INSIGHTS, AND EVALUATION. In:
+Computer Science, vol. 26(4), 2025. URL http://dx.doi.org/10.7494/csci.
+2025.26.4.7689.
+[28] Ogrodniczuk M., Kopeć M.: The Polish Summaries Corpus. In: N. Calzolari, K. Choukri,
+T. Declerck, H. Loftsson, B. Maegaard, J. Mariani, A. Moreno, J. Odijk, S. Piperidis,
+eds., Proceedings of the Ninth International Conference on Language Resources and
+Evaluation (LREC’14), pp. 3712–3715. European Language Resources Association
+(ELRA), Reykjavik, Iceland, 2014. URL http://www.lrec-conf.org/procee
+dings/lrec2014/pdf/1211_Paper.pdf.
+[29] Paech S.J.: EQ-Bench: An Emotional Intelligence Benchmark for Large Language
+Models, 2023. URL https://arxiv.org/abs/2312.06281.
+[30] Penedo G., Kydlíček H., Sabolčec V., Messmer B., Foroutan N., Kargaran A.H., Raffel
+C., Jaggi M., Werra L.V., Wolf T.: FineWeb2: One Pipeline to Scale Them All – Adapting
+Pre-Training Data Processing to Every Language, 2025. URL https://arxiv.or
+g/abs/2506.20920.
+[31] Peng B., Quesnelle J., Fan H., Shippole E.: YaRN: Efficient Context Window Extension
+of Large Language Models. In: B. Kim, Y. Yue, S. Chaudhuri, K. Fragkiadaki, M. Khan,
+
+2026/01/21; 01:01
+
+str.
+
+33/36
+
+Y. Sun, eds., International Conference on Representation Learning, vol. 2024, pp. 31932–
+31951. 2024. URL https://proceedings.iclr.cc/paper_files/pape
+r/2024/file/874a4d89f2d04b4bcf9a2c19545cf040-Paper-Confere
+nce.pdf.
+[32] Pokrywka J., Kaczmarek J., Gorzelańczyk E.: GPT-4 passes most of the 297 written
+Polish Board Certification Examinations, 2024. URL https://arxiv.org/abs/
+2405.01589.
+[33] Ptaszynski M., Pieciukiewicz A., Dybala P., Skrzek P., Soliwoda K., Fortuna M., Leliwa
+G., Wroczynski M.: Expert-Annotated Dataset to Study Cyberbullying in Polish Language. In: Data, vol. 9(1), p. 1, 2023.
+[34] Romanou A., Foroutan N., Sotnikova A., Chen Z., Nelaturu S.H., Singh S., Maheshwary R., Altomare M., Haggag M.A., Amayuelas A., et al.: INCLUDE: Evaluating
+Multilingual Language Understanding with Regional Knowledge. In: arXiv preprint
+arXiv:2411.19799, 2024.
+[35] Rybak P., Mroczkowski R., Tracz J., Gawlik I.: KLEJ: Comprehensive Benchmark
+for Polish Language Understanding. In: D. Jurafsky, J. Chai, N. Schluter, J. Tetreault,
+eds., Proceedings of the 58th Annual Meeting of the Association for Computational
+Linguistics, pp. 1191–1201. Association for Computational Linguistics, Online, 2020.
+URL http://dx.doi.org/10.18653/v1/2020.acl-main.111.
+[36] Rybak P., Przybyła P., Ogrodniczuk M.: PolQA: Polish Question Answering Dataset. In:
+N. Calzolari, M.Y. Kan, V. Hoste, A. Lenci, S. Sakti, N. Xue, eds., Proceedings of the
+2024 Joint International Conference on Computational Linguistics, Language Resources
+and Evaluation (LREC-COLING 2024), pp. 12846–12855. ELRA and ICCL, Torino,
+Italia, 2024. URL https://aclanthology.org/2024.lrec-main.1125.
+[37] Shao Z., Wang P., Zhu Q., Xu R., Song J., Zhang M., Li Y., Wu Y., Guo D.: DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models. In:
+arXiv preprint arXiv:2402.03300, 2024.
+[38] Shazeer N.: GLU Variants Improve Transformer, 2020. URL https://arxiv.org/
+abs/2002.05202.
+[39] Sheng G., Zhang C., Ye Z., Wu X., Zhang W., Zhang R., Peng Y., Lin H., Wu C.:
+HybridFlow: A Flexible and Efficient RLHF Framework. In: arXiv preprint arXiv:
+2409.19256, 2024.
+[40] Shi Z., Yang A.X., Wu B., Aitchison L., Yilmaz E., Lipani A.: Instruction Tuning With
+Loss Over Instructions. In: A. Globersons, L. Mackey, D. Belgrave, A. Fan, U. Paquet,
+J.M. Tomczak, C. Zhang, eds., Advances in Neural Information Processing Systems
+38: Annual Conference on Neural Information Processing Systems 2024, NeurIPS 2024,
+Vancouver, BC, Canada, December 10 - 15, 2024. 2024. URL http://papers.nip
+
+2026/01/21; 01:01
+
+str.
+
+34/36
+
+s.cc/paper_files/paper/2024/hash/7ffb43adf37b3eeaba559098b
+c084cc6-Abstract-Conference.html.
+[41] Soboleva D., Al-Khateeb F., Myers R., Steeves J.R., Hestness J., Dey N.: SlimPajama: A
+627B token cleaned and deduplicated version of RedPajama. https://www.cerebr
+as.net/blog/slimpajama-a-627b-token-cleaned-and-deduplica
+ted-version-of-redpajama, 2023. URL https://huggingface.co/d
+atasets/cerebras/SlimPajama-627B.
+[42] Sowa J., Krawczyk M., Nadolna N., Zielińska A., Filipkowska M., Kosiak A., Kania M.,
+Wróbel K., Kinas R., Baczyński S., SpeakLeash Team, Cyfronet Team: Complex Polish
+Text Understanding Benchmark. https://huggingface.co/spaces/speakl
+eash/cptu_bench, 2024.
+[43] Su J., Ahmed M., Lu Y., Pan S., Bo W., Liu Y.: RoFormer: Enhanced transformer with
+Rotary Position Embedding. In: Neurocomputing, vol. 568, p. 127063, 2024. ISSN
+0925-2312. URL http://dx.doi.org/https://doi.org/10.1016/j.ne
+ucom.2023.127063.
+[44] Tuora R., Zwierzchowska A., Zawadzka-Paluektau N., Klamra C., Kobyliński Ł.:
+PoQuAD-The Polish Question Answering Dataset-Description and Analysis. In: Proceedings of the 12th Knowledge Capture Conference 2023, pp. 105–113. 2023.
+[45] Vaswani A., Shazeer N., Parmar N., Uszkoreit J., Jones L., Gomez A.N., Kaiser L.,
+Polosukhin I.: Attention is All you Need. In: I. Guyon, U. von Luxburg, S. Bengio, H.M.
+Wallach, R. Fergus, S.V.N. Vishwanathan, R. Garnett, eds., Advances in Neural Information Processing Systems 30: Annual Conference on Neural Information Processing
+Systems 2017, December 4-9, 2017, Long Beach, CA, USA, pp. 5998–6008. 2017. URL
+https://proceedings.neurips.cc/paper/2017/hash/3f5ee243547
+dee91fbd053c1c4a845aa-Abstract.html.
+[46] Wang S., Wang G., Wang Y., Li J., Hovy E., Guo C.: Packing Analysis: Packing Is
+More Appropriate for Large Models or Datasets in Supervised Fine-tuning, 2024. URL
+https://arxiv.org/abs/2410.08081.
+[47] Wróbel K., SpeakLeash Team, Cyfronet Team: Open PL LLM Leaderboard. https:
+//huggingface.co/spaces/speakleash/open_pl_llm_leaderboard,
+2024.
+
+Affiliations
+Krzysztof Ociepa
+SpeakLeash, Azurro, krzysztof.ociepa@bielik.ai
+Łukasz Flis
+SpeakLeash, ACK Cyfronet AGH, lukasz.flis@cyfronet.pl
+Remigiusz Kinas
+SpeakLeash, remigiusz.kinas@bielik.ai
+
+2026/01/21; 01:01
+
+str.
+
+35/36
+
+Krzysztof Wróbel
+SpeakLeash, Jagiellonian University, Enelpol, krzysztof.pawel.wrobel@uj.edu.pl
+Adrian Gwoździej
+SpeakLeash, ACK Cyfronet AGH, adrian.gwozdziej@cyfronet.pl
+
+Received: TODO
+Revised: TODO
+Accepted: TODO
+
+2026/01/21; 01:01
+
+str.
+
+36/36
+
+

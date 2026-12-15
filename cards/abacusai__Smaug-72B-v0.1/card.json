@@ -1,0 +1,61 @@
+{
+ "identity": {
+  "model_id": "abacusai/Smaug-72B-v0.1",
+  "revision": "a1d657156f82c24b670158406378648233487011",
+  "developed_by": "abacusai",
+  "model_type": "text-generation",
+  "license": "tongyi-qianwen-license-agreement",
+  "release_date": "2024-02-02"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "moreh/MoMo-72B-lora-1.8.7-DPO",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 72288575488,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:51:22Z",
+  "registry_revision": "f84e8aec"
+ }
+}

@@ -1,0 +1,1100 @@
+EXAONE Deep: Reasoning Enhanced Language Models
+
+LG AI Research∗
+
+arXiv:2503.12524v3 [cs.CL] 2 Jan 2026
+
+Abstract
+We present EXAONE Deep series, which exhibits superior capabilities in various reasoning tasks,
+including math and coding benchmarks. We train our models mainly on the reasoning-specialized
+dataset that incorporates long streams of thought processes. Evaluation results show that our smaller
+models, EXAONE Deep 2.4B and 7.8B, outperform other models of comparable size, while the
+largest model, EXAONE Deep 32B, demonstrates competitive performance against leading openweight models. All EXAONE Deep models are openly available for research purposes and can be
+downloaded from https://huggingface.co/LGAI-EXAONE.
+EXAONE-Deep-32B
+
+DeepSeek-R1-Qwen-32B
+
+QwQ-32B
+
+DeepSeek-R1-Llama-70B
+
+DeepSeek-R1 (671B)
+
+100
+94.5
+
+90
+
+94.4
+
+90.0
+
+88.8 89.9
+
+86.7 86.7 86.7
+
+84.1
+
+83.3
+79.8
+
+79.5
+
+80
+72.1 72.6
+
+70
+
+80.0
+
+80.0
+76.7
+73.3
+
+70.0
+
+71.5
+67.1 66.7 66.8
+
+65.8
+
+66.1
+
+62.1 63.3
+
+65.2
+
+59.5
+
+60
+55.2
+
+50
+
+AIME 2024
+
+57.5
+
+57.2
+
+53.9
+
+AIME 2025
+
+EXAONE-Deep-7.8B
+
+65.9
+
+63.4
+
+DeepSeek-R1-Qwen-7B
+
+GPQA Diamond
+DeepSeek-R1-Llama-8B
+
+LiveCodeBench
+
+OpenAI-o1-mini
+
+CSAT Math 2025
+
+EXAONE-Deep-2.4B
+
+DeepSeek-R1-Qwen-1.5B
+
+100
+89.9
+
+80
+
+83.3 83.3
+
+80.0 80.0
+
+76.7
+
+79.7
+
+76.7
+
+73.3
+
+70.0
+
+66.7
+
+63.6
+
+60
+
+55.5
+
+50.4
+
+59.6
+52.5 52.7
+
+56.7
+38.5
+
+40
+28.9
+
+53.3 54.8
+
+62.6
+49.1 49.0
+
+47.9
+
+33.6
+
+60.0
+
+36.7
+
+79.2
+65.6
+
+55.2
+
+54.3
+
+53.8
+
+46.6
+33.8
+
+37.6 39.6
+
+23.9
+
+20
+0
+
+84.4
+74.1
+
+16.9
+
+AIME 2024
+
+AIME 2025
+
+GPQA Diamond
+
+LiveCodeBench
+
+CSAT Math 2025
+
+Figure 1: Overall performance comparison. EXAONE Deep 32B model demonstrates competitive performance compared to leading open-weight reasoning models such as QwQ-32B and DeepSeek-R1. It also outperforms both
+DeepSeek-R1-Distill-Qwen-32B and DeepSeek-R1-Distill-Llama-70B. The lightly colored regions in AIME 2024 and
+2025 show the performance of majority vote (consensus).
+∗
+
+The complete list of authors who contributed to this work can be found in Appendix A.
+
+1
+
+Introduction
+
+Recently, there has been a growing trend in research to enhance reasoning performance by adjusting computing resources
+during the testing phase [16]. In response to this trend, LG AI Research is introducing a new model lineup called
+EXAONE Deep 2.4B, 7.8B, and 32B. These models are fine-tuned versions of the EXAONE 3.5 series [6], specifically
+optimized for reasoning tasks. We have trained these models using three prominent techniques widely employed for
+fine-tuning: Supervised Fine-Tuning (SFT), Direct Preference Optimization (DPO), and Online Reinforcement Learning
+(Online RL).
+The performance evaluation of the models indicates that, for the 2.4B variant, it demonstrates superior performance
+compared to DeepSeek-R1-Distill-Qwen-1.5B [2]. For the 7.8B variant, it outperforms not only open-weight models of
+comparable scale such as DeepSeek-R1-Distill-Qwen-7B and DeepSeek-R1-Distill-Llama-8B [2] but also a proprietary
+reasoning model OpenAI o1-mini [12]. In the case of the 32B model, its performance is competitive to that of
+the leading open-weight reasoning models such as QwQ-32B [13] and DeepSeek-R1 [2], and is superior to that of
+DeepSeek-R1-Distill-Qwen-32B and DeepSeek-R1-Distill-Llama-70B [2] as illustrated in Figure 1.
+
+Thoughts become words, words become deeds, deeds become habits, habits become character,
+and character becomes destiny. Therefore watch the <thought>s of your mind with the sleepless
+eye of your mind.
+- T RYON E DWARDS
+
+2
+
+Modeling
+
+2.1
+
+Data
+
+To enhance the reasoning capabilities of language models, we have utilized 1.6M instances for SFT, 20K instances
+of preference data for DPO, and an additional 10K instances for Online RL. The SFT dataset contains approximately
+12B tokens, with its length distribution illustrated in Figure 2. The dataset is designed to guide models in performing
+reasoning through an extended chain-of-thought (CoT) process, as illustrated in Figure 3.
+Overall
+
+Math
+science
+code
+math
+others
+
+Frequency
+
+80000
+60000
+
+Code
+
+30000
+
+30000
+
+20000
+
+20000
+
+10000
+
+10000
+
+Science
+25000
+
+20000
+0
+
+0
+
+10000
+
+20000
+
+Token Count
+
+0
+
+0
+
+10000
+
+20000
+
+Token Count
+
+0
+
+10000
+
+20000
+
+7500
+
+15000
+
+40000
+
+0
+
+10000
+
+20000
+
+Token Count
+
+10000
+
+5000
+
+5000
+
+2500
+
+0
+
+Others
+
+12500
+
+0
+
+10000
+
+20000
+
+Token Count
+
+0
+
+0
+
+10000
+
+20000
+
+Token Count
+
+Figure 2: Distribution of token counts of the SFT dataset. Data points in the Code domain are notably longer on average,
+whereas those in the Others domain tend to be shorter.
+2.2
+
+Training
+
+The base models of EXAONE Deep are EXAONE 3.5 Instruct models [7, 8, 9], which are instruction-tuned models
+possessing instruction-following capabilities. To enhance the reasoning abilities of EXAONE Deep, we structured SFT
+and DPO data in a templated format as illustrated in Figure 3. Each training instance consists of a structured thought
+process followed by a final answer that synthesizes the reasoning steps into a coherent and precise response. Specifically,
+the EXAONE 3.5 Instruct models are trained to engage in reasoning within the <thought> and </thought> tags,
+performing step-by-step logical progression along with reflection, self-checking, and correction. The final answer,
+generated after reasoning, is designed to be self-contained, summarizing the key insights derived from the thought
+process in a clear and concise manner. This structured approach enables EXAONE Deep to engage in robust reasoning
+and deliver well-founded answers to a given query. We utilize SimPER [19] as the training algorithm for DPO and our
+designed GRPO [15] variant for Online RL.
+In terms of training compute, the EXAONE Deep models are trained using NVIDIA H100 GPU clusters provided
+by Google Cloud Platform and NVIDIA NeMo Framework. The amount of computation used for pretraining of base
+models and fine-tuning of enhancing reasoning is presented in Table 1.
+2
+
+SFT Dataset Example
+Query: Given the complex numbers u, v, and w such that uv = 12 + 16i, vw = 20 − 15i, and wu = −30 + 40i,
+find real numbers p and q such that u + v + w = p + qi. Determine the value of p2 + q 2 .
+Response:
+<thought>
+Okay, so I need to find real numbers p and q such that u + v + w = p + qi, and then compute p2 + q 2 . The given
+information is the products of the complex numbers: uv = 12 + 16i, vw = 20 − 15i, and wu = −30 + 40i.
+Hmm, complex numbers can sometimes be tricky because of their real and imaginary parts, but maybe I can
+find expressions for u, v, w individually?
+Let me think. If I have three equations involving the products of pairs of these complex numbers,
+maybe I can multiply all three equations together? Let’s see: uv × vw × wu = (uvw)2 . So (uvw)2 =
+(12 + 16i)(20 − 15i)(−30 + 40i). If I compute that product, I can then take the square root to find uvw. But
+taking the square root of a complex number might give multiple values, but since we’re dealing with complex
+numbers u, v, w, maybe we can choose a principal root or something. Wait, but maybe there’s a better way.
+Alternatively, if I can express each variable in terms of another. For example, from uv = 12 + 16i, maybe
+u = (12 + 16i)/v. Similarly, from vw = 20 − 15i, w = (20 − 15i)/v. Then from wu = −30 + 40i, substituting
+the expressions for u and w in terms of v, we get [(20 − 15i)/v] × [(12 + 16i)/v] = −30 + 40i. That simplifies
+to (20−15i)(12+16i)/(v 2 ) = −30+40i. Then solving for v 2 , we get v 2 = (20−15i)(12+16i)/(−30+40i).
+Then once we find v 2 , we can take square roots to find v, and subsequently find u and w.
+... (thought process continues)
+</thought>
+For each v, we compute u and w:
+Case 1: v = 9−13i
+5
+• u = −2 + 6i
+• w = 15+5i
+2
+Case 2: v = −9+13i
+5
+• u = 2 − 6i
+• w = −15−5i
+2
+Summing u, v, and w in both cases:
+59
+Case 1: u + v + w = 73
+10 + 10 i
+73
+Case 2: u + v + w = − 10 − 59
+10 i
+
+In both cases, p2 + q 2 is:
+ 2  2
+59
+732 + 592
+5329 + 3481
+8810
+881
+73
++
+=
+=
+=
+=
+10
+10
+100
+100
+100
+10
+Thus, the value of p2 + q 2 is:
+881
+10
+
+Figure 3: An example of SFT dataset. The dataset is specifically designed to facilitate models in conducting reasoning
+tasks through an extended chain-of-thought methodology.
+
+3
+
+Model size
+
+Pretraining
+
+Fine-tuning
+
+Total
+
+32B
+7.8B
+2.4B
+
+1.25 × 1024
+4.21 × 1023
+9.36 × 1022
+
+7.04 × 1021
+1.71 × 1021
+5.27 × 1020
+
+1.26 × 1024
+4.23 × 1023
+9.41 × 1022
+
+Table 1: Amount of computation (FLOPs) for model training.
+
+3
+
+Evaluation
+
+3.1
+
+Benchmarks
+
+We evaluate models on MATH-500 [10], American Invitational Mathematics Examination (AIME) 2024 and 2025 [11],
+the mathematics sections of South Korea’s College Scholastic Ability Test (CSAT) 2025 [5], GPQA Diamond [14],
+LiveCodeBench (24.08-25.02) [4], MMLU [3], and MMLU-Pro [18].
+In the case of CSAT, which includes textual problems and supplementary graphical information, the graphical content
+is excluded when evaluating the performance. Since most of this graphical information is also available in textual
+descriptions, its impact on results is considered minimal. In addition, students can choose from three elective subjects
+— calculus, statistics, and geometry — in the mathematics section. The final score is calculated as the average of the
+scores obtained in these three elective subjects.
+3.2
+
+Baselines
+
+We have conducted comprehensive evaluations against strong baseline such as DeepSeek-R1 as well as comparable-scale
+baselines such as QwQ-32B, DeepSeek-R1-Distill-Qwen-32B, 7B, 1.5B, DeepSeek-R1-Distill-Llama-70B, 8B, and
+OpenAI o1-mini (2024-09-12).
+3.3
+
+Evaluation Setup
+
+Following the setup described in the DeepSeek-R1 technical report [2], the maximum length of model generations is set
+to 32K tokens. Additionally, since the lengthy outputs of the reasoning models can vary greatly, as noted in the report,
+we adopt the pass@k metric [1] to ensure the reliability of model performances. Specifically, we generate k responses
+for each test case using a sampling temperature of 0.6 and a top-p value of 0.951 , and calculate pass@1 as followed:
+k
+
+pass@1 =
+
+1X
+pi ,
+k i=1
+
+(1)
+
+where pi denotes the correctness of the i-th response. We also report cons@k [2] where the model generates k answers
+and the final answer is the one generated the most frequently [17].
+The evaluation prompts used for assessing EXAONE Deep models are shown in Figure 4, 5, and 6. For the CSAT
+benchmark, both prompts are employed, as it includes short-answer and multiple-choice questions. For baseline models,
+we report scores from official reports if available; otherwise, we measure performance ourselves. Specifically, for
+multiple-choice question answering types, we adopt prompts from OpenAI simple-evals framework2 . When evaluating
+short-answer questions, we utilize the MATH-500 prompt from simple-evals for OpenAI o-series models, but use the
+same prompt with ours (Figure 4) for others, as it aligns with their recommended prompt.
+3.4
+
+Experimental Results
+
+The performance comparison between EXAONE Deep and baseline models is conducted across four categories:
+mathematics, science, coding, and general knowledge. The evaluation results for the mathematics category are presented
+in Table 2, while those for the other categories are given in Table 3.
+1
+
+For QwQ-32B, we additionally applied the recommended top-k = 40 during evaluation. For OpenAI o1-mini, we were unable
+to adjust sampling parameters to our desired settings; thus, we used temperature = 1 and top-p = 1.
+2
+https://github.com/openai/simple-evals
+
+4
+
+Prompt for Short-Answer Questions
+{{question}}
+Please reason step by step, and put your final answer within \boxed{}.
+Figure 4: Prompt for evaluating models on short-answer questions. We apply the prompt to the MATH-500, AIME
+2024/2025, and CSAT 2025 benchmarks.
+Prompt for Multiple-Choice Questions
+Question : {{question}}
+Options :
+A) {{option A }}
+B) {{option B }}
+...
+Please reason step by step, and you should write the correct option alphabet within \boxed{}.
+Figure 5: Prompt used for evaluating EXAONE Deep models on multiple-choice questions. We apply the prompt to the
+CSAT 2025, GPQA Diamond, MMLU, and MMLU-Pro benchmarks. The number of options is adjusted for each test
+case.
+Prompt for Code Generation
+You will be given a question (problem specification) and will generate a correct Python program that matches
+the specification and passes all tests. You should first think about the step-by-step reasoning process and then
+provide the code.
+Question: {{question}}
+Figure 6: Prompt used for evaluating EXAONE Deep models on code generation. We apply the prompt to the
+LiveCodeBench Code Generation task.
+
+We find that the EXAONE Deep 32B model exhibits competitive performance, rivaling leading open-weight reasoning
+models such as DeepSeek-R1 and QwQ-32B. Notably, it outperforms the distilled versions of DeepSeek-R1, including
+DeepSeek-R1-Distill-Qwen-32B and DeepSeek-R1-Distill-Llama-70B.
+Furthermore, the EXAONE Deep 7.8B model demonstrates superior performance compared to models of similar
+scale such as DeepSeek-R1-Distill-Qwen-7B and DeepSeek-R1-Distill-Llama-8B. It also outperforms the proprietary
+reasoning model: OpenAI o1-mini.
+Regarding the EXAONE Deep 2.4B, it outperforms the DeepSeek-R1-Distill-Qwen-1.5B. Our experimental results
+highlight the EXAONE Deep models demonstrate enhanced reasoning capabilities across different model sizes.
+
+4
+
+Limitations
+
+The EXAONE Deep models introduced in this document are specifically fine-tuned to excel at reasoning tasks. Though
+their base models are instruction-fine-tuned and generally capable of following instructions, for addressing a wider
+range of real-world use cases, we strongly recommend utilizing the EXAONE 3.5 Instruct models [7, 8, 9], which are
+optimized for practical application scenarios.
+5
+
+MATH-500
+
+AIME 2024
+
+AIME 2024
+
+AIME 2025
+
+AIME 2025
+
+CSAT 2025
+
+(pass@1)
+
+(pass@1)
+
+(cons@64)
+
+(pass@1)
+
+(cons@64)
+
+(pass@1)
+
+EXAONE Deep 32B
+DeepSeek-R1-Distill-Qwen-32B
+QwQ-32B
+DeepSeek-R1-Distill-Llama-70B
+DeepSeek-R1 (671B)
+
+95.7
+94.3*
+95.5
+94.5*
+97.3*
+
+72.1
+72.6*
+79.5*
+70.0*
+79.8*
+
+90.0
+83.3*
+86.7
+86.7*
+86.7
+
+65.8
+55.2
+67.1
+53.9
+66.8
+
+80.0
+73.3
+76.7
+66.7
+80.0
+
+94.5
+84.1
+94.4
+88.8
+89.9
+
+EXAONE Deep 7.8B
+DeepSeek-R1-Distill-Qwen-7B
+DeepSeek-R1-Distill-Llama-8B
+OpenAI o1-mini
+
+94.8
+92.8*
+89.1*
+90.0*
+
+70.0
+55.5*
+50.4*
+63.6*
+
+83.3
+83.3*
+80.0*
+80.0*
+
+59.6
+38.5
+33.6
+54.8
+
+76.7
+56.7
+53.3
+66.7
+
+89.9
+79.7
+74.1
+84.4
+
+EXAONE Deep 2.4B
+DeepSeek-R1-Distill-Qwen-1.5B
+
+92.3
+83.9*
+
+52.5
+28.9*
+
+76.7
+52.7*
+
+47.9
+23.9
+
+73.3
+36.7
+
+79.2
+65.6
+
+Model
+
+Table 2: Comparison between EXAONE Deep and baseline models in the Mathematics category. The asterisk (*)
+indicates figures that have been officially reported. When calculating pass@1 score, we set k in Equation 1 as 8 for
+MATH-500, 16 for CSAT 2025, and 64 for AIME 2024 and 2025. For AIME 2024 and 2025, we also report cons@64.
+For CSAT 2025, the individual scores for the elective subjects can be found in Table 4 within Appendix C. Bold scores
+indicate the best performance, and underlined scores mean the second best.
+
+GPQA Diamond
+
+LiveCodeBench
+
+MMLU
+
+MMLU-Pro
+
+(pass@1)
+
+(pass@1)
+
+(accuracy)
+
+(accuracy)
+
+EXAONE Deep 32B
+DeepSeek-R1-Distill-Qwen-32B
+QwQ-32B
+DeepSeek-R1-Distill-Llama-70B
+DeepSeek-R1 (671B)
+
+66.1
+62.1*
+63.3
+65.2*
+71.5*
+
+59.5
+57.2*
+63.4*
+57.5*
+65.9*
+
+83.0
+83.6
+87.4
+89.1
+90.8*
+
+74.0
+77.2
+79.1
+79.4
+84.0
+
+EXAONE Deep 7.8B
+DeepSeek-R1-Distill-Qwen-7B
+DeepSeek-R1-Distill-Llama-8B
+OpenAI o1-mini
+
+62.6
+49.1*
+49.0*
+60.0*
+
+55.2
+37.6*
+39.6*
+53.8*
+
+75.0
+57.7
+74.4
+85.2*
+
+65.7
+59.3
+60.6
+80.3
+
+EXAONE Deep 2.4B
+DeepSeek-R1-Distill-Qwen-1.5B
+
+54.3
+33.8*
+
+46.6
+16.9*
+
+65.8
+33.8
+
+56.4
+39.3
+
+Model
+
+Table 3: Comparison between EXAONE Deep and baseline models in the Science (GPQA Diamond), Coding
+(LiveCodeBench), and General (MMLU and MMLU-Pro) categories. The asterisk (*) indicates figures that have been
+officially reported. When calculating pass@1 score, we set k in Equation 1 as 6 for LiveCodeBench and 16 for GPQA
+Diamond. Bold scores indicate the best performance, and underlined scores mean the second best.
+
+5
+
+Deployment
+
+Section B in the Appendix provides license information for using the EXAONE Deep models. Understanding the
+license information is essential for the legal utilization of the language model.
+
+6
+
+Conclusion
+
+In this document, we presented three specialized reasoning models: EXAONE Deep 2.4B, 7.8B, and 32B. Despite
+the emergence of various methodologies aimed at improving reasoning capabilities, we have chosen to rely on wellestablished approaches such as SFT, DPO, and Online RL, achieving superior or competitive performance relative
+to models of comparable scale. Our results highlight the effectiveness and practicality of these proven techniques in
+advancing reasoning performance. At present, these models are primarily engaged in problem-solving in domains
+where clear answers are available, such as mathematics, science, and coding. Looking ahead, we aim to extend their
+capabilities into areas where answers are less clear or yet to be discovered, thereby broadening their impact and utility.
+6
+
+Our models are available to everyone for research purposes, and we welcome your feedback to help us improve the
+models. If you have any feedback or are interested in exploring commercial opportunities with our models, please reach
+out to contact_us@lgresearch.ai.
+
+7
+
+A
+
+Contributors
+
+All authors are listed in alphabetical order by last name.
+Core Contributors Eunbi Choi, Kibong Choi, Seokhee Hong, Junwon Hwang, Hyojin Jeon, Hyunjik Jo, Joonkee Kim,
+Seonghwan Kim, Soyeon Kim, Sunkyoung Kim, Yireun Kim, Yongil Kim, Haeju Lee, Jinsik Lee, Kyungmin Lee,
+Sangha Park, Heuiyeen Yeen, Hyeongu Yun
+Contributors Kyunghoon Bae, Stanley Jungkyu Choi, Yemuk Choi, Kijeong Jeon, Gerrard Jeongwon Jo, Jiyeon Jung,
+Hyosang Kim, Youchul Kim, Edward Hwayoung Lee, Honglak Lee, Yongmin Park, Sihoon Yang, Sihyuk Yi
+
+8
+
+B
+
+Model License
+
+EXAONE AI Model License Agreement 1.1 - NC
+This License Agreement (“Agreement”) is entered into between you (“Licensee”) and LG Management Development Institute Co., Ltd. (“Licensor”), governing the use of the EXAONE AI Model (“Model”). By downloading,
+installing, copying, or using the Model, you agree to comply with and be bound by the terms of this Agreement. If you
+do not agree to all the terms, you must not download, install, copy, or use the Model. This Agreement constitutes a
+binding legal agreement between the Licensee and Licensor.
+1. Definitions
+1.1 Model: The artificial intelligence model provided by Licensor, which includes any software, algorithms,
+machine learning models, or related components supplied by Licensor. This definition extends to encompass all updates,
+enhancements, improvements, bug fixes, patches, or other modifications that may be provided by Licensor from time to
+time, whether automatically or manually implemented.
+1.2 Derivatives: Any modifications, alterations, enhancements, improvements, adaptations, or derivative works of
+the Model created by Licensee or any third party. This includes changes made to the Model’s architecture, parameters, data processing methods, or any other aspect of the Model that results in a modification of its functionality or output.
+1.3 Output: Any data, results, content, predictions, analyses, insights, or other materials generated by the
+Model or Derivatives, regardless of whether they are in their original form or have been further processed or modified
+by the Licensee. This includes, but is not limited to, textual or numerical produced directly or indirectly through the use
+of the Model.
+1.4 Licensor: LG Management Development Institute Co., Ltd., the owner, developer, and provider of the
+EXAONE AI Model. The Licensor holds all rights, title, and interest in the Model and is responsible for granting
+licenses to use the Model under the terms specified in this Agreement.
+1.5 Licensee: The individual, organization, corporation, academic institution, government agency, or other
+entity using or intending to use the Model under the terms and conditions of this Agreement. The Licensee is responsible
+for ensuring compliance with the Agreement by all authorized users who access or utilize the Model on behalf of the
+Licensee.
+2. License Grant
+2.1 Grant of License: Subject to the terms and conditions outlined in this Agreement, the Licensor hereby
+grants the Licensee a limited, non-exclusive, non-transferable, worldwide, and revocable license to:
+a. Access, download, install, and use the Model solely for research purposes. This includes evaluation, testing, academic research, experimentation, and participation in competitions, provided that such participation is in a
+non-commercial context. Notwithstanding Section 3.1, the Licensee may only provide the Model or Derivatives for a
+competition if no commercial license is granted to the competition organizer or any third party.
+b. Publicly disclose research results and findings derived from the use of the Model or Derivatives, including
+publishing papers or presentations.
+c. Modify the Model and create Derivatives based on the Model, provided that such modifications and Derivatives are
+used exclusively for research purposes. The Licensee may conduct experiments, perform analyses, and apply custom
+modifications to the Model to explore its capabilities and performance under various scenarios. If the Model is modified,
+the modified Model must include “EXAONE” at the beginning of its name.
+d. Distribute the Model and Derivatives in each case with a copy of this Agreement.
+2.2 Scope of License: The license granted herein does not authorize the Licensee to use the Model for any
+purpose not explicitly permitted under this Agreement. Any use beyond the scope of this license, including any commercial application or external distribution, is strictly prohibited unless explicitly agreed upon in writing by the Licensor.
+
+9
+
+3. Restrictions
+3.1 Commercial Use: The Licensee is expressly prohibited from using the Model, Derivatives, or Output for
+any commercial purposes, including but not limited to, developing or deploying products, services, or applications
+that generate revenue, whether directly or indirectly. Any commercial exploitation of the Model or its derivatives
+requires a separate commercial license agreement with the Licensor. Furthermore, the Licensee shall not use the Model,
+Derivatives or Output to develop or improve other models.
+3.2 Reverse Engineering: The Licensee shall not decompile, disassemble, reverse engineer, or attempt to
+derive the source code, underlying ideas, algorithms, or structure of the Model, except to the extent that such activities
+are expressly permitted by applicable law. Any attempt to bypass or circumvent technological protection measures
+applied to the Model is strictly prohibited.
+3.3 Unlawful Use: The Licensee shall not use the Model and Derivatives for any illegal, fraudulent, or unauthorized activities, nor for any purpose that violates applicable laws or regulations. This includes but is not limited to
+the creation, distribution, or dissemination of malicious, deceptive, or unlawful content.
+3.4 Ethical Use: The Licensee shall ensure that the Model or Derivatives is used in an ethical and responsible manner, adhering to the following guidelines:
+a. The Model and Derivatives shall not be used to generate, propagate, or amplify false, misleading, or harmful information, including fake news, misinformation, or disinformation.
+b. The Model and Derivatives shall not be employed to create, distribute, or promote content that is discriminatory, harassing, defamatory, abusive, or otherwise offensive to individuals or groups based on race, gender, sexual
+orientation, religion, nationality, or other protected characteristics.
+c. The Model and Derivatives shall not infringe on the rights of others, including intellectual property rights,
+privacy rights, or any other rights recognized by law. The Licensee shall obtain all necessary permissions and consents
+before using the Model and Derivatives in a manner that may impact the rights of third parties.
+d. The Model and Derivatives shall not be used in a way that causes harm, whether physical, mental, emotional, or financial, to individuals, organizations, or communities. The Licensee shall take all reasonable measures to
+prevent misuse or abuse of the Model and Derivatives that could result in harm or injury.
+4. Ownership
+4.1 Intellectual Property: All rights, title, and interest in and to the Model, including any modifications,
+Derivatives, and associated documentation, are and shall remain the exclusive property of the Licensor. The Licensee
+acknowledges that this Agreement does not transfer any ownership rights to the Licensee. All trademarks, service
+marks, and logos associated with the Model are the property of the Licensor.
+4.2 Output: All rights, title, and interest in and to the Output generated by the Model and Derivatives whether in its
+original form or modified, are and shall remain the exclusive property of the Licensor. Licensee may use, modify, and
+distribute the Output and its derivatives for research purpose. The Licensee shall not claim ownership of the Output
+except as expressly provided in this Agreement. The Licensee may use the Output solely for the purposes permitted
+under this Agreement and shall not exploit the Output for unauthorized or commercial purposes.
+4.3 Attribution: In any publication or presentation of results obtained using the Model, the Licensee shall
+provide appropriate attribution to the Licensor, citing the Model’s name and version, along with any relevant
+documentation or references specified by the Licensor.
+
+10
+
+5. No Warranty
+5.1 “As-Is” Basis: The Model, Derivatives, and Output are provided on an “as-is” and “as-available” basis,
+without any warranties or representations of any kind, whether express, implied, or statutory. The Licensor
+disclaims all warranties, including but not limited to, implied warranties of merchantability, fitness for a particular purpose, accuracy, reliability, non-infringement, or any warranty arising from the course of dealing or usage of trade.
+5.2 Performance and Reliability: The Licensor does not warrant or guarantee that the Model, Derivatives
+or Output will meet the Licensee’s requirements, that the operation of the Model, Derivatives or Output will be
+uninterrupted or error-free, or that defects in the Model will be corrected. The Licensee acknowledges that the use of
+the Model, Derivatives or Output is at its own risk and that the Model, Derivatives or Output may contain bugs, errors,
+or other limitations.
+5.3 No Endorsement: The Licensor does not endorse, approve, or certify any results, conclusions, or recommendations derived from the use of the Model. The Licensee is solely responsible for evaluating the accuracy, reliability,
+and suitability of the Model for its intended purposes.
+6. Limitation of Liability
+6.1 No Liability for Damages: To the fullest extent permitted by applicable law, in no event shall the Licensor be liable for any special, incidental, indirect, consequential, exemplary, or punitive damages, including but not
+limited to, damages for loss of business profits, business interruption, loss of business information, loss of data, or
+any other pecuniary or non-pecuniary loss arising out of or in connection with the use or inability to use the Model,
+Derivatives or any Output, even if the Licensor has been advised of the possibility of such damages.
+6.2 Indemnification: The Licensee agrees to indemnify, defend, and hold harmless the Licensor, its affiliates, officers, directors, employees, and agents from and against any claims, liabilities, damages, losses, costs, or
+expenses (including reasonable attorneys’ fees) arising out of or related to the Licensee’s use of the Model, any
+Derivatives, or any Output, including any violation of this Agreement or applicable laws.
+7. Termination
+7.1 Termination by Licensor: The Licensor reserves the right to terminate this Agreement and revoke the
+Licensee’s rights to use the Model at any time, with or without cause, and without prior notice if the Licensee breaches
+any of the terms or conditions of this Agreement. Termination shall be effective immediately upon notice.
+7.2 Effect of Termination: Upon termination of this Agreement, the Licensee must immediately cease all
+use of the Model, Derivatives, and Output and destroy all copies of the Model, Derivatives, and Output in its possession
+or control, including any backup or archival copies. The Licensee shall certify in writing to the Licensor that such
+destruction has been completed.
+7.3 Survival: The provisions of this Agreement that by their nature should survive termination, including
+but not limited to, Sections 4 (Ownership), 5 (No Warranty), 6 (Limitation of Liability), and this Section 7 (Termination),
+shall continue to apply after termination.
+8. Governing Law
+8.1 Governing Law: This Agreement shall be governed by and construed in accordance with the laws of
+the Republic of Korea, without regard to its conflict of laws principles.
+8.2 Arbitration: Any disputes, controversies, or claims arising out of or relating to this Agreement, including its existence, validity, interpretation, performance, breach, or termination, shall be referred to and finally resolved
+by arbitration administered by the Korean Commercial Arbitration Board (KCAB) in accordance with the International
+Arbitration Rules of the Korean Commercial Arbitration Board in force at the time of the commencement of the
+arbitration. The seat of arbitration shall be Seoul, Republic of Korea. The tribunal shall consist of one arbitrator. The
+language of the arbitration shall be English.
+
+11
+
+9. Alterations
+9.1 Modifications: The Licensor reserves the right to modify or amend this Agreement at any time, in its
+sole discretion. Any modifications will be effective upon posting the updated Agreement on the Licensor’s website or
+through other means of communication. The Licensee is responsible for reviewing the Agreement periodically for
+changes. Continued use of the Model after any modifications have been made constitutes acceptance of the revised
+Agreement.
+9.2 Entire Agreement: This Agreement constitutes the entire agreement between the Licensee and Licensor
+concerning the subject matter hereof and supersedes all prior or contemporaneous oral or written agreements,
+representations, or understandings. Any terms or conditions of any purchase order or other document submitted by
+the Licensee in connection with the Model that are in addition to, different from, or inconsistent with the terms and
+conditions of this Agreement are not binding on the Licensor and are void.
+By downloading, installing, or using the EXAONE AI Model, the Licensee acknowledges that it has read,
+understood, and agrees to be bound by the terms and conditions of this Agreement.
+
+12
+
+C
+
+Evaluation Details
+CSAT 2025
+Calculus
+
+CSAT 2025
+Statistics
+
+CSAT 2025
+Geometry
+
+(pass@1)
+
+(pass@1)
+
+(pass@1)
+
+EXAONE Deep 32B
+QwQ-32B
+DeepSeek-R1 (671B)
+DeepSeek-R1-Distill-Llama-70B
+DeepSeek-R1-Distill-Qwen-32B
+
+95.1
+94.5
+89.4
+88.1
+84.3
+
+95.0
+95.5
+90.8
+90.3
+84.4
+
+93.5
+93.3
+89.6
+88.1
+83.5
+
+EXAONE Deep 7.8B
+OpenAI o1-mini
+DeepSeek-R1-Distill-Qwen-7B
+DeepSeek-R1-Distill-Llama-8B
+
+89.5
+82.8
+75.6
+70.6
+
+91.8
+85.9
+83.8
+79.0
+
+88.5
+84.6
+79.6
+72.6
+
+EXAONE Deep 2.4B
+DeepSeek-R1-Distill-Qwen-1.5B
+
+74.4
+64.4
+
+82.4
+67.6
+
+80.8
+64.6
+
+Model
+
+Table 4: Comparison of EXAONE Deep with baseline models in the individual scores for the elective subjects at the
+CSAT 2025 benchmark. Bold scores indicate the best performance, and underlined scores mean the second best.
+
+13
+
+References
+[1] Mark Chen, Jerry Tworek, Heewoo Jun, Qiming Yuan, Henrique Ponde de Oliveira Pinto, Jared Kaplan, Harri
+Edwards, Yuri Burda, Nicholas Joseph, Greg Brockman, Alex Ray, Raul Puri, Gretchen Krueger, Michael
+Petrov, Heidy Khlaaf, Girish Sastry, Pamela Mishkin, Brooke Chan, Scott Gray, Nick Ryder, Mikhail Pavlov,
+Alethea Power, Lukasz Kaiser, Mohammad Bavarian, Clemens Winter, Philippe Tillet, Felipe Petroski Such,
+Dave Cummings, Matthias Plappert, Fotios Chantzis, Elizabeth Barnes, Ariel Herbert-Voss, William Hebgen
+Guss, Alex Nichol, Alex Paino, Nikolas Tezak, Jie Tang, Igor Babuschkin, Suchir Balaji, Shantanu Jain, William
+Saunders, Christopher Hesse, Andrew N. Carr, Jan Leike, Josh Achiam, Vedant Misra, Evan Morikawa, Alec
+Radford, Matthew Knight, Miles Brundage, Mira Murati, Katie Mayer, Peter Welinder, Bob McGrew, Dario
+Amodei, Sam McCandlish, Ilya Sutskever, and Wojciech Zaremba. Evaluating Large Language Models Trained
+on Code. https://arxiv.org/abs/2107.03374, 2021.
+[2] DeepSeek-AI. DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning. https:
+//arxiv.org/abs/2501.12948, 2025.
+[3] Dan Hendrycks, Collin Burns, Steven Basart, Andy Zou, Mantas Mazeika, Dawn Song, and Jacob Steinhardt.
+Measuring Massive Multitask Language Understanding. https://arxiv.org/abs/2009.03300, 2021.
+[4] Naman Jain, King Han, Alex Gu, Wen-Ding Li, Fanjia Yan, Tianjun Zhang, Sida Wang, Armando Solar-Lezama,
+Koushik Sen, and Ion Stoica. LiveCodeBench: Holistic and Contamination Free Evaluation of Large Language
+Models for Code. https://arxiv.org/abs/2403.07974, 2024.
+[5] Korea Institute for Curriculum and Evaluation. College Scholastic Ability Test. https://www.suneung.re.kr,
+2025.
+[6] LG AI Research. EXAONE 3.5: Series of Large Language Models for Real-world Use Cases. https://arxiv.
+org/abs/2412.04862, 2024.
+[7] LG AI Research. EXAONE-3.5-2.4B-Instruct. https://huggingface.co/LGAI-EXAONE/EXAONE-3.5-2.
+4B-Instruct, 2025.
+[8] LG AI Research. EXAONE-3.5-32B-Instruct.
+5-32B-Instruct, 2025.
+
+https://huggingface.co/LGAI-EXAONE/EXAONE-3.
+
+[9] LG AI Research. EXAONE-3.5-7.8B-Instruct. https://huggingface.co/LGAI-EXAONE/EXAONE-3.5-7.
+8B-Instruct, 2025.
+[10] Hunter Lightman, Vineet Kosaraju, Yura Burda, Harri Edwards, Bowen Baker, Teddy Lee, Jan Leike, John
+Schulman, Ilya Sutskever, and Karl Cobbe. Let’s Verify Step by Step. https://arxiv.org/abs/2305.20050,
+2023.
+[11] Mathematical Association of America. American Invitational Mathematics Examination. https://maa.org,
+2025.
+[12] OpenAI. OpenAI o1 System Card. https://cdn.openai.com/o1-system-card-20241205.pdf, 2024.
+[13] Qwen Team. QwQ-32B: Embracing the Power of Reinforcement Learning. https://qwenlm.github.io/
+blog/qwq-32b, 2025.
+[14] David Rein, Betty Li Hou, Asa Cooper Stickland, Jackson Petty, Richard Yuanzhe Pang, Julien Dirani, Julian
+Michael, and Samuel R. Bowman. GPQA: A Graduate-Level Google-Proof Q&A Benchmark. https://arxiv.
+org/abs/2311.12022, 2023.
+[15] Zhihong Shao, Peiyi Wang, Qihao Zhu, Runxin Xu, Junxiao Song, Xiao Bi, Haowei Zhang, Mingchuan Zhang,
+Y. K. Li, Y. Wu, and Daya Guo. DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language
+Models. https://arxiv.org/abs/2402.03300, 2024.
+[16] Charlie Snell, Jaehoon Lee, Kelvin Xu, and Aviral Kumar. Scaling LLM Test-Time Compute Optimally can be
+More Effective than Scaling Model Parameters. https://arxiv.org/abs/2408.03314, 2024.
+[17] Xuezhi Wang, Jason Wei, Dale Schuurmans, Quoc Le, Ed Chi, Sharan Narang, Aakanksha Chowdhery, and Denny
+Zhou. Self-Consistency Improves Chain of Thought Reasoning in Language Models. https://arxiv.org/
+abs/2203.11171, 2023.
+14
+
+[18] Yubo Wang, Xueguang Ma, Ge Zhang, Yuansheng Ni, Abhranil Chandra, Shiguang Guo, Weiming Ren, Aaran
+Arulraj, Xuan He, Ziyan Jiang, Tianle Li, Max Ku, Kai Wang, Alex Zhuang, Rongqi Fan, Xiang Yue, and
+Wenhu Chen. MMLU-Pro: A More Robust and Challenging Multi-Task Language Understanding Benchmark.
+https://arxiv.org/abs/2406.01574, 2024.
+[19] Teng Xiao, Yige Yuan, Zhengyu Chen, Mingxiao Li, Shangsong Liang, Zhaochun Ren, and Vasant G Honavar.
+SimPER: A Minimalist Approach to Preference Alignment without Hyperparameters. https://arxiv.org/
+abs/2502.00883, 2025.
+
+15
+
+

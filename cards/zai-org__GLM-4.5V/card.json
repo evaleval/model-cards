@@ -1,0 +1,68 @@
+{
+ "identity": {
+  "model_id": "zai-org/GLM-4.5V",
+  "revision": "ed47433b37111465ec527affaaddceff371bca04",
+  "developed_by": "zai",
+  "model_type": "image-text-to-text",
+  "license": "mit",
+  "release_date": "2025-08-10"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "zai-org/GLM-4.5-Air-Base",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "mixture-of-experts",
+  "architecture_family": "glm4v_moe",
+  "num_parameters": 107710933120,
+  "context_length": 65536,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "zh",
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text",
+   "image",
+   "video"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": true,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2507.01006"
+  ],
+  "code_repository": [
+   "https://github.com/zai-org/GLM-V"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T01:03:38Z",
+  "registry_revision": "f84e8aec"
+ }
+}

@@ -1,0 +1,305 @@
+{
+ "model_id": "togethercomputer/RedPajama-INCITE-Base-3B-v1",
+ "requested_as": "togethercomputer/RedPajama-INCITE-Base-3B-v1",
+ "revision": "094fbdd0c911feb485ce55de1952ab2e75277e1e",
+ "run": {
+  "id": "2026-12-15T00-51-23Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "67d1e92a",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 67,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 3334,
+    "completion_tokens": 765,
+    "cost": 0.00051513896,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/togethercomputer/RedPajama-INCITE-Base-3B-v1",
+   "fetched_at": "2026-12-15T01:01:19Z",
+   "status": "fetched",
+   "sha256": "143c3c4cd563bd2abe49a05f14b0a592ea38736ae35b6b7edebbd755e2e3ea95",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/togethercomputer/RedPajama-INCITE-Base-3B-v1/resolve/094fbdd0c911feb485ce55de1952ab2e75277e1e/config.json",
+   "fetched_at": "2026-12-15T01:01:19Z",
+   "status": "fetched",
+   "sha256": "bebf5fdbd1ebddb8fa7514ca213af6ad59bed0aeeacb748062eb1ddaf3dd6320",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/togethercomputer/RedPajama-INCITE-Base-3B-v1/resolve/094fbdd0c911feb485ce55de1952ab2e75277e1e/README.md",
+   "fetched_at": "2026-12-15T01:01:19Z",
+   "status": "fetched, read",
+   "sha256": "ecec99511dfc7d56c3c5f7e3d835157fff33f61786f63270581e3c96eeeef7a0",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:23Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T00:51:24Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/togethercomputer/RedPajama-INCITE-Base-3B-v1"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/togethercomputer/RedPajama-INCITE-Base-3B-v1"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/togethercomputer/RedPajama-INCITE-Base-3B-v1"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/togethercomputer/RedPajama-INCITE-Base-3B-v1"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/togethercomputer/RedPajama-INCITE-Base-3B-v1/resolve/094fbdd0c911feb485ce55de1952ab2e75277e1e/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/togethercomputer/RedPajama-INCITE-Base-3B-v1"
+  },
+  "specifications.num_parameters": {
+   "filled_by": null,
+   "reason": "the Hub record has no counts of the stored tensors"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/togethercomputer/RedPajama-INCITE-Base-3B-v1/resolve/094fbdd0c911feb485ce55de1952ab2e75277e1e/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": null,
+   "reason": "the Hub record has no counts of the stored tensors"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 10,
+     "to": 10,
+     "line_from": 21,
+     "line_to": 21,
+     "section": [
+      "RedPajama-INCITE-Base-3B-v1",
+      "Model Details"
+     ],
+     "quote": "- **Language(s)**: English",
+     "about": "model",
+     "value": [
+      "en"
+     ],
+     "url": "https://huggingface.co/togethercomputer/RedPajama-INCITE-Base-3B-v1/blob/094fbdd0c911feb485ce55de1952ab2e75277e1e/README.md?code=true#L21-L21"
+    }
+   ],
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/togethercomputer/RedPajama-INCITE-Base-3B-v1"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/togethercomputer/RedPajama-INCITE-Base-3B-v1"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/togethercomputer/RedPajama-INCITE-Base-3B-v1"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/togethercomputer/RedPajama-INCITE-Base-3B-v1"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/togethercomputer/RedPajama-INCITE-Base-3B-v1"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/togethercomputer/RedPajama-INCITE-Base-3B-v1"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/togethercomputer/RedPajama-INCITE-Base-3B-v1"
+  },
+  "training_context.training_data_size": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 62,
+     "to": 62,
+     "line_from": 187,
+     "line_to": 187,
+     "section": [
+      "Uses",
+      "Training"
+     ],
+     "quote": "- **Num of Tokens:** 800B Tokens",
+     "words": "800B",
+     "about": "model",
+     "value": {
+      "value": 800000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/togethercomputer/RedPajama-INCITE-Base-3B-v1/blob/094fbdd0c911feb485ce55de1952ab2e75277e1e/README.md?code=true#L187-L187"
+    }
+   ],
+   "url": "https://huggingface.co/togethercomputer/RedPajama-INCITE-Base-3B-v1/resolve/094fbdd0c911feb485ce55de1952ab2e75277e1e/README.md"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 12,
+     "to": 12,
+     "line_from": 23,
+     "line_to": 23,
+     "section": [
+      "RedPajama-INCITE-Base-3B-v1",
+      "Model Details"
+     ],
+     "quote": "- **Model Description**: A 2.8B parameter pretrained language model.",
+     "about": "model",
+     "value": [
+      "pretrained-only"
+     ],
+     "url": "https://huggingface.co/togethercomputer/RedPajama-INCITE-Base-3B-v1/blob/094fbdd0c911feb485ce55de1952ab2e75277e1e/README.md?code=true#L23-L23"
+    }
+   ],
+   "url": "https://huggingface.co/togethercomputer/RedPajama-INCITE-Base-3B-v1/resolve/094fbdd0c911feb485ce55de1952ab2e75277e1e/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 1,
+   "first": "pytorch_model.bin",
+   "url": "https://huggingface.co/api/models/togethercomputer/RedPajama-INCITE-Base-3B-v1"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/togethercomputer/RedPajama-INCITE-Base-3B-v1"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/togethercomputer/RedPajama-INCITE-Base-3B-v1"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

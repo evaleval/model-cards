@@ -1,0 +1,298 @@
+{
+ "model_id": "silma-ai/SILMA-9B-Instruct-v1.0",
+ "requested_as": "silma-ai/SILMA-9B-Instruct-v1.0",
+ "revision": "d8f4d2b11a71e10f4231d38f0a343ee49715f392",
+ "run": {
+  "id": "2026-12-15T00-51-25Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "c6b459c4",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 125,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 5225,
+    "completion_tokens": 778,
+    "cost": 0.00070427896,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/silma-ai/SILMA-9B-Instruct-v1.0",
+   "fetched_at": "2026-12-15T01:01:25Z",
+   "status": "fetched",
+   "sha256": "4aa4cc802eedbce27e6b8f328f61b8fe0f15e2616b4b92f59c1026ff7bad830e",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/silma-ai/SILMA-9B-Instruct-v1.0/resolve/d8f4d2b11a71e10f4231d38f0a343ee49715f392/config.json",
+   "fetched_at": "2026-12-15T01:01:26Z",
+   "status": "fetched",
+   "sha256": "debad05912236a96fb498325b712046b9893b6d20b32ee80a93753ad7716fd2a",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/silma-ai/SILMA-9B-Instruct-v1.0/resolve/d8f4d2b11a71e10f4231d38f0a343ee49715f392/README.md",
+   "fetched_at": "2026-12-15T01:01:26Z",
+   "status": "fetched, read",
+   "sha256": "599965e19b3922011684c8f1f19e939db16172fdbbbc1b3af42d15c866c69d6f",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:25Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T00:51:26Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/silma-ai/SILMA-9B-Instruct-v1.0"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/silma-ai/SILMA-9B-Instruct-v1.0"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/silma-ai/SILMA-9B-Instruct-v1.0"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/silma-ai/SILMA-9B-Instruct-v1.0"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/silma-ai/SILMA-9B-Instruct-v1.0/resolve/d8f4d2b11a71e10f4231d38f0a343ee49715f392/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/silma-ai/SILMA-9B-Instruct-v1.0"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/silma-ai/SILMA-9B-Instruct-v1.0"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/silma-ai/SILMA-9B-Instruct-v1.0/resolve/d8f4d2b11a71e10f4231d38f0a343ee49715f392/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/silma-ai/SILMA-9B-Instruct-v1.0"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 65,
+     "to": 65,
+     "line_from": 646,
+     "line_to": 647,
+     "section": [
+      "SILMA AI",
+      "👥 Our Team",
+      "Inputs and outputs"
+     ],
+     "quote": "*   **Output:** Generated Arabic or English text in response to the input, such\n    as an answer to a question, or a summary of a document.",
+     "about": "model",
+     "value": [
+      "ar",
+      "en"
+     ],
+     "url": "https://huggingface.co/silma-ai/SILMA-9B-Instruct-v1.0/blob/d8f4d2b11a71e10f4231d38f0a343ee49715f392/README.md?code=true#L646-L647"
+    }
+   ],
+   "metadata_codes": [
+    "ar",
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/silma-ai/SILMA-9B-Instruct-v1.0"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/silma-ai/SILMA-9B-Instruct-v1.0"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/silma-ai/SILMA-9B-Instruct-v1.0"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/silma-ai/SILMA-9B-Instruct-v1.0"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/silma-ai/SILMA-9B-Instruct-v1.0"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/silma-ai/SILMA-9B-Instruct-v1.0"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/silma-ai/SILMA-9B-Instruct-v1.0"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/silma-ai/SILMA-9B-Instruct-v1.0"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 51,
+     "to": 51,
+     "line_from": 594,
+     "line_to": 594,
+     "section": [
+      "SILMA AI",
+      "👥 Our Team",
+      "Chat Template"
+     ],
+     "quote": "The instruction-tuned models use a chat template that must be adhered to for conversational use.",
+     "about": "family",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/silma-ai/SILMA-9B-Instruct-v1.0/blob/d8f4d2b11a71e10f4231d38f0a343ee49715f392/README.md?code=true#L594-L594"
+    }
+   ],
+   "url": "https://huggingface.co/silma-ai/SILMA-9B-Instruct-v1.0/resolve/d8f4d2b11a71e10f4231d38f0a343ee49715f392/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 5,
+   "first": "model-00001-of-00005.safetensors",
+   "url": "https://huggingface.co/api/models/silma-ai/SILMA-9B-Instruct-v1.0"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/silma-ai/SILMA-9B-Instruct-v1.0"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/silma-ai/SILMA-9B-Instruct-v1.0"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

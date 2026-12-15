@@ -1,0 +1,366 @@
+{
+ "model_id": "microsoft/Phi-3.5-vision-instruct",
+ "requested_as": "microsoft/Phi-3.5-vision-instruct",
+ "revision": "12b77fb40b63a2c73c68243d3f767aab688a1b2a",
+ "run": {
+  "id": "2026-12-15T00-51-21Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "685b492b",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 156,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 8657,
+    "completion_tokens": 3518,
+    "cost": 0.00184617496,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/microsoft/Phi-3.5-vision-instruct",
+   "fetched_at": "2026-12-15T00:56:06Z",
+   "status": "fetched",
+   "sha256": "772a7eecd64de30921084c462e9de4ccd5ebbf6e421ec0896d177f1f585c3d79",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/microsoft/Phi-3.5-vision-instruct/resolve/12b77fb40b63a2c73c68243d3f767aab688a1b2a/config.json",
+   "fetched_at": "2026-12-15T00:56:07Z",
+   "status": "fetched",
+   "sha256": "567e28c638a3e41aba1a304ae58b283845ad07e1c60e970643b0ad8fc229b382",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/microsoft/Phi-3.5-vision-instruct/resolve/12b77fb40b63a2c73c68243d3f767aab688a1b2a/README.md",
+   "fetched_at": "2026-12-15T00:56:07Z",
+   "status": "fetched, read",
+   "sha256": "7df8e9b5ef76dbef1474b5c7ff81d5dcd420c287b71cb6c592d18f6e483fff29",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2404.14219.txt",
+   "url": "https://arxiv.org/abs/2404.14219",
+   "status": "does not name the model",
+   "sha256_of_pdf": "16c0bec322ce5c3bf0876d21ab406881dd3e3f07b21d98a1e827fe6336c72cba",
+   "fetched_at": "2026-11-30T14:46:16Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:21Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T00:51:22Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/microsoft/Phi-3.5-vision-instruct"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/microsoft/Phi-3.5-vision-instruct"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/microsoft/Phi-3.5-vision-instruct"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/microsoft/Phi-3.5-vision-instruct"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/microsoft/Phi-3.5-vision-instruct/resolve/12b77fb40b63a2c73c68243d3f767aab688a1b2a/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/microsoft/Phi-3.5-vision-instruct"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/microsoft/Phi-3.5-vision-instruct"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/microsoft/Phi-3.5-vision-instruct/resolve/12b77fb40b63a2c73c68243d3f767aab688a1b2a/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/microsoft/Phi-3.5-vision-instruct"
+  },
+  "specifications.languages": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 9,
+     "to": 9,
+     "line_from": 36,
+     "line_to": 36,
+     "section": [
+      "Intended Uses",
+      "Primary Use Cases"
+     ],
+     "quote": "The model is intended for broad commercial and research use in English.",
+     "about": "model",
+     "value": [
+      "en"
+     ],
+     "url": "https://huggingface.co/microsoft/Phi-3.5-vision-instruct/blob/12b77fb40b63a2c73c68243d3f767aab688a1b2a/README.md?code=true#L36-L36"
+    }
+   ],
+   "metadata_values_that_are_no_code": [
+    "multilingual"
+   ],
+   "url": "https://huggingface.co/microsoft/Phi-3.5-vision-instruct/resolve/12b77fb40b63a2c73c68243d3f767aab688a1b2a/README.md"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/microsoft/Phi-3.5-vision-instruct"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/microsoft/Phi-3.5-vision-instruct"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/microsoft/Phi-3.5-vision-instruct"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "image": [
+     "task image-text-to-text"
+    ],
+    "text": [
+     "task image-text-to-text",
+     "tag text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/microsoft/Phi-3.5-vision-instruct"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/microsoft/Phi-3.5-vision-instruct"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/microsoft/Phi-3.5-vision-instruct"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/microsoft/Phi-3.5-vision-instruct"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 105,
+     "to": 105,
+     "line_from": 221,
+     "line_to": 228,
+     "section": [
+      "Training",
+      "Models"
+     ],
+     "quote": "It’s best suited for prompts using the chat format.<br>\n**Context length:** 128K tokens<br>\n**GPUs:** 256 A100-80G<br>\n**Training time:** 6 days<br>\n**Training data:** 500B tokens (vision tokens + text tokens)<br>\n**Outputs:** Generated text in response to the input<br>\n**Dates:** Trained between July and August 2024<br>\n**Status:** This is a static model trained on an offline text dataset with cutoff date March 15, 2024.",
+     "words": "500B",
+     "about": "model",
+     "value": {
+      "value": 500000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/microsoft/Phi-3.5-vision-instruct/blob/12b77fb40b63a2c73c68243d3f767aab688a1b2a/README.md?code=true#L221-L228"
+    }
+   ],
+   "url": "https://huggingface.co/microsoft/Phi-3.5-vision-instruct/resolve/12b77fb40b63a2c73c68243d3f767aab688a1b2a/README.md"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 105,
+     "to": 105,
+     "line_from": 221,
+     "line_to": 228,
+     "section": [
+      "Training",
+      "Models"
+     ],
+     "quote": "It’s best suited for prompts using the chat format.<br>\n**Context length:** 128K tokens<br>\n**GPUs:** 256 A100-80G<br>\n**Training time:** 6 days<br>\n**Training data:** 500B tokens (vision tokens + text tokens)<br>\n**Outputs:** Generated text in response to the input<br>\n**Dates:** Trained between July and August 2024<br>\n**Status:** This is a static model trained on an offline text dataset with cutoff date March 15, 2024.",
+     "words": "March 15, 2024",
+     "about": "model",
+     "value": "2024-03",
+     "url": "https://huggingface.co/microsoft/Phi-3.5-vision-instruct/blob/12b77fb40b63a2c73c68243d3f767aab688a1b2a/README.md?code=true#L221-L228"
+    }
+   ],
+   "url": "https://huggingface.co/microsoft/Phi-3.5-vision-instruct/resolve/12b77fb40b63a2c73c68243d3f767aab688a1b2a/README.md"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 4,
+     "to": 4,
+     "line_from": 22,
+     "line_to": 22,
+     "section": [
+      "Model Summary"
+     ],
+     "quote": "The model underwent a rigorous enhancement process, incorporating both supervised fine-tuning and direct preference optimization to ensure precise instruction adherence and robust safety measures.",
+     "about": "model",
+     "value": [
+      "instruction-tuned",
+      "aligned"
+     ],
+     "url": "https://huggingface.co/microsoft/Phi-3.5-vision-instruct/blob/12b77fb40b63a2c73c68243d3f767aab688a1b2a/README.md?code=true#L22-L22"
+    }
+   ],
+   "url": "https://huggingface.co/microsoft/Phi-3.5-vision-instruct/resolve/12b77fb40b63a2c73c68243d3f767aab688a1b2a/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 2,
+   "first": "model-00001-of-00002.safetensors",
+   "url": "https://huggingface.co/api/models/microsoft/Phi-3.5-vision-instruct"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/microsoft/Phi-3.5-vision-instruct"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 1 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model. 1 answer of the reading model failed a check (see refused)"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/microsoft/Phi-3.5-vision-instruct"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": [
+  {
+   "field": "links.code_repository",
+   "reason": "a cookbook, which is no code of the model",
+   "answer": {
+    "field": "links.code_repository",
+    "value": "https://github.com/microsoft/Phi-3CookBook",
+    "about": "family",
+    "passages": [
+     {
+      "from": 5,
+      "to": 5,
+      "line_from": 24,
+      "line_to": 28,
+      "section": [
+       "Model Summary"
+      ],
+      "quote": "🏡 [Phi-3 Portal](https://azure.microsoft.com/en-us/products/phi-3) <br>\n📰 [Phi-3 Microsoft Blog](https://aka.ms/phi3.5-techblog) <br>\n📖 [Phi-3 Technical Report](https://arxiv.org/abs/2404.14219) <br>\n👩‍🍳 [Phi-3 Cookbook](https://github.com/microsoft/Phi-3CookBook) <br>\n🖥️ [Try It](https://aka.ms/try-phi3.5vision) <br>"
+     }
+    ]
+   }
+  }
+ ]
+}

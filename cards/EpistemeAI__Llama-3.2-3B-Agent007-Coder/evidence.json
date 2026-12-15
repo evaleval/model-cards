@@ -1,0 +1,303 @@
+{
+ "model_id": "EpistemeAI/Llama-3.2-3B-Agent007-Coder",
+ "requested_as": "EpistemeAI/Llama-3.2-3B-Agent007-Coder",
+ "revision": "df4bdf49bb0adfbdcf2a0194088a849beb2705a6",
+ "run": {
+  "id": "2026-12-15T00-51-23Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "743fe199",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 45,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 2411,
+    "completion_tokens": 5964,
+    "cost": 0.00195319096,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/EpistemeAI/Llama-3.2-3B-Agent007-Coder",
+   "fetched_at": "2026-12-15T00:53:11Z",
+   "status": "fetched",
+   "sha256": "70784363024918f954b21c682249b533311672ed1322ad7bea9811eddd268f09",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/EpistemeAI/Llama-3.2-3B-Agent007-Coder/resolve/df4bdf49bb0adfbdcf2a0194088a849beb2705a6/config.json",
+   "fetched_at": "2026-12-15T00:53:11Z",
+   "status": "fetched",
+   "sha256": "6093b18dacedbe3bfca5de6fa9cb3917728c8edbde2f8f759122dd155346492b",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/EpistemeAI/Llama-3.2-3B-Agent007-Coder/resolve/df4bdf49bb0adfbdcf2a0194088a849beb2705a6/README.md",
+   "fetched_at": "2026-12-15T00:53:12Z",
+   "status": "fetched, read",
+   "sha256": "d0b70d5752a3d0d90913548576a118661869d8a5e53a40731e52fd1c36710548",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:23Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T00:51:24Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/EpistemeAI/Llama-3.2-3B-Agent007-Coder"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/EpistemeAI/Llama-3.2-3B-Agent007-Coder"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/EpistemeAI/Llama-3.2-3B-Agent007-Coder"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/EpistemeAI/Llama-3.2-3B-Agent007-Coder"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model",
+   "declared_but_not_listed": [
+    "unsloth/llama-3.2-3b-instruct-bnb-4bit"
+   ]
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/EpistemeAI/Llama-3.2-3B-Agent007-Coder/resolve/df4bdf49bb0adfbdcf2a0194088a849beb2705a6/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/EpistemeAI/Llama-3.2-3B-Agent007-Coder"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/EpistemeAI/Llama-3.2-3B-Agent007-Coder"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/EpistemeAI/Llama-3.2-3B-Agent007-Coder/resolve/df4bdf49bb0adfbdcf2a0194088a849beb2705a6/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/EpistemeAI/Llama-3.2-3B-Agent007-Coder"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 14,
+     "to": 14,
+     "line_from": 34,
+     "line_to": 34,
+     "section": [
+      "Llama Agent 3B coder",
+      "Model Information"
+     ],
+     "quote": "**Supported Languages:** English, German, French, Italian, Portuguese, Hindi, Spanish, and Thai are officially supported.",
+     "about": "family",
+     "value": [
+      "en",
+      "de",
+      "fr",
+      "it",
+      "pt",
+      "hi",
+      "es",
+      "th"
+     ],
+     "url": "https://huggingface.co/EpistemeAI/Llama-3.2-3B-Agent007-Coder/blob/df4bdf49bb0adfbdcf2a0194088a849beb2705a6/README.md?code=true#L34-L34"
+    }
+   ],
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/EpistemeAI/Llama-3.2-3B-Agent007-Coder"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/EpistemeAI/Llama-3.2-3B-Agent007-Coder"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/EpistemeAI/Llama-3.2-3B-Agent007-Coder"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/EpistemeAI/Llama-3.2-3B-Agent007-Coder"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/EpistemeAI/Llama-3.2-3B-Agent007-Coder"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/EpistemeAI/Llama-3.2-3B-Agent007-Coder"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/EpistemeAI/Llama-3.2-3B-Agent007-Coder"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": true,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/EpistemeAI/Llama-3.2-3B-Agent007-Coder"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/EpistemeAI/Llama-3.2-3B-Agent007-Coder"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model. 1 answer of the reading model failed a check (see refused)"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names a cutoff, but it could not be compared with the base model unsloth/llama-3.2-3b-instruct-bnb-4bit"
+  },
+  "training_context.adaptations": {
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 4,
+   "first": "model-00001-of-00002.safetensors",
+   "url": "https://huggingface.co/api/models/EpistemeAI/Llama-3.2-3B-Agent007-Coder"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/EpistemeAI/Llama-3.2-3B-Agent007-Coder"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "the README names no arXiv paper"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/EpistemeAI/Llama-3.2-3B-Agent007-Coder"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": [
+  {
+   "field": "training_context.training_data_size",
+   "reason": "no word for the unit examples stands in the passage",
+   "answer": {
+    "field": "training_context.training_data_size",
+    "from": 2,
+    "to": 2,
+    "starts": "Fine tuned with Agent dataset",
+    "about": "model",
+    "value": {
+     "amount": "20K",
+     "unit": "examples"
+    }
+   }
+  }
+ ]
+}

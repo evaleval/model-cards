@@ -1,0 +1,90 @@
+{
+ "identity": {
+  "model_id": "PrimeIntellect/INTELLECT-1-Instruct",
+  "revision": "14d9716e61324759fffd57b91d13db19765ca1c0",
+  "developed_by": "PrimeIntellect",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-11-28"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "PrimeIntellect/INTELLECT-1",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 10211381248,
+  "context_length": 8192,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": null,
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": [
+   "PrimeIntellect/fineweb-edu",
+   "PrimeIntellect/fineweb",
+   "PrimeIntellect/StackV1-popular",
+   "mlfoundations/dclm-baseline-1.0-parquet",
+   "open-web-math/open-web-math",
+   "arcee-ai/EvolKit-75K",
+   "arcee-ai/Llama-405B-Logits",
+   "arcee-ai/The-Tomb",
+   "mlabonne/open-perfectblend-fixed",
+   "microsoft/orca-agentinstruct-1M-v1-cleaned",
+   "Post-training-Data-Flywheel/AutoIF-instruct-61k-with-funcs",
+   "Team-ACE/ToolACE",
+   "Synthia-coder",
+   "ServiceNow-AI/M2Lingual",
+   "AI-MO/NuminaMath-TIR",
+   "allenai/tulu-3-sft-personas-code",
+   "allenai/tulu-3-sft-personas-math",
+   "allenai/tulu-3-sft-personas-math-grade",
+   "allenai/tulu-3-sft-personas-algebra"
+  ],
+  "training_data_size": {
+   "value": 2400000000,
+   "unit": "tokens"
+  },
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned",
+   "aligned",
+   "distilled"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": [
+   "https://github.com/PrimeIntellect-ai/prime"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:59:16Z",
+  "registry_revision": "f84e8aec"
+ }
+}

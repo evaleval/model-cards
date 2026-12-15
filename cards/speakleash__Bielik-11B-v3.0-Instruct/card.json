@@ -1,0 +1,97 @@
+{
+ "identity": {
+  "model_id": "speakleash/Bielik-11B-v3.0-Instruct",
+  "revision": "735bfee1125fe8b497ac2769de94822a11f77167",
+  "developed_by": "speakleash",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2025-11-07"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "speakleash/Bielik-11B-v3-Base-20250730",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": null,
+  "architecture_family": "llama",
+  "num_parameters": 11168796672,
+  "context_length": null,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "pl",
+   "en",
+   "sq",
+   "bel",
+   "bs",
+   "bg",
+   "hr",
+   "cs",
+   "da",
+   "et",
+   "fi",
+   "fr",
+   "el",
+   "es",
+   "is",
+   "lt",
+   "nl",
+   "de",
+   "no",
+   "pt",
+   "ru",
+   "ro",
+   "sr",
+   "hbs",
+   "sv",
+   "sk",
+   "sl",
+   "tr",
+   "uk",
+   "hu",
+   "it",
+   "lv"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned",
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "auto"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2601.11579"
+  ],
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T01:00:43Z",
+  "registry_revision": "f84e8aec"
+ }
+}

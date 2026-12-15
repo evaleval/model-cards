@@ -1,0 +1,295 @@
+{
+ "model_id": "inclusionAI/Ling-2.6-1T",
+ "requested_as": "inclusionAI/Ling-2.6-1T",
+ "revision": "653026b0ba07b69ff81e03ef2e44eddd8b493cf5",
+ "run": {
+  "id": "2026-12-15T00-51-15Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "16d2f8de",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 66,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 3150,
+    "completion_tokens": 835,
+    "cost": 0.00051768696,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-2.6-1T",
+   "fetched_at": "2026-12-15T00:56:26Z",
+   "status": "fetched",
+   "sha256": "13068928c69a367fcf9042869e927153f6c94d76bce9bd898f43f83d62dc3fb0",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/inclusionAI/Ling-2.6-1T/resolve/653026b0ba07b69ff81e03ef2e44eddd8b493cf5/config.json",
+   "fetched_at": "2026-12-15T00:56:26Z",
+   "status": "fetched",
+   "sha256": "3ad5eb3428673ef7e399f44a66dadf389dfc5369ea9c68fb3661652b960a0710",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/inclusionAI/Ling-2.6-1T/resolve/653026b0ba07b69ff81e03ef2e44eddd8b493cf5/README.md",
+   "fetched_at": "2026-12-15T00:56:26Z",
+   "status": "fetched, read",
+   "sha256": "2a91ecec2f845a58cb548b7154d6b4cb6dfc4791b05aed643aab0274c346c895",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2606.15079.txt",
+   "url": "https://arxiv.org/abs/2606.15079",
+   "status": "names the model",
+   "sha256_of_pdf": "f0311b6d9e7a48e67b114e08b0e9ebd21c881981374fc3904bc2df8a7d52879c",
+   "fetched_at": "2026-12-15T00:54:40Z",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T00:51:16Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-2.6-1T"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-2.6-1T"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-2.6-1T"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-2.6-1T"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "expert counts of the configuration",
+   "expert_keys": {
+    "num_experts": 256,
+    "num_experts_per_tok": 8
+   },
+   "url": "https://huggingface.co/inclusionAI/Ling-2.6-1T/resolve/653026b0ba07b69ff81e03ef2e44eddd8b493cf5/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-2.6-1T"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-2.6-1T"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/inclusionAI/Ling-2.6-1T/resolve/653026b0ba07b69ff81e03ef2e44eddd8b493cf5/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-2.6-1T"
+  },
+  "specifications.languages": {
+   "filled_by": null,
+   "reason": "neither the metadata nor the text of the README names a language for this model"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-2.6-1T"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-2.6-1T"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-2.6-1T"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-2.6-1T"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-2.6-1T"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [
+    "detailed thinking"
+   ],
+   "marks": [
+    "</think>",
+    "<think>",
+    "reasoning_content"
+   ],
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-2.6-1T"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": true,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-2.6-1T"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 8,
+     "to": 8,
+     "line_from": 20,
+     "line_to": 20,
+     "section": [
+      "Ling-2.6-1T: A Trillion-Parameter Comprehensive Flagship Model for Complex Tasks"
+     ],
+     "quote": "* **Lower Token Overhead via \"Fast Thinking\":** We introduce a *Contextual Process Redundancy Suppression* reward strategy during post–training.",
+     "about": "model",
+     "value": [
+      "aligned"
+     ],
+     "url": "https://huggingface.co/inclusionAI/Ling-2.6-1T/blob/653026b0ba07b69ff81e03ef2e44eddd8b493cf5/README.md?code=true#L20-L20"
+    }
+   ],
+   "url": "https://huggingface.co/inclusionAI/Ling-2.6-1T/resolve/653026b0ba07b69ff81e03ef2e44eddd8b493cf5/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 161,
+   "first": "model-00000-of-00160.safetensors",
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-2.6-1T"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-2.6-1T"
+  },
+  "links.tech_report": {
+   "filled_by": "checked",
+   "papers": [
+    {
+     "arxiv_id": "2606.15079",
+     "url": "https://arxiv.org/abs/2606.15079",
+     "named_as": "Ling-2.6-1T",
+     "search": "exact name of the repository"
+    }
+   ]
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/inclusionAI/Ling-2.6-1T"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

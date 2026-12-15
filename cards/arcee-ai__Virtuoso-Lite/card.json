@@ -1,0 +1,65 @@
+{
+ "identity": {
+  "model_id": "arcee-ai/Virtuoso-Lite",
+  "revision": "d0d005aa0414553058e6902ca66cf4ac5ac3b0d0",
+  "developed_by": "arcee-ai",
+  "model_type": "text-generation",
+  "license": "other",
+  "release_date": "2025-01-28"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "tiiuae/Falcon3-10B-Base",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 10305653760,
+  "context_length": 32768,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": {
+   "value": 1100000000,
+   "unit": "tokens"
+  },
+  "data_cutoff": "2024-06",
+  "adaptations": [
+   "aligned",
+   "distilled"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:51:55Z",
+  "registry_revision": "f84e8aec"
+ }
+}

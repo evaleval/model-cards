@@ -1,0 +1,67 @@
+{
+ "identity": {
+  "model_id": "prithivMLmods/QwQ-R1-Distill-1.5B-CoT",
+  "revision": "cd1a92a4fffbc923013e2a77d9d7f2c8b2a738ae",
+  "developed_by": "prithivMLmods",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2025-01-21"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "qwen2",
+  "num_parameters": 1777088000,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": [
+   "AI-MO/NuminaMath-CoT",
+   "prithivMLmods/Math-Solve",
+   "amphora/QwQ-LongCoT-130K",
+   "prithivMLmods/Deepthink-Reasoning",
+   "NovaSky-AI/Sky-T1_data_17k"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": null
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:58:40Z",
+  "registry_revision": "f84e8aec"
+ }
+}

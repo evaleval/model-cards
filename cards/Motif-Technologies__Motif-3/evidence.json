@@ -1,0 +1,377 @@
+{
+ "model_id": "Motif-Technologies/Motif-3",
+ "requested_as": "Motif-Technologies/Motif-3",
+ "revision": "2ed2ed5cfabffa10fdabb2fc0d0288f8e6de893a",
+ "run": {
+  "id": "2026-12-15T00-51-27Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "11af162b",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 89,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 5800,
+    "completion_tokens": 1468,
+    "cost": 0.00096348896,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/Motif-Technologies/Motif-3",
+   "fetched_at": "2026-12-15T01:03:31Z",
+   "status": "fetched",
+   "sha256": "ca18b3a00bcbbcf2d837362b32acb6da672c2f0b9649eb04aba24dfbd1b7a55d",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/Motif-Technologies/Motif-3/resolve/2ed2ed5cfabffa10fdabb2fc0d0288f8e6de893a/config.json",
+   "fetched_at": "2026-12-15T01:03:32Z",
+   "status": "fetched",
+   "sha256": "30f14b635d3258a18c3ff7e69829f8fbfa775e87477ffabb59a79115bba820a5",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/Motif-Technologies/Motif-3/resolve/2ed2ed5cfabffa10fdabb2fc0d0288f8e6de893a/README.md",
+   "fetched_at": "2026-12-15T01:03:32Z",
+   "status": "fetched, read",
+   "sha256": "e49a67225cb16ca9110257da6910e2fe1ab1281251f6815f0528f38a5028acc2",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2608.09119.txt",
+   "url": "https://arxiv.org/abs/2608.09119",
+   "status": "names the model",
+   "sha256_of_pdf": "2d3d973901dcc581fe145aca2b0afd4d751df8ee0bc32cd7da64f18f95f14c86",
+   "fetched_at": "2026-12-15T01:03:42Z",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:27Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T00:51:28Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/Motif-Technologies/Motif-3"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/Motif-Technologies/Motif-3"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/Motif-Technologies/Motif-3"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/Motif-Technologies/Motif-3"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "url": "https://huggingface.co/api/models/Motif-Technologies/Motif-3"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "expert counts of the configuration",
+   "expert_keys": {
+    "num_experts": 384
+   },
+   "url": "https://huggingface.co/Motif-Technologies/Motif-3/resolve/2ed2ed5cfabffa10fdabb2fc0d0288f8e6de893a/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/Motif-Technologies/Motif-3"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/Motif-Technologies/Motif-3"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/Motif-Technologies/Motif-3/resolve/2ed2ed5cfabffa10fdabb2fc0d0288f8e6de893a/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/Motif-Technologies/Motif-3"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 13,
+     "to": 13,
+     "line_from": 44,
+     "line_to": 44,
+     "section": [
+      "1. Model Introduction",
+      "Key Features"
+     ],
+     "quote": "- 🌐 **Multilingual & general-purpose**, with a strong bytes-per-token tokenizer for English, Korean, code, and math.",
+     "about": "model",
+     "value": [
+      "en",
+      "ko"
+     ],
+     "url": "https://huggingface.co/Motif-Technologies/Motif-3/blob/2ed2ed5cfabffa10fdabb2fc0d0288f8e6de893a/README.md?code=true#L44-L44"
+    }
+   ],
+   "metadata_codes": [
+    "en",
+    "ko"
+   ],
+   "url": "https://huggingface.co/api/models/Motif-Technologies/Motif-3"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/Motif-Technologies/Motif-3"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/Motif-Technologies/Motif-3"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/Motif-Technologies/Motif-3"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation",
+     "tag feature-extraction"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/Motif-Technologies/Motif-3"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/Motif-Technologies/Motif-3"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [
+    "enable_thinking"
+   ],
+   "marks": [
+    "</think>",
+    "<think>",
+    "reasoning_content"
+   ],
+   "url": "https://huggingface.co/api/models/Motif-Technologies/Motif-3"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": true,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/Motif-Technologies/Motif-3"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model. What it states about a base model does not count",
+   "about_a_base_model": [
+    {
+     "from": 7,
+     "to": 7,
+     "line_from": 38,
+     "line_to": 38,
+     "section": [
+      "1. Model Introduction"
+     ],
+     "quote": "The model is pretrained on approximately **12.5 trillion tokens** spanning web documents, STEM, code, mathematics, multilingual content, and domain-specialized corpora, with additional emphasis on Korean, reasoning-intensive, legal, and financial data.",
+     "words": "12.5 trillion",
+     "bound": "approximately",
+     "about": "base",
+     "value": {
+      "value": 12500000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/Motif-Technologies/Motif-3/blob/2ed2ed5cfabffa10fdabb2fc0d0288f8e6de893a/README.md?code=true#L38-L38"
+    },
+    {
+     "from": 31,
+     "to": 31,
+     "line_from": 67,
+     "line_to": 67,
+     "section": [
+      "2. Model Summary"
+     ],
+     "quote": "<tr><td><b>Pretraining Tokens</b></td><td>~12.5T</td></tr>",
+     "words": "~12.5T",
+     "bound": "~",
+     "about": "base",
+     "value": {
+      "value": 12500000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/Motif-Technologies/Motif-3/blob/2ed2ed5cfabffa10fdabb2fc0d0288f8e6de893a/README.md?code=true#L67-L67"
+    }
+   ]
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 8,
+     "to": 8,
+     "line_from": 38,
+     "line_to": 38,
+     "section": [
+      "1. Model Introduction"
+     ],
+     "quote": "Post-training combines general supervised fine-tuning, six RL-trained specialist teachers, a software-engineering teacher, and **Multi-teacher On-Policy Distillation (MOPD)** into a single unified model.",
+     "about": "model",
+     "value": [
+      "instruction-tuned",
+      "distilled"
+     ],
+     "url": "https://huggingface.co/Motif-Technologies/Motif-3/blob/2ed2ed5cfabffa10fdabb2fc0d0288f8e6de893a/README.md?code=true#L38-L38"
+    }
+   ],
+   "url": "https://huggingface.co/Motif-Technologies/Motif-3/resolve/2ed2ed5cfabffa10fdabb2fc0d0288f8e6de893a/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 156,
+   "first": "model-00001-of-00155.safetensors",
+   "url": "https://huggingface.co/api/models/Motif-Technologies/Motif-3"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/Motif-Technologies/Motif-3"
+  },
+  "links.tech_report": {
+   "filled_by": "checked",
+   "papers": [
+    {
+     "arxiv_id": "2608.09119",
+     "url": "https://arxiv.org/abs/2608.09119",
+     "named_as": "Motif 3",
+     "search": "exact name of the repository"
+    }
+   ]
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 62,
+     "to": 62,
+     "line_from": 110,
+     "line_to": 111,
+     "section": [
+      "4. Architecture"
+     ],
+     "quote": "> [!NOTE]\n> The architecture and distributed training framework used for Motif 3 are available at [MotifTechnologies/motif3-training-example](https://github.com/MotifTechnologies/motif3-training-example).",
+     "about": "model",
+     "value": "https://github.com/MotifTechnologies/motif3-training-example",
+     "url": "https://huggingface.co/Motif-Technologies/Motif-3/blob/2ed2ed5cfabffa10fdabb2fc0d0288f8e6de893a/README.md?code=true#L110-L111"
+    }
+   ],
+   "url": "https://huggingface.co/Motif-Technologies/Motif-3/resolve/2ed2ed5cfabffa10fdabb2fc0d0288f8e6de893a/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/Motif-Technologies/Motif-3"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

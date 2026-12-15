@@ -1,0 +1,66 @@
+{
+ "identity": {
+  "model_id": "swiss-ai/Apertus-v1.5-8B",
+  "revision": "1519de0ae7f3d114879291810a58259966f64c99",
+  "developed_by": "swiss-ai-initiative",
+  "model_type": "image-text-to-text",
+  "license": "apache-2.0",
+  "release_date": "2026-07-24"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": null,
+  "architecture_family": "apertus1p5",
+  "num_parameters": 8903547555,
+  "context_length": null,
+  "precision": [
+   "BF16",
+   "F32"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text",
+   "image",
+   "audio"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": true,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": {
+   "value": 4000000000000,
+   "unit": "tokens"
+  },
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "auto"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2610.15542"
+  ],
+  "code_repository": [
+   "https://github.com/swiss-ai/transformers"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T01:00:02Z",
+  "registry_revision": "f84e8aec"
+ }
+}

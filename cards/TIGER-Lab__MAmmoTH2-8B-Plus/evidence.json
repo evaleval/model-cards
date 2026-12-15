@@ -1,0 +1,336 @@
+{
+ "model_id": "TIGER-Lab/MAmmoTH2-8B-Plus",
+ "requested_as": "TIGER-Lab/MAmmoTH2-8B-Plus",
+ "revision": "4d5aebd54a39563e3ae464836f6316d3e7b51cc4",
+ "run": {
+  "id": "2026-12-15T00-51-29Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "695ac374",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 43,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 2475,
+    "completion_tokens": 1683,
+    "cost": 0.00070084896,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/TIGER-Lab/MAmmoTH2-8B-Plus",
+   "fetched_at": "2026-12-15T01:01:32Z",
+   "status": "fetched",
+   "sha256": "1df9f6b82a0e82fc034d82aa2410aca61509c13b5798d7ea57a4ea4149d80249",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/TIGER-Lab/MAmmoTH2-8B-Plus/resolve/4d5aebd54a39563e3ae464836f6316d3e7b51cc4/config.json",
+   "fetched_at": "2026-12-15T01:01:33Z",
+   "status": "fetched",
+   "sha256": "b5c08203b5300ff6ece98b36f7aa9ab81e86eb8a8abd77d36d593a961e7a28fc",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/TIGER-Lab/MAmmoTH2-8B-Plus/resolve/4d5aebd54a39563e3ae464836f6316d3e7b51cc4/README.md",
+   "fetched_at": "2026-12-15T01:01:33Z",
+   "status": "fetched, read",
+   "sha256": "06403b3aee6583897e31c05e8ce273bc4d3f03d4971ffd963b433991763dc1b0",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2405.03548.txt",
+   "url": "https://arxiv.org/abs/2405.03548",
+   "status": "names the model",
+   "sha256_of_pdf": "0805154428668bd5382816b1da2a7ecccd2c4349c62ee1f0f6399580824ff337",
+   "fetched_at": "2026-12-15T01:01:45Z",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:30Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T00:51:30Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/TIGER-Lab/MAmmoTH2-8B-Plus"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/TIGER-Lab/MAmmoTH2-8B-Plus"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/TIGER-Lab/MAmmoTH2-8B-Plus"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/TIGER-Lab/MAmmoTH2-8B-Plus"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/TIGER-Lab/MAmmoTH2-8B-Plus/resolve/4d5aebd54a39563e3ae464836f6316d3e7b51cc4/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/TIGER-Lab/MAmmoTH2-8B-Plus"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/TIGER-Lab/MAmmoTH2-8B-Plus"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/TIGER-Lab/MAmmoTH2-8B-Plus/resolve/4d5aebd54a39563e3ae464836f6316d3e7b51cc4/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/TIGER-Lab/MAmmoTH2-8B-Plus"
+  },
+  "specifications.languages": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "metadata_codes": [
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/TIGER-Lab/MAmmoTH2-8B-Plus"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/TIGER-Lab/MAmmoTH2-8B-Plus"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/TIGER-Lab/MAmmoTH2-8B-Plus"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/TIGER-Lab/MAmmoTH2-8B-Plus"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/TIGER-Lab/MAmmoTH2-8B-Plus"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/TIGER-Lab/MAmmoTH2-8B-Plus"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/TIGER-Lab/MAmmoTH2-8B-Plus"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/TIGER-Lab/MAmmoTH2-8B-Plus"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/TIGER-Lab/MAmmoTH2-8B-Plus"
+  },
+  "training_context.training_data_size": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 7,
+     "to": 7,
+     "line_from": 21,
+     "line_to": 21,
+     "section": [
+      "🦣 MAmmoTH2: Scaling Instructions from the Web",
+      "Introduction"
+     ],
+     "quote": "By efficiently harvesting 10 million instruction-response pairs from the pre-training web corpus, we've developed MAmmoTH2 models that significantly boost performance on reasoning benchmarks.",
+     "words": "10 million",
+     "about": "family",
+     "value": {
+      "value": 10000000,
+      "unit": "examples"
+     },
+     "url": "https://huggingface.co/TIGER-Lab/MAmmoTH2-8B-Plus/blob/4d5aebd54a39563e3ae464836f6316d3e7b51cc4/README.md?code=true#L21-L21"
+    }
+   ],
+   "url": "https://huggingface.co/TIGER-Lab/MAmmoTH2-8B-Plus/resolve/4d5aebd54a39563e3ae464836f6316d3e7b51cc4/README.md"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 9,
+     "to": 9,
+     "line_from": 21,
+     "line_to": 21,
+     "section": [
+      "🦣 MAmmoTH2: Scaling Instructions from the Web",
+      "Introduction"
+     ],
+     "quote": "Further training on public instruction tuning datasets yields MAmmoTH2-Plus, setting new standards in reasoning and chatbot benchmarks.",
+     "about": "family",
+     "value": [
+      "instruction-tuned"
+     ],
+     "url": "https://huggingface.co/TIGER-Lab/MAmmoTH2-8B-Plus/blob/4d5aebd54a39563e3ae464836f6316d3e7b51cc4/README.md?code=true#L21-L21"
+    }
+   ],
+   "url": "https://huggingface.co/TIGER-Lab/MAmmoTH2-8B-Plus/resolve/4d5aebd54a39563e3ae464836f6316d3e7b51cc4/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 4,
+   "first": "model-00001-of-00004.safetensors",
+   "url": "https://huggingface.co/api/models/TIGER-Lab/MAmmoTH2-8B-Plus"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/TIGER-Lab/MAmmoTH2-8B-Plus"
+  },
+  "links.tech_report": {
+   "filled_by": "checked",
+   "papers": [
+    {
+     "arxiv_id": "2405.03548",
+     "url": "https://arxiv.org/abs/2405.03548",
+     "named_as": "MAmmoTH2-8B-Plus",
+     "search": "exact name of the repository"
+    }
+   ]
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model. 1 answer of the reading model failed a check (see refused)"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/TIGER-Lab/MAmmoTH2-8B-Plus"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": [
+  {
+   "field": "links.code_repository",
+   "reason": "not a repository under a GitHub account with the developers' name",
+   "answer": {
+    "field": "links.code_repository",
+    "value": "https://github.com/TIGER-AI-Lab/MAmmoTH2",
+    "about": "model",
+    "passages": [
+     {
+      "from": 4,
+      "to": 4,
+      "line_from": 17,
+      "line_to": 17,
+      "section": [
+       "🦣 MAmmoTH2: Scaling Instructions from the Web"
+      ],
+      "quote": "Code: [https://github.com/TIGER-AI-Lab/MAmmoTH2](https://github.com/TIGER-AI-Lab/MAmmoTH2)"
+     }
+    ]
+   }
+  }
+ ]
+}

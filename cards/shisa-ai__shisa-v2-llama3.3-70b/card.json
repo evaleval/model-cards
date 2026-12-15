@@ -1,0 +1,70 @@
+{
+ "identity": {
+  "model_id": "shisa-ai/shisa-v2-llama3.3-70b",
+  "revision": "0a3080fbcbfbb0160c30db82b05be039453a4c01",
+  "developed_by": "shisa-ai",
+  "model_type": "text-generation",
+  "license": "llama3.3",
+  "release_date": "2025-04-13"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "meta-llama/Llama-3.3-70B-Instruct",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 70553706496,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "ja",
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": [
+   "shisa-ai/shisa-v2-sharegpt",
+   "shisa-ai/deepseekv3-ultrafeedback-armorm-dpo"
+  ],
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned",
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": [
+   "https://github.com/shisa-ai/shisa-v2"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T01:00:12Z",
+  "registry_revision": "f84e8aec"
+ }
+}

@@ -1,0 +1,519 @@
+{
+ "model_id": "CohereLabs/tiny-aya-global",
+ "requested_as": "CohereLabs/tiny-aya-global",
+ "revision": "4694bd755a1e47bc65376ea9bc8d822d6911f4c1",
+ "run": {
+  "id": "2026-12-15T00-51-15Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "d84ac7f1",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 63,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 3147,
+    "completion_tokens": 1078,
+    "cost": 0.00058883496,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/CohereLabs/tiny-aya-global",
+   "fetched_at": "2026-12-15T00:54:12Z",
+   "status": "fetched",
+   "sha256": "a274d437739f530740e3fa20a80846902dec97a4fb8bfb90ff8f4271f1ae225d",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/CohereLabs/tiny-aya-global/resolve/4694bd755a1e47bc65376ea9bc8d822d6911f4c1/config.json",
+   "fetched_at": "2026-12-15T00:54:12Z",
+   "status": "needs a login (HTTP 401)",
+   "in_sources": false
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/CohereLabs/tiny-aya-global/resolve/4694bd755a1e47bc65376ea9bc8d822d6911f4c1/README.md",
+   "fetched_at": "2026-12-15T00:54:12Z",
+   "status": "fetched, read",
+   "sha256": "640219fd6a7727b13a9fc23db5286acd0018b43d75902c29c6ac29abec0be8f1",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2603.11510.txt",
+   "url": "https://arxiv.org/abs/2603.11510",
+   "status": "names the model",
+   "sha256_of_pdf": "036b1607b3f1d3c652e6efc38e49ea3cda7acee6b325178274dd827fc36a1bbe",
+   "fetched_at": "2026-12-15T00:54:19Z",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:15Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T00:51:16Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/CohereLabs/tiny-aya-global"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/CohereLabs/tiny-aya-global"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/CohereLabs/tiny-aya-global"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/CohereLabs/tiny-aya-global"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "url": "https://huggingface.co/api/models/CohereLabs/tiny-aya-global"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": null,
+   "reason": "config.json needs a login (HTTP 401), so it cannot be said whether the model has experts"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/CohereLabs/tiny-aya-global"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/CohereLabs/tiny-aya-global"
+  },
+  "specifications.context_length": {
+   "filled_by": null,
+   "reason": "config.json needs a login (HTTP 401)"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/CohereLabs/tiny-aya-global"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 28,
+     "to": 28,
+     "line_from": 184,
+     "line_to": 184,
+     "section": [
+      "Model Card for tiny-aya-global",
+      "Model Details"
+     ],
+     "quote": "**Languages covered:** The model has been trained on 70+ languages, with a focus on: English, Dutch, French, Italian, Portuguese, Romanian, Spanish, Czech, Polish, Ukrainian, Russian, Greek, German, Danish, Swedish, Norwegian, Catalan, Galician, Welsh, Irish, Basque, Croatian, Latvian, Lithuanian, Slovak, Slovenian, Estonian, Finnish, Hungarian, Serbian, Bulgarian, Arabic, Persian, Urdu, Turkish, Maltese, Hebrew, Hindi, Marathi, Bengali, Gujarati, Punjabi, Tamil, Telugu, Nepali, Tagalog, Malay, Indonesian, Vietnamese, Javanese, Khmer, Thai, Lao, Chinese, Burmese, Japanese, Korean, Amharic, Hausa, Igbo, Malagasy, Shona, Swahili, Wolof, Xhosa, Yoruba, and Zulu",
+     "about": "model",
+     "value": [
+      "en",
+      "nl",
+      "fr",
+      "it",
+      "pt",
+      "ro",
+      "es",
+      "cs",
+      "pl",
+      "uk",
+      "ru",
+      "el",
+      "de",
+      "da",
+      "sv",
+      "no",
+      "ca",
+      "gl",
+      "cy",
+      "ga",
+      "eu",
+      "hr",
+      "lv",
+      "lt",
+      "sk",
+      "sl",
+      "et",
+      "fi",
+      "hu",
+      "sr",
+      "bg",
+      "ar",
+      "fa",
+      "ur",
+      "tr",
+      "mt",
+      "he",
+      "hi",
+      "mr",
+      "bn",
+      "gu",
+      "ta",
+      "te",
+      "ne",
+      "tl",
+      "ms",
+      "id",
+      "vi",
+      "jv",
+      "km",
+      "th",
+      "lo",
+      "zh",
+      "my",
+      "ja",
+      "ko",
+      "am",
+      "ha",
+      "ig",
+      "mg",
+      "sn",
+      "sw",
+      "wo",
+      "xh",
+      "yo",
+      "zu"
+     ],
+     "url": "https://huggingface.co/CohereLabs/tiny-aya-global/blob/4694bd755a1e47bc65376ea9bc8d822d6911f4c1/README.md?code=true#L184-L184"
+    }
+   ],
+   "metadata_codes": [
+    "en",
+    "nl",
+    "fr",
+    "it",
+    "pt",
+    "ro",
+    "es",
+    "cs",
+    "pl",
+    "uk",
+    "ru",
+    "el",
+    "de",
+    "da",
+    "sv",
+    "no",
+    "ca",
+    "gl",
+    "cy",
+    "ga",
+    "eu",
+    "hr",
+    "lv",
+    "lt",
+    "sk",
+    "sl",
+    "et",
+    "fi",
+    "hu",
+    "sr",
+    "bg",
+    "ar",
+    "fa",
+    "ur",
+    "tr",
+    "mt",
+    "he",
+    "hi",
+    "mr",
+    "bn",
+    "gu",
+    "pa",
+    "ta",
+    "te",
+    "ne",
+    "tl",
+    "ms",
+    "id",
+    "vi",
+    "jv",
+    "km",
+    "th",
+    "lo",
+    "zh",
+    "my",
+    "ja",
+    "ko",
+    "am",
+    "ha",
+    "ig",
+    "mg",
+    "sn",
+    "sw",
+    "wo",
+    "xh",
+    "yo",
+    "zu"
+   ],
+   "url": "https://huggingface.co/api/models/CohereLabs/tiny-aya-global"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/CohereLabs/tiny-aya-global"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/CohereLabs/tiny-aya-global"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/CohereLabs/tiny-aya-global"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/CohereLabs/tiny-aya-global"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/CohereLabs/tiny-aya-global"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/CohereLabs/tiny-aya-global"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": false,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/CohereLabs/tiny-aya-global"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states no amount of training data for this model"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 25,
+     "to": 25,
+     "line_from": 182,
+     "line_to": 182,
+     "section": [
+      "Model Card for tiny-aya-global",
+      "Model Details"
+     ],
+     "quote": "After pretraining, this model uses supervised fine-tuning (SFT) and preference training to align model behavior to human preferences for helpfulness and safety.",
+     "about": "model",
+     "value": [
+      "instruction-tuned",
+      "aligned"
+     ],
+     "url": "https://huggingface.co/CohereLabs/tiny-aya-global/blob/4694bd755a1e47bc65376ea9bc8d822d6911f4c1/README.md?code=true#L182-L182"
+    }
+   ],
+   "url": "https://huggingface.co/CohereLabs/tiny-aya-global/resolve/4694bd755a1e47bc65376ea9bc8d822d6911f4c1/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 2,
+   "first": "model-00001-of-00002.safetensors",
+   "url": "https://huggingface.co/api/models/CohereLabs/tiny-aya-global"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/CohereLabs/tiny-aya-global"
+  },
+  "links.tech_report": {
+   "filled_by": "checked",
+   "papers": [
+    {
+     "arxiv_id": "2603.11510",
+     "url": "https://arxiv.org/abs/2603.11510",
+     "named_as": "Tiny Aya Global",
+     "search": "exact name of the repository"
+    }
+   ]
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/CohereLabs/tiny-aya-global"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": [
+  {
+   "field": "specifications.languages",
+   "reason": "left out, because neither the English name of the language nor the code stands in the passage: pa",
+   "answer": {
+    "field": "specifications.languages",
+    "from": 28,
+    "to": 28,
+    "starts": "**Languages covered:** The model has",
+    "about": "model",
+    "value": [
+     "en",
+     "nl",
+     "fr",
+     "it",
+     "pt",
+     "ro",
+     "es",
+     "cs",
+     "pl",
+     "uk",
+     "ru",
+     "el",
+     "de",
+     "da",
+     "sv",
+     "no",
+     "ca",
+     "gl",
+     "cy",
+     "ga",
+     "eu",
+     "hr",
+     "lv",
+     "lt",
+     "sk",
+     "sl",
+     "et",
+     "fi",
+     "hu",
+     "sr",
+     "bg",
+     "ar",
+     "fa",
+     "ur",
+     "tr",
+     "mt",
+     "he",
+     "hi",
+     "mr",
+     "bn",
+     "gu",
+     "pa",
+     "ta",
+     "te",
+     "ne",
+     "tl",
+     "ms",
+     "id",
+     "vi",
+     "jv",
+     "km",
+     "th",
+     "lo",
+     "zh",
+     "my",
+     "ja",
+     "ko",
+     "am",
+     "ha",
+     "ig",
+     "mg",
+     "sn",
+     "sw",
+     "wo",
+     "xh",
+     "yo",
+     "zu"
+    ]
+   }
+  }
+ ]
+}

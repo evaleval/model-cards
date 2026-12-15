@@ -1,0 +1,297 @@
+{
+ "model_id": "amd/AMD-Llama-135m",
+ "requested_as": "amd/AMD-Llama-135m",
+ "revision": "9a224a07b9b0210299d8c19b9e694ac56ed3ba1d",
+ "run": {
+  "id": "2026-12-15T00-51-23Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "112a62de",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 97,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 4632,
+    "completion_tokens": 1071,
+    "cost": 0.00073230696,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/amd/AMD-Llama-135m",
+   "fetched_at": "2026-12-15T00:51:44Z",
+   "status": "fetched",
+   "sha256": "10efd05c53f7bc926f404b362515f01f08cc7850aff073860d9e1c66bc525bf8",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/amd/AMD-Llama-135m/resolve/9a224a07b9b0210299d8c19b9e694ac56ed3ba1d/config.json",
+   "fetched_at": "2026-12-15T00:51:45Z",
+   "status": "fetched",
+   "sha256": "9510a29fcc0b5d675f5d6aacc830634e9d1d93eeff91cd0e0078eb9f2ba9e63f",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/amd/AMD-Llama-135m/resolve/9a224a07b9b0210299d8c19b9e694ac56ed3ba1d/README.md",
+   "fetched_at": "2026-12-15T00:51:45Z",
+   "status": "fetched, read",
+   "sha256": "2b1d97d0a6a8b4576156d3f2f5c7163da1bc0abecf2468b59c0997525d62f464",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2204.06745.txt",
+   "url": "https://arxiv.org/abs/2204.06745",
+   "status": "does not name the model",
+   "sha256_of_pdf": "6456e4b5113424fd65d261ce36110bab8d685a146d6cab201edcb85737c9ac7e",
+   "fetched_at": "2026-12-15T00:51:53Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:23Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T00:51:24Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/amd/AMD-Llama-135m"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/amd/AMD-Llama-135m"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/amd/AMD-Llama-135m"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/amd/AMD-Llama-135m"
+  },
+  "lineage.base_models": {
+   "filled_by": null,
+   "reason": "Hugging Face lists no base model"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/amd/AMD-Llama-135m/resolve/9a224a07b9b0210299d8c19b9e694ac56ed3ba1d/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/amd/AMD-Llama-135m"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/amd/AMD-Llama-135m"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/amd/AMD-Llama-135m/resolve/9a224a07b9b0210299d8c19b9e694ac56ed3ba1d/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/amd/AMD-Llama-135m"
+  },
+  "specifications.languages": {
+   "filled_by": null,
+   "reason": "neither the metadata nor the text of the README names a language for this model"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/amd/AMD-Llama-135m"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/amd/AMD-Llama-135m"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/amd/AMD-Llama-135m"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/amd/AMD-Llama-135m"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/amd/AMD-Llama-135m"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "specifications.tool_use": {
+   "filled_by": null,
+   "reason": "the repository ships no chat template"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/amd/AMD-Llama-135m"
+  },
+  "training_context.training_data_size": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 29,
+     "to": 29,
+     "line_from": 79,
+     "line_to": 79,
+     "section": [
+      "AMD-135m",
+      "Training",
+      "Pretraining Data"
+     ],
+     "quote": "We use [SlimPajama](https://huggingface.co/datasets/cerebras/SlimPajama-627B) and [project gutenberg](https://huggingface.co/datasets/manu/project_gutenberg) dataset to pretrain our 135m model, around 670B training tokens in total.",
+     "words": "670B",
+     "bound": "around",
+     "about": "model",
+     "value": {
+      "value": 670000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/amd/AMD-Llama-135m/blob/9a224a07b9b0210299d8c19b9e694ac56ed3ba1d/README.md?code=true#L79-L79"
+    }
+   ],
+   "url": "https://huggingface.co/amd/AMD-Llama-135m/resolve/9a224a07b9b0210299d8c19b9e694ac56ed3ba1d/README.md"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the repository ships no chat template"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 52,
+     "to": 52,
+     "line_from": 102,
+     "line_to": 102,
+     "section": [
+      "AMD-135m",
+      "Training",
+      "Code Finetuning Detail"
+     ],
+     "quote": "We take the 135m pretrained model as base model and further finetune on python split of StarCoder datasets for 1 epoch with batch size of 320.",
+     "about": "model",
+     "value": [
+      "pretrained-only"
+     ],
+     "url": "https://huggingface.co/amd/AMD-Llama-135m/blob/9a224a07b9b0210299d8c19b9e694ac56ed3ba1d/README.md?code=true#L102-L102"
+    }
+   ],
+   "url": "https://huggingface.co/amd/AMD-Llama-135m/resolve/9a224a07b9b0210299d8c19b9e694ac56ed3ba1d/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 1,
+   "first": "model.safetensors",
+   "url": "https://huggingface.co/api/models/amd/AMD-Llama-135m"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/amd/AMD-Llama-135m"
+  },
+  "links.tech_report": {
+   "filled_by": null,
+   "reason": "none of the 1 arXiv papers that the README names holds the name of the model"
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/amd/AMD-Llama-135m"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

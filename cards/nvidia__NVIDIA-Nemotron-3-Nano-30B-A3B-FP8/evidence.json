@@ -1,0 +1,438 @@
+{
+ "model_id": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8",
+ "requested_as": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8",
+ "revision": "9bee19446c0dfd01f356e10979d225b2a6621944",
+ "run": {
+  "id": "2026-12-15T00-51-17Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "4391bff9",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 499,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 20965,
+    "completion_tokens": 1746,
+    "cost": 0.00253139096,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8",
+   "fetched_at": "2026-12-15T00:58:22Z",
+   "status": "fetched",
+   "sha256": "fe01c0947f948381eb7bc927f5f6929a0976d9e4e822662ab0aa4bf5f7366a4a",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8/resolve/9bee19446c0dfd01f356e10979d225b2a6621944/config.json",
+   "fetched_at": "2026-12-15T00:58:22Z",
+   "status": "fetched",
+   "sha256": "f4fcbaaaed3ee215f86205a7600636cd930bde069f2b603d7ff908c046a0cd96",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8/resolve/9bee19446c0dfd01f356e10979d225b2a6621944/README.md",
+   "fetched_at": "2026-12-15T00:58:22Z",
+   "status": "fetched, read",
+   "sha256": "7543f0612b0a940c9f56e518cfb7d722c48b6916b2fa0cee2d40b841218c7f96",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2512.20848.txt",
+   "url": "https://arxiv.org/abs/2512.20848",
+   "status": "names the model",
+   "sha256_of_pdf": "91d0a294db6e42f00e7fcee50df5dcbf19a5264a11443d117a199b1065eb71f4",
+   "fetched_at": "2026-11-30T21:43:41Z",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2512.20856.txt",
+   "url": "https://arxiv.org/abs/2512.20856",
+   "status": "does not name the model",
+   "sha256_of_pdf": "cc3456be539fdd4dd39d6f3614b1e89d34d0b5ba7801ae95aa1b5ac9061395ad",
+   "fetched_at": "2026-11-30T21:43:44Z",
+   "in_sources": false
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:17Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T00:51:18Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license_name",
+   "declared_as": "other",
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "expert counts of the configuration",
+   "expert_keys": {
+    "n_routed_experts": 128,
+    "num_experts_per_tok": 6
+   },
+   "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8/resolve/9bee19446c0dfd01f356e10979d225b2a6621944/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8/resolve/9bee19446c0dfd01f356e10979d225b2a6621944/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 20,
+     "to": 20,
+     "line_from": 89,
+     "line_to": 89,
+     "section": [
+      "NVIDIA-Nemotron-3-Nano-30B-A3B-FP8",
+      "Description"
+     ],
+     "quote": "The supported languages include: English, German, Spanish, French, Italian, and Japanese.",
+     "about": "model",
+     "value": [
+      "en",
+      "de",
+      "es",
+      "fr",
+      "it",
+      "ja"
+     ],
+     "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8/blob/9bee19446c0dfd01f356e10979d225b2a6621944/README.md?code=true#L89-L89"
+    }
+   ],
+   "metadata_codes": [
+    "en",
+    "es",
+    "fr",
+    "de",
+    "ja",
+    "it"
+   ],
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [
+    "enable_thinking"
+   ],
+   "marks": [
+    "</think>",
+    "<think>",
+    "reasoning_content"
+   ],
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": true,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8"
+  },
+  "training_context.training_data": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.datasets",
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8"
+  },
+  "training_context.training_data_size": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 77,
+     "to": 77,
+     "line_from": 160,
+     "line_to": 160,
+     "section": [
+      "NVIDIA-Nemotron-3-Nano-30B-A3B-FP8",
+      "Model Design"
+     ],
+     "quote": "The model was trained with 25T tokens, with a batch size of 3072, and used the Warmup-Stable-Decay (WSD) learning rate schedule with 8B tokens of learning rate warm up, peak learning rate of 1e-3 and minimum learning rate of 1e-5.",
+     "words": "25T",
+     "about": "model",
+     "value": {
+      "value": 25000000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8/blob/9bee19446c0dfd01f356e10979d225b2a6621944/README.md?code=true#L160-L160"
+    }
+   ],
+   "about_a_base_model": [
+    {
+     "from": 182,
+     "to": 182,
+     "line_from": 528,
+     "line_to": 528,
+     "section": [
+      "Training, Testing, and Evaluation Datasets"
+     ],
+     "quote": "The model was trained for approximately 25 trillion tokens.",
+     "words": "25 trillion",
+     "bound": "approximately",
+     "about": "base",
+     "value": {
+      "value": 25000000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8/blob/9bee19446c0dfd01f356e10979d225b2a6621944/README.md?code=true#L528-L528"
+    }
+   ],
+   "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8/resolve/9bee19446c0dfd01f356e10979d225b2a6621944/README.md"
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states several values for this model, and no rule picks one (\"2025-06\", \"2025-11\"). The README speaks of a cutoff, so the chat template does not count",
+   "passages": [
+    {
+     "from": 9,
+     "to": 9,
+     "line_from": 80,
+     "line_to": 80,
+     "section": [
+      "NVIDIA-Nemotron-3-Nano-30B-A3B-FP8",
+      "Model Overview"
+     ],
+     "quote": "* The post-training data has a cutoff date of November 28, 2025\\.",
+     "words": "November 28, 2025",
+     "about": "model",
+     "value": "2025-11",
+     "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8/blob/9bee19446c0dfd01f356e10979d225b2a6621944/README.md?code=true#L80-L80"
+    },
+    {
+     "from": 10,
+     "to": 10,
+     "line_from": 81,
+     "line_to": 81,
+     "section": [
+      "NVIDIA-Nemotron-3-Nano-30B-A3B-FP8",
+      "Model Overview"
+     ],
+     "quote": "* The pre-training data has a cutoff date of June 25, 2025\\.",
+     "words": "June 25, 2025",
+     "about": "model",
+     "value": "2025-06",
+     "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8/blob/9bee19446c0dfd01f356e10979d225b2a6621944/README.md?code=true#L81-L81"
+    }
+   ],
+   "chat_template": {
+    "value": null,
+    "filled_by": null,
+    "reason": "the chat template names no cutoff"
+   }
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 86,
+     "to": 94,
+     "line_from": 169,
+     "line_to": 176,
+     "section": [
+      "NVIDIA-Nemotron-3-Nano-30B-A3B-FP8",
+      "Training Methodology"
+     ],
+     "quote": "Stage 2: Supervised Fine-Tuning\n\n* The model was further fine-tuned on synthetic code, math, science, tool calling, instruction following, structured outputs, and general knowledge data. All datasets are disclosed in the [Training, Testing, and Evaluation Datasets](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16#training-testing-and-evaluation-datasets) section of this document. Major portions of the fine-tuning corpus are released in the [Nemotron-Post-Training-v3](https://huggingface.co/collections/nvidia/nemotron-post-training-v3) collection.  [Data Designer](https://github.com/NVIDIA-NeMo/DataDesigner) is one of the libraries used to prepare these corpora.\n* Software used for supervised fine-tuning: [Megatron-LM](https://github.com/NVIDIA/Megatron-LM)\n\nStage 3: Reinforcement Learning\n\n* The model underwent multi-environment reinforcement learning using synchronous GRPO (Group Relative Policy Optimization) across math, code, science, instruction following, multi-step tool use, multi-turn conversations, and structured output environments. Conversational quality was further refined through RLHF using a [generative reward model](https://huggingface.co/nvidia/Qwen3-Nemotron-235B-A22B-GenRM).",
+     "about": "model",
+     "value": [
+      "instruction-tuned",
+      "aligned"
+     ],
+     "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8/blob/9bee19446c0dfd01f356e10979d225b2a6621944/README.md?code=true#L169-L176"
+    }
+   ],
+   "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8/resolve/9bee19446c0dfd01f356e10979d225b2a6621944/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 10,
+   "first": "model-00001-of-00010.safetensors",
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8"
+  },
+  "links.tech_report": {
+   "filled_by": "checked",
+   "papers": [
+    {
+     "arxiv_id": "2512.20848",
+     "url": "https://arxiv.org/abs/2512.20848",
+     "named_as": "Nemotron 3 Nano 30B-A3B FP8",
+     "search": "name of the repository without the part that repeats the organisation"
+    }
+   ]
+  },
+  "links.code_repository": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 103,
+     "to": 103,
+     "line_from": 186,
+     "line_to": 186,
+     "section": [
+      "NVIDIA-Nemotron-3-Nano-30B-A3B-FP8",
+      "Training Methodology"
+     ],
+     "quote": "The end-to-end training recipe is available in the [NVIDIA Nemotron Developer Repository](https://github.com/NVIDIA-NeMo/Nemotron).",
+     "about": "model",
+     "value": "https://github.com/NVIDIA-NeMo/Nemotron",
+     "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8/blob/9bee19446c0dfd01f356e10979d225b2a6621944/README.md?code=true#L186-L186"
+    }
+   ],
+   "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8/resolve/9bee19446c0dfd01f356e10979d225b2a6621944/README.md"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": []
+}

@@ -1,0 +1,84 @@
+{
+ "identity": {
+  "model_id": "nvidia/NVIDIA-Nemotron-Nano-9B-v2",
+  "revision": "6533e8de2c68e4536bf7c411d7a3ce5734111476",
+  "developed_by": "nvidia",
+  "model_type": "text-generation",
+  "license": "nvidia-open-model-license",
+  "release_date": "2025-08-12"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "nvidia/NVIDIA-Nemotron-Nano-12B-v2",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "nemotron_h",
+  "num_parameters": 8888227328,
+  "context_length": 131072,
+  "precision": [
+   "BF16"
+  ],
+  "languages": [
+   "en",
+   "es",
+   "fr",
+   "de",
+   "it",
+   "ja",
+   "ko",
+   "pt",
+   "ru",
+   "zh"
+  ],
+  "library": "transformers",
+  "custom_code": true,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": true,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": [
+   "nvidia/Nemotron-Post-Training-Dataset-v1",
+   "nvidia/Nemotron-Post-Training-Dataset-v2",
+   "nvidia/Nemotron-Pretraining-Dataset-sample",
+   "nvidia/Nemotron-CC-v2",
+   "nvidia/Nemotron-CC-Math-v1",
+   "nvidia/Nemotron-Pretraining-SFT-v1"
+  ],
+  "training_data_size": {
+   "value": 10000000000000,
+   "unit": "tokens"
+  },
+  "data_cutoff": "2024-09",
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2508.14444"
+  ],
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:57:42Z",
+  "registry_revision": "f84e8aec"
+ }
+}

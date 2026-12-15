@@ -1,0 +1,601 @@
+{
+ "model_id": "ilsp/Llama-Krikri-8B-Instruct",
+ "requested_as": "ilsp/Llama-Krikri-8B-Instruct",
+ "revision": "5b6f2625e9b329ec70ab8cb6cbea7a06629b431f",
+ "run": {
+  "id": "2026-12-15T00-51-27Z",
+  "read": true,
+  "reading": {
+   "status": "read",
+   "problems": [],
+   "call": {
+    "request_id": "865e0a0d",
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "deepinfra/fp8",
+    "reasoning": "low",
+    "passages": 90,
+    "stored_in": "calls/README.md",
+    "prompt_tokens": 4960,
+    "completion_tokens": 10076,
+    "cost": 0.00341192096,
+    "finish": "stop"
+   }
+  }
+ },
+ "documents": [
+  {
+   "name": "hub_record.json",
+   "url": "https://huggingface.co/api/models/ilsp/Llama-Krikri-8B-Instruct",
+   "fetched_at": "2026-12-15T00:59:42Z",
+   "status": "fetched",
+   "sha256": "43eed4a4d740e7d0b990b2660172e9133bdf380d79b407c7b63a8059c7a8eb05",
+   "in_sources": true
+  },
+  {
+   "name": "config.json",
+   "url": "https://huggingface.co/ilsp/Llama-Krikri-8B-Instruct/resolve/5b6f2625e9b329ec70ab8cb6cbea7a06629b431f/config.json",
+   "fetched_at": "2026-12-15T00:59:42Z",
+   "status": "fetched",
+   "sha256": "8b9819bd5a6df0d33f256ecc63944f89f03c22bcb117c757e80ff1578bfb118c",
+   "in_sources": true
+  },
+  {
+   "name": "README.md",
+   "url": "https://huggingface.co/ilsp/Llama-Krikri-8B-Instruct/resolve/5b6f2625e9b329ec70ab8cb6cbea7a06629b431f/README.md",
+   "fetched_at": "2026-12-15T00:59:42Z",
+   "status": "fetched, read",
+   "sha256": "34cfdf20b5437e91950ec2ce0ec9c3f4843cdf42d5480ea6411d94d423b3ad4d",
+   "in_sources": true
+  },
+  {
+   "name": "base_model__ilsp__Llama-Krikri-8B-Base.json",
+   "url": "https://huggingface.co/api/models/ilsp/Llama-Krikri-8B-Base",
+   "fetched_at": "2026-12-15T01:00:46Z",
+   "status": "fetched",
+   "sha256": "2a15f454a4011f8098701cfc5df7fa78781f82e472b5a65cc2ab0f59a7a896c7",
+   "in_sources": true
+  },
+  {
+   "name": "arxiv-2502.01534.txt",
+   "url": "https://arxiv.org/abs/2502.01534",
+   "status": "does not name the model",
+   "sha256_of_pdf": "f1204432f553296541ad2bd97b2f557b40c5235e2adc2d13810e618ffb2116c3",
+   "fetched_at": "2026-12-15T01:00:47Z",
+   "in_sources": false
+  },
+  {
+   "name": "arxiv-2505.13772.txt",
+   "url": "https://arxiv.org/abs/2505.13772",
+   "status": "names the model",
+   "sha256_of_pdf": "91bbf2ed1fb2aab6b4116e63bc3d380409dc4f3315997111e7fc915c9c47b1d0",
+   "fetched_at": "2026-12-15T01:00:49Z",
+   "in_sources": true
+  },
+  {
+   "name": "registry_manifest.json",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
+   "fetched_at": "2026-12-15T00:51:27Z",
+   "status": "fetched",
+   "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
+   "in_sources": true
+  },
+  {
+   "name": "registry_canonical_models.parquet",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
+   "fetched_at": "2026-12-15T00:51:28Z",
+   "status": "fetched",
+   "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
+   "in_sources": false
+  }
+ ],
+ "fields": {
+  "identity.model_id": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.revision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "sha",
+   "url": "https://huggingface.co/api/models/ilsp/Llama-Krikri-8B-Instruct"
+  },
+  "identity.developed_by": {
+   "filled_by": "looked up",
+   "document": "registry_canonical_models.parquet",
+   "key": "org_id",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet"
+  },
+  "identity.model_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/ilsp/Llama-Krikri-8B-Instruct"
+  },
+  "identity.license": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "cardData.license",
+   "url": "https://huggingface.co/api/models/ilsp/Llama-Krikri-8B-Instruct"
+  },
+  "identity.release_date": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "createdAt",
+   "url": "https://huggingface.co/api/models/ilsp/Llama-Krikri-8B-Instruct"
+  },
+  "lineage.base_models": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags (base_model:<relationship>:<id>)",
+   "url": "https://huggingface.co/api/models/ilsp/Llama-Krikri-8B-Instruct"
+  },
+  "lineage.successors": {
+   "filled_by": null,
+   "reason": "the metadata of the README names no successor"
+  },
+  "specifications.architecture_type": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "no expert count in the configuration",
+   "url": "https://huggingface.co/ilsp/Llama-Krikri-8B-Instruct/resolve/5b6f2625e9b329ec70ab8cb6cbea7a06629b431f/config.json"
+  },
+  "specifications.architecture_family": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config.model_type",
+   "url": "https://huggingface.co/api/models/ilsp/Llama-Krikri-8B-Instruct"
+  },
+  "specifications.num_parameters": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.total",
+   "url": "https://huggingface.co/api/models/ilsp/Llama-Krikri-8B-Instruct"
+  },
+  "specifications.context_length": {
+   "filled_by": "copied",
+   "document": "config.json",
+   "key": "max_position_embeddings",
+   "url": "https://huggingface.co/ilsp/Llama-Krikri-8B-Instruct/resolve/5b6f2625e9b329ec70ab8cb6cbea7a06629b431f/config.json"
+  },
+  "specifications.precision": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "safetensors.parameters",
+   "url": "https://huggingface.co/api/models/ilsp/Llama-Krikri-8B-Instruct"
+  },
+  "specifications.languages": {
+   "filled_by": "copied and read",
+   "document": "hub_record.json",
+   "key": "cardData.language",
+   "passages": [
+    {
+     "from": 27,
+     "to": 28,
+     "line_from": 60,
+     "line_to": 61,
+     "section": [
+      "Model Information",
+      "Instruct Model"
+     ],
+     "quote": "- Enhanced chat capabilities and instruction-following in both Greek and English.\n- Document translation from Greek to English, French, German, Italian, Portuguese, Spanish and vice versa.",
+     "about": "model",
+     "value": [
+      "el",
+      "en",
+      "fr",
+      "de",
+      "it",
+      "pt",
+      "es"
+     ],
+     "url": "https://huggingface.co/ilsp/Llama-Krikri-8B-Instruct/blob/5b6f2625e9b329ec70ab8cb6cbea7a06629b431f/README.md?code=true#L60-L61"
+    }
+   ],
+   "metadata_codes": [
+    "el",
+    "en"
+   ],
+   "url": "https://huggingface.co/api/models/ilsp/Llama-Krikri-8B-Instruct"
+  },
+  "specifications.library": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "library_name",
+   "url": "https://huggingface.co/api/models/ilsp/Llama-Krikri-8B-Instruct"
+  },
+  "specifications.custom_code": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "tags",
+   "url": "https://huggingface.co/api/models/ilsp/Llama-Krikri-8B-Instruct"
+  },
+  "specifications.conversational": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "url": "https://huggingface.co/api/models/ilsp/Llama-Krikri-8B-Instruct"
+  },
+  "specifications.input_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag, tags, chat template, config.json",
+   "found_in": {
+    "text": [
+     "task text-generation"
+    ]
+   },
+   "url": "https://huggingface.co/api/models/ilsp/Llama-Krikri-8B-Instruct"
+  },
+  "specifications.output_modalities": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "pipeline_tag",
+   "url": "https://huggingface.co/api/models/ilsp/Llama-Krikri-8B-Instruct"
+  },
+  "specifications.reasoning_mode": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "switch": [],
+   "marks": [],
+   "url": "https://huggingface.co/api/models/ilsp/Llama-Krikri-8B-Instruct"
+  },
+  "specifications.tool_use": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "config (chat template)",
+   "tools_as_a_variable": true,
+   "tools_as_a_field_of_a_message": false,
+   "url": "https://huggingface.co/api/models/ilsp/Llama-Krikri-8B-Instruct"
+  },
+  "training_context.training_data": {
+   "filled_by": null,
+   "reason": "the metadata of the README declares no dataset"
+  },
+  "training_context.training_data_size": {
+   "filled_by": null,
+   "reason": "the README states several values for this model, and no rule picks one ({\"unit\": \"examples\", \"value\": 279948}, {\"unit\": \"examples\", \"value\": 358460}, {\"unit\": \"examples\", \"value\": 371379}, {\"unit\": \"examples\", \"value\": 485567}, {\"unit\": \"examples\", \"value\": 638408}, {\"unit\": \"examples\", \"value\": 856946}). What it states about a base model does not count. 3 answers of the reading model failed a check (see refused)",
+   "passages": [
+    {
+     "from": 38,
+     "to": 38,
+     "line_from": 73,
+     "line_to": 73,
+     "section": [
+      "Model Information",
+      "Post-training Methodology"
+     ],
+     "quote": "- **Stage 1**: **856,946** instruction-response pairs (371,379 Greek + 485,567 English)",
+     "words": "856,946",
+     "about": "model",
+     "value": {
+      "value": 856946,
+      "unit": "examples"
+     },
+     "url": "https://huggingface.co/ilsp/Llama-Krikri-8B-Instruct/blob/5b6f2625e9b329ec70ab8cb6cbea7a06629b431f/README.md?code=true#L73-L73"
+    },
+    {
+     "from": 38,
+     "to": 38,
+     "line_from": 73,
+     "line_to": 73,
+     "section": [
+      "Model Information",
+      "Post-training Methodology"
+     ],
+     "quote": "- **Stage 1**: **856,946** instruction-response pairs (371,379 Greek + 485,567 English)",
+     "words": "371,379",
+     "about": "model",
+     "value": {
+      "value": 371379,
+      "unit": "examples"
+     },
+     "url": "https://huggingface.co/ilsp/Llama-Krikri-8B-Instruct/blob/5b6f2625e9b329ec70ab8cb6cbea7a06629b431f/README.md?code=true#L73-L73"
+    },
+    {
+     "from": 38,
+     "to": 38,
+     "line_from": 73,
+     "line_to": 73,
+     "section": [
+      "Model Information",
+      "Post-training Methodology"
+     ],
+     "quote": "- **Stage 1**: **856,946** instruction-response pairs (371,379 Greek + 485,567 English)",
+     "words": "485,567",
+     "about": "model",
+     "value": {
+      "value": 485567,
+      "unit": "examples"
+     },
+     "url": "https://huggingface.co/ilsp/Llama-Krikri-8B-Instruct/blob/5b6f2625e9b329ec70ab8cb6cbea7a06629b431f/README.md?code=true#L73-L73"
+    },
+    {
+     "from": 39,
+     "to": 39,
+     "line_from": 74,
+     "line_to": 74,
+     "section": [
+      "Model Information",
+      "Post-training Methodology"
+     ],
+     "quote": "- **Stage 2**: **638,408** instruction-response pairs (279,948 Greek + 358,460 English)",
+     "words": "638,408",
+     "about": "model",
+     "value": {
+      "value": 638408,
+      "unit": "examples"
+     },
+     "url": "https://huggingface.co/ilsp/Llama-Krikri-8B-Instruct/blob/5b6f2625e9b329ec70ab8cb6cbea7a06629b431f/README.md?code=true#L74-L74"
+    },
+    {
+     "from": 39,
+     "to": 39,
+     "line_from": 74,
+     "line_to": 74,
+     "section": [
+      "Model Information",
+      "Post-training Methodology"
+     ],
+     "quote": "- **Stage 2**: **638,408** instruction-response pairs (279,948 Greek + 358,460 English)",
+     "words": "279,948",
+     "about": "model",
+     "value": {
+      "value": 279948,
+      "unit": "examples"
+     },
+     "url": "https://huggingface.co/ilsp/Llama-Krikri-8B-Instruct/blob/5b6f2625e9b329ec70ab8cb6cbea7a06629b431f/README.md?code=true#L74-L74"
+    },
+    {
+     "from": 39,
+     "to": 39,
+     "line_from": 74,
+     "line_to": 74,
+     "section": [
+      "Model Information",
+      "Post-training Methodology"
+     ],
+     "quote": "- **Stage 2**: **638,408** instruction-response pairs (279,948 Greek + 358,460 English)",
+     "words": "358,460",
+     "about": "model",
+     "value": {
+      "value": 358460,
+      "unit": "examples"
+     },
+     "url": "https://huggingface.co/ilsp/Llama-Krikri-8B-Instruct/blob/5b6f2625e9b329ec70ab8cb6cbea7a06629b431f/README.md?code=true#L74-L74"
+    }
+   ],
+   "about_a_base_model": [
+    {
+     "from": 14,
+     "to": 14,
+     "line_from": 40,
+     "line_to": 40,
+     "section": [
+      "Model Information",
+      "Base Model"
+     ],
+     "quote": "* This corpus includes 56.7 billion monolingual Greek tokens, constructed from publicly available resources.",
+     "words": "56.7 billion",
+     "about": "base",
+     "value": {
+      "value": 56700000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/ilsp/Llama-Krikri-8B-Instruct/blob/5b6f2625e9b329ec70ab8cb6cbea7a06629b431f/README.md?code=true#L40-L40"
+    },
+    {
+     "from": 15,
+     "to": 15,
+     "line_from": 41,
+     "line_to": 41,
+     "section": [
+      "Model Information",
+      "Base Model"
+     ],
+     "quote": "* Additionaly, to mitigate catastrophic forgetting and ensure that the model has bilingual capabilities, we use additional sub-corpora with monolingual English texts (21 billion tokens) and Greek-English parallel data (5.5 billion tokens).",
+     "words": "21 billion",
+     "about": "base",
+     "value": {
+      "value": 21000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/ilsp/Llama-Krikri-8B-Instruct/blob/5b6f2625e9b329ec70ab8cb6cbea7a06629b431f/README.md?code=true#L41-L41"
+    },
+    {
+     "from": 15,
+     "to": 15,
+     "line_from": 41,
+     "line_to": 41,
+     "section": [
+      "Model Information",
+      "Base Model"
+     ],
+     "quote": "* Additionaly, to mitigate catastrophic forgetting and ensure that the model has bilingual capabilities, we use additional sub-corpora with monolingual English texts (21 billion tokens) and Greek-English parallel data (5.5 billion tokens).",
+     "words": "5.5 billion",
+     "about": "base",
+     "value": {
+      "value": 5500000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/ilsp/Llama-Krikri-8B-Instruct/blob/5b6f2625e9b329ec70ab8cb6cbea7a06629b431f/README.md?code=true#L41-L41"
+    },
+    {
+     "from": 16,
+     "to": 16,
+     "line_from": 42,
+     "line_to": 42,
+     "section": [
+      "Model Information",
+      "Base Model"
+     ],
+     "quote": "* The training corpus also contains 7.8 billion math and code tokens.",
+     "words": "7.8 billion",
+     "about": "base",
+     "value": {
+      "value": 7800000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/ilsp/Llama-Krikri-8B-Instruct/blob/5b6f2625e9b329ec70ab8cb6cbea7a06629b431f/README.md?code=true#L42-L42"
+    },
+    {
+     "from": 24,
+     "to": 24,
+     "line_from": 55,
+     "line_to": 55,
+     "section": [
+      "Model Information",
+      "Base Model"
+     ],
+     "quote": "Chosen subsets of the 91 billion corpus were upsampled resulting in a size of **110 billion tokens**.",
+     "words": "91 billion",
+     "about": "base",
+     "value": {
+      "value": 91000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/ilsp/Llama-Krikri-8B-Instruct/blob/5b6f2625e9b329ec70ab8cb6cbea7a06629b431f/README.md?code=true#L55-L55"
+    },
+    {
+     "from": 24,
+     "to": 24,
+     "line_from": 55,
+     "line_to": 55,
+     "section": [
+      "Model Information",
+      "Base Model"
+     ],
+     "quote": "Chosen subsets of the 91 billion corpus were upsampled resulting in a size of **110 billion tokens**.",
+     "words": "110 billion",
+     "about": "base",
+     "value": {
+      "value": 110000000000,
+      "unit": "tokens"
+     },
+     "url": "https://huggingface.co/ilsp/Llama-Krikri-8B-Instruct/blob/5b6f2625e9b329ec70ab8cb6cbea7a06629b431f/README.md?code=true#L55-L55"
+    }
+   ]
+  },
+  "training_context.data_cutoff": {
+   "filled_by": null,
+   "reason": "the README states no cutoff for this model, and the chat template of the base model ilsp/Llama-Krikri-8B-Base has the same cutoff line, so the line is not this model's own"
+  },
+  "training_context.adaptations": {
+   "filled_by": "read",
+   "document": "README.md",
+   "passages": [
+    {
+     "from": 36,
+     "to": 41,
+     "line_from": 71,
+     "line_to": 76,
+     "section": [
+      "Model Information",
+      "Post-training Methodology"
+     ],
+     "quote": "We used a multi-stage process in order to build Llama-Krikri-8B-Instruct which includes:\n- 2-stage Supervised Fine-Tuning with a combination of Greek & English instruction-response pairs (& multi-turn conversations)\n  - **Stage 1**: **856,946** instruction-response pairs (371,379 Greek + 485,567 English)\n  - **Stage 2**: **638,408** instruction-response pairs (279,948 Greek + 358,460 English)\n- Alignment with a combination of Greek & English preference triplets (Instruction - Chosen Response - Rejected Response)\n  - **Length Normalized DPO**: **92,394** preference triplets (47,132 Greek + 45,262 English)",
+     "about": "model",
+     "value": [
+      "instruction-tuned",
+      "aligned"
+     ],
+     "url": "https://huggingface.co/ilsp/Llama-Krikri-8B-Instruct/blob/5b6f2625e9b329ec70ab8cb6cbea7a06629b431f/README.md?code=true#L71-L76"
+    }
+   ],
+   "url": "https://huggingface.co/ilsp/Llama-Krikri-8B-Instruct/resolve/5b6f2625e9b329ec70ab8cb6cbea7a06629b431f/README.md"
+  },
+  "access_and_adoption.access_type": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "siblings",
+   "weight_files": 4,
+   "first": "model-00001-of-00004.safetensors",
+   "url": "https://huggingface.co/api/models/ilsp/Llama-Krikri-8B-Instruct"
+  },
+  "access_and_adoption.gated": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "gated",
+   "url": "https://huggingface.co/api/models/ilsp/Llama-Krikri-8B-Instruct"
+  },
+  "links.tech_report": {
+   "filled_by": "checked",
+   "papers": [
+    {
+     "arxiv_id": "2505.13772",
+     "url": "https://arxiv.org/abs/2505.13772",
+     "named_as": "Llama-Krikri-8B-Instruct",
+     "search": "exact name of the repository"
+    }
+   ]
+  },
+  "links.code_repository": {
+   "filled_by": null,
+   "reason": "the README gives no GitHub repository of the developers as the code for this model"
+  },
+  "record.schema_version": {
+   "filled_by": "set by the pipeline"
+  },
+  "record.retrieved_timestamp": {
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "time the Hub record was fetched",
+   "url": "https://huggingface.co/api/models/ilsp/Llama-Krikri-8B-Instruct"
+  },
+  "record.registry_revision": {
+   "filled_by": "copied",
+   "document": "registry_manifest.json",
+   "key": "seed_git_sha, first 8 characters",
+   "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
+  }
+ },
+ "refused": [
+  {
+   "field": "training_context.training_data_size",
+   "reason": "no word for the unit examples stands in the passage",
+   "answer": {
+    "field": "training_context.training_data_size",
+    "from": 41,
+    "to": 41,
+    "starts": "Length Normalized DPO: 92,394 preference",
+    "about": "model",
+    "value": {
+     "amount": "92,394",
+     "unit": "examples"
+    }
+   }
+  },
+  {
+   "field": "training_context.training_data_size",
+   "reason": "no word for the unit examples stands in the passage",
+   "answer": {
+    "field": "training_context.training_data_size",
+    "from": 41,
+    "to": 41,
+    "starts": "Length Normalized DPO: 92,394 preference",
+    "about": "model",
+    "value": {
+     "amount": "47,132",
+     "unit": "examples"
+    }
+   }
+  },
+  {
+   "field": "training_context.training_data_size",
+   "reason": "no word for the unit examples stands in the passage",
+   "answer": {
+    "field": "training_context.training_data_size",
+    "from": 41,
+    "to": 41,
+    "starts": "Length Normalized DPO: 92,394 preference",
+    "about": "model",
+    "value": {
+     "amount": "45,262",
+     "unit": "examples"
+    }
+   }
+  }
+ ]
+}

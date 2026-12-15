@@ -1,0 +1,64 @@
+{
+ "identity": {
+  "model_id": "google/medgemma-4b-it",
+  "revision": "290cda5eeccbee130f987c4ad74a59ae6f196408",
+  "developed_by": "google",
+  "model_type": "image-text-to-text",
+  "license": "health-ai-developer-foundations",
+  "release_date": "2025-05-19"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "google/medgemma-4b-pt",
+    "relationship": "finetune"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": null,
+  "architecture_family": "gemma3",
+  "num_parameters": 4300079472,
+  "context_length": null,
+  "precision": [
+   "BF16"
+  ],
+  "languages": null,
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text",
+   "image"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "auto"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": [
+   "https://github.com/google-health/medgemma"
+  ]
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:55:21Z",
+  "registry_revision": "f84e8aec"
+ }
+}

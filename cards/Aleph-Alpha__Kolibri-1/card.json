@@ -1,0 +1,68 @@
+{
+ "identity": {
+  "model_id": "Aleph-Alpha/Kolibri-1",
+  "revision": "89dc958db810bb8d6371403b129b246d88095ddb",
+  "developed_by": "AlephAlpha",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2026-10-02"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "Aleph-Alpha/Bienenelfe-1-BF16",
+    "relationship": "quantized"
+   }
+  ],
+  "successors": [
+   "Aleph-Alpha/Bienenelfe-1.1"
+  ]
+ },
+ "specifications": {
+  "architecture_type": "mixture-of-experts",
+  "architecture_family": "kolibri1",
+  "num_parameters": 78103074560,
+  "context_length": 262144,
+  "precision": [
+   "F8_E4M3"
+  ],
+  "languages": [
+   "de",
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": true,
+  "tool_use": true
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": "2026-06",
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2610.31945"
+  ],
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:51:33Z",
+  "registry_revision": "f84e8aec"
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "identity": {
+  "model_id": "speakleash/Bielik-11B-v2.3-Instruct",
+  "revision": "73f5f7fb9a79a4409d02740155a3868c1ff0d2bc",
+  "developed_by": "speakleash",
+  "model_type": "text-generation",
+  "license": "apache-2.0",
+  "release_date": "2024-08-30"
+ },
+ "lineage": {
+  "base_models": [
+   {
+    "id": "speakleash/Bielik-11B-v2",
+    "relationship": "merge"
+   },
+   {
+    "id": "speakleash/Bielik-11B-v2.0-Instruct",
+    "relationship": "merge"
+   },
+   {
+    "id": "speakleash/Bielik-11B-v2.1-Instruct",
+    "relationship": "merge"
+   },
+   {
+    "id": "speakleash/Bielik-11B-v2.2-Instruct",
+    "relationship": "merge"
+   }
+  ],
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "mistral",
+  "num_parameters": 11168796672,
+  "context_length": 32768,
+  "precision": [
+   "F16"
+  ],
+  "languages": [
+   "pl"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": true,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": false,
+  "tool_use": false
+ },
+ "training_context": {
+  "training_data": null,
+  "training_data_size": null,
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned",
+   "aligned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": [
+   "https://arxiv.org/abs/2505.02410"
+  ],
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T01:06:21Z",
+  "registry_revision": "f84e8aec"
+ }
+}

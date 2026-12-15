@@ -1,0 +1,71 @@
+{
+ "identity": {
+  "model_id": "pankajmathur/model_007_13b_v2",
+  "revision": "1de3fd06276a1e2e9145df370685ddc0a6b3bfef",
+  "developed_by": "pankajmathur",
+  "model_type": "text-generation",
+  "license": "llama2",
+  "release_date": "2023-08-12"
+ },
+ "lineage": {
+  "base_models": null,
+  "successors": null
+ },
+ "specifications": {
+  "architecture_type": "dense",
+  "architecture_family": "llama",
+  "num_parameters": 13015864320,
+  "context_length": 4096,
+  "precision": [
+   "F16"
+  ],
+  "languages": [
+   "en"
+  ],
+  "library": "transformers",
+  "custom_code": false,
+  "conversational": false,
+  "input_modalities": [
+   "text"
+  ],
+  "output_modalities": [
+   "text"
+  ],
+  "reasoning_mode": null,
+  "tool_use": null
+ },
+ "training_context": {
+  "training_data": [
+   "garage-bAInd/Open-Platypus",
+   "ehartford/dolphin",
+   "psmathur/orca_mini_v1_dataset",
+   "psmathur/WizardLM_Orca",
+   "psmathur/alpaca_orca",
+   "psmathur/dolly-v2_orca",
+   "tatsu-lab/alpaca",
+   "databricks/databricks-dolly-15k",
+   "WizardLM/WizardLM_evol_instruct_V2_196k"
+  ],
+  "training_data_size": {
+   "value": 200000,
+   "unit": "examples"
+  },
+  "data_cutoff": null,
+  "adaptations": [
+   "instruction-tuned"
+  ]
+ },
+ "access_and_adoption": {
+  "access_type": "open_weights",
+  "gated": "none"
+ },
+ "links": {
+  "tech_report": null,
+  "code_repository": null
+ },
+ "record": {
+  "schema_version": "2.1",
+  "retrieved_timestamp": "2026-12-15T00:58:17Z",
+  "registry_revision": "f84e8aec"
+ }
+}
