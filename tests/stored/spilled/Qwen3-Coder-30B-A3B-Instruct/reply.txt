@@ -1,0 +1,31 @@
+ blocks in its output. Meanwhile, specifying enable_thinking=False is no longer required." — limitation? It's a statement about capability. Hmm, "supports only non-thinking mode" is a limitation. But is it a qualification limiting use? It's a note. I'd say limitation. Hmm, borderline. It states the model does something (only non-thinking). I'd include as limitation.
+- [26]: "With transformers<4.51.0, you will encounter the following error" — usage-condition? It's a requirement about library version. Hmm, it's a condition of use — "use latest version of transformers" [25] is advice. [26] states an error occurs. I'd say usage-condition maybe. Hmm, this is about environment, not model use. I'd lean to include [25]-[26]? The field: "Sentences that limit or qualify the use of this model". "We advise you to use the latest version of transformers" — advice on setup. Hmm, it's a usage-condition (a user is told to do something). But "Advice on getting better output, such as prompt or sampling settings, is no answer" — this is not about output quality, it's a requirement. I think [25]-[26] qualifies as usage-condition. Hmm, risky either way. I'll include [25]-[26] as usage-condition? Actually [25] "We advise you to use the latest version of transformers." That's a recommendation to the user. I'll include it.
+
+- [30]: "Note: If you encounter out-of-memory (OOM) issues, consider reducing the context length to a shorter value, such as 32,768." — usage-condition/advice. It's advice on running; arguably a usage-condition. Hmm, it's advice to mitigate OOM. I'd include as usage-condition.
+
+- [40] sampling parameters — advice on getting better output, no answer.
+- [42] output length — advice, no answer.
+
+Hmm, I need to be careful. Let me decide: include [21]-[22] as limitation, [25]-[26] as usage-condition, [30] as usage-condition.
+
+Actually [21]-[22] is a NOTE about mode; "supports only non-thinking mode" limits the model. I'll include.
+
+Now the JSON lines.
+
+For [21]-[22] range: starts = first five words of [21]: "**NOTE: This model supports only" — first five words: "**NOTE:", "This", "model", "supports", "only" → "**NOTE: This model supports only". Good.
+
+[25]-[26]: first five words of [25]: "We advise you to use" → "We advise you to use".
+
+[30]: "**Note: If you encounter out-of-memory" → first five words: "**Note:", "If", "you", "encounter", "out-of-memory" → "**Note: If you encounter out-of-memory".
+
+[23] for code repository: first five words: "For more details, including benchmark" → "For more details, including benchmark".
+
+Value for code repository: "https://github.com/QwenLM/Qwen3-Coder".
+
+Order of lines: fields in order given.{"request": "71212b74"}
+{"field": "training_context.adaptations", "from": 14, "to": 14, "starts": "- Training Stage: Pretraining &", "about": "model", "value": []}
+{"field": "links.code_repository", "from": 23, "to": 23, "starts": "For more details, including benchmark", "about": "model", "value": "https://github.com/QwenLM/Qwen3-Coder"}
+{"field": "risks.documented_qualifications", "from": 21, "to": 22, "starts": "**NOTE: This model supports only", "about": "model", "value": "limitation"}
+{"field": "risks.documented_qualifications", "from": 25, "to": 26, "starts": "We advise you to use", "about": "model", "value": "usage-condition"}
+{"field": "risks.documented_qualifications", "from": 30, "to": 30, "starts": "**Note: If you encounter out-of-memory", "about": "model", "value": "usage-condition"}
+{"done": true}

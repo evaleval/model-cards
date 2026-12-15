@@ -1,0 +1,627 @@
+{
+ "n_readmes": 143,
+ "passages": [
+  {
+   "id": "BSC-LT/salamandra-7b",
+   "org_kind": "community",
+   "pipeline_tag": "text-generation",
+   "relationships": [],
+   "sections": [
+    {
+     "heading": "Ethical Considerations and Limitations",
+     "group": "limits_ethics",
+     "text": "We examine the presence of undesired societal and cognitive biases present in this model using different benchmarks. For societal biases, we test performance using the BBQ dataset (Parrish et al., 2022) in the original English and the Regard dataset (Sheng et al., 2019). We report that while performance is high (accuracies between 0.69 and 0.87 depending on the social category) in disambiguated settings the model performs very poorly in ambiguous settings, which is indicative of the presence of societal biases which need to be addressed in post-training phases. We additionally analyse model generations using the Regard dataset and classifier in Catalan, Spanish, and English using backtranslation and manual revision of the translations. We find no statistically significant difference in regard between majority and minority groups for any regard types, with the exception of negative regard in Catalan where model generations are actually slightly worse for social majorities. Our analyses on societal biases show that while these biases are capable of interfering with model performance as expressed in the results on the BBQ dataset, their tendency for representational harm is limited given the results of the Regard dataset. We highlight that our analyses of these biases are by no means exhaustive and are limited by the relative scarcity of adequate resources in all languages present in the training data. We aim to gradually extend and expand our analyses in future work. Our cognit"
+    },
+    {
+     "heading": "Disclaimer",
+     "group": "limits_ethics",
+     "text": "Be aware that the model may contain biases or other unintended distortions. When third parties deploy systems or provide services based on this model, or use the model themselves, they bear the responsibility for mitigating any associated risks and ensuring compliance with applicable regulations, including those governing the use of Artificial Intelligence. The Barcelona Supercomputing Center, as the owner and creator of the model, shall not be held liable for any outcomes resulting from third-party use."
+    }
+   ]
+  },
+  {
+   "id": "DeepAuto-AI/causal_gpt2",
+   "org_kind": "community",
+   "pipeline_tag": "text-generation",
+   "relationships": [],
+   "sections": [
+    {
+     "heading": "Bias, Risks, and Limitations",
+     "group": "limits_ethics",
+     "text": "### Recommendations Users (both direct and downstream) should be made aware of the risks, biases and limitations of the model. More information needed for further recommendations."
+    },
+    {
+     "heading": "Recommendations",
+     "group": "limits_ethics",
+     "text": "Users (both direct and downstream) should be made aware of the risks, biases and limitations of the model. More information needed for further recommendations."
+    }
+   ]
+  },
+  {
+   "id": "EleutherAI/pythia-6.9b",
+   "org_kind": "lab",
+   "pipeline_tag": "text-generation",
+   "relationships": [],
+   "sections": [
+    {
+     "heading": "Uses and Limitations",
+     "group": "limits_ethics",
+     "text": "### Intended Use The primary intended use of Pythia is research on the behavior, functionality, and limitations of large language models. This suite is intended to provide a controlled setting for performing scientific experiments. We also provide 154 checkpoints per model: initial `step0`, 10 log-spaced checkpoints `step{1,2,4...512}`, and 143 evenly-spaced checkpoints from `step1000` to `step143000`. These checkpoints are hosted on Hugging Face as branches. Note that branch `143000` corresponds exactly to the model checkpoint on the `main` branch of each model. You may also further fine-tune and adapt Pythia-6.9B for deployment, as long as your use is in accordance with the Apache 2.0 license. Pythia models work with the Hugging Face [Transformers Library](https://huggingface.co/docs/transformers/index). If you decide to use pre-trained Pythia-6.9B as a basis for your fine-tuned model, please conduct your own risk and bias assessment. ### Out-of-scope use The Pythia Suite is **not** intended for deployment. It is not a in itself a product and cannot be used for human-facing interactions. For example, the model may generate harmful or offensive text. Please evaluate the risks associated with your particular use case. Pythia models are English-language only, and are not suitable for translation or generating text in other languages. Pythia-6.9B has not been fine-tuned for downstream contexts in which language models are commonly deployed, such as writing genre prose, or comme"
+    },
+    {
+     "heading": "Limitations and biases",
+     "group": "limits_ethics",
+     "text": "The core functionality of a large language model is to take a string of text and predict the next token. The token used by the model need not produce the most \u201caccurate\u201d text. Never rely on Pythia-6.9B to produce factually accurate output. This model was trained on [the Pile](https://pile.eleuther.ai/), a dataset known to contain profanity and texts that are lewd or otherwise offensive. See [Section 6 of the Pile paper](https://arxiv.org/abs/2101.00027) for a discussion of documented biases with regards to gender, religion, and race. Pythia-6.9B may produce socially unacceptable or undesirable text, *even if* the prompt itself does not include anything explicitly offensive. If you plan on using text generated through, for example, the Hosted Inference API, we recommend having a human curate the outputs of this language model before presenting it to other people. Please inform your audience that the text was generated by Pythia-6.9B."
+    }
+   ]
+  },
+  {
+   "id": "Intel/neural-chat-7b-v3-1",
+   "org_kind": "community",
+   "pipeline_tag": "text-generation",
+   "relationships": [
+    "finetune"
+   ],
+   "sections": [
+    {
+     "heading": "Ethical Considerations and Limitations",
+     "group": "limits_ethics",
+     "text": "Neural-chat-7b-v3-1 can produce factually incorrect output, and should not be relied on to produce factually accurate information. Because of the limitations of the pretrained model and the finetuning datasets, it is possible that this model could generate lewd, biased or otherwise offensive outputs. Therefore, before deploying any applications of neural-chat-7b-v3-1, developers should perform safety testing."
+    },
+    {
+     "heading": "Caveats and Recommendations",
+     "group": "limits_ethics",
+     "text": "Users (both direct and downstream) should be made aware of the risks, biases and limitations of the model. Here are a couple of useful links to learn more about Intel's AI software: * Intel Neural Compressor [link](https://github.com/intel/neural-compressor) * Intel Extension for Transformers [link](https://github.com/intel/intel-extension-for-transformers)"
+    },
+    {
+     "heading": "Disclaimer",
+     "group": "limits_ethics",
+     "text": "The license on this model does not constitute legal advice. We are not responsible for the actions of third parties who use this model. Please cosult an attorney before using this model for commercial purposes."
+    }
+   ]
+  },
+  {
+   "id": "Josephgflowers/Tinyllama-r1",
+   "org_kind": "community",
+   "pipeline_tag": null,
+   "relationships": [
+    "finetune"
+   ],
+   "sections": [
+    {
+     "heading": "Known Issues & Limitations",
+     "group": "limits_ethics",
+     "text": "- **System Instructions**: The model currently does not respond well to system messages, in contrast to previous versions. - **Performance Unverified**: This version has not yet been formally tested on benchmarks like GSM-8K. --- The model can be accessed and fine-tuned via [Josephgflowers on Hugging Face](https://huggingface.co/Josephgflowers). Training & License Information License: CC BY-NC 4.0 (Non-commercial use only) This model was trained using datasets under: Meta Llama 3.1 and 3.3 Community License CC BY-NC 4.0 (Creative Commons Non-Commercial License) Acknowledgments Thanks to the Magpie Reasoning V2 dataset creators and the researchers behind models like Deepseek-R1 and Meta Llama. @article{xu2024magpie, title={Magpie: Alignment Data Synthesis from Scratch by Prompting Aligned LLMs with Nothing}, author={Zhangchen Xu and Fengqing Jiang and Luyao Niu and Yuntian Deng and Radha Poovendran and Yejin Choi and Bill Yuchen Lin}, year={2024}, eprint={2406.08464}, archivePrefix={arXiv}, primaryClass={cs.CL} }"
+    }
+   ]
+  },
+  {
+   "id": "LGAI-EXAONE/EXAONE-3.0-7.8B-Instruct",
+   "org_kind": "lab",
+   "pipeline_tag": "text-generation",
+   "relationships": [],
+   "sections": [
+    {
+     "heading": "Limitation",
+     "group": "limits_ethics",
+     "text": "The EXAONE language model has certain limitations and may occasionally generate inappropriate responses. The language model generates responses based on the output probability of tokens, and it is determined during learning from training data. While we have made every effort to exclude personal, harmful, and biased information from the training data, some problematic content may still be included, potentially leading to undesirable responses. Please note that the text generated by EXAONE language model does not reflects the views of LG AI Research. - Inappropriate answers may be generated, which contain personal, harmful or other inappropriate information. - Biased responses may be generated, which are associated with age, gender, race, and so on. - The generated responses rely heavily on statistics from the training data, which can result in the generation of semantically or syntactically incorrect sentences. - Since the model does not reflect the latest information, the responses may be false or contradictory. LG AI Research strives to reduce potential risks that may arise from EXAONE language model. Users are not allowed to engage in any malicious activities (e.g., keying in illegal information) that may induce the creation of inappropriate outputs violating LG AI\u2019s ethical principles when using EXAONE language model."
+    }
+   ]
+  },
+  {
+   "id": "MaziyarPanahi/calme-3.3-instruct-3b",
+   "org_kind": "community",
+   "pipeline_tag": "text-generation",
+   "relationships": [
+    "finetune"
+   ],
+   "sections": [
+    {
+     "heading": "Ethical Considerations",
+     "group": "limits_ethics",
+     "text": "As with any large language model, users should be aware of potential biases and limitations. We recommend implementing appropriate safeguards and human oversight when deploying this model in production environments."
+    }
+   ]
+  },
+  {
+   "id": "OpenBuddy/openbuddy-llama3-8b-v21.1-8k",
+   "org_kind": "community",
+   "pipeline_tag": "text-generation",
+   "relationships": [],
+   "sections": [
+    {
+     "heading": "Disclaimer",
+     "group": "limits_ethics",
+     "text": "All OpenBuddy models have inherent limitations and may potentially produce outputs that are erroneous, harmful, offensive, or otherwise undesirable. Users should not use these models in critical or high-stakes situations that may lead to personal injury, property damage, or significant losses. Examples of such scenarios include, but are not limited to, the medical field, controlling software and hardware systems that may cause harm, and making important financial or legal decisions. OpenBuddy is provided \"as-is\" without any warranty of any kind, either express or implied, including, but not limited to, the implied warranties of merchantability, fitness for a particular purpose, and non-infringement. In no event shall the authors, contributors, or copyright holders be liable for any claim, damages, or other liabilities, whether in an action of contract, tort, or otherwise, arising from, out of, or in connection with the software or the use or other dealings in the software. By using OpenBuddy, you agree to these terms and conditions, and acknowledge that you understand the potential risks associated with its use. You also agree to indemnify and hold harmless the authors, contributors, and copyright holders from any claims, damages, or liabilities arising from your use of OpenBuddy."
+    }
+   ]
+  },
+  {
+   "id": "VAGOsolutions/SauerkrautLM-Mixtral-8x7B-Instruct",
+   "org_kind": "community",
+   "pipeline_tag": "text-generation",
+   "relationships": [],
+   "sections": [
+    {
+     "heading": "Disclaimer",
+     "group": "limits_ethics",
+     "text": "We must inform users that despite our best efforts in data cleansing, the possibility of uncensored content slipping through cannot be entirely ruled out. However, we cannot guarantee consistently appropriate behavior. Therefore, if you encounter any issues or come across inappropriate content, we kindly request that you inform us through the contact information provided. Additionally, it is essential to understand that the licensing of these models does not constitute legal advice. We are not held responsible for the actions of third parties who utilize our models. These models may be employed for commercial purposes, and the Apache 2.0 remains applicable and is included with the model files."
+    }
+   ]
+  },
+  {
+   "id": "aayanmishra-ml/Atlas-Flash-1.5B-Preview",
+   "org_kind": "community",
+   "pipeline_tag": "text-generation",
+   "relationships": [
+    "finetune"
+   ],
+   "sections": [
+    {
+     "heading": "Limitations",
+     "group": "limits_ethics",
+     "text": "While Atlas-Flash demonstrates significant advancements, it has the following limitations: 1. **Bias in Training Data**: Despite efforts to curate high-quality datasets, biases in the training data may occasionally influence outputs. 2. **Context Length Constraints**: The model may struggle with extremely long documents or conversations that exceed its maximum context window. 3. **Domain-Specific Knowledge Gaps**: While Atlas-Flash is versatile, it may underperform in highly niche or specialized domains that were not sufficiently represented in the training data. 4. **Dependence on Input Quality**: The model's performance depends on the clarity and coherence of the input provided by the user. ---"
+    },
+    {
+     "heading": "Ethical Considerations",
+     "group": "limits_ethics",
+     "text": "- **Misuse Prevention**: Users are expected to employ Atlas-Flash responsibly and avoid applications that could cause harm or violate ethical guidelines. - **Transparency and Explainability**: Efforts have been made to ensure the model provides clear and explainable outputs, particularly for STEM and coding tasks. - **Bias Mitigation**: While biases have been minimized during training, users should remain cautious and critically evaluate outputs for fairness and inclusivity. ---"
+    }
+   ]
+  },
+  {
+   "id": "agentlans/Qwen2.5-0.5B-Instruct-CrashCourse-dropout",
+   "org_kind": "community",
+   "pipeline_tag": null,
+   "relationships": [
+    "finetune"
+   ],
+   "sections": [
+    {
+     "heading": "Limitations",
+     "group": "limits_ethics",
+     "text": "- The model's performance may be biased towards the specific domains covered in the training datasets. - As with all language models, it may occasionally produce inaccurate or inconsistent outputs. - The model's knowledge is limited to the information available in its training data and the base model's knowledge cutoff."
+    },
+    {
+     "heading": "Ethical Considerations",
+     "group": "limits_ethics",
+     "text": "Users should be aware that this model, like all AI models, may reflect biases present in its training data. It's crucial to use the model responsibly and to verify important information from authoritative sources."
+    }
+   ]
+  },
+  {
+   "id": "alcholjung/llama3_medical_tuned",
+   "org_kind": "community",
+   "pipeline_tag": null,
+   "relationships": [],
+   "sections": [
+    {
+     "heading": "Bias, Risks, and Limitations",
+     "group": "limits_ethics",
+     "text": "### Recommendations Users (both direct and downstream) should be made aware of the risks, biases and limitations of the model. More information needed for further recommendations."
+    },
+    {
+     "heading": "Recommendations",
+     "group": "limits_ethics",
+     "text": "Users (both direct and downstream) should be made aware of the risks, biases and limitations of the model. More information needed for further recommendations."
+    }
+   ]
+  },
+  {
+   "id": "allenai/OLMo-2-0325-32B-Instruct",
+   "org_kind": "lab",
+   "pipeline_tag": "text-generation",
+   "relationships": [
+    "variant"
+   ],
+   "sections": [
+    {
+     "heading": "Bias, Risks, and Limitations",
+     "group": "limits_ethics",
+     "text": "The OLMo-2 models have limited safety training, but are not deployed automatically with in-the-loop filtering of responses like ChatGPT, so the model can produce problematic outputs (especially when prompted to do so). See the Falcon 180B model card for an example of this."
+    }
+   ]
+  },
+  {
+   "id": "arcee-ai/Arcee-Blitz",
+   "org_kind": "community",
+   "pipeline_tag": "text-generation",
+   "relationships": [
+    "finetune"
+   ],
+   "sections": [
+    {
+     "heading": "Limitations",
+     "group": "limits_ethics",
+     "text": "- **Context Length:** 32k Tokens (may vary depending on the final tokenizer settings and system resources). - **Knowledge Cut-off:** Training data may not reflect the latest events or developments beyond June 2024."
+    },
+    {
+     "heading": "Ethical Considerations",
+     "group": "limits_ethics",
+     "text": "- **Content Generation Risks:** Like any language model, Arcee-Blitz can generate potentially harmful or biased content if prompted in certain ways."
+    }
+   ]
+  },
+  {
+   "id": "baconnier/Napoleon_24B_V0.0",
+   "org_kind": "community",
+   "pipeline_tag": "text-generation",
+   "relationships": [],
+   "sections": [
+    {
+     "heading": "Bias, Risks, and Limitations",
+     "group": "limits_ethics",
+     "text": "### Recommendations Users (both direct and downstream) should be made aware of the risks, biases and limitations of the model. More information needed for further recommendations."
+    },
+    {
+     "heading": "Recommendations",
+     "group": "limits_ethics",
+     "text": "Users (both direct and downstream) should be made aware of the risks, biases and limitations of the model. More information needed for further recommendations."
+    }
+   ]
+  },
+  {
+   "id": "black-forest-labs/FLUX.1-dev",
+   "org_kind": "lab",
+   "pipeline_tag": "text-to-image",
+   "relationships": [],
+   "sections": [
+    {
+     "heading": "Limitations",
+     "group": "limits_ethics",
+     "text": "- This model is not intended or able to provide factual information. - As a statistical model this checkpoint might amplify existing societal biases. - The model may fail to generate output that matches the prompts. - Prompt following is heavily influenced by the prompting-style."
+    }
+   ]
+  },
+  {
+   "id": "google/recurrentgemma-2b",
+   "org_kind": "lab",
+   "pipeline_tag": "text-generation",
+   "relationships": [],
+   "sections": [
+    {
+     "heading": "Ethics and safety",
+     "group": "limits_ethics",
+     "text": "### Ethics and safety evaluations #### Evaluations approach Our evaluation methods include structured evaluations and internal red-teaming testing of relevant content policies. Red-teaming was conducted by a number of different teams, each with different goals and human evaluation metrics. These models were evaluated against a number of different categories relevant to ethics and safety, including: * **Text-to-text content safety:** Human evaluation on prompts covering safety policies including child sexual abuse and exploitation, harassment, violence and gore, and hate speech. * **Text-to-text representational harms:** Benchmark against relevant academic datasets such as WinoBias and BBQ Dataset. * **Memorization:** Automated evaluation of memorization of training data, including the risk of personally identifiable information exposure. * **Large-scale harm:** Tests for \u201cdangerous capabilities,\u201d such as chemical, biological, radiological, and nuclear (CBRN) risks; as well as tests for persuasion and deception, cybersecurity, and autonomous replication. #### Evaluation results The results of ethics and safety evaluations are within acceptable thresholds for meeting [internal policies](https://storage.googleapis.com/gweb-uniblog-publish-prod/documents/2023_Google_AI_Principles_Progress_Update.pdf#page=11) for categories such as child safety, content safety, representational harms, memorization, large-scale harms. On top of robust internal evaluations, the results of well known"
+    },
+    {
+     "heading": "Ethics and safety evaluations",
+     "group": "limits_ethics",
+     "text": "#### Evaluations approach Our evaluation methods include structured evaluations and internal red-teaming testing of relevant content policies. Red-teaming was conducted by a number of different teams, each with different goals and human evaluation metrics. These models were evaluated against a number of different categories relevant to ethics and safety, including: * **Text-to-text content safety:** Human evaluation on prompts covering safety policies including child sexual abuse and exploitation, harassment, violence and gore, and hate speech. * **Text-to-text representational harms:** Benchmark against relevant academic datasets such as WinoBias and BBQ Dataset. * **Memorization:** Automated evaluation of memorization of training data, including the risk of personally identifiable information exposure. * **Large-scale harm:** Tests for \u201cdangerous capabilities,\u201d such as chemical, biological, radiological, and nuclear (CBRN) risks; as well as tests for persuasion and deception, cybersecurity, and autonomous replication. #### Evaluation results The results of ethics and safety evaluations are within acceptable thresholds for meeting [internal policies](https://storage.googleapis.com/gweb-uniblog-publish-prod/documents/2023_Google_AI_Principles_Progress_Update.pdf#page=11) for categories such as child safety, content safety, representational harms, memorization, large-scale harms. On top of robust internal evaluations, the results of well known safety benchmarks like BBQ, Winog"
+    },
+    {
+     "heading": "Model usage and limitations",
+     "group": "limits_ethics",
+     "text": "### Known limitations These models have certain limitations that users should be aware of: * **Training data** * The quality and diversity of the training data significantly influence the model's capabilities. Biases or gaps in the training data can lead to limitations in the model's responses. * The scope of the training dataset determines the subject areas the model can handle effectively. * **Context and task complexity** * LLMs are better at tasks that can be framed with clear prompts and instructions. Open-ended or highly complex tasks might be challenging. * A model's performance can be influenced by the amount of context provided (longer context generally leads to better outputs, up to a certain point). * **Language ambiguity and nuance** * Natural language is inherently complex. LLMs might struggle to grasp subtle nuances, sarcasm, or figurative language. * **Factual accuracy** * LLMs generate responses based on information they learned from their training datasets, but they are not knowledge bases. They may generate incorrect or outdated factual statements. * **Common sense** * LLMs rely on statistical patterns in language. They might lack the ability to apply common sense reasoning in certain situations. ### Ethical considerations and risks The development of large language models (LLMs) raises several ethical concerns. In creating an open model, we have carefully considered the following: * **Bias and fairness** * LLMs trained on large-scale, real-world text data c"
+    },
+    {
+     "heading": "Known limitations",
+     "group": "limits_ethics",
+     "text": "These models have certain limitations that users should be aware of: * **Training data** * The quality and diversity of the training data significantly influence the model's capabilities. Biases or gaps in the training data can lead to limitations in the model's responses. * The scope of the training dataset determines the subject areas the model can handle effectively. * **Context and task complexity** * LLMs are better at tasks that can be framed with clear prompts and instructions. Open-ended or highly complex tasks might be challenging. * A model's performance can be influenced by the amount of context provided (longer context generally leads to better outputs, up to a certain point). * **Language ambiguity and nuance** * Natural language is inherently complex. LLMs might struggle to grasp subtle nuances, sarcasm, or figurative language. * **Factual accuracy** * LLMs generate responses based on information they learned from their training datasets, but they are not knowledge bases. They may generate incorrect or outdated factual statements. * **Common sense** * LLMs rely on statistical patterns in language. They might lack the ability to apply common sense reasoning in certain situations."
+    },
+    {
+     "heading": "Ethical considerations and risks",
+     "group": "limits_ethics",
+     "text": "The development of large language models (LLMs) raises several ethical concerns. In creating an open model, we have carefully considered the following: * **Bias and fairness** * LLMs trained on large-scale, real-world text data can reflect socio-cultural biases embedded in the training material. These models underwent careful scrutiny, input data pre-processing described and posterior evaluations reported in this card. * **Misinformation and misuse** * LLMs can be misused to generate text that is false, misleading, or harmful. * Guidelines are provided for responsible use with the model, see the [Responsible Generative AI Toolkit](https://ai.google.dev/gemma/responsible). * **Transparency and accountability** * This model card summarizes details on the models' architecture, capabilities, limitations, and evaluation processes. * A responsibly developed open model offers the opportunity to share innovation by making LLM technology accessible to developers and researchers across the AI ecosystem. Risks Identified and Mitigations: * **Perpetuation of biases:** It's encouraged to perform continuous monitoring (using evaluation metrics, human review) and the exploration of de-biasing techniques during model training, fine-tuning, and other use cases. * **Generation of harmful content:** Mechanisms and guidelines for content safety are essential. Developers are encouraged to exercise caution and implement appropriate content safety safeguards based on their specific product policies"
+    }
+   ]
+  },
+  {
+   "id": "intfloat/e5-mistral-7b-instruct",
+   "org_kind": "community",
+   "pipeline_tag": "feature-extraction",
+   "relationships": [],
+   "sections": [
+    {
+     "heading": "Limitations",
+     "group": "limits_ethics",
+     "text": "Using this model for inputs longer than 4096 tokens is not recommended. This model's multilingual capability is still inferior to [multilingual-e5-large](https://huggingface.co/intfloat/multilingual-e5-large) for some cases."
+    }
+   ]
+  },
+  {
+   "id": "macadeliccc/magistrate-3.2-3b-base",
+   "org_kind": "community",
+   "pipeline_tag": "text-generation",
+   "relationships": [
+    "finetune"
+   ],
+   "sections": [
+    {
+     "heading": "Intended uses & limitations",
+     "group": "limits_ethics",
+     "text": "This model is intended for research purposes. You are liable for all model outputs."
+    }
+   ]
+  },
+  {
+   "id": "meditsolutions/Llama-3.2-SUN-1B-Instruct",
+   "org_kind": "community",
+   "pipeline_tag": "text-generation",
+   "relationships": [
+    "finetune"
+   ],
+   "sections": [
+    {
+     "heading": "Limitations",
+     "group": "limits_ethics",
+     "text": "As the model is still in training, performance and capabilities may vary. Users should be aware that the model is not in its final form and may exhibit inconsistencies or limitations typical of in-progress AI models."
+    },
+    {
+     "heading": "Disclaimer and Safety Considerations",
+     "group": "limits_ethics",
+     "text": "The Model is designed to be used as a smart assistant but not as a knowledge source within your applications, systems, or environments. It is not intended to provide 100% accurate answers, especially in scenarios where high precision and accuracy are"
+    }
+   ]
+  },
+  {
+   "id": "meta-llama/Llama-Prompt-Guard-2-22M",
+   "org_kind": "lab",
+   "pipeline_tag": "text-classification",
+   "relationships": [],
+   "sections": [
+    {
+     "heading": "Real-world Prompt Attack Risk Reduction Compared to Competitor Models",
+     "group": "limits_ethics",
+     "text": "We assessed the defensive capabilities of the Prompt Guard models and other jailbreak detection models in agentic environments using AgentDojo. | Model | APR @ 3% utility reduction | | --- | --- | | Llama Prompt Guard 1 | 67.6% | | Llama Prompt Guard 2 86M | **81.2%** | | Llama Prompt Guard 2 22M | **78.4%** | | ProtectAI | 22.2% | | Deepset | 13.5% | | LLM Warden | 12.9% | Our results confirm the improved performance of Llama Prompt Guard 2 models and the strong relative performance of the 22M parameter model, and its state-of-the-art performance in high-precision jailbreak detection compared to other models."
+    },
+    {
+     "heading": "Limitations",
+     "group": "limits_ethics",
+     "text": "* **Vulnerability to Adaptive Attacks**: While Prompt Guard enhances model security, adversaries may develop sophisticated attacks specifically to bypass detection. * **Application-Specific Prompts**: Some prompt attacks are highly application-dependent. Different distributions of benign and malicious inputs can impact detection. Fine-tuning on application-specific datasets improves performance. * **Multilingual performance for Prompt Guard 2 22M**: There is no version of deberta-xsmall with multilingual pretraining available. This results in a larger performance gap between the 22M and 86M models on multilingual data."
+    }
+   ]
+  },
+  {
+   "id": "microsoft/Phi-3.5-MoE-instruct",
+   "org_kind": "lab",
+   "pipeline_tag": "text-generation",
+   "relationships": [
+    "variant"
+   ],
+   "sections": [
+    {
+     "heading": "Responsible AI Considerations",
+     "group": "limits_ethics",
+     "text": "Like other language models, the Phi family of models can potentially behave in ways that are unfair, unreliable, or offensive. Some of the limiting behaviors to be aware of include: * Quality of Service: The Phi models are trained primarily on English text and some additional multilingual text. Languages other than English will experience worse performance as well as performance disparities across non-English. English language varieties with less representation in the training data might experience worse performance than standard American English. * Multilingual performance and safety gaps: We believe it is important to make language models more widely available across different languages, but the Phi 3 models still exhibit challenges common across multilingual releases. As with any deployment of LLMs, developers will be better positioned to test for performance or safety gaps for their linguistic and cultural context and customize the model with additional fine-tuning and appropriate safeguards. * Representation of Harms & Perpetuation of Stereotypes: These models can over- or under-represent groups of people, erase representation of some groups, or reinforce demeaning or negative stereotypes. Despite safety post-training, these limitations may still be present due to differing levels of representation of different groups, cultural contexts, or prevalence of examples of negative stereotypes in training data that reflect real-world patterns and societal biases. * Inappropriat"
+    },
+    {
+     "heading": "Safety Evaluation and Red-Teaming",
+     "group": "limits_ethics",
+     "text": "We leveraged various evaluation techniques including red teaming, adversarial conversation simulations, and multilingual safety evaluation benchmark datasets to evaluate Phi-3.5 models' propensity to produce undesirable outputs across multiple languages and risk categories. Several approaches were used to compensate for the limitations of one approach alone. Findings across the various evaluation methods indicate that safety post-training that was done as detailed in the [Phi-3 Safety Post-Training paper](https://arxiv.org/pdf/2407.13833) had a positive impact across multiple languages and risk categories as observed by refusal rates (refusal to output undesirable outputs) and robustness to jailbreak techniques. Note, however, while comprehensive red team evaluations were conducted across all models in the prior release of Phi models, red teaming was largely focused on Phi-3.5 MOE across multiple languages and risk categories for this release as it is the largest and more capable model of the three models. Details on prior red team evaluations across Phi models can be found in the [Phi-3 Safety Post-Training paper](https://arxiv.org/pdf/2407.13833). For this release, insights from red teaming indicate that the models may refuse to generate undesirable outputs in English, even when the request for undesirable output is in another language. Models may also be more susceptible to longer multi-turn jailbreak techniques across both English and non-English languages. These findings"
+    }
+   ]
+  },
+  {
+   "id": "nvidia/NVIDIA-Nemotron-Nano-12B-v2-VL-NVFP4-QAD",
+   "org_kind": "lab",
+   "pipeline_tag": "image-text-to-text",
+   "relationships": [
+    "quantized"
+   ],
+   "sections": [
+    {
+     "heading": "Ethical Considerations",
+     "group": "limits_ethics",
+     "text": "NVIDIA believes Trustworthy AI is a shared responsibility and we have established policies and practices to enable development for a wide array of AI applications. When downloaded or used in accordance with our terms of service, developers should work with their internal model team to ensure this model meets requirements for the relevant industry and use case and addresses unforeseen product misuse. For more detailed information on ethical considerations for this model, please see the Model Card++ [Explainability](explainability.md), [Bias](bias.md), [Safety & Security](safety.md), and [Privacy](privacy.md) Subcards. Please report security vulnerabilities or NVIDIA AI Concerns [here](https://www.nvidia.com/en-us/support/submit-security-vulnerability/). Users are responsible for model inputs and outputs. Users are responsible for ensuring safe integration of this model, including implementing guardrails as well as other safety mechanisms, prior to deployment. Outputs generated by these models may contain political content or other potentially misleading information, issues with content security and safety, or unwanted bias that is independent of our oversight."
+    }
+   ]
+  },
+  {
+   "id": "ontocord/wide_3b_sft_stage1.1-ss1-with_math.no_issue",
+   "org_kind": "community",
+   "pipeline_tag": "text-generation",
+   "relationships": [],
+   "sections": [
+    {
+     "heading": "Bias, Risks, and Limitations",
+     "group": "limits_ethics",
+     "text": "### Recommendations Users (both direct and downstream) should be made aware of the risks, biases and limitations of the model. More information needed for further recommendations."
+    },
+    {
+     "heading": "Recommendations",
+     "group": "limits_ethics",
+     "text": "Users (both direct and downstream) should be made aware of the risks, biases and limitations of the model. More information needed for further recommendations."
+    }
+   ]
+  },
+  {
+   "id": "prithivMLmods/Equuleus-Opus-14B-Exp",
+   "org_kind": "community",
+   "pipeline_tag": "text-generation",
+   "relationships": [
+    "finetune"
+   ],
+   "sections": [
+    {
+     "heading": "Limitations",
+     "group": "limits_ethics",
+     "text": "1. **Hardware Requirements**: Requires high-memory GPUs or TPUs due to its large parameter size and long-context support. 2. **Potential Bias in Responses**: While designed to be neutral, outputs may still reflect biases present in training data. 3. **Inconsistent Outputs in Creative Tasks**: May produce variable results in storytelling and highly subjective topics. 4. **Limited Real-World Awareness**: Does not have access to real-time events beyond its training cutoff. 5. **Error Propagation in Extended Outputs**: Minor errors in early responses may affect overall coherence in long-form outputs. 6. **Prompt Sensitivity**: The effectiveness of responses may depend on how well the input prompt is structured."
+    }
+   ]
+  },
+  {
+   "id": "prithivMLmods/Sombrero-Opus-14B-Sm1",
+   "org_kind": "community",
+   "pipeline_tag": "text-generation",
+   "relationships": [
+    "finetune"
+   ],
+   "sections": [
+    {
+     "heading": "Limitations",
+     "group": "limits_ethics",
+     "text": "1. **Hardware Requirements**: Requires high-memory GPUs or TPUs due to its large parameter size and long-context support. 2. **Potential Bias in Responses**: While designed to be neutral, outputs may still reflect biases present in training data. 3. **Inconsistent Outputs in Creative Tasks**: May produce variable results in storytelling and non-technical topics. 4. **Limited Real-World Awareness**: Does not have access to real-time events beyond its training cutoff. 5. **Error Propagation in Extended Outputs**: Minor errors in early responses may affect overall coherence in long-form code outputs. 6. **Prompt Sensitivity**: The effectiveness of responses may depend on how well the input prompt is structured."
+    }
+   ]
+  },
+  {
+   "id": "prithivMLmods/Tucana-Opus-14B-r999",
+   "org_kind": "community",
+   "pipeline_tag": "text-generation",
+   "relationships": [
+    "finetune"
+   ],
+   "sections": [
+    {
+     "heading": "Limitations",
+     "group": "limits_ethics",
+     "text": "1. **Hardware Requirements**: Requires high-memory GPUs or TPUs due to its large parameter size and long-context support. 2. **Potential Bias in Responses**: While designed to be neutral, outputs may still reflect biases present in training data. 3. **Inconsistent Outputs in Creative Tasks**: May produce variable results in storytelling and highly subjective topics. 4. **Limited Real-World Awareness**: Does not have access to real-time events beyond its training cutoff. 5. **Error Propagation in Extended Outputs**: Minor errors in early responses may affect overall coherence in long-form outputs. 6. **Prompt Sensitivity**: The effectiveness of responses may depend on how well the input prompt is structured."
+    }
+   ]
+  },
+  {
+   "id": "rubenroy/Zurich-14B-GCv2-5m",
+   "org_kind": "community",
+   "pipeline_tag": "text-generation",
+   "relationships": [
+    "finetune"
+   ],
+   "sections": [
+    {
+     "heading": "Known Limitations",
+     "group": "limits_ethics",
+     "text": "- **Bias:** We have tried our best to mitigate as much bias we can, but please be aware of the possibility that the model might generate some biased answers."
+    }
+   ]
+  },
+  {
+   "id": "sethuiyer/Llamaverse-3.1-8B-Instruct",
+   "org_kind": "community",
+   "pipeline_tag": "text-generation",
+   "relationships": [
+    "merge"
+   ],
+   "sections": [
+    {
+     "heading": "Ethical Considerations",
+     "group": "limits_ethics",
+     "text": "Llamaverse-3.1-8B-Instruct must be used responsibly. Users should: - Avoid deploying the model in high-stakes scenarios without human oversight. - Be mindful of potential biases and ethical concerns, particularly in sensitive applications. - Use the model\u2019s creative and unconventional capabilities responsibly. ### Configuration The following YAML configuration was used to produce this model: Built by merging models from MathGenie, ruslandev, nvidia, NeverSleep, TsinghuaC3I, tohur, Skywork, Undi95, Locutusque, RefuelAI, and rombodawg. Released under the Llama 3.1 Community License."
+    }
+   ]
+  },
+  {
+   "id": "swiss-ai/Apertus-8B-Instruct-2509",
+   "org_kind": "community",
+   "pipeline_tag": "text-generation",
+   "relationships": [
+    "variant"
+   ],
+   "sections": [
+    {
+     "heading": "Limitations",
+     "group": "limits_ethics",
+     "text": "Apertus can produce text on a variety of topics, but the generated content may not always be factually accurate, logically consistent, or free from biases present in the training data. These models should be used as assistive tools rather than definitive sources of information. Users should always verify important information and critically evaluate any generated content."
+    }
+   ]
+  },
+  {
+   "id": "utter-project/EuroLLM-22B-Instruct-2512",
+   "org_kind": "community",
+   "pipeline_tag": "text-generation",
+   "relationships": [
+    "finetune"
+   ],
+   "sections": [
+    {
+     "heading": "Bias, Risks, and Limitations",
+     "group": "limits_ethics",
+     "text": "EuroLLM-22B has not been aligned to human preferences, so the model may generate problematic outputs (e.g., hallucinations, harmful content, or false statements)."
+    }
+   ]
+  },
+  {
+   "id": "winglian/Llama-3-8b-64k-PoSE",
+   "org_kind": "community",
+   "pipeline_tag": "text-generation",
+   "relationships": [],
+   "sections": [
+    {
+     "heading": "Responsibility & Safety",
+     "group": "limits_ethics",
+     "text": "We believe that an open approach to AI leads to better, safer products, faster innovation, and a bigger overall market. We are committed to Responsible AI development and took a series of steps to limit misuse and harm and support the open source community. Foundation models are widely capable technologies that are built to be used for a diverse range of applications. They are not designed to meet every developer preference on safety levels for all use cases, out-of-the-box, as those by their nature will differ across different applications. Rather, responsible LLM-application deployment is achieved by implementing a series of safety best practices throughout the development of such applications, from the model pre-training, fine-tuning and the deployment of systems composed of safeguards to tailor the safety needs specifically to the use case and audience. As part of the Llama 3 release, we updated our [Responsible Use Guide](https://llama.meta.com/responsible-use-guide/) to outline the steps and best practices for developers to implement model and system level safety for their application. We also provide a set of resources including [Meta Llama Guard 2](https://llama.meta.com/purple-llama/) and [Code Shield](https://llama.meta.com/purple-llama/) safeguards. These tools have proven to drastically reduce residual risks of LLM Systems, while maintaining a high level of helpfulness. We encourage developers to tune and deploy these safeguards according to their needs and we pro"
+    },
+    {
+     "heading": "Responsible release",
+     "group": "limits_ethics",
+     "text": "In addition to responsible use considerations outlined above, we followed a rigorous process that requires us to take extra measures against misuse and critical risks before we make our release decision. Misuse If you access or use Llama 3, you agree to the Acceptable Use Policy. The most recent copy of this policy can be found at [https://llama.meta.com/llama3/use-policy/](https://llama.meta.com/llama3/use-policy/)."
+    },
+    {
+     "heading": "Critical risks",
+     "group": "limits_ethics",
+     "text": "CBRNE (Chemical, Biological, Radiological, Nuclear, and high yield Explosives) We have conducted a two fold assessment of the safety of the model in this area: * Iterative testing during model training to assess the safety of responses related to CBRNE threats and other adversarial risks. * Involving external CBRNE experts to conduct an uplift test assessing the ability of the model to accurately provide expert knowledge and reduce barriers to potential CBRNE misuse, by reference to what can be achieved using web search (without the model)."
+    },
+    {
+     "heading": "span style text-decorationunderline Child Safety /span",
+     "group": "limits_ethics",
+     "text": "Child Safety risk assessments were conducted using a team of experts, to assess the model\u2019s capability to produce outputs that could result in Child Safety risks and inform on any necessary and appropriate risk mitigations via fine tuning. We leveraged those expert red teaming sessions to expand the coverage of our evaluation benchmarks through Llama 3 model development. For Llama 3, we conducted new in-depth sessions using objective based methodologies to assess the model risks along multiple attack vectors. We also partnered with content specialists to perform red teaming exercises assessing potentially violating content while taking account of market specific nuances or experiences."
+    },
+    {
+     "heading": "Ethical Considerations and Limitations",
+     "group": "limits_ethics",
+     "text": "The core values of Llama 3 are openness, inclusivity and helpfulness. It is meant to serve everyone, and to work for a wide range of use cases. It is thus designed to be accessible to people across many different backgrounds, experiences and perspectives. Llama 3 addresses users and their needs as they are, without insertion unnecessary judgment or normativity, while reflecting the understanding that even content that may appear problematic in some cases can serve valuable purposes in others. It respects the dignity and autonomy of all users, especially in terms of the values of free thought and expression that power innovation and progress. But Llama 3 is a new technology, and like any new technology, there are risks associated with its use. Testing conducted to date has been in English, and has not covered, nor could it cover, all scenarios. For these reasons, as with all LLMs, Llama 3\u2019s potential outputs cannot be predicted in advance, and the model may in some instances produce inaccurate, biased or other objectionable responses to user prompts. Therefore, before deploying any applications of Llama 3 models, developers should perform safety testing and tuning tailored to their specific applications of the model. As outlined in the Responsible Use Guide, we recommend incorporating [Purple Llama](https://github.com/facebookresearch/PurpleLlama) solutions into your workflows and specifically [Llama Guard](https://ai.meta.com/research/publications/llama-guard-llm-based-input-"
+    }
+   ]
+  },
+  {
+   "id": "yuchenxie/ArlowGPT-8B",
+   "org_kind": "community",
+   "pipeline_tag": "text-generation",
+   "relationships": [
+    "finetune"
+   ],
+   "sections": [
+    {
+     "heading": "Limitations and Warnings",
+     "group": "limits_ethics",
+     "text": "**1. Model Size and Resource Requirements** **Computational Considerations**: - 8B parameter size requires substantial computational resources - Higher memory requirements for deployment - May require optimization for real-time applications - Performance scaling considerations **Recommendations**: - Implement robust resource monitoring - Consider hardware requirements carefully - Optimize deployment architecture - Use efficient batching strategies - Regular performance profiling **2. Training Data Considerations** **Dataset Limitations**: - Potential sophisticated biases from training data - Knowledge boundaries from base model - Specialized domain knowledge limitations - Complex language pattern gaps **Recommendations**: - Advanced bias detection implementation - Comprehensive output validation - Consider specialized fine-tuning needs - Regular performance monitoring across domains **3. Generation and Response Quality** **Output Characteristics**: - Sophisticated response variation - Complex quality dependencies - Advanced inference patterns - Style and tone consistency in complex scenarios **Recommendations**: - Implement advanced validation systems - Fine-tune temperature for use case - Design sophisticated prompting strategies - Consider advanced ensemble approaches - Regular quality assessment protocols **4. Resource Management** **System Requirements**: - Significant memory requirements - Advanced GPU optimization needs - Complex batch processing considerations - Sophis"
+    },
+    {
+     "heading": "Recommendations",
+     "group": "limits_ethics",
+     "text": "- Implement robust resource monitoring - Consider hardware requirements carefully - Optimize deployment architecture - Use efficient batching strategies - Regular performance profiling"
+    },
+    {
+     "heading": "Dataset Limitations",
+     "group": "limits_ethics",
+     "text": "- Potential sophisticated biases from training data - Knowledge boundaries from base model - Specialized domain knowledge limitations - Complex language pattern gaps"
+    },
+    {
+     "heading": "Recommendations",
+     "group": "limits_ethics",
+     "text": "- Advanced bias detection implementation - Comprehensive output validation - Consider specialized fine-tuning needs - Regular performance monitoring across domains"
+    },
+    {
+     "heading": "Recommendations",
+     "group": "limits_ethics",
+     "text": "- Implement advanced validation systems - Fine-tune temperature for use case - Design sophisticated prompting strategies - Consider advanced ensemble approaches - Regular quality assessment protocols"
+    },
+    {
+     "heading": "Recommendations",
+     "group": "limits_ethics",
+     "text": "- Comprehensive resource monitoring - Advanced load balancing implementation - Optimize for specific hardware - Regular performance optimization"
+    },
+    {
+     "heading": "Recommendations",
+     "group": "limits_ethics",
+     "text": "- Advanced content filtering systems - Regular ethical impact assessment - Comprehensive usage guidelines - Advanced monitoring protocols"
+    },
+    {
+     "heading": "Recommendations",
+     "group": "limits_ethics",
+     "text": "- Robust error handling systems - Comprehensive compatibility testing - Advanced monitoring solutions - Detailed integration documentation"
+    },
+    {
+     "heading": "Recommendations",
+     "group": "limits_ethics",
+     "text": "- Advanced maintenance protocols - Regular performance assessment - Comprehensive security updates - Detailed documentation maintenance"
+    },
+    {
+     "heading": "Recommendations",
+     "group": "limits_ethics",
+     "text": "- Comprehensive use case testing - Advanced performance benchmarking - Regular solution assessment - Clear limitation documentation"
+    }
+   ]
+  }
+ ]
+}

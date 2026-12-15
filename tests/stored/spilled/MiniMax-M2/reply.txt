@@ -1,0 +1,32 @@
+` part, otherwise, the model's performance will be negatively affected." — usage-condition.
+- [97] "When using the model, you must ensure that the historical content is passed back in its original format." — usage-condition.
+- [95] "Therefore, when using it, it is important to retain the thinking content from the assistant's turns within the historical messages." — usage-condition.
+- [103] "They are not official MiniMax products, and results may vary." — about community projects, not this model. Hmm, it's a limitation about the showcases, not the model. Skip? It qualifies use of community projects. I'd skip since it's about other projects.
+- [39] notes about data points — not a qualification of use.
+- [41] "All scores are validated on our internal infrastructure with 128k context length..." — not a limitation.
+- [102] "The projects below are built and maintained by the community/partners." — not a qualification.
+
+Also [94] "MiniMax-M2 is an interleaved thinking model." — not a qualification.
+
+So report 95, 97, 98. Maybe also 96? "we use the ` thinking...` format to wrap the assistant's thinking content" — descriptive, not a condition. Skip.
+
+Let me write JSON lines.
+
+For [4] starts: first five words of passage 4: "| MCP <https://github.com/MiniMax-AI/MiniMax-MCP> |" — hmm, "words". Passage 4 begins "| MCP <https://github.com/MiniMax-AI/MiniMax-MCP> | MiniMax Website..." First five words: "| MCP <https://github.com/MiniMax-AI/MiniMax-MCP> |". That's awkward. Let me count tokens: "|", "MCP", "<https://github.com/MiniMax-AI/MiniMax-MCP>", "|", "MiniMax". So first five words = "| MCP <https://github.com/MiniMax-AI/MiniMax-MCP> |". I'll copy that.
+
+Hmm, but the GitHub link for the model is in passage 4. Fine.
+
+For [95]: "Therefore, when using it, it is" — first five words: "Therefore, when using it, it".
+
+[97]: "When using the model, you must" — five words: "When using the model, you".
+
+[98]: "Do not remove the ` thinking...` part," — first five words: "Do not remove the ` thinking...`" — hmm, count: "Do", "not", "remove", "the", "` thinking...`". So "Do not remove the ` thinking...`".
+
+Value for these: "usage-condition".
+
+Let me output.{"request": "fe166562"}
+{"field": "links.code_repository", "from": 4, "to": 4, "starts": "| MCP <https://github.com/MiniMax-AI/MiniMax-MCP> |", "about": "model", "value": "https://github.com/MiniMax-AI/MiniMax-M2"}
+{"field": "risks.documented_qualifications", "from": 95, "to": 95, "starts": "Therefore, when using it, it", "about": "model", "value": "usage-condition"}
+{"field": "risks.documented_qualifications", "from": 97, "to": 97, "starts": "When using the model, you", "about": "model", "value": "usage-condition"}
+{"field": "risks.documented_qualifications", "from": 98, "to": 98, "starts": "Do not remove the ` thinking...`", "about": "model", "value": "usage-condition"}
+{"done": true}

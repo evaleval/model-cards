@@ -1,0 +1,59 @@
+# Model Cards
+
+This repository holds machine-readable documentation for language models on the Hugging Face Hub. Each model has one card, a JSON record with the same 29 fields for every model, in which every field has a fixed type and an empty field is `null`. Every value on a card comes with its source, and every empty field comes with the reason why it is empty.
+
+Code fills 24 of the 29 fields without the help of a language model. It copies or works out 21 of them from the repository's record on the Hub and from its `config.json`, and it takes the identifiers of the model and its developer from the [EvalEval entity registry](https://huggingface.co/datasets/evaleval/entity-registry-data). An arXiv paper goes on the card when the README names it and the paper's own text names the model. The other five fields (languages, training data size, data cutoff, adaptations and code repository) depend on what the developers write in the README, and for these a language model reads the README. The model points to the passages in which a fact stands and gives a short value for each. Code then cuts the quotation from the stored README and applies the checks that [the reading instructions](schema/reading-instructions-v2.md) list for each field. A value that fails a check stays off the card and is kept in the evidence with the reason.
+
+The [cards](cards/) folder contains 546 cards, built on 15 December 2026 with version 2.1 of the schema. They cover the models that the registry lists with a repository on the Hub and with a task label for text output, such as `text-generation` or `image-text-to-text`. Of these, a model has a card if it is not a quantized copy of another model and has at least 1,000 downloads and a README of at least 300 words. Where several models share at least half of their README text, only the most downloaded one has a card. No person has reviewed the cards yet, and they are not official documentation from the model developers.
+
+A card repeats what the repository and its developers state, and the pipeline does not judge whether a statement is true. One reading of a README can miss a fact, so an empty field does not prove that the README says nothing about it.
+
+## What a card folder holds
+
+Each card is a folder under `cards/`, named `<organization>__<model>` after the repository of the model on the Hub.
+
+| File | Content |
+|---|---|
+| `card.json` | The 29 card fields and 3 record fields, valid against `schema/model-card-v2.1.schema.json`. |
+| `evidence.json` | For each field its source, which is the key of the record it was copied from or the quotation with its lines in the README, and for each empty field the reason. It also lists the answers that failed a check, every document with its address, the time it was fetched and its hash, and the run. |
+| `sources/` | The documents as fetched: the Hub record, `config.json`, the README, the registry manifest, the record of a base model that a rule compared with, and the text of a paper that is on the card (see [NOTICE.md](NOTICE.md)). |
+| `calls/` | The request to the reading model and its reply, whole. |
+
+Next to the cards, `index.csv` lists every card with its developer, the kind of organization, the task, the license and the release date. It also gives the number of filled fields, the number of words in the README, the downloads and the number of models with the same README text. Its column `seen_before_the_freeze` says whether the README of a model was seen while the pipeline was developed (`development`) or not (`unseen`). The file `failed.json` names the two selected models that have no card, with the reason, and `paper_texts.csv` lists the papers on the cards with their license. A third selected model, openbmb/MiniCPM-SALA, has a card that is not published here, because its README holds a link that a secret scanner flags.
+
+## Schema
+
+| File | Content |
+|---|---|
+| [`schema/model-card-schema-v2.md`](schema/model-card-schema-v2.md) | Every field with its description and an example. |
+| [`schema/model-card-v2.1.schema.json`](schema/model-card-v2.1.schema.json) | The JSON Schema that every card is checked against. |
+| [`schema/reading-instructions-v2.md`](schema/reading-instructions-v2.md) | What the reading model is told for each of the five fields, and what code checks afterwards. |
+
+## Build a card
+
+    pip install -r requirements.txt
+    export OPENROUTER_API_KEY=<your key>
+    python -m modelcards build ibm-granite/granite-3.1-8b-instruct --out my-cards
+
+The reading model is called through OpenRouter, and the cards here were read by `deepseek/deepseek-v4.1-flash-1017` at the provider `deepinfra/fp8`, which is the default. The settings `MODELCARDS_MODEL`, `MODELCARDS_PROVIDER` and `MODELCARDS_REASONING` choose another one, and `MODELCARDS_MAX_USD` sets the spending limit of one run (5 US dollars by default).
+
+    python -m modelcards build --list models.txt --out my-cards --no-read
+    python -m modelcards build --stored cards --out cards-again
+
+The option `--no-read` builds cards without the reading model and needs no key, and the five fields that are read stay empty. The option `--stored` builds the cards of a folder again from the Hub record, `config.json` and README that the folder holds, and it fetches only the registry and the papers that a README names. Without `--registry-commit` a run looks the identifiers up in the registry as it stands on that day, whereas the cards here were built with commit `a2b331e7f56ab327f1f0c3d4658d3b7283079b06` of the registry dataset. Reading a paper needs the program `pdftotext`, and the code has so far been run only on Python 3.14.
+
+The code is the package `modelcards`, and where its comments speak of the old pipeline, they mean an earlier version, from which the modules `segment`, `names`, `web` and `llm` come.
+
+## Tests
+
+    python -m pytest -q
+
+34 of the 419 tests read the text of a paper, and since these texts are not in the repository, those tests are skipped.
+
+## Earlier version
+
+The pipeline of September 2026 and its 426 cards are kept under the tag `september-2026`.
+
+## Third-party documents and license
+
+The folders with sources hold copies of documents that other people published, and [NOTICE.md](NOTICE.md) says what they are and under which terms they are here. The code, the schema and the cards are under the [MIT License](LICENSE).
