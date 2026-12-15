@@ -9,13 +9,13 @@ Code fills 24 of the 29 fields without the help of a language model. It copies o
 </p>
 <p align="center"><em>The sketch shows the path of the five fields that a language model reads, from the sources to the card.</em></p>
 
-The [cards](cards/) folder contains 546 cards, built on 15 December 2026 with version 2.1 of the schema. They cover the models that the registry lists with a repository on the Hub and with a task label for text output, such as `text-generation` or `image-text-to-text`. Of these, a model has a card if it is not a quantized copy of another model and has at least 1,000 downloads and a README of at least 300 words. Where several models share at least half of their README text, only the most downloaded one has a card. No person has reviewed the cards yet, and they are not official documentation from the model developers.
+The [cards/main](cards/main/) folder contains 546 cards, built on 15 December 2026 with version 2.1 of the schema. They cover the models that the registry lists with a repository on the Hub and with a task label for text output, such as `text-generation` or `image-text-to-text`. Of these, a model has a card if it is not a quantized copy of another model and has at least 1,000 downloads and a README of at least 300 words. Where several models share at least half of their README text, only the most downloaded one has a card. No person has reviewed the cards yet, and they are not official documentation from the model developers.
 
 A card repeats what the repository and its developers state, and the pipeline does not judge whether a statement is true. One reading of a README can miss a fact, so an empty field does not prove that the README says nothing about it.
 
 ## What a card folder holds
 
-Each card is a folder under `cards/`, named `<organization>__<model>` after the repository of the model on the Hub.
+Each card is a folder under `cards/main/`, named `<organization>__<model>` after the repository of the model on the Hub.
 
 | File | Content |
 |---|---|
@@ -27,13 +27,13 @@ Each card is a folder under `cards/`, named `<organization>__<model>` after the 
 <p align="center">
   <img src="figures/evidence-entry.png" width="720" alt="One entry of an evidence file, for the field training_context.adaptations. It names the document README.md, the passage with its lines 16 to 17, the quotation, the value instruction-tuned and aligned, and a link to those lines of the README on Hugging Face.">
 </p>
-<p align="center"><em>The picture shows the entry of <code>training_context.adaptations</code> in the <a href="cards/ibm-granite__granite-3.1-8b-instruct/evidence.json">evidence of ibm-granite/granite-3.1-8b-instruct</a>, with the quotation, its lines in the README and the value.</em></p>
+<p align="center"><em>The picture shows the entry of <code>training_context.adaptations</code> in the <a href="cards/main/ibm-granite__granite-3.1-8b-instruct/evidence.json">evidence of ibm-granite/granite-3.1-8b-instruct</a>, with the quotation, its lines in the README and the value.</em></p>
 
 Next to the cards, `index.csv` lists every card with its developer, the kind of organization, the task, the license and the release date. It also gives the number of filled fields, the number of words in the README, the downloads and the number of models with the same README text. Its column `seen_before_the_freeze` says whether the README of a model was seen while the pipeline was developed (`development`) or not (`unseen`). The file `failed.json` names the two selected models that have no card, with the reason, and `paper_texts.csv` lists the papers on the cards with their license. A third selected model, openbmb/MiniCPM-SALA, has a card that is not published here, because its README holds a link that a secret scanner flags.
 
 ## Other approaches
 
-The folder [`other-approaches/`](other-approaches/) holds cards that other approaches produced, so that they can be compared with the cards of the pipeline. Six sets come from our own comparison runs on the 442 models that `index.csv` marks as `unseen`. They are a second run of the pipeline, a run with another reading model, and four sets in which a single request to a language model fills the whole card.
+The folder [`cards/other-approaches/`](cards/other-approaches/) holds cards that other approaches produced, so that they can be compared with the cards of the pipeline. Six sets come from our own comparison runs on the 442 models that `index.csv` marks as `unseen`. They are a second run of the pipeline, a run with another reading model, and four sets in which a single request to a language model fills the whole card.
 
 ## Schema
 
@@ -52,7 +52,7 @@ The folder [`other-approaches/`](other-approaches/) holds cards that other appro
 The reading model is called through OpenRouter, and the cards here were read by `deepseek/deepseek-v4.1-flash-1017` at the provider `deepinfra/fp8`, which is the default. The settings `MODELCARDS_MODEL`, `MODELCARDS_PROVIDER` and `MODELCARDS_REASONING` choose another one, and `MODELCARDS_MAX_USD` sets the spending limit of one run (5 US dollars by default).
 
     python -m modelcards build --list models.txt --out my-cards --no-read
-    python -m modelcards build --stored cards --out cards-again
+    python -m modelcards build --stored cards/main --out cards-again
 
 The option `--no-read` builds cards without the reading model and needs no key, and the five fields that are read stay empty. The option `--stored` builds the cards of a folder again from the Hub record, `config.json` and README that the folder holds, and it fetches only the registry and the papers that a README names. Without `--registry-commit` a run looks the identifiers up in the registry as it stands on that day, whereas the cards here were built with commit `a2b331e7f56ab327f1f0c3d4658d3b7283079b06` of the registry dataset. Reading a paper needs the program `pdftotext`, and the code has so far been run only on Python 3.14.
 
