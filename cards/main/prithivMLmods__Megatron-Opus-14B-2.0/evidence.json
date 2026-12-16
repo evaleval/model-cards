@@ -3,7 +3,7 @@
  "requested_as": "prithivMLmods/Megatron-Opus-14B-2.0",
  "revision": "b0b9e5b49f75cbd2c26aa6022783957afc11ca01",
  "run": {
-  "id": "2026-12-15T15-56-48Z",
+  "id": "2026-12-16T11-53-30Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 2579,
     "completion_tokens": 314,
     "cost": 0.00030855496,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T15-56-48Z"
    }
   }
  },
@@ -50,7 +51,7 @@
   {
    "name": "registry_manifest.json",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
-   "fetched_at": "2026-12-15T15:56:49Z",
+   "fetched_at": "2026-12-15T15:56:47Z",
    "status": "fetched",
    "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
    "in_sources": true
@@ -58,7 +59,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T15:56:49Z",
+   "fetched_at": "2026-12-16T11:53:32Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -228,7 +229,6 @@
      "quote": "Megatron-Opus-14B-2.0 adopts a robust safety post-training approach using open-source and in-house synthetic datasets. This involves a combination of SFT (Supervised Fine-Tuning) and iterative DPO (Direct Preference Optimization) techniques, ensuring helpful and harmless outputs across various safety categories.",
      "about": "model",
      "value": [
-      "instruction-tuned",
       "aligned"
      ],
      "url": "https://huggingface.co/prithivMLmods/Megatron-Opus-14B-2.0/blob/b0b9e5b49f75cbd2c26aa6022783957afc11ca01/README.md?code=true#L123-L123"
@@ -274,5 +274,21 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 5,
+    "to": 6,
+    "starts": "Megatron-Opus-14B-2.0 adopts a robust safety",
+    "about": "model",
+    "value": [
+     "instruction-tuned",
+     "aligned"
+    ]
+   }
+  }
+ ]
 }

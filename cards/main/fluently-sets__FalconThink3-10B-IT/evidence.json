@@ -3,7 +3,7 @@
  "requested_as": "fluently-sets/FalconThink3-10B-IT",
  "revision": "7c7dae6d18f6991f23ba205b07072c11ce5ceb55",
  "run": {
-  "id": "2026-12-15T15-56-48Z",
+  "id": "2026-12-16T11-53-30Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 1368,
     "completion_tokens": 441,
     "cost": 0.00022721496,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T15-56-48Z"
    }
   }
  },
@@ -50,7 +51,7 @@
   {
    "name": "registry_manifest.json",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
-   "fetched_at": "2026-12-15T15:56:49Z",
+   "fetched_at": "2026-12-15T15:56:47Z",
    "status": "fetched",
    "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
    "in_sources": true
@@ -58,7 +59,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T15:56:49Z",
+   "fetched_at": "2026-12-16T11:53:32Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -233,26 +234,8 @@
    "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
-   "document": "README.md",
-   "passages": [
-    {
-     "from": 3,
-     "to": 3,
-     "line_from": 28,
-     "line_to": 28,
-     "section": [
-      "FalconThink3-10B Demo (Finetune of Falcon3-10B-IT on Ultrathink dataset)"
-     ],
-     "quote": "This is SFT-finetune Falcon3-10B-IT on Ultrathink dataset.",
-     "about": "model",
-     "value": [
-      "instruction-tuned"
-     ],
-     "url": "https://huggingface.co/fluently-sets/FalconThink3-10B-IT/blob/7c7dae6d18f6991f23ba205b07072c11ce5ceb55/README.md?code=true#L28-L28"
-    }
-   ],
-   "url": "https://huggingface.co/fluently-sets/FalconThink3-10B-IT/resolve/7c7dae6d18f6991f23ba205b07072c11ce5ceb55/README.md"
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model. 1 answer of the reading model failed a check (see refused)"
   },
   "access_and_adoption.access_type": {
    "filled_by": "copied",
@@ -292,5 +275,20 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 3,
+    "to": 3,
+    "starts": "This is SFT-finetune Falcon3-10B-IT",
+    "about": "model",
+    "value": [
+     "instruction-tuned"
+    ]
+   }
+  }
+ ]
 }

@@ -3,7 +3,7 @@
  "requested_as": "Intel/neural-chat-7b-v3-1",
  "revision": "8189385e1dc17bcff572511123b0ba7dc553f743",
  "run": {
-  "id": "2026-12-15T15-56-44Z",
+  "id": "2026-12-16T11-53-30Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 5149,
     "completion_tokens": 605,
     "cost": 0.00064596896,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T15-56-44Z"
    }
   }
  },
@@ -58,7 +59,7 @@
   {
    "name": "registry_manifest.json",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
-   "fetched_at": "2026-12-15T15:56:45Z",
+   "fetched_at": "2026-12-15T15:56:47Z",
    "status": "fetched",
    "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
    "in_sources": true
@@ -66,7 +67,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T15:56:45Z",
+   "fetched_at": "2026-12-16T11:53:32Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -224,7 +225,7 @@
    "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
+   "filled_by": "copied and read",
    "document": "README.md",
    "passages": [
     {
@@ -238,12 +239,12 @@
      "quote": "This model is a fine-tuned 7B parameter LLM on the Intel Gaudi 2 processor from the [mistralai/Mistral-7B-v0.1](https://huggingface.co/mistralai/Mistral-7B-v0.1) on the open source dataset [Open-Orca/SlimOrca](https://huggingface.co/datasets/Open-Orca/SlimOrca). The model was aligned using the Direct Performance Optimization (DPO) method with [Intel/orca_dpo_pairs](https://huggingface.co/datasets/Intel/orca_dpo_pairs).",
      "about": "model",
      "value": [
-      "instruction-tuned",
       "aligned"
      ],
      "url": "https://huggingface.co/Intel/neural-chat-7b-v3-1/blob/8189385e1dc17bcff572511123b0ba7dc553f743/README.md?code=true#L55-L55"
     }
    ],
+   "from_the_name": "the name of the repository holds 'chat', which counts as instruction-tuned",
    "url": "https://huggingface.co/Intel/neural-chat-7b-v3-1/resolve/8189385e1dc17bcff572511123b0ba7dc553f743/README.md"
   },
   "access_and_adoption.access_type": {
@@ -285,6 +286,21 @@
   }
  },
  "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 2,
+    "to": 3,
+    "starts": "This model is a fine-tuned",
+    "about": "model",
+    "value": [
+     "instruction-tuned",
+     "aligned"
+    ]
+   }
+  },
   {
    "field": "links.code_repository",
    "reason": "the link leads to a file or a page inside a repository, not to the repository",

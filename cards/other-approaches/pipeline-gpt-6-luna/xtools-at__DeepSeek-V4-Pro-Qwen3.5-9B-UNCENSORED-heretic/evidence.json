@@ -3,7 +3,7 @@
  "requested_as": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
  "revision": "fbccdc6adf70a1981e8f40e91a8370e428e4f998",
  "run": {
-  "id": "2026-12-15T01-09-27Z",
+  "id": "2026-12-16T11-53-36Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 4810,
     "completion_tokens": 552,
     "cost": 0.000877175,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T01-09-27Z"
    }
   }
  },
@@ -58,7 +59,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T01:09:28Z",
+   "fetched_at": "2026-12-16T11:53:38Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -256,7 +257,7 @@
   },
   "training_context.adaptations": {
    "filled_by": null,
-   "reason": "the README states none of the four adaptation steps for this model. What it states about a base model does not count",
+   "reason": "the README states none of the four adaptation steps for this model. What it states about a base model does not count. 1 answer of the reading model failed a check (see refused)",
    "about_a_base_model": [
     {
      "from": 24,
@@ -270,7 +271,6 @@
      "quote": "<div style=\"font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; border: 1px solid #cbd5e1; border-radius: 12px; overflow: hidden; background: #ffffff; box-shadow: 0 2px 4px rgba(0,0,0,0.02); margin-bottom: 28px;\">\n  <div style=\"background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); padding: 13px 17px; color: white; font-weight: 700; font-size: 14px;\">🧬 From DeepSeek-V4-Pro to a Compact 9B Student</div>\n  <div style=\"padding: 18px; font-size: 13px; color: #334155; line-height: 1.75;\">\n    <p style=\"margin: 0 0 12px 0;\">The teacher data for this release was generated with <b>DeepSeek-V4-Pro (Max Effect)</b>. Approximately <b>250,000 mathematics and STEM samples</b> were used for supervised fine-tuning, with an emphasis on structured derivation, domain-aware problem decomposition, and reliable final-answer construction.</p>\n    <div style=\"background: #f0f9ff; border-left: 4px solid #0284c7; border-radius: 0 8px 8px 0; padding: 12px 14px; color: #0c4a6e;\">\n      <b>Special training note:</b> the training path for this release ran pure supervised fine-tuning (SFT) first, followed by a light reinforcement-learning (RL) refinement stage using GSPO (Grouped Stepwise Preference Optimization).",
      "about": "base",
      "value": [
-      "instruction-tuned",
       "aligned",
       "distilled"
      ],
@@ -316,5 +316,22 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 24,
+    "to": 25,
+    "starts": "🧬 From DeepSeek-V4-Pro to",
+    "about": "base",
+    "value": [
+     "distilled",
+     "instruction-tuned",
+     "aligned"
+    ]
+   }
+  }
+ ]
 }

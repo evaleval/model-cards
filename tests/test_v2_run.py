@@ -10,7 +10,7 @@ import pytest
 
 from conftest import GRANITE, REGISTRY, StoredRun, paper_text
 from modelcards import __main__ as command
-from modelcards import card, llm, paper, sources, web
+from modelcards import card, llm, paper, read, sources, web
 
 
 class Web:
@@ -329,3 +329,65 @@ def test_the_command_line_builds_every_card_of_a_stored_folder(tmp_path, monkeyp
         command.main()
     assert exit.value.code == 0 and "1 of 1 cards written" in capsys.readouterr().out
     assert json.load(open(tmp_path / "again" / GRANITE.replace("/", "__") / "card.json"))["identity"]["model_id"] == GRANITE
+
+
+# ------------------------------------------------------------------ a run from the replies an earlier run kept
+
+@pytest.mark.five_fields
+def test_a_run_from_stored_replies_asks_nobody_and_checks_the_reply_again(tmp_path, registry, build, model_says, monkeypatch, capsys):
+    """16 December 2026, --stored-replies: a card is built again from the documents and the reply that an earlier run
+    kept. A check that came after that run reaches the card, and the reading model is not asked."""
+    from test_v2_read import granite_reply
+    model_says(*granite_reply())
+    first, evidence, done = build(GRANITE, True)
+    call, earlier = evidence["run"]["reading"]["call"], str(tmp_path)
+    kept = os.path.join(done["folder"], "calls", "README.md")                  # what llm.call keeps of a call
+    os.makedirs(kept, exist_ok=True)
+    lines = [json.dumps({"request": call["request_id"]})] + [json.dumps(a, ensure_ascii=False) for a in granite_reply()] + ['{"done": true}']
+    for name, content in (("request.json", {"model": "a model"}),
+                          ("response.json", {"choices": [{"message": {"content": "\n".join(lines)}, "finish_reason": "stop"}],
+                                             "usage": {"prompt_tokens": 100, "completion_tokens": 10, "cost": 0.0001}})):
+        with open(os.path.join(kept, name), "w") as f:
+            json.dump(content, f)
+
+    def nobody(*args, **kwargs):
+        raise AssertionError("the reading model was asked")
+    monkeypatch.setattr(llm, "call", nobody)
+
+    def again(name):
+        out = str(tmp_path / name)
+        folder = card.build(GRANITE, out, sources.Stored(out, earlier), registry, text_of=paper_text, read_readme=read.from_stored(earlier))["folder"]
+        return json.load(open(os.path.join(folder, "card.json"))), json.load(open(os.path.join(folder, "evidence.json"))), folder
+
+    same, kept_evidence, folder = again("again")
+    assert same == first and kept_evidence["fields"] == evidence["fields"] and kept_evidence["refused"] == evidence["refused"]
+    assert kept_evidence["run"]["reading"] == dict(evidence["run"]["reading"], call=dict(call, asked_in_run=evidence["run"]["id"]))
+    assert sorted(os.listdir(os.path.join(folder, "calls", "README.md"))) == ["request.json", "response.json"]
+    assert open(os.path.join(folder, "calls", "README.md", "response.json")).read() == open(os.path.join(kept, "response.json")).read()
+
+    out = str(tmp_path / "once more")                                          # built again from the cards that were built again
+    once_more = card.build(GRANITE, out, sources.Stored(out, str(tmp_path / "again")), registry, text_of=paper_text,
+                           read_readme=read.from_stored(str(tmp_path / "again")))["folder"]
+    assert json.load(open(os.path.join(once_more, "evidence.json")))["run"]["reading"] == kept_evidence["run"]["reading"]   # the run that asked
+    assert json.load(open(os.path.join(once_more, "card.json"))) == first
+
+    monkeypatch.setitem(read.STEP_WORDS, "aligned", ("a word that no README holds",))          # a check that is stricter than the one of the earlier run
+    stricter, its_evidence, _ = again("stricter")
+    assert first["training_context"]["adaptations"] == ["instruction-tuned", "aligned"] and stricter["training_context"]["adaptations"] == ["instruction-tuned"]
+    assert [r["reason"] for r in its_evidence["refused"] if r["field"] == "training_context.adaptations"] == [
+        "left out, because the passage holds no word for the step: aligned"]
+    assert dict(stricter, training_context=None) == dict(first, training_context=None)
+
+    os.remove(os.path.join(kept, "response.json"))                             # a call that had failed stays as the earlier run noted it
+    failed = {"status": "not read", "problems": ["the call to the reading model failed: HTTP 500"], "call": call}
+    with open(os.path.join(done["folder"], "evidence.json"), "w") as f:
+        json.dump(dict(evidence, run=dict(evidence["run"], reading=failed)), f)
+    unread = again("no reply")[1]
+    assert unread["run"]["reading"] == dict(failed, call=dict(call, asked_in_run=evidence["run"]["id"]))
+    assert unread["fields"]["training_context.adaptations"]["reason"].startswith("the README was not read in full (not read)")
+
+    for wrong in (["--stored-replies"], ["--stored-replies", "--stored", earlier, "--no-read"]):
+        monkeypatch.setattr(sys, "argv", ["modelcards", "build", GRANITE, "--out", str(tmp_path / "by command")] + wrong)
+        with pytest.raises(SystemExit) as exit:
+            command.main()
+        assert exit.value.code == 2 and "--stored-replies goes together with --stored" in capsys.readouterr().err

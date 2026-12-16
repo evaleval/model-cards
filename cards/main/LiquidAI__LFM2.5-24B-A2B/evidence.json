@@ -3,7 +3,7 @@
  "requested_as": "LiquidAI/LFM2.5-24B-A2B",
  "revision": "3dc4cd09c9a2a99e1e819693e79d3aba5e9bb4f2",
  "run": {
-  "id": "2026-12-15T00-51-23Z",
+  "id": "2026-12-16T11-51-35Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 6809,
     "completion_tokens": 1459,
     "cost": 0.00105972496,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T00-51-23Z"
    }
   }
  },
@@ -58,7 +59,7 @@
   {
    "name": "registry_manifest.json",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
-   "fetched_at": "2026-12-15T00:51:23Z",
+   "fetched_at": "2026-12-15T00:51:15Z",
    "status": "fetched",
    "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
    "in_sources": true
@@ -66,7 +67,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T00:51:24Z",
+   "fetched_at": "2026-12-16T11:51:37Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -357,7 +358,6 @@
      "quote": "- **Post-training**: supervised fine-tuning, teacher specialization, two multi-domain on-policy distillation stages (one non-agentic, one agentic), and agentic reinforcement learning inside popular agent harnesses ([OpenClaw](https://openclaw.ai), [Hermes Agent](https://hermes-agent.nousresearch.com), [Pi](https://pi.dev), [OpenCode](https://opencode.ai)), so the model learns their tools, system prompts, and interaction patterns.",
      "about": "model",
      "value": [
-      "instruction-tuned",
       "distilled"
      ],
      "url": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B/blob/3dc4cd09c9a2a99e1e819693e79d3aba5e9bb4f2/README.md?code=true#L140-L140"
@@ -403,5 +403,21 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 65,
+    "to": 65,
+    "starts": "- **Post-training**: supervised fine-tuning, teacher",
+    "about": "model",
+    "value": [
+     "instruction-tuned",
+     "distilled"
+    ]
+   }
+  }
+ ]
 }

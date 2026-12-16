@@ -3,7 +3,7 @@
  "requested_as": "PrimeIntellect/INTELLECT-1-Instruct",
  "revision": "14d9716e61324759fffd57b91d13db19765ca1c0",
  "run": {
-  "id": "2026-12-15T01-09-17Z",
+  "id": "2026-12-16T11-53-33Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 3654,
     "completion_tokens": 1809,
     "cost": 0.00059791368,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T01-09-17Z"
    }
   }
  },
@@ -66,7 +67,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T01:09:18Z",
+   "fetched_at": "2026-12-16T11:53:35Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -301,22 +302,6 @@
      "url": "https://huggingface.co/PrimeIntellect/INTELLECT-1-Instruct/blob/14d9716e61324759fffd57b91d13db19765ca1c0/README.md?code=true#L36-L36"
     },
     {
-     "from": 39,
-     "to": 39,
-     "line_from": 103,
-     "line_to": 103,
-     "section": [
-      "INTELLECT-1",
-      "Post-training"
-     ],
-     "quote": "First, we conducted an extensive series of 16 Supervised Fine-Tuning (SFT) trainings, with individual runs ranging from 1 to 3.3 billion tokens each.",
-     "about": "model",
-     "value": [
-      "instruction-tuned"
-     ],
-     "url": "https://huggingface.co/PrimeIntellect/INTELLECT-1-Instruct/blob/14d9716e61324759fffd57b91d13db19765ca1c0/README.md?code=true#L103-L103"
-    },
-    {
      "from": 41,
      "to": 41,
      "line_from": 103,
@@ -420,6 +405,20 @@
      "amount": "1 to 3.3 billion",
      "unit": "tokens"
     }
+   }
+  },
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 39,
+    "to": 39,
+    "starts": "First, we conducted an extensive",
+    "about": "model",
+    "value": [
+     "instruction-tuned"
+    ]
    }
   }
  ]

@@ -3,7 +3,7 @@
  "requested_as": "openbmb/MiniCPM-2B-dpo-fp32",
  "revision": "22f2b49d6425e1528548fe5c6c2ee379b80ff0ac",
  "run": {
-  "id": "2026-12-15T00-51-25Z",
+  "id": "2026-12-16T11-51-35Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 4217,
     "completion_tokens": 1041,
     "cost": 0.00068281696,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T00-51-25Z"
    }
   }
  },
@@ -50,7 +51,7 @@
   {
    "name": "registry_manifest.json",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
-   "fetched_at": "2026-12-15T00:51:25Z",
+   "fetched_at": "2026-12-15T00:51:15Z",
    "status": "fetched",
    "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
    "in_sources": true
@@ -58,7 +59,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T00:51:26Z",
+   "fetched_at": "2026-12-16T11:51:37Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -217,7 +218,6 @@
      "quote": "- SFT and DPO version based on MiniCPM-2B and human preference: **MiniCPM-2B-SFT/DPO**",
      "about": "model",
      "value": [
-      "instruction-tuned",
       "aligned"
      ],
      "url": "https://huggingface.co/openbmb/MiniCPM-2B-dpo-fp32/blob/22f2b49d6425e1528548fe5c6c2ee379b80ff0ac/README.md?code=true#L49-L49"
@@ -263,5 +263,21 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 25,
+    "to": 25,
+    "starts": "- SFT and DPO version",
+    "about": "model",
+    "value": [
+     "instruction-tuned",
+     "aligned"
+    ]
+   }
+  }
+ ]
 }

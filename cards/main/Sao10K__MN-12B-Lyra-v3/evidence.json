@@ -3,7 +3,7 @@
  "requested_as": "Sao10K/MN-12B-Lyra-v3",
  "revision": "c264a97097af92a1570dbe607820555ba65b355a",
  "run": {
-  "id": "2026-12-15T15-56-44Z",
+  "id": "2026-12-16T11-53-30Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 1649,
     "completion_tokens": 757,
     "cost": 0.00034765696,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T15-56-44Z"
    }
   }
  },
@@ -49,7 +50,7 @@
   {
    "name": "registry_manifest.json",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
-   "fetched_at": "2026-12-15T15:56:45Z",
+   "fetched_at": "2026-12-15T15:56:47Z",
    "status": "fetched",
    "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
    "in_sources": true
@@ -57,7 +58,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T15:56:45Z",
+   "fetched_at": "2026-12-16T11:53:32Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -203,26 +204,8 @@
    "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
-   "document": "README.md",
-   "passages": [
-    {
-     "from": 9,
-     "to": 9,
-     "line_from": 30,
-     "line_to": 44,
-     "section": [
-      "Model Versioning"
-     ],
-     "quote": "```\nLyra-v1 [Merge of Custom Roleplay & Instruct Trains, on Different Formats]\n  |\n  | [Additional SFT on 10% of Previous Data, Mixed]\n  v\nLyra-v2a1 \n  |\n  | [Low Rank SFT Step + Tokenizer Diddling]\n  v\nLyra-v2a2\n  |\n  | [RL Step Performed on Multiturn Sets, Magpie-style Responses by Lyra-v2a2 for Rejected Data]\n  v\nLyra-v3\n```",
-     "about": "model",
-     "value": [
-      "aligned"
-     ],
-     "url": "https://huggingface.co/Sao10K/MN-12B-Lyra-v3/blob/c264a97097af92a1570dbe607820555ba65b355a/README.md?code=true#L30-L44"
-    }
-   ],
-   "url": "https://huggingface.co/Sao10K/MN-12B-Lyra-v3/resolve/c264a97097af92a1570dbe607820555ba65b355a/README.md"
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model. 1 answer of the reading model failed a check (see refused)"
   },
   "access_and_adoption.access_type": {
    "filled_by": "copied",
@@ -262,5 +245,20 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: aligned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 9,
+    "to": 9,
+    "starts": "Lyra-v1 [Merge of Custom",
+    "about": "model",
+    "value": [
+     "aligned"
+    ]
+   }
+  }
+ ]
 }

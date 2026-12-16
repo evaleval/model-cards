@@ -3,7 +3,7 @@
  "requested_as": "Changgil/K2S3-14b-v0.2",
  "revision": "150bdec3fa7d2104e81e0b4bec847ce878266bed",
  "run": {
-  "id": "2026-12-15T15-56-52Z",
+  "id": "2026-12-16T11-53-30Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 1453,
     "completion_tokens": 411,
     "cost": 0.00022672496,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T15-56-52Z"
    }
   }
  },
@@ -50,7 +51,7 @@
   {
    "name": "registry_manifest.json",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
-   "fetched_at": "2026-12-15T15:56:53Z",
+   "fetched_at": "2026-12-15T15:56:47Z",
    "status": "fetched",
    "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
    "in_sources": true
@@ -58,7 +59,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T15:56:53Z",
+   "fetched_at": "2026-12-16T11:53:32Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -222,27 +223,8 @@
    "reason": "the README states no cutoff for this model, and the repository ships no chat template"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
-   "document": "README.md",
-   "passages": [
-    {
-     "from": 14,
-     "to": 15,
-     "line_from": 27,
-     "line_to": 28,
-     "section": [
-      "Model Description :",
-      "Training Method"
-     ],
-     "quote": "* This model was trained on an enhanced version of the base model that underwent depth up scaling by K2S3, using a full parameter tuning method with SFT (Supervised Fine-Tuning).\n* 이 모델은 K2S3에서 depth up scaling을 통해 확장한 버전의 기반 모델을 사용하여 SFT(Supervised Fine-Tuning)를 사용한 전체 파라미터 조정 방법으로 훈련되었습니다.",
-     "about": "model",
-     "value": [
-      "instruction-tuned"
-     ],
-     "url": "https://huggingface.co/Changgil/K2S3-14b-v0.2/blob/150bdec3fa7d2104e81e0b4bec847ce878266bed/README.md?code=true#L27-L28"
-    }
-   ],
-   "url": "https://huggingface.co/Changgil/K2S3-14b-v0.2/resolve/150bdec3fa7d2104e81e0b4bec847ce878266bed/README.md"
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model. 1 answer of the reading model failed a check (see refused)"
   },
   "access_and_adoption.access_type": {
    "filled_by": "copied",
@@ -282,5 +264,20 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 14,
+    "to": 15,
+    "starts": "This model was trained",
+    "about": "model",
+    "value": [
+     "instruction-tuned"
+    ]
+   }
+  }
+ ]
 }

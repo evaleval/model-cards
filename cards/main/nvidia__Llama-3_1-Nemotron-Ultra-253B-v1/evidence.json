@@ -3,7 +3,7 @@
  "requested_as": "nvidia/Llama-3_1-Nemotron-Ultra-253B-v1",
  "revision": "5b47def5b8957142d82faeb44bfad9349d02840d",
  "run": {
-  "id": "2026-12-15T15-56-56Z",
+  "id": "2026-12-16T11-53-30Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 6216,
     "completion_tokens": 4342,
     "cost": 0.00184921296,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T15-56-56Z"
    }
   }
  },
@@ -82,7 +83,7 @@
   {
    "name": "registry_manifest.json",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
-   "fetched_at": "2026-12-15T15:56:57Z",
+   "fetched_at": "2026-12-15T15:56:47Z",
    "status": "fetched",
    "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
    "in_sources": true
@@ -90,7 +91,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T15:56:57Z",
+   "fetched_at": "2026-12-16T11:53:32Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -349,8 +350,7 @@
      "quote": "The model underwent a multi-phase post-training process to enhance both its reasoning and non-reasoning capabilities. This includes a supervised fine-tuning stage for Math, Code, Reasoning, Chat, and Tool Calling as well as multiple reinforcement learning (RL) stages using Group Relative Policy Optimization (GRPO) algorithms for reasoning, chat, and instruction-following.",
      "about": "model",
      "value": [
-      "instruction-tuned",
-      "aligned"
+      "instruction-tuned"
      ],
      "url": "https://huggingface.co/nvidia/Llama-3_1-Nemotron-Ultra-253B-v1/blob/5b47def5b8957142d82faeb44bfad9349d02840d/README.md?code=true#L27-L27"
     },
@@ -418,5 +418,21 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: aligned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 13,
+    "to": 14,
+    "starts": "The model underwent a multi-phase",
+    "about": "model",
+    "value": [
+     "instruction-tuned",
+     "aligned"
+    ]
+   }
+  }
+ ]
 }

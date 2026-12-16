@@ -3,7 +3,7 @@
  "requested_as": "arcee-ai/Trinity-Large-Thinking",
  "revision": "6d0ca02131d134c9a94d8964ed57b6d088e9e655",
  "run": {
-  "id": "2026-12-15T01-09-28Z",
+  "id": "2026-12-16T11-53-36Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 5963,
     "completion_tokens": 445,
     "cost": 0.0009678,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T01-09-28Z"
    }
   }
  },
@@ -66,7 +67,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T01:09:29Z",
+   "fetched_at": "2026-12-16T11:53:38Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -299,8 +300,7 @@
      "quote": "- Instruction tuning and agentic RL with extended chain-of-thought",
      "about": "model",
      "value": [
-      "instruction-tuned",
-      "aligned"
+      "instruction-tuned"
      ],
      "url": "https://huggingface.co/arcee-ai/Trinity-Large-Thinking/blob/6d0ca02131d134c9a94d8964ed57b6d088e9e655/README.md?code=true#L153-L153"
     }
@@ -345,5 +345,21 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: aligned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 73,
+    "to": 73,
+    "starts": "- Instruction tuning and agentic",
+    "about": "model",
+    "value": [
+     "instruction-tuned",
+     "aligned"
+    ]
+   }
+  }
+ ]
 }

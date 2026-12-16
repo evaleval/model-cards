@@ -3,7 +3,7 @@
  "requested_as": "Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24",
  "revision": "7499757d9f41a2965b0e9db94c976e0982e292b8",
  "run": {
-  "id": "2026-12-15T01-09-29Z",
+  "id": "2026-12-16T11-53-36Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 5508,
     "completion_tokens": 973,
     "cost": 0.001174925,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T01-09-29Z"
    }
   }
  },
@@ -66,7 +67,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T01:09:30Z",
+   "fetched_at": "2026-12-16T11:53:38Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -244,40 +245,6 @@
       "aligned"
      ],
      "url": "https://huggingface.co/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24/blob/7499757d9f41a2965b0e9db94c976e0982e292b8/README.md?code=true#L19-L19"
-    },
-    {
-     "from": 56,
-     "to": 56,
-     "line_from": 186,
-     "line_to": 186,
-     "section": [
-      "Vikhr-Nemo-12B-Instruct-R-21-09-24",
-      "Как эта модель создавалась",
-      "Инструктивная SFT часть"
-     ],
-     "quote": "Для SFT этапа обучения модели мы подготовили большой (150к инструкций) инструктивный синтетический датасет [Vikhrmodels/GrandMaster-PRO-MAX](https://huggingface.co/datasets/Vikhrmodels/GrandMaster-PRO-MAX). Его особенностью является встроеный CoT (Chain-Of-Thought), для сбора которого мы использовали модифицированный промет для gpt-4-turbo, подробности в карточке датасета.",
-     "about": "model",
-     "value": [
-      "instruction-tuned"
-     ],
-     "url": "https://huggingface.co/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24/blob/7499757d9f41a2965b0e9db94c976e0982e292b8/README.md?code=true#L186-L186"
-    },
-    {
-     "from": 64,
-     "to": 64,
-     "line_from": 196,
-     "line_to": 196,
-     "section": [
-      "Vikhr-Nemo-12B-Instruct-R-21-09-24",
-      "Как эта модель создавалась",
-      "Этап алайнмента с SMPO"
-     ],
-     "quote": "4) Дообучили SFT чекпоинт с помощью нашего метода SMPO используя полученный датасет из этапа 3.",
-     "about": "model",
-     "value": [
-      "aligned"
-     ],
-     "url": "https://huggingface.co/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24/blob/7499757d9f41a2965b0e9db94c976e0982e292b8/README.md?code=true#L196-L196"
     }
    ],
    "url": "https://huggingface.co/Vikhrmodels/Vikhr-Nemo-12B-Instruct-R-21-09-24/resolve/7499757d9f41a2965b0e9db94c976e0982e292b8/README.md"
@@ -403,6 +370,34 @@
      "amount": "10к",
      "unit": "examples"
     }
+   }
+  },
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 56,
+    "to": 56,
+    "starts": "Для SFT этапа обучения модели",
+    "about": "model",
+    "value": [
+     "instruction-tuned"
+    ]
+   }
+  },
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: aligned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 64,
+    "to": 64,
+    "starts": "4) Дообучили SFT чекпоинт с",
+    "about": "model",
+    "value": [
+     "aligned"
+    ]
    }
   }
  ]

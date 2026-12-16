@@ -3,7 +3,7 @@
  "requested_as": "prithivMLmods/Deepthink-Llama-3-8B-Preview",
  "revision": "9037f9ba590696402412233fabdb0a1d7eb7a714",
  "run": {
-  "id": "2026-12-15T01-09-26Z",
+  "id": "2026-12-16T11-53-36Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 2089,
     "completion_tokens": 340,
     "cost": 0.00043105,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T01-09-26Z"
    }
   }
  },
@@ -58,7 +59,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T01:09:26Z",
+   "fetched_at": "2026-12-16T11:53:38Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -256,7 +257,6 @@
      "quote": "- **Fine-tuned using Supervised Fine-Tuning (SFT) and Reinforcement Learning with Human Feedback (RLHF)**",
      "about": "model",
      "value": [
-      "instruction-tuned",
       "aligned"
      ],
      "url": "https://huggingface.co/prithivMLmods/Deepthink-Llama-3-8B-Preview/blob/9037f9ba590696402412233fabdb0a1d7eb7a714/README.md?code=true#L26-L26"
@@ -302,5 +302,21 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 13,
+    "to": 13,
+    "starts": "- **Fine-tuned using Supervised",
+    "about": "model",
+    "value": [
+     "instruction-tuned",
+     "aligned"
+    ]
+   }
+  }
+ ]
 }

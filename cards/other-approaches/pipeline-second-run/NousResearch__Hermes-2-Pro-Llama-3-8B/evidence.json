@@ -3,7 +3,7 @@
  "requested_as": "NousResearch/Hermes-2-Pro-Llama-3-8B",
  "revision": "f798274b30e7d2d4797c369edcc0cc7473b6e6f2",
  "run": {
-  "id": "2026-12-15T01-09-25Z",
+  "id": "2026-12-16T11-53-33Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 5687,
     "completion_tokens": 753,
     "cost": 0.0002920008,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T01-09-25Z"
    }
   }
  },
@@ -58,7 +59,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T01:09:25Z",
+   "fetched_at": "2026-12-16T11:53:35Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -216,27 +217,8 @@
    "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
-   "document": "README.md",
-   "passages": [
-    {
-     "from": 4,
-     "to": 4,
-     "line_from": 43,
-     "line_to": 43,
-     "section": [
-      "Hermes 2 Pro - Llama-3 8B",
-      "Model Description"
-     ],
-     "quote": "Hermes 2 Pro is an upgraded, retrained version of Nous Hermes 2, consisting of an updated and cleaned version of the OpenHermes 2.5 Dataset, as well as a newly introduced Function Calling and JSON Mode dataset developed in-house.",
-     "about": "model",
-     "value": [
-      "instruction-tuned"
-     ],
-     "url": "https://huggingface.co/NousResearch/Hermes-2-Pro-Llama-3-8B/blob/f798274b30e7d2d4797c369edcc0cc7473b6e6f2/README.md?code=true#L43-L43"
-    }
-   ],
-   "url": "https://huggingface.co/NousResearch/Hermes-2-Pro-Llama-3-8B/resolve/f798274b30e7d2d4797c369edcc0cc7473b6e6f2/README.md"
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model. 1 answer of the reading model failed a check (see refused)"
   },
   "access_and_adoption.access_type": {
    "filled_by": "copied",
@@ -293,5 +275,20 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 4,
+    "to": 4,
+    "starts": "Hermes 2 Pro is an",
+    "about": "model",
+    "value": [
+     "instruction-tuned"
+    ]
+   }
+  }
+ ]
 }

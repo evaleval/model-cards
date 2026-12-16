@@ -3,7 +3,7 @@
  "requested_as": "SultanR/SmolTulu-1.7b-Reinforced",
  "revision": "2116ae7e099d505a5404c377bd2265b7bcf9e9a9",
  "run": {
-  "id": "2026-12-15T15-56-56Z",
+  "id": "2026-12-16T11-53-30Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 2729,
     "completion_tokens": 694,
     "cost": 0.00043497496,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T15-56-56Z"
    }
   }
  },
@@ -66,7 +67,7 @@
   {
    "name": "registry_manifest.json",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
-   "fetched_at": "2026-12-15T15:56:57Z",
+   "fetched_at": "2026-12-15T15:56:47Z",
    "status": "fetched",
    "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
    "in_sources": true
@@ -74,7 +75,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T15:56:57Z",
+   "fetched_at": "2026-12-16T11:53:32Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -232,26 +233,8 @@
    "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
-   "document": "README.md",
-   "passages": [
-    {
-     "from": 3,
-     "to": 3,
-     "line_from": 29,
-     "line_to": 29,
-     "section": [
-      "SmolLM2 1.7b Aligned and Reinforced Through Tulu 3!"
-     ],
-     "quote": "SmolTulu-1.7b-Reinforced is the reinforcement learning with verifiable rewards (RLVR) version of [SmolTulu-1.7b-Instruct](https://huggingface.co/SultanR/SmolTulu-1.7b-Instruct), which leverages [AllenAI's Tulu 3 post-training pipeline](https://arxiv.org/abs/2411.15124)",
-     "about": "model",
-     "value": [
-      "aligned"
-     ],
-     "url": "https://huggingface.co/SultanR/SmolTulu-1.7b-Reinforced/blob/2116ae7e099d505a5404c377bd2265b7bcf9e9a9/README.md?code=true#L29-L29"
-    }
-   ],
-   "url": "https://huggingface.co/SultanR/SmolTulu-1.7b-Reinforced/resolve/2116ae7e099d505a5404c377bd2265b7bcf9e9a9/README.md"
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model. 1 answer of the reading model failed a check (see refused)"
   },
   "access_and_adoption.access_type": {
    "filled_by": "copied",
@@ -291,5 +274,20 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: aligned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 3,
+    "to": 3,
+    "starts": "SmolTulu-1.7b-Reinforced is the reinforcement",
+    "about": "model",
+    "value": [
+     "aligned"
+    ]
+   }
+  }
+ ]
 }

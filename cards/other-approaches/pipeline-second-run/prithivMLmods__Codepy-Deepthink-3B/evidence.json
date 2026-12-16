@@ -3,7 +3,7 @@
  "requested_as": "prithivMLmods/Codepy-Deepthink-3B",
  "revision": "73551f0560645b098ff8293e70ff633bfc72c125",
  "run": {
-  "id": "2026-12-15T01-09-20Z",
+  "id": "2026-12-16T11-53-33Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 3120,
     "completion_tokens": 1738,
     "cost": 0.0005733784,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T01-09-20Z"
    }
   }
  },
@@ -66,7 +67,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T01:09:20Z",
+   "fetched_at": "2026-12-16T11:53:35Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -223,7 +224,7 @@
   },
   "training_context.adaptations": {
    "filled_by": null,
-   "reason": "the README states none of the four adaptation steps for this model. What it states about a base model does not count",
+   "reason": "the README states none of the four adaptation steps for this model. What it states about a base model does not count. 1 answer of the reading model failed a check (see refused)",
    "about_a_base_model": [
     {
      "from": 39,
@@ -236,7 +237,6 @@
      "quote": "The tuned versions use supervised fine-tuning (SFT) and reinforcement learning with human feedback (RLHF) to align with human preferences for helpfulness and safety.",
      "about": "base",
      "value": [
-      "instruction-tuned",
       "aligned"
      ],
      "url": "https://huggingface.co/prithivMLmods/Codepy-Deepthink-3B/blob/73551f0560645b098ff8293e70ff633bfc72c125/README.md?code=true#L150-L150"
@@ -281,5 +281,21 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 39,
+    "to": 39,
+    "starts": "The tuned versions use supervised",
+    "about": "base",
+    "value": [
+     "instruction-tuned",
+     "aligned"
+    ]
+   }
+  }
+ ]
 }

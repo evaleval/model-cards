@@ -3,7 +3,7 @@
  "requested_as": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic",
  "revision": "fbccdc6adf70a1981e8f40e91a8370e428e4f998",
  "run": {
-  "id": "2026-12-15T00-51-27Z",
+  "id": "2026-12-16T11-51-35Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 4912,
     "completion_tokens": 3266,
     "cost": 0.00140507696,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T00-51-27Z"
    }
   }
  },
@@ -50,7 +51,7 @@
   {
    "name": "registry_manifest.json",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
-   "fetched_at": "2026-12-15T00:51:27Z",
+   "fetched_at": "2026-12-15T00:51:15Z",
    "status": "fetched",
    "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
    "in_sources": true
@@ -58,7 +59,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T00:51:28Z",
+   "fetched_at": "2026-12-16T11:51:37Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -275,7 +276,7 @@
   },
   "training_context.adaptations": {
    "filled_by": null,
-   "reason": "the README states none of the four adaptation steps for this model. What it states about a base model does not count",
+   "reason": "the README states none of the four adaptation steps for this model. What it states about a base model does not count. 1 answer of the reading model failed a check (see refused)",
    "about_a_base_model": [
     {
      "from": 16,
@@ -305,7 +306,6 @@
      "quote": "Approximately <b>250,000 mathematics and STEM samples</b> were used for supervised fine-tuning, with an emphasis on structured derivation, domain-aware problem decomposition, and reliable final-answer construction.</p>\n    <div style=\"background: #f0f9ff; border-left: 4px solid #0284c7; border-radius: 0 8px 8px 0; padding: 12px 14px; color: #0c4a6e;\">\n      <b>Special training note:</b> the training path for this release ran pure supervised fine-tuning (SFT) first, followed by a light reinforcement-learning (RL) refinement stage using GSPO (Grouped Stepwise Preference Optimization).",
      "about": "base",
      "value": [
-      "instruction-tuned",
       "aligned"
      ],
      "url": "https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic/blob/fbccdc6adf70a1981e8f40e91a8370e428e4f998/README.md?code=true#L125-L127"
@@ -366,5 +366,21 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 25,
+    "to": 25,
+    "starts": "Approximately 250,000 mathematics and STEM",
+    "about": "base",
+    "value": [
+     "instruction-tuned",
+     "aligned"
+    ]
+   }
+  }
+ ]
 }

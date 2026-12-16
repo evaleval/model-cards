@@ -3,7 +3,7 @@
  "requested_as": "Qwen/Qwen1.5-110B-Chat",
  "revision": "85f86cec25901f2dbd870a86e06756903c9a876a",
  "run": {
-  "id": "2026-12-15T15-56-48Z",
+  "id": "2026-12-16T11-53-30Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 2078,
     "completion_tokens": 863,
     "cost": 0.00042086296,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T15-56-48Z"
    }
   }
  },
@@ -58,7 +59,7 @@
   {
    "name": "registry_manifest.json",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
-   "fetched_at": "2026-12-15T15:56:49Z",
+   "fetched_at": "2026-12-15T15:56:47Z",
    "status": "fetched",
    "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
    "in_sources": true
@@ -66,7 +67,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T15:56:49Z",
+   "fetched_at": "2026-12-16T11:53:32Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -221,7 +222,7 @@
    "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
+   "filled_by": "copied and read",
    "document": "README.md",
    "passages": [
     {
@@ -236,12 +237,12 @@
      "quote": "We pretrained the models with a large amount of data, and we post-trained the models with both supervised finetuning and direct preference optimization.",
      "about": "family",
      "value": [
-      "instruction-tuned",
       "aligned"
      ],
      "url": "https://huggingface.co/Qwen/Qwen1.5-110B-Chat/blob/85f86cec25901f2dbd870a86e06756903c9a876a/README.md?code=true#L33-L33"
     }
    ],
+   "from_the_name": "the name of the repository holds 'Chat', which counts as instruction-tuned",
    "url": "https://huggingface.co/Qwen/Qwen1.5-110B-Chat/resolve/85f86cec25901f2dbd870a86e06756903c9a876a/README.md"
   },
   "access_and_adoption.access_type": {
@@ -299,5 +300,21 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 17,
+    "to": 17,
+    "starts": "We pretrained the models with",
+    "about": "family",
+    "value": [
+     "instruction-tuned",
+     "aligned"
+    ]
+   }
+  }
+ ]
 }

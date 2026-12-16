@@ -3,7 +3,7 @@
  "requested_as": "JayHyeon/Qwen2.5-0.5B-Instruct-SFT",
  "revision": "2e7122e69e62e72eba6e21b0bc921906402dd5fa",
  "run": {
-  "id": "2026-12-15T15-56-52Z",
+  "id": "2026-12-16T11-53-30Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 1544,
     "completion_tokens": 498,
     "cost": 0.00026122096,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T15-56-52Z"
    }
   }
  },
@@ -50,7 +51,7 @@
   {
    "name": "registry_manifest.json",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
-   "fetched_at": "2026-12-15T15:56:53Z",
+   "fetched_at": "2026-12-15T15:56:47Z",
    "status": "fetched",
    "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
    "in_sources": true
@@ -58,7 +59,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T15:56:53Z",
+   "fetched_at": "2026-12-16T11:53:32Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -211,27 +212,11 @@
    "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
-   "document": "README.md",
-   "passages": [
-    {
-     "from": 8,
-     "to": 8,
-     "line_from": 34,
-     "line_to": 34,
-     "section": [
-      "Model Card for Qwen2.5-0.5B-Instruct-SFT",
-      "Training procedure"
-     ],
-     "quote": "This model was trained with SFT.",
-     "about": "model",
-     "value": [
-      "instruction-tuned"
-     ],
-     "url": "https://huggingface.co/JayHyeon/Qwen2.5-0.5B-Instruct-SFT/blob/2e7122e69e62e72eba6e21b0bc921906402dd5fa/README.md?code=true#L34-L34"
-    }
-   ],
-   "url": "https://huggingface.co/JayHyeon/Qwen2.5-0.5B-Instruct-SFT/resolve/2e7122e69e62e72eba6e21b0bc921906402dd5fa/README.md"
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "id (the name of the repository)",
+   "from_the_name": "the name of the repository holds 'Instruct', which counts as instruction-tuned",
+   "url": "https://huggingface.co/api/models/JayHyeon/Qwen2.5-0.5B-Instruct-SFT"
   },
   "access_and_adoption.access_type": {
    "filled_by": "copied",
@@ -271,5 +256,20 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 8,
+    "to": 8,
+    "starts": "This model was trained",
+    "about": "model",
+    "value": [
+     "instruction-tuned"
+    ]
+   }
+  }
+ ]
 }

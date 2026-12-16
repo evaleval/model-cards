@@ -3,7 +3,7 @@
  "requested_as": "inclusionAI/Ling-2.6-1T",
  "revision": "653026b0ba07b69ff81e03ef2e44eddd8b493cf5",
  "run": {
-  "id": "2026-12-15T00-51-15Z",
+  "id": "2026-12-16T11-51-35Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 3150,
     "completion_tokens": 835,
     "cost": 0.00051768696,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T00-51-15Z"
    }
   }
  },
@@ -66,7 +67,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T00:51:16Z",
+   "fetched_at": "2026-12-16T11:51:37Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -225,26 +226,8 @@
    "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
-   "document": "README.md",
-   "passages": [
-    {
-     "from": 8,
-     "to": 8,
-     "line_from": 20,
-     "line_to": 20,
-     "section": [
-      "Ling-2.6-1T: A Trillion-Parameter Comprehensive Flagship Model for Complex Tasks"
-     ],
-     "quote": "* **Lower Token Overhead via \"Fast Thinking\":** We introduce a *Contextual Process Redundancy Suppression* reward strategy during post–training.",
-     "about": "model",
-     "value": [
-      "aligned"
-     ],
-     "url": "https://huggingface.co/inclusionAI/Ling-2.6-1T/blob/653026b0ba07b69ff81e03ef2e44eddd8b493cf5/README.md?code=true#L20-L20"
-    }
-   ],
-   "url": "https://huggingface.co/inclusionAI/Ling-2.6-1T/resolve/653026b0ba07b69ff81e03ef2e44eddd8b493cf5/README.md"
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model. 1 answer of the reading model failed a check (see refused)"
   },
   "access_and_adoption.access_type": {
    "filled_by": "copied",
@@ -291,5 +274,20 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: aligned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 8,
+    "to": 8,
+    "starts": "* **Lower Token Overhead via",
+    "about": "model",
+    "value": [
+     "aligned"
+    ]
+   }
+  }
+ ]
 }

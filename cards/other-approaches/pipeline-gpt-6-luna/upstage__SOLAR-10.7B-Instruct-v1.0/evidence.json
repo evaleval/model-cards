@@ -3,7 +3,7 @@
  "requested_as": "upstage/SOLAR-10.7B-Instruct-v1.0",
  "revision": "090d405e6fe7b4c7b0b999a67f5c6dee0514a7ad",
  "run": {
-  "id": "2026-12-15T01-09-26Z",
+  "id": "2026-12-16T11-53-36Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 3583,
     "completion_tokens": 372,
     "cost": 0.0006338,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T01-09-26Z"
    }
   }
  },
@@ -82,7 +83,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T01:09:26Z",
+   "fetched_at": "2026-12-16T11:53:38Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -240,7 +241,7 @@
    "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
+   "filled_by": "copied and read",
    "document": "README.md",
    "passages": [
     {
@@ -254,12 +255,12 @@
      "quote": "Using the datasets mentioned above, we applied SFT and iterative DPO training, a proprietary alignment strategy, to maximize the performance of our resulting model.",
      "about": "model",
      "value": [
-      "instruction-tuned",
       "aligned"
      ],
      "url": "https://huggingface.co/upstage/SOLAR-10.7B-Instruct-v1.0/blob/090d405e6fe7b4c7b0b999a67f5c6dee0514a7ad/README.md?code=true#L64-L64"
     }
    ],
+   "from_the_name": "the name of the repository holds 'Instruct', which counts as instruction-tuned",
    "url": "https://huggingface.co/upstage/SOLAR-10.7B-Instruct-v1.0/resolve/090d405e6fe7b4c7b0b999a67f5c6dee0514a7ad/README.md"
   },
   "access_and_adoption.access_type": {
@@ -300,5 +301,21 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 26,
+    "to": 26,
+    "starts": "Using the datasets mentioned above,",
+    "about": "model",
+    "value": [
+     "instruction-tuned",
+     "aligned"
+    ]
+   }
+  }
+ ]
 }

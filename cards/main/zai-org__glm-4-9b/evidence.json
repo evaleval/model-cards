@@ -3,7 +3,7 @@
  "requested_as": "zai-org/glm-4-9b",
  "revision": "8cd2b585357ba9e702647ac4e6fa4fafe5cc7bee",
  "run": {
-  "id": "2026-12-15T15-56-48Z",
+  "id": "2026-12-16T11-53-30Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 2211,
     "completion_tokens": 1526,
     "cost": 0.00062881896,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T15-56-48Z"
    }
   }
  },
@@ -58,7 +59,7 @@
   {
    "name": "registry_manifest.json",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
-   "fetched_at": "2026-12-15T15:56:49Z",
+   "fetched_at": "2026-12-15T15:56:47Z",
    "status": "fetched",
    "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
    "in_sources": true
@@ -66,7 +67,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T15:56:49Z",
+   "fetched_at": "2026-12-16T11:53:32Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -212,26 +213,8 @@
    "reason": "the README states no cutoff for this model, and the repository ships no chat template"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
-   "document": "README.md",
-   "passages": [
-    {
-     "from": 12,
-     "to": 12,
-     "line_from": 42,
-     "line_to": 42,
-     "section": [
-      "GLM-4-9B"
-     ],
-     "quote": "**本仓库是 GLM-4-9B 的基座版本，支持`8K`上下文长度。**",
-     "about": "model",
-     "value": [
-      "pretrained-only"
-     ],
-     "url": "https://huggingface.co/zai-org/glm-4-9b/blob/8cd2b585357ba9e702647ac4e6fa4fafe5cc7bee/README.md?code=true#L42-L42"
-    }
-   ],
-   "url": "https://huggingface.co/zai-org/glm-4-9b/resolve/8cd2b585357ba9e702647ac4e6fa4fafe5cc7bee/README.md"
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model. 1 answer of the reading model failed a check (see refused)"
   },
   "access_and_adoption.access_type": {
    "filled_by": "copied",
@@ -292,6 +275,20 @@
      "ja",
      "ko",
      "de"
+    ]
+   }
+  },
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: pretrained-only",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 12,
+    "to": 12,
+    "starts": "本仓库是 GLM-4-9B 的基座版本",
+    "about": "model",
+    "value": [
+     "pretrained-only"
     ]
    }
   },

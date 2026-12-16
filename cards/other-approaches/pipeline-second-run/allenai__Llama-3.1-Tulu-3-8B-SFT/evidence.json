@@ -3,7 +3,7 @@
  "requested_as": "allenai/Llama-3.1-Tulu-3-8B-SFT",
  "revision": "f2a0b46b0cfda21003c6141b1ff837b7e165524d",
  "run": {
-  "id": "2026-12-15T01-09-25Z",
+  "id": "2026-12-16T11-53-33Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 7918,
     "completion_tokens": 870,
     "cost": 0.00033818624,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T01-09-25Z"
    }
   }
  },
@@ -66,7 +67,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T01:09:25Z",
+   "fetched_at": "2026-12-16T11:53:35Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -242,28 +243,8 @@
    "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
-   "document": "README.md",
-   "passages": [
-    {
-     "from": 17,
-     "to": 17,
-     "line_from": 39,
-     "line_to": 39,
-     "section": [
-      "Llama-3.1-Tulu-3-8B-SFT",
-      "Model description",
-      "Model Family"
-     ],
-     "quote": "| **SFT**              | [allenai/Llama-3.1-Tulu-3-8B-SFT](https://huggingface.co/allenai/Llama-3.1-Tulu-3-8B-SFT)                | [allenai/Llama-3.1-Tulu-3-70B-SFT](https://huggingface.co/allenai/Llama-3.1-Tulu-3-70B-SFT)              |",
-     "about": "model",
-     "value": [
-      "instruction-tuned"
-     ],
-     "url": "https://huggingface.co/allenai/Llama-3.1-Tulu-3-8B-SFT/blob/f2a0b46b0cfda21003c6141b1ff837b7e165524d/README.md?code=true#L39-L39"
-    }
-   ],
-   "url": "https://huggingface.co/allenai/Llama-3.1-Tulu-3-8B-SFT/resolve/f2a0b46b0cfda21003c6141b1ff837b7e165524d/README.md"
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model. 1 answer of the reading model failed a check (see refused)"
   },
   "access_and_adoption.access_type": {
    "filled_by": "copied",
@@ -328,5 +309,20 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 17,
+    "to": 17,
+    "starts": "Stage: SFT | Llama 3.1",
+    "about": "model",
+    "value": [
+     "instruction-tuned"
+    ]
+   }
+  }
+ ]
 }

@@ -132,7 +132,7 @@ def test_the_instruction_page_is_in_step_with_the_table(monkeypatch, capsys):
             assert text + ("*" if added else "") in page.split("## Settings of the checks")[1], text
     for path in read.READ:
         assert "(`%s`)" % path in page
-    assert page.count("**Told.** ") == page.count("**Checked.** ") == 8 and page.count("\n## ") == 10 and len(page.split()) < 1950
+    assert page.count("**Told.** ") == page.count("**Checked.** ") == 8 and page.count("\n## ") == 10 and len(page.split()) < 2000          # 1950 until the words of the steps came onto the page (16 December)
     # left out are the form of a reply and the frame of the task, and nothing else
     assert [row["part"] for row in read.TABLE if not row.get("name")] == ["system", "task", "lineage", "no lineage"]
     assert [row["told"].startswith("Answer with one line of JSON") for row in read.TABLE if not row.get("name")][0]
@@ -541,8 +541,9 @@ def test_a_table_row_with_different_cutoff_dates_is_refused():
 # ------------------------------------------------------------------ adaptations, code repository, qualifications
 
 def test_a_step_has_to_be_one_of_the_four():
-    assert ask(DOC, STEPS, ["aligned", "instruction-tuned"], "Tiny-7B-Chat is")[0] == ["instruction-tuned", "aligned"]      # in the order of the list
-    value, _, left_out = ask(DOC, STEPS, ["aligned", "merged", "instruction_tuned"], "Tiny-7B-Chat is")
+    tuned = DOC.replace("is a chat model.", "is a chat model that was aligned with DPO.")
+    assert ask(tuned, STEPS, ["aligned", "instruction-tuned"], "Tiny-7B-Chat is")[0] == ["instruction-tuned", "aligned"]    # in the order of the list
+    value, _, left_out = ask(tuned, STEPS, ["aligned", "merged", "instruction_tuned"], "Tiny-7B-Chat is")
     assert value == ["aligned"] and left_out == 'left out, because it is none of the four steps: "merged", "instruction_tuned"'
     assert ask(DOC, STEPS, ["quantized"], "Tiny-7B-Chat is") == 'left out, because it is none of the four steps: "quantized"'
     for value in ("instruction-tuned", [], None, {"aligned": True}):
@@ -895,6 +896,40 @@ def test_a_sentence_that_stands_twice_in_a_readme_is_listed_once(build, model_sa
     assert len(vis) == 4 and built["risks"]["documented_qualifications"] == [                     # under the heading of its first place
         {"category": "limitation", "quotation": "It may be wrong.", "heading": "Tiny"}]
     assert [(p["line_from"], p["quote"]) for p in evidence["fields"][RISKS]["passages"]] == [(3, "It may be wrong."), (7, "- **It may be wrong.**")]
+
+
+def test_a_step_stays_only_if_the_passage_holds_a_word_for_it():
+    """16 December 2026. Until then code only looked whether a step was one of the four, and the reading model gave
+    instruction-tuned for passages that name supervised fine-tuning and no kind of data."""
+    no_word = "left out, because the passage holds no word for the step: %s"
+    value, _, left_out = ask(DOC, STEPS, ["aligned", "instruction-tuned"], "Tiny-7B-Chat is")      # a chat model, and no word of an alignment
+    assert value == ["instruction-tuned"] and left_out == no_word % "aligned"
+    assert ask(DOC, STEPS, ["aligned", "merged"], "Tiny-7B-Chat is") == 'left out, because it is none of the four steps: "merged"; ' + no_word % "aligned"
+
+    def stated(sentence, value):
+        return ask("# Tiny\n\n%s\n" % sentence, STEPS, value, " ".join(sentence.split()[:4]))
+
+    for sentence, step in (("This model was trained with SFT.", "instruction-tuned"),
+                           ("It went through supervised fine-tuning on our own data.", "instruction-tuned"),
+                           ("Post-training used reinforcement learning with verifiable rewards.", "aligned"),
+                           ("Trained with GRPO to reason step by step.", "aligned"),
+                           ("It is based on Tiny and uses its database.", "pretrained-only"),
+                           ("Trained on the answers of a larger model.", "distilled")):
+        assert stated(sentence, [step]) == no_word % step, sentence
+    for sentence, step in (("This repository holds the instruction-tuned model.", "instruction-tuned"),
+                           ("It was fine-tuned on multi-turn dialogues.", "instruction-tuned"),
+                           ("The model was trained with DPO afterwards.", "aligned"),
+                           ("We used RLHF to align it with human preferences.", "aligned"),
+                           ("Safety tuning was applied before the release.", "aligned"),
+                           ("This is the base model of the series.", "pretrained-only"),
+                           ("A raw, pre-trained model without further tuning.", "pretrained-only"),
+                           ("It was trained from scratch on web text.", "pretrained-only"),
+                           ("The weights were distilled from Tiny-70B.", "distilled"),
+                           ("Tiny-70B served as the teacher of this model.", "distilled")):
+        assert stated(sentence, [step])[0] == [step], sentence
+    for sentence in ("It was trained with MDPO only.", "A corporate release of the Tiny series."):       # DPO and ORPO have to stand alone
+        assert stated(sentence, ["aligned"]) == no_word % "aligned", sentence
+    assert set(read.STEP_WORDS) == set(read.STEP_LIST)
 
 
 # ------------------------------------------------------------------ stored replies of the reading model

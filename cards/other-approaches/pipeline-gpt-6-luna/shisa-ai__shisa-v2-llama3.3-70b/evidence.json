@@ -3,7 +3,7 @@
  "requested_as": "shisa-ai/shisa-v2-llama3.3-70b",
  "revision": "0a3080fbcbfbb0160c30db82b05be039453a4c01",
  "run": {
-  "id": "2026-12-15T01-09-27Z",
+  "id": "2026-12-16T11-53-36Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 6410,
     "completion_tokens": 799,
     "cost": 0.001200675,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T01-09-27Z"
    }
   }
  },
@@ -82,7 +83,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T01:09:28Z",
+   "fetched_at": "2026-12-16T11:53:38Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -340,22 +341,6 @@
    "document": "README.md",
    "passages": [
     {
-     "from": 68,
-     "to": 68,
-     "line_from": 104,
-     "line_to": 104,
-     "section": [
-      "Shisa V2",
-      "Datasets"
-     ],
-     "quote": "Our supervised fine-tuning (SFT) stage dataset consists of approximately 360K samples totaling roughly 420M Llama 3 tokens:",
-     "about": "model",
-     "value": [
-      "instruction-tuned"
-     ],
-     "url": "https://huggingface.co/shisa-ai/shisa-v2-llama3.3-70b/blob/0a3080fbcbfbb0160c30db82b05be039453a4c01/README.md?code=true#L104-L104"
-    },
-    {
      "from": 86,
      "to": 86,
      "line_from": 124,
@@ -430,5 +415,20 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 68,
+    "to": 68,
+    "starts": "Our supervised fine-tuning (SFT) stage",
+    "about": "model",
+    "value": [
+     "instruction-tuned"
+    ]
+   }
+  }
+ ]
 }

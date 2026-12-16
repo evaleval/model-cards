@@ -3,7 +3,7 @@
  "requested_as": "bigscience/bloomz-560m",
  "revision": "a2845d7e13dd12efae154a9f1c63fcc2e0cc4b05",
  "run": {
-  "id": "2026-12-15T00-51-19Z",
+  "id": "2026-12-16T11-51-35Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 3594,
     "completion_tokens": 1309,
     "cost": 0.00070055496,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T00-51-19Z"
    }
   }
  },
@@ -58,7 +59,7 @@
   {
    "name": "registry_manifest.json",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
-   "fetched_at": "2026-12-15T00:51:19Z",
+   "fetched_at": "2026-12-15T00:51:15Z",
    "status": "fetched",
    "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
    "in_sources": true
@@ -66,7 +67,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T00:51:20Z",
+   "fetched_at": "2026-12-16T11:51:37Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -280,26 +281,8 @@
    "reason": "the README states no cutoff for this model, and the repository ships no chat template"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
-   "document": "README.md",
-   "passages": [
-    {
-     "from": 26,
-     "to": 26,
-     "line_from": 709,
-     "line_to": 711,
-     "section": [
-      "Model Summary"
-     ],
-     "quote": "<tr>\n<th colspan=\"12\">Multitask finetuned on <a style=\"font-weight:bold\" href=https://huggingface.co/datasets/bigscience/xP3mt>xP3mt</a>. Recommended for prompting in non-English.</th>\n</tr>",
-     "about": "model",
-     "value": [
-      "instruction-tuned"
-     ],
-     "url": "https://huggingface.co/bigscience/bloomz-560m/blob/a2845d7e13dd12efae154a9f1c63fcc2e0cc4b05/README.md?code=true#L709-L711"
-    }
-   ],
-   "url": "https://huggingface.co/bigscience/bloomz-560m/resolve/a2845d7e13dd12efae154a9f1c63fcc2e0cc4b05/README.md"
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model. 1 answer of the reading model failed a check (see refused)"
   },
   "access_and_adoption.access_type": {
    "filled_by": "copied",
@@ -362,5 +345,20 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 26,
+    "to": 26,
+    "starts": "Parameters: Multitask finetuned on xP3mt",
+    "about": "model",
+    "value": [
+     "instruction-tuned"
+    ]
+   }
+  }
+ ]
 }

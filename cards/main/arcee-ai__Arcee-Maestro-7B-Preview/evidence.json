@@ -3,7 +3,7 @@
  "requested_as": "arcee-ai/Arcee-Maestro-7B-Preview",
  "revision": "dc3ee7b5dd2be00e7d2f5aaedb3212a5c183176b",
  "run": {
-  "id": "2026-12-15T15-56-52Z",
+  "id": "2026-12-16T11-53-30Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 1953,
     "completion_tokens": 1941,
     "cost": 0.00072554496,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T15-56-52Z"
    }
   }
  },
@@ -50,7 +51,7 @@
   {
    "name": "registry_manifest.json",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
-   "fetched_at": "2026-12-15T15:56:53Z",
+   "fetched_at": "2026-12-15T15:56:47Z",
    "status": "fetched",
    "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
    "in_sources": true
@@ -58,7 +59,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T15:56:53Z",
+   "fetched_at": "2026-12-16T11:53:32Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -249,24 +250,8 @@
    "url": "https://huggingface.co/arcee-ai/Arcee-Maestro-7B-Preview/resolve/dc3ee7b5dd2be00e7d2f5aaedb3212a5c183176b/README.md"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
-   "document": "README.md",
-   "passages": [
-    {
-     "from": 2,
-     "to": 2,
-     "line_from": 8,
-     "line_to": 8,
-     "section": [],
-     "quote": "It is based on the Qwen2.5-7B DeepSeek-R1 distillation **DeepSeek-R1-Distill-Qwen-7B** with further GRPO training.",
-     "about": "model",
-     "value": [
-      "aligned"
-     ],
-     "url": "https://huggingface.co/arcee-ai/Arcee-Maestro-7B-Preview/blob/dc3ee7b5dd2be00e7d2f5aaedb3212a5c183176b/README.md?code=true#L8-L8"
-    }
-   ],
-   "url": "https://huggingface.co/arcee-ai/Arcee-Maestro-7B-Preview/resolve/dc3ee7b5dd2be00e7d2f5aaedb3212a5c183176b/README.md"
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model. 1 answer of the reading model failed a check (see refused)"
   },
   "access_and_adoption.access_type": {
    "filled_by": "copied",
@@ -320,6 +305,20 @@
      "amount": "450,000",
      "unit": "examples"
     }
+   }
+  },
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: aligned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 2,
+    "to": 2,
+    "starts": "It is based on the",
+    "about": "model",
+    "value": [
+     "aligned"
+    ]
    }
   }
  ]

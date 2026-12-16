@@ -3,7 +3,7 @@
  "requested_as": "Motif-Technologies/Motif-3",
  "revision": "2ed2ed5cfabffa10fdabb2fc0d0288f8e6de893a",
  "run": {
-  "id": "2026-12-15T01-09-20Z",
+  "id": "2026-12-16T11-53-33Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 5799,
     "completion_tokens": 1404,
     "cost": 0.00048220312,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T01-09-20Z"
    }
   }
  },
@@ -66,7 +67,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T01:09:20Z",
+   "fetched_at": "2026-12-16T11:53:35Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -304,7 +305,6 @@
      "quote": "Post-training combines general supervised fine-tuning, six RL-trained specialist teachers, a software-engineering teacher, and **Multi-teacher On-Policy Distillation (MOPD)** into a single unified model.",
      "about": "model",
      "value": [
-      "instruction-tuned",
       "distilled"
      ],
      "url": "https://huggingface.co/Motif-Technologies/Motif-3/blob/2ed2ed5cfabffa10fdabb2fc0d0288f8e6de893a/README.md?code=true#L38-L38"
@@ -386,5 +386,21 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 8,
+    "to": 8,
+    "starts": "Post-training combines general supervised fine-tuning,",
+    "about": "model",
+    "value": [
+     "instruction-tuned",
+     "distilled"
+    ]
+   }
+  }
+ ]
 }

@@ -3,7 +3,7 @@
  "requested_as": "zake7749/gemma-2-2b-it-chinese-kyara-dpo",
  "revision": "9a75215f64a7cfb24207a9a05fe91b257b2cd3b3",
  "run": {
-  "id": "2026-12-15T00-51-19Z",
+  "id": "2026-12-16T11-51-35Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 7189,
     "completion_tokens": 9157,
     "cost": 0.00336017696,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T00-51-19Z"
    }
   }
  },
@@ -66,7 +67,7 @@
   {
    "name": "registry_manifest.json",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
-   "fetched_at": "2026-12-15T00:51:19Z",
+   "fetched_at": "2026-12-15T00:51:15Z",
    "status": "fetched",
    "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
    "in_sources": true
@@ -74,7 +75,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T00:51:20Z",
+   "fetched_at": "2026-12-16T11:51:37Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -295,24 +296,6 @@
    "document": "README.md",
    "passages": [
     {
-     "from": 66,
-     "to": 66,
-     "line_from": 218,
-     "line_to": 218,
-     "section": [
-      "Kyara: Knowledge Yielding Adaptive Retrieval Augmentation for Traditional Chinese LLM Fine-tuning",
-      "Method",
-      "Dataset Construction",
-      "Base Dataset: Knowledge Injection with Retrieval Augmentation"
-     ],
-     "quote": "To construct Supervised Fine-Tuning(SFT) pairs, we followed this process:",
-     "about": "model",
-     "value": [
-      "instruction-tuned"
-     ],
-     "url": "https://huggingface.co/zake7749/gemma-2-2b-it-chinese-kyara-dpo/blob/9a75215f64a7cfb24207a9a05fe91b257b2cd3b3/README.md?code=true#L218-L218"
-    },
-    {
      "from": 98,
      "to": 98,
      "line_from": 249,
@@ -386,5 +369,20 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 66,
+    "to": 66,
+    "starts": "To construct Supervised Fine-Tuning(SFT) pairs,",
+    "about": "model",
+    "value": [
+     "instruction-tuned"
+    ]
+   }
+  }
+ ]
 }

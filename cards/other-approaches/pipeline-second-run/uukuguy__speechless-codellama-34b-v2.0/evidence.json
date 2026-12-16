@@ -3,7 +3,7 @@
  "requested_as": "uukuguy/speechless-codellama-34b-v2.0",
  "revision": "419bc42a254102d6a5486a1a854068e912c4047c",
  "run": {
-  "id": "2026-12-15T01-09-20Z",
+  "id": "2026-12-16T11-53-33Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 4207,
     "completion_tokens": 8598,
     "cost": 0.00259940296,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T01-09-20Z"
    }
   }
  },
@@ -66,7 +67,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T01:09:20Z",
+   "fetched_at": "2026-12-16T11:53:35Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -305,24 +306,8 @@
    "reason": "the README states no cutoff for this model, and the repository ships no chat template"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
-   "document": "README.md",
-   "passages": [
-    {
-     "from": 6,
-     "to": 6,
-     "line_from": 38,
-     "line_to": 38,
-     "section": [],
-     "quote": "Use the following datasets to fine-tune codellama/CodeLlama-34B in order to improve the model's inference and planning  capabilities.",
-     "about": "model",
-     "value": [
-      "instruction-tuned"
-     ],
-     "url": "https://huggingface.co/uukuguy/speechless-codellama-34b-v2.0/blob/419bc42a254102d6a5486a1a854068e912c4047c/README.md?code=true#L38-L38"
-    }
-   ],
-   "url": "https://huggingface.co/uukuguy/speechless-codellama-34b-v2.0/resolve/419bc42a254102d6a5486a1a854068e912c4047c/README.md"
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model. 1 answer of the reading model failed a check (see refused)"
   },
   "access_and_adoption.access_type": {
    "filled_by": "copied",
@@ -376,5 +361,20 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 6,
+    "to": 6,
+    "starts": "Use the following datasets to",
+    "about": "model",
+    "value": [
+     "instruction-tuned"
+    ]
+   }
+  }
+ ]
 }

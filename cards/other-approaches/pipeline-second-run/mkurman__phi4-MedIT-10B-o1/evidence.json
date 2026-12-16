@@ -3,7 +3,7 @@
  "requested_as": "mkurman/phi4-MedIT-10B-o1",
  "revision": "686fbdce8bd838ae1dda161f4f2bfe2733708a7a",
  "run": {
-  "id": "2026-12-15T01-09-18Z",
+  "id": "2026-12-16T11-53-33Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 4029,
     "completion_tokens": 1985,
     "cost": 0.00064990464,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T01-09-18Z"
    }
   }
  },
@@ -66,7 +67,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T01:09:19Z",
+   "fetched_at": "2026-12-16T11:53:35Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -220,27 +221,8 @@
    "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
-   "document": "README.md",
-   "passages": [
-    {
-     "from": 11,
-     "to": 11,
-     "line_from": 40,
-     "line_to": 40,
-     "section": [
-      "Phi-4-MedIT-10B-o1 🚀",
-      "Key Features:"
-     ],
-     "quote": "- Fine-tuned with a **single epoch of reasoning-specific supervised fine-tuning (SFT)** for optimized reasoning tasks.",
-     "about": "model",
-     "value": [
-      "instruction-tuned"
-     ],
-     "url": "https://huggingface.co/mkurman/phi4-MedIT-10B-o1/blob/686fbdce8bd838ae1dda161f4f2bfe2733708a7a/README.md?code=true#L40-L40"
-    }
-   ],
-   "url": "https://huggingface.co/mkurman/phi4-MedIT-10B-o1/resolve/686fbdce8bd838ae1dda161f4f2bfe2733708a7a/README.md"
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model. 1 answer of the reading model failed a check (see refused)"
   },
   "access_and_adoption.access_type": {
    "filled_by": "copied",
@@ -281,6 +263,20 @@
   }
  },
  "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 11,
+    "to": 11,
+    "starts": "Fine-tuned with a **single epoch",
+    "about": "model",
+    "value": [
+     "instruction-tuned"
+    ]
+   }
+  },
   {
    "field": "links.code_repository",
    "reason": "not a repository under a GitHub account with the developers' name",

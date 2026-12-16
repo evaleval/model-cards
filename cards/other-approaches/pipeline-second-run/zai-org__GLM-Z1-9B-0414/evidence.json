@@ -3,7 +3,7 @@
  "requested_as": "zai-org/GLM-Z1-9B-0414",
  "revision": "b221b06fefb23ca320922cf6e68ab5f2fb82de81",
  "run": {
-  "id": "2026-12-15T01-09-16Z",
+  "id": "2026-12-16T11-53-33Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 2748,
     "completion_tokens": 3136,
     "cost": 0.00098443744,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T01-09-16Z"
    }
   }
  },
@@ -66,7 +67,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T01:09:17Z",
+   "fetched_at": "2026-12-16T11:53:35Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -224,27 +225,8 @@
    "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
-   "document": "README.md",
-   "passages": [
-    {
-     "from": 17,
-     "to": 18,
-     "line_from": 20,
-     "line_to": 20,
-     "section": [
-      "GLM-4-Z1-9B-0414",
-      "Introduction"
-     ],
-     "quote": "Finally, **GLM-Z1-9B-0414** is a surprise. We employed the aforementioned series of techniques to train a 9B small-sized model that maintains the open-source tradition.",
-     "about": "model",
-     "value": [
-      "aligned"
-     ],
-     "url": "https://huggingface.co/zai-org/GLM-Z1-9B-0414/blob/b221b06fefb23ca320922cf6e68ab5f2fb82de81/README.md?code=true#L20-L20"
-    }
-   ],
-   "url": "https://huggingface.co/zai-org/GLM-Z1-9B-0414/resolve/b221b06fefb23ca320922cf6e68ab5f2fb82de81/README.md"
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model. 1 answer of the reading model failed a check (see refused)"
   },
   "access_and_adoption.access_type": {
    "filled_by": "copied",
@@ -284,5 +266,20 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: aligned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 17,
+    "to": 18,
+    "starts": "Finally, GLM-Z1-9B-0414 is a",
+    "about": "model",
+    "value": [
+     "aligned"
+    ]
+   }
+  }
+ ]
 }

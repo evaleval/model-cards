@@ -3,7 +3,7 @@
  "requested_as": "Saxo/Linkbricks-Horizon-AI-Korean-Avengers-V2-27B",
  "revision": "71a9ddf7a667c7f11938dcabb83e5d5e4a60c2c1",
  "run": {
-  "id": "2026-12-15T15-56-46Z",
+  "id": "2026-12-16T11-53-30Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 1545,
     "completion_tokens": 2107,
     "cost": 0.00073436496,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T15-56-46Z"
    }
   }
  },
@@ -58,7 +59,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T15:56:47Z",
+   "fetched_at": "2026-12-16T11:53:32Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -252,7 +253,6 @@
      "quote": "AI 와 빅데이터 분석 전문 기업인 Linkbricks의 데이터사이언티스트인 지윤성(Saxo) 박사가 <br>\nSaxo/Linkbricks-Horizon-AI-Korean-Avengers-V1-27B 베이스모델을 사용해서 H100-80G 8개를 통해 약 38%정도의 파라미터를 한국어 SFT->DPO 한 한글 강화 언어 모델<br>\n5천만건의 한글 뉴스 코퍼스를 기준으로 다양한 테스크별 한국어-중국어-영어-일본어 교차 학습 데이터와 수학 및 논리판단 데이터를 통하여 한중일영 언어 교차 증강 처리와 복잡한 논리 문제 역시 대응 가능하도록 훈련한 모델이다.<br> \n-토크나이저는 단어 확장 없이 베이스 모델 그대로 사용<br>\n-고객 리뷰나 소셜 포스팅 고차원 분석 및 코딩과 작문, 수학, 논리판단 등이 강화된 모델<br>\n-128k-Context Window<br>\n-Deepspeed Stage=3, rslora 및 BAdam Layer Mode 사용 <br>\n\"transformers_version\": \"4.46.1\"\n<br><br>",
      "about": "model",
      "value": [
-      "instruction-tuned",
       "aligned"
      ],
      "url": "https://huggingface.co/Saxo/Linkbricks-Horizon-AI-Korean-Avengers-V2-27B/blob/71a9ddf7a667c7f11938dcabb83e5d5e4a60c2c1/README.md?code=true#L42-L50"
@@ -329,6 +329,21 @@
      "amount": "50M",
      "unit": "examples"
     }
+   }
+  },
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 2,
+    "to": 2,
+    "starts": "AI 와 빅데이터 분석 전문",
+    "about": "model",
+    "value": [
+     "instruction-tuned",
+     "aligned"
+    ]
    }
   }
  ]

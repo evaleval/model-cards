@@ -3,7 +3,7 @@
  "requested_as": "JackFram/llama-160m",
  "revision": "aca9b687d1425f863dcf5de9a4c96e3fe36266dd",
  "run": {
-  "id": "2026-12-15T15-56-46Z",
+  "id": "2026-12-16T11-53-30Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 1235,
     "completion_tokens": 890,
     "cost": 0.00034618696,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T15-56-46Z"
    }
   }
  },
@@ -66,7 +67,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T15:56:47Z",
+   "fetched_at": "2026-12-16T11:53:32Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -214,26 +215,8 @@
    "reason": "the README states no cutoff for this model, and the repository ships no chat template"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
-   "document": "README.md",
-   "passages": [
-    {
-     "from": 2,
-     "to": 2,
-     "line_from": 10,
-     "line_to": 10,
-     "section": [
-      "Model description"
-     ],
-     "quote": "This is a LLaMA-like model with only 160M parameters trained on Wikipedia and part of the C4-en and C4-realnewslike datasets.",
-     "about": "model",
-     "value": [
-      "pretrained-only"
-     ],
-     "url": "https://huggingface.co/JackFram/llama-160m/blob/aca9b687d1425f863dcf5de9a4c96e3fe36266dd/README.md?code=true#L10-L10"
-    }
-   ],
-   "url": "https://huggingface.co/JackFram/llama-160m/resolve/aca9b687d1425f863dcf5de9a4c96e3fe36266dd/README.md"
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model. 1 answer of the reading model failed a check (see refused)"
   },
   "access_and_adoption.access_type": {
    "filled_by": "copied",
@@ -273,5 +256,20 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: pretrained-only",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 2,
+    "to": 2,
+    "starts": "This is a LLaMA-like model",
+    "about": "model",
+    "value": [
+     "pretrained-only"
+    ]
+   }
+  }
+ ]
 }

@@ -3,7 +3,7 @@
  "requested_as": "EpistemeAI/Fireball-12B",
  "revision": "eb2798f1348cfceeba88a7a8b1c0d1be499ba4f0",
  "run": {
-  "id": "2026-12-15T15-56-46Z",
+  "id": "2026-12-16T11-53-30Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 2548,
     "completion_tokens": 1464,
     "cost": 0.00064361696,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T15-56-46Z"
    }
   }
  },
@@ -58,7 +59,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T15:56:47Z",
+   "fetched_at": "2026-12-16T11:53:32Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -225,22 +226,6 @@
       "aligned"
      ],
      "url": "https://huggingface.co/EpistemeAI/Fireball-12B/blob/eb2798f1348cfceeba88a7a8b1c0d1be499ba4f0/README.md?code=true#L45-L46"
-    },
-    {
-     "from": 7,
-     "to": 9,
-     "line_from": 52,
-     "line_to": 54,
-     "section": [
-      "Benchmark",
-      "Training Dataset"
-     ],
-     "quote": "Supervised fine-tuning with dataset: \n- candenizkocak/code-alpaca-297k\n- yahma/alpaca-cleaned",
-     "about": "model",
-     "value": [
-      "instruction-tuned"
-     ],
-     "url": "https://huggingface.co/EpistemeAI/Fireball-12B/blob/eb2798f1348cfceeba88a7a8b1c0d1be499ba4f0/README.md?code=true#L52-L54"
     }
    ],
    "url": "https://huggingface.co/EpistemeAI/Fireball-12B/resolve/eb2798f1348cfceeba88a7a8b1c0d1be499ba4f0/README.md"
@@ -283,5 +268,20 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 7,
+    "to": 9,
+    "starts": "Supervised fine-tuning with dataset:",
+    "about": "model",
+    "value": [
+     "instruction-tuned"
+    ]
+   }
+  }
+ ]
 }

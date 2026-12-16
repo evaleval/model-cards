@@ -3,7 +3,7 @@
  "requested_as": "EpistemeAI/Fireball-R1-Llama-3.1-8B-Medical-COT",
  "revision": "66b8420e4c1003aedfc809f68e8f346ae972710a",
  "run": {
-  "id": "2026-12-15T15-56-46Z",
+  "id": "2026-12-16T11-53-30Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 2249,
     "completion_tokens": 1257,
     "cost": 0.00055345696,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T15-56-46Z"
    }
   }
  },
@@ -66,7 +67,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T15:56:47Z",
+   "fetched_at": "2026-12-16T11:53:32Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -224,26 +225,8 @@
    "reason": "the README states no cutoff for this model, and the chat template of the base model EpistemeAI/Fireball-R1-Llama-3.1-8B has the same cutoff line, so the line is not this model's own"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
-   "document": "README.md",
-   "passages": [
-    {
-     "from": 7,
-     "to": 7,
-     "line_from": 24,
-     "line_to": 24,
-     "section": [
-      "EpistemeAI/Fireball-R1-Llama-3.1-8B-Medical-COT"
-     ],
-     "quote": "This is supervised fine tuned with medical chain of thought",
-     "about": "model",
-     "value": [
-      "instruction-tuned"
-     ],
-     "url": "https://huggingface.co/EpistemeAI/Fireball-R1-Llama-3.1-8B-Medical-COT/blob/66b8420e4c1003aedfc809f68e8f346ae972710a/README.md?code=true#L24-L24"
-    }
-   ],
-   "url": "https://huggingface.co/EpistemeAI/Fireball-R1-Llama-3.1-8B-Medical-COT/resolve/66b8420e4c1003aedfc809f68e8f346ae972710a/README.md"
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model. 1 answer of the reading model failed a check (see refused)"
   },
   "access_and_adoption.access_type": {
    "filled_by": "copied",
@@ -283,5 +266,20 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 7,
+    "to": 7,
+    "starts": "This is supervised fine tuned",
+    "about": "model",
+    "value": [
+     "instruction-tuned"
+    ]
+   }
+  }
+ ]
 }

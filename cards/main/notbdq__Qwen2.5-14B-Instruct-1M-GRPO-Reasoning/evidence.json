@@ -3,7 +3,7 @@
  "requested_as": "notbdq/Qwen2.5-14B-Instruct-1M-GRPO-Reasoning",
  "revision": "8322cabcc11053dca1f6fac6f3ffac4781ec9641",
  "run": {
-  "id": "2026-12-15T15-56-56Z",
+  "id": "2026-12-16T11-53-30Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 2533,
     "completion_tokens": 636,
     "cost": 0.00039871496,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T15-56-56Z"
    }
   }
  },
@@ -50,7 +51,7 @@
   {
    "name": "registry_manifest.json",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
-   "fetched_at": "2026-12-15T15:56:57Z",
+   "fetched_at": "2026-12-15T15:56:47Z",
    "status": "fetched",
    "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
    "in_sources": true
@@ -58,7 +59,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T15:56:57Z",
+   "fetched_at": "2026-12-16T11:53:32Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -205,25 +206,11 @@
    "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
   },
   "training_context.adaptations": {
-   "filled_by": "copied and read",
-   "document": "README.md",
-   "passages": [
-    {
-     "from": 5,
-     "to": 5,
-     "line_from": 158,
-     "line_to": 158,
-     "section": [],
-     "quote": "technique: GRPO applied to qwen 14b 1m with Numina cot dataset",
-     "about": "model",
-     "value": [
-      "aligned"
-     ],
-     "url": "https://huggingface.co/notbdq/Qwen2.5-14B-Instruct-1M-GRPO-Reasoning/blob/8322cabcc11053dca1f6fac6f3ffac4781ec9641/README.md?code=true#L158-L158"
-    }
-   ],
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "id (the name of the repository)",
    "from_the_name": "the name of the repository holds 'Instruct', which counts as instruction-tuned",
-   "url": "https://huggingface.co/notbdq/Qwen2.5-14B-Instruct-1M-GRPO-Reasoning/resolve/8322cabcc11053dca1f6fac6f3ffac4781ec9641/README.md"
+   "url": "https://huggingface.co/api/models/notbdq/Qwen2.5-14B-Instruct-1M-GRPO-Reasoning"
   },
   "access_and_adoption.access_type": {
    "filled_by": "copied",
@@ -263,5 +250,20 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: aligned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 5,
+    "to": 5,
+    "starts": "technique: GRPO applied to qwen",
+    "about": "model",
+    "value": [
+     "aligned"
+    ]
+   }
+  }
+ ]
 }

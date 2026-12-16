@@ -3,7 +3,7 @@
  "requested_as": "bigcode/starcoder2-3b",
  "revision": "733247c55e3f73af49ce8e9c7949bf14af205928",
  "run": {
-  "id": "2026-12-15T00-51-15Z",
+  "id": "2026-12-16T11-51-35Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 3105,
     "completion_tokens": 1339,
     "cost": 0.00066145296,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T00-51-15Z"
    }
   }
  },
@@ -98,7 +99,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T00:51:16Z",
+   "fetched_at": "2026-12-16T11:51:37Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -241,27 +242,8 @@
    "reason": "the README states no cutoff for this model, and the repository ships no chat template"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
-   "document": "README.md",
-   "passages": [
-    {
-     "from": 16,
-     "to": 17,
-     "line_from": 84,
-     "line_to": 84,
-     "section": [
-      "StarCoder2",
-      "Model Summary"
-     ],
-     "quote": "StarCoder2-3B model is a 3B parameter model trained on 17 programming languages from [The Stack v2](https://huggingface.co/datasets/bigcode/the-stack-v2-train), with opt-out requests excluded. The model uses [Grouped Query Attention](https://arxiv.org/abs/2305.13245), [a context window of 16,384 tokens](https://arxiv.org/abs/2205.14135) with [a sliding window attention of 4,096 tokens](https://arxiv.org/abs/2004.05150v2),  and was trained using the [Fill-in-the-Middle objective](https://arxiv.org/abs/2207.14255) on 3+ trillion tokens.",
-     "about": "model",
-     "value": [
-      "pretrained-only"
-     ],
-     "url": "https://huggingface.co/bigcode/starcoder2-3b/blob/733247c55e3f73af49ce8e9c7949bf14af205928/README.md?code=true#L84-L84"
-    }
-   ],
-   "url": "https://huggingface.co/bigcode/starcoder2-3b/resolve/733247c55e3f73af49ce8e9c7949bf14af205928/README.md"
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model. 1 answer of the reading model failed a check (see refused)"
   },
   "access_and_adoption.access_type": {
    "filled_by": "copied",
@@ -355,6 +337,20 @@
      "amount": "3+ trillion",
      "unit": "tokens"
     }
+   }
+  },
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: pretrained-only",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 16,
+    "to": 17,
+    "starts": "StarCoder2-3B model is a 3B",
+    "about": "model",
+    "value": [
+     "pretrained-only"
+    ]
    }
   }
  ]

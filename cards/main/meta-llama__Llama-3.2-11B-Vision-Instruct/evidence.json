@@ -3,7 +3,7 @@
  "requested_as": "meta-llama/Llama-3.2-11B-Vision-Instruct",
  "revision": "9eb2daaa8597bf192a8b0e73f848f3a102794df5",
  "run": {
-  "id": "2026-12-15T00-51-27Z",
+  "id": "2026-12-16T11-51-35Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 7374,
     "completion_tokens": 2337,
     "cost": 0.00137322696,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T00-51-27Z"
    }
   }
  },
@@ -57,7 +58,7 @@
   {
    "name": "registry_manifest.json",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
-   "fetched_at": "2026-12-15T00:51:27Z",
+   "fetched_at": "2026-12-15T00:51:15Z",
    "status": "fetched",
    "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
    "in_sources": true
@@ -65,7 +66,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T00:51:28Z",
+   "fetched_at": "2026-12-16T11:51:37Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -335,7 +336,7 @@
    "url": "https://huggingface.co/meta-llama/Llama-3.2-11B-Vision-Instruct/resolve/9eb2daaa8597bf192a8b0e73f848f3a102794df5/README.md"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
+   "filled_by": "copied and read",
    "document": "README.md",
    "passages": [
     {
@@ -349,12 +350,12 @@
      "quote": "The tuned versions use supervised fine-tuning (SFT) and reinforcement learning with human feedback (RLHF) to align with human preferences for helpfulness and safety.",
      "about": "model",
      "value": [
-      "instruction-tuned",
       "aligned"
      ],
      "url": "https://huggingface.co/meta-llama/Llama-3.2-11B-Vision-Instruct/blob/9eb2daaa8597bf192a8b0e73f848f3a102794df5/README.md?code=true#L286-L286"
     }
    ],
+   "from_the_name": "the name of the repository holds 'Instruct', which counts as instruction-tuned",
    "url": "https://huggingface.co/meta-llama/Llama-3.2-11B-Vision-Instruct/resolve/9eb2daaa8597bf192a8b0e73f848f3a102794df5/README.md"
   },
   "access_and_adoption.access_type": {
@@ -425,5 +426,21 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 7,
+    "to": 7,
+    "starts": "The tuned versions use supervised",
+    "about": "model",
+    "value": [
+     "instruction-tuned",
+     "aligned"
+    ]
+   }
+  }
+ ]
 }

@@ -3,7 +3,7 @@
  "requested_as": "HelpingAI/HelpingAI2-9B",
  "revision": "8255be08451acc104f373cd4dd8e041dbb356340",
  "run": {
-  "id": "2026-12-15T00-51-15Z",
+  "id": "2026-12-16T11-51-35Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 2956,
     "completion_tokens": 581,
     "cost": 0.00042399896,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T00-51-15Z"
    }
   }
  },
@@ -58,7 +59,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T00:51:16Z",
+   "fetched_at": "2026-12-16T11:51:37Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -233,8 +234,7 @@
      "quote": "HelpingAI2-9B  is part of the HelpingAI series and has been trained using:\n- **Supervised Learning**: Utilizing large dialogue datasets with emotional labeling to enhance empathy and emotional recognition.\n- **Reinforcement Learning**: Implementing a reward model that favors emotionally supportive responses to ensure beneficial interactions.\n- **Constitution Training**: Embedding stable and ethical objectives to guide its conversational behavior.\n- **Knowledge Augmentation**: Incorporating psychological resources on emotional intelligence to improve its understanding and response capabilities.",
      "about": "model",
      "value": [
-      "instruction-tuned",
-      "aligned"
+      "instruction-tuned"
      ],
      "url": "https://huggingface.co/HelpingAI/HelpingAI2-9B/blob/8255be08451acc104f373cd4dd8e041dbb356340/README.md?code=true#L129-L133"
     }
@@ -279,5 +279,21 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: aligned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 12,
+    "to": 16,
+    "starts": "HelpingAI2-9B is part of",
+    "about": "model",
+    "value": [
+     "instruction-tuned",
+     "aligned"
+    ]
+   }
+  }
+ ]
 }

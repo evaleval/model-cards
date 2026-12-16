@@ -3,7 +3,7 @@
  "requested_as": "HelpingAI/HelpingAI2-3B",
  "revision": "aaee653fea06ba322e7a9ed15530db605cc3b382",
  "run": {
-  "id": "2026-12-15T01-09-20Z",
+  "id": "2026-12-16T11-53-33Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 2848,
     "completion_tokens": 1888,
     "cost": 0.00061515776,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T01-09-20Z"
    }
   }
  },
@@ -58,7 +59,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T01:09:20Z",
+   "fetched_at": "2026-12-16T11:53:35Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -310,8 +311,7 @@
      "quote": "- Supervised Fine-tuning on emotional dialogue\n   - Reinforcement Learning with HelpingAI2.5-10B model\n   - Constitutional AI training for ethical guidelines",
      "about": "model",
      "value": [
-      "instruction-tuned",
-      "aligned"
+      "instruction-tuned"
      ],
      "url": "https://huggingface.co/HelpingAI/HelpingAI2-3B/blob/aaee653fea06ba322e7a9ed15530db605cc3b382/README.md?code=true#L153-L155"
     }
@@ -356,5 +356,21 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: aligned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 32,
+    "to": 34,
+    "starts": "Supervised Fine-tuning on emotional",
+    "about": "model",
+    "value": [
+     "instruction-tuned",
+     "aligned"
+    ]
+   }
+  }
+ ]
 }

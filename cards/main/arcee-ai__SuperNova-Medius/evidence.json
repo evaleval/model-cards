@@ -3,7 +3,7 @@
  "requested_as": "arcee-ai/SuperNova-Medius",
  "revision": "5ebd39abc00a3a93ae88cad11366ee9b89b67e17",
  "run": {
-  "id": "2026-12-15T00-51-15Z",
+  "id": "2026-12-16T11-51-35Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 2757,
     "completion_tokens": 1997,
     "cost": 0.00082080096,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T00-51-15Z"
    }
   }
  },
@@ -58,7 +59,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T00:51:16Z",
+   "fetched_at": "2026-12-16T11:51:37Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -224,7 +225,6 @@
      "quote": "The development of SuperNova-Medius involved a sophisticated multi-teacher, cross-architecture distillation process, with the following key steps:\n\n1. **Logit Distillation from Llama 3.1 405B**:\n   - We distilled the logits of Llama 3.1 405B using an offline approach.\n   - The top K logits for each token were stored to capture most of the probability mass while managing storage requirements.\n\n2. **Cross-Architecture Adaptation**:\n   - Using `mergekit-tokensurgeon`, we created a version of Qwen2.5-14B that uses the vocabulary of Llama 3.1 405B.\n   - This allowed for the use of Llama 3.1 405B logits in training the Qwen-based model.\n\n3. **Distillation to Qwen Architecture**:\n   - The adapted Qwen2.5-14B model was trained using the stored 405B logits as the target.\n\n4. **Parallel Qwen Distillation**:\n   - In a separate process, Qwen2-72B was distilled into a 14B model.\n\n5. **Final Fusion and Fine-Tuning**:\n   - The Llama-distilled Qwen model's vocabulary was reverted to Qwen vocabulary.\n   - After re-aligning the vocabularies, a final fusion and fine-tuning step was conducted, using a specialized dataset from [EvolKit](https://github.com/arcee-ai/EvolKit) to ensure that SuperNova-Medius maintained coherence, fluency, and context understanding across a broad range of tasks.",
      "about": "model",
      "value": [
-      "instruction-tuned",
       "distilled"
      ],
      "url": "https://huggingface.co/arcee-ai/SuperNova-Medius/blob/5ebd39abc00a3a93ae88cad11366ee9b89b67e17/README.md?code=true#L114-L132"
@@ -287,5 +287,21 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 8,
+    "to": 26,
+    "starts": "The development of SuperNova-Medius involved",
+    "about": "model",
+    "value": [
+     "distilled",
+     "instruction-tuned"
+    ]
+   }
+  }
+ ]
 }

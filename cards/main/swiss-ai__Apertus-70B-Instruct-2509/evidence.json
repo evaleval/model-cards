@@ -3,7 +3,7 @@
  "requested_as": "swiss-ai/Apertus-70B-Instruct-2509",
  "revision": "0f2767662a013c0fb631079cea883155252bc3b6",
  "run": {
-  "id": "2026-12-15T15-56-46Z",
+  "id": "2026-12-16T11-53-30Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 4610,
     "completion_tokens": 1304,
     "cost": 0.00079865296,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T15-56-46Z"
    }
   }
  },
@@ -74,7 +75,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T15:56:47Z",
+   "fetched_at": "2026-12-16T11:53:32Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -273,7 +274,7 @@
    "url": "https://huggingface.co/api/models/swiss-ai/Apertus-70B-Instruct-2509"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
+   "filled_by": "copied and read",
    "document": "README.md",
    "passages": [
     {
@@ -288,12 +289,12 @@
      "quote": "Post-training included supervised fine-tuning and alignment via QRPO.",
      "about": "model",
      "value": [
-      "instruction-tuned",
       "aligned"
      ],
      "url": "https://huggingface.co/swiss-ai/Apertus-70B-Instruct-2509/blob/0f2767662a013c0fb631079cea883155252bc3b6/README.md?code=true#L43-L43"
     }
    ],
+   "from_the_name": "the name of the repository holds 'Instruct', which counts as instruction-tuned",
    "url": "https://huggingface.co/swiss-ai/Apertus-70B-Instruct-2509/resolve/0f2767662a013c0fb631079cea883155252bc3b6/README.md"
   },
   "access_and_adoption.access_type": {
@@ -359,5 +360,21 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 22,
+    "to": 22,
+    "starts": "Post-training included supervised fine-tuning",
+    "about": "model",
+    "value": [
+     "instruction-tuned",
+     "aligned"
+    ]
+   }
+  }
+ ]
 }

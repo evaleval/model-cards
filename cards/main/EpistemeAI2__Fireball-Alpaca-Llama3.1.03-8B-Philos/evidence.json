@@ -3,7 +3,7 @@
  "requested_as": "EpistemeAI2/Fireball-Alpaca-Llama3.1.03-8B-Philos",
  "revision": "4df2c3ca218690ab60bc323d3ba0f9c3a1bad8e4",
  "run": {
-  "id": "2026-12-15T15-56-46Z",
+  "id": "2026-12-16T11-53-30Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 5275,
     "completion_tokens": 9454,
     "cost": 0.00324775528,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T15-56-46Z"
    }
   }
  },
@@ -57,7 +58,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T15:56:47Z",
+   "fetched_at": "2026-12-16T11:53:32Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -272,26 +273,8 @@
    }
   },
   "training_context.adaptations": {
-   "filled_by": "read",
-   "document": "README.md",
-   "passages": [
-    {
-     "from": 7,
-     "to": 7,
-     "line_from": 25,
-     "line_to": 26,
-     "section": [
-      "Original Model card"
-     ],
-     "quote": "**SFT Supervised Fine tuning**:\nSupervised fine tuning with synthetic dataset of philosophy, math, coding and various topics with 3 epochs with update dataset.",
-     "about": "model",
-     "value": [
-      "instruction-tuned"
-     ],
-     "url": "https://huggingface.co/EpistemeAI2/Fireball-Alpaca-Llama3.1.03-8B-Philos/blob/4df2c3ca218690ab60bc323d3ba0f9c3a1bad8e4/README.md?code=true#L25-L26"
-    }
-   ],
-   "url": "https://huggingface.co/EpistemeAI2/Fireball-Alpaca-Llama3.1.03-8B-Philos/resolve/4df2c3ca218690ab60bc323d3ba0f9c3a1bad8e4/README.md"
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model. 1 answer of the reading model failed a check (see refused)"
   },
   "access_and_adoption.access_type": {
    "filled_by": "copied",
@@ -331,5 +314,20 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 7,
+    "to": 7,
+    "starts": "**SFT Supervised Fine tuning**: Supervised",
+    "about": "model",
+    "value": [
+     "instruction-tuned"
+    ]
+   }
+  }
+ ]
 }

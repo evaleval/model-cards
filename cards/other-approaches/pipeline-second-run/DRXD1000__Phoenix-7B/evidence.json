@@ -3,7 +3,7 @@
  "requested_as": "DRXD1000/Phoenix-7B",
  "revision": "a5caa8036d8b7819eb723debe3f037471b5c4882",
  "run": {
-  "id": "2026-12-15T01-09-18Z",
+  "id": "2026-12-16T11-53-33Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 3035,
     "completion_tokens": 971,
     "cost": 0.00035171808,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T01-09-18Z"
    }
   }
  },
@@ -66,7 +67,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T01:09:19Z",
+   "fetched_at": "2026-12-16T11:53:35Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -271,24 +272,6 @@
       "aligned"
      ],
      "url": "https://huggingface.co/DRXD1000/Phoenix-7B/blob/a5caa8036d8b7819eb723debe3f037471b5c4882/README.md?code=true#L15-L15"
-    },
-    {
-     "from": 52,
-     "to": 64,
-     "line_from": 140,
-     "line_to": 152,
-     "section": [
-      "Model Card for Phoenix",
-      "Training procedure",
-      "Training hyperparameters",
-      "SFT Training"
-     ],
-     "quote": "#### SFT Training\n- learning_rate: 2e-05\n- train_batch_size: 32\n- eval_batch_size: 16\n- seed: 42\n- distributed_type: multi-GPU\n- num_devices: 8\n- gradient_accumulation_steps: 2\n- total_train_batch_size: 512\n- total_eval_batch_size: 128\n- optimizer: Adam with betas=(0.9,0.999) and epsilon=1e-08\n- lr_scheduler_type: cosine\n- num_epochs: 1",
-     "about": "model",
-     "value": [
-      "instruction-tuned"
-     ],
-     "url": "https://huggingface.co/DRXD1000/Phoenix-7B/blob/a5caa8036d8b7819eb723debe3f037471b5c4882/README.md?code=true#L140-L152"
     }
    ],
    "url": "https://huggingface.co/DRXD1000/Phoenix-7B/resolve/a5caa8036d8b7819eb723debe3f037471b5c4882/README.md"
@@ -331,5 +314,20 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 52,
+    "to": 64,
+    "starts": "#### SFT Training",
+    "about": "model",
+    "value": [
+     "instruction-tuned"
+    ]
+   }
+  }
+ ]
 }

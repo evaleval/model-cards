@@ -3,7 +3,7 @@
  "requested_as": "EpistemeAI/ReasoningCore-3B-RE1-V2A",
  "revision": "d8a325429306b3993f731eb580187d545e221de6",
  "run": {
-  "id": "2026-12-15T15-56-46Z",
+  "id": "2026-12-16T11-53-30Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 3027,
     "completion_tokens": 2657,
     "cost": 0.00104130096,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T15-56-46Z"
    }
   }
  },
@@ -65,7 +66,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T15:56:47Z",
+   "fetched_at": "2026-12-16T11:53:32Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -288,27 +289,8 @@
    }
   },
   "training_context.adaptations": {
-   "filled_by": "read",
-   "document": "README.md",
-   "passages": [
-    {
-     "from": 5,
-     "to": 7,
-     "line_from": 19,
-     "line_to": 23,
-     "section": [
-      "ReasoningCore‑3B-RE1-V2A"
-     ],
-     "quote": "Fine tuned with reasoning dataset.\n\nSupervised fine tuned with dataset: RUC-AIBOX/STILL-3-Preview-RL-Data, thanks for RUC-AIBOX\n\n### We used GRPO technique:",
-     "about": "model",
-     "value": [
-      "instruction-tuned",
-      "aligned"
-     ],
-     "url": "https://huggingface.co/EpistemeAI/ReasoningCore-3B-RE1-V2A/blob/d8a325429306b3993f731eb580187d545e221de6/README.md?code=true#L19-L23"
-    }
-   ],
-   "url": "https://huggingface.co/EpistemeAI/ReasoningCore-3B-RE1-V2A/resolve/d8a325429306b3993f731eb580187d545e221de6/README.md"
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model. 1 answer of the reading model failed a check (see refused)"
   },
   "access_and_adoption.access_type": {
    "filled_by": "copied",
@@ -348,5 +330,21 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned, aligned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 5,
+    "to": 7,
+    "starts": "Fine tuned with reasoning dataset.",
+    "about": "model",
+    "value": [
+     "instruction-tuned",
+     "aligned"
+    ]
+   }
+  }
+ ]
 }

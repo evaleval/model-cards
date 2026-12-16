@@ -3,7 +3,7 @@
  "requested_as": "DebateLabKIT/Llama-3.1-Argunaut-1-8B-SFT",
  "revision": "a118b67178a03068c6da743c08d7fb070de142e1",
  "run": {
-  "id": "2026-12-15T01-09-29Z",
+  "id": "2026-12-16T11-53-36Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 6255,
     "completion_tokens": 385,
     "cost": 0.0009743,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T01-09-29Z"
    }
   }
  },
@@ -66,7 +67,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T01:09:30Z",
+   "fetched_at": "2026-12-16T11:53:38Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -240,27 +241,8 @@
    "reason": "the README states no cutoff for this model, and the chat template of the base model meta-llama/Llama-3.1-8B-Instruct has the same cutoff line, so the line is not this model's own"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
-   "document": "README.md",
-   "passages": [
-    {
-     "from": 107,
-     "to": 107,
-     "line_from": 358,
-     "line_to": 358,
-     "section": [
-      "Model Card for Llama-3.1-Argunaut-1-8B-SFT",
-      "Training procedure"
-     ],
-     "quote": "Trained with SFT on **1M examples** and for 1 epoch with",
-     "about": "model",
-     "value": [
-      "instruction-tuned"
-     ],
-     "url": "https://huggingface.co/DebateLabKIT/Llama-3.1-Argunaut-1-8B-SFT/blob/a118b67178a03068c6da743c08d7fb070de142e1/README.md?code=true#L358-L358"
-    }
-   ],
-   "url": "https://huggingface.co/DebateLabKIT/Llama-3.1-Argunaut-1-8B-SFT/resolve/a118b67178a03068c6da743c08d7fb070de142e1/README.md"
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model. 1 answer of the reading model failed a check (see refused)"
   },
   "access_and_adoption.access_type": {
    "filled_by": "copied",
@@ -300,5 +282,20 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 107,
+    "to": 107,
+    "starts": "Trained with SFT on **1M**",
+    "about": "model",
+    "value": [
+     "instruction-tuned"
+    ]
+   }
+  }
+ ]
 }

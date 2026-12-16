@@ -45,7 +45,7 @@ Say whom each passage is about. "model": the model the card is for, also when it
 
 **Told.** Training steps the README states for these weights. pretrained-only: a base or pretrained model with no further tuning. instruction-tuned: tuned to follow instructions or to chat (instruction tuning, supervised fine-tuning on instruction or chat data), or presented in a sentence as an instruct or chat model. aligned: a preference or safety alignment step was applied (RLHF, DPO, PPO and similar, or the word aligned). distilled: trained by distillation from another model. value: a list, such as ["instruction-tuned"]. The name of the repository alone states nothing, also where a heading or a sentence only repeats it. A step the README says was not applied, a merge, a quantization, an adapter or a fine-tuning of no stated kind is no answer.
 
-**Checked.** Each value has to be one of the four. Code cannot check whether the passage states the step. The quotation is in the evidence for a reader. Code adds instruction-tuned where the name of the repository holds instruct or chat.
+**Checked.** Each value has to be one of the four, and it stays only if the passage holds a word for it. For pretrained-only the words are pretrain, base, foundation, from scratch, completion and raw. For instruction-tuned they are instruct, chat, conversation and dialog. For aligned they are preference, RLHF, human feedback, align, safety, Kahneman, DPO, PPO, ORPO, SimPO, KTO, IPO, CPO and SPPO. For distilled they are distil and teacher. Whether the passage states the step is for a reader to judge. Code adds instruction-tuned where the name of the repository holds instruct or chat.
 
 ## Code repository (`links.code_repository`)
 

@@ -3,7 +3,7 @@
  "requested_as": "HelpingAI/HelpingAI2-9B",
  "revision": "8255be08451acc104f373cd4dd8e041dbb356340",
  "run": {
-  "id": "2026-12-15T01-09-26Z",
+  "id": "2026-12-16T11-53-36Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 2856,
     "completion_tokens": 392,
     "cost": 0.000552925,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T01-09-26Z"
    }
   }
  },
@@ -58,7 +59,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T01:09:26Z",
+   "fetched_at": "2026-12-16T11:53:38Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -236,22 +237,6 @@
       "instruction-tuned"
      ],
      "url": "https://huggingface.co/HelpingAI/HelpingAI2-9B/blob/8255be08451acc104f373cd4dd8e041dbb356340/README.md?code=true#L130-L130"
-    },
-    {
-     "from": 14,
-     "to": 14,
-     "line_from": 131,
-     "line_to": 131,
-     "section": [
-      "HelpingAI2-9B : Emotionally Intelligent Conversational AI",
-      "Methodology"
-     ],
-     "quote": "- **Reinforcement Learning**: Implementing a reward model that favors emotionally supportive responses to ensure beneficial interactions.",
-     "about": "model",
-     "value": [
-      "aligned"
-     ],
-     "url": "https://huggingface.co/HelpingAI/HelpingAI2-9B/blob/8255be08451acc104f373cd4dd8e041dbb356340/README.md?code=true#L131-L131"
     }
    ],
    "url": "https://huggingface.co/HelpingAI/HelpingAI2-9B/resolve/8255be08451acc104f373cd4dd8e041dbb356340/README.md"
@@ -294,5 +279,20 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: aligned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 14,
+    "to": 14,
+    "starts": "- **Reinforcement Learning**: Implementing",
+    "about": "model",
+    "value": [
+     "aligned"
+    ]
+   }
+  }
+ ]
 }

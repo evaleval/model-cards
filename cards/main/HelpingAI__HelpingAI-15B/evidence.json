@@ -3,7 +3,7 @@
  "requested_as": "HelpingAI/HelpingAI-15B",
  "revision": "99638764d5aa79bfe64a7ef77e3d27e7caecbf51",
  "run": {
-  "id": "2026-12-15T00-51-27Z",
+  "id": "2026-12-16T11-51-35Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 3366,
     "completion_tokens": 399,
     "cost": 0.00041067096,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T00-51-27Z"
    }
   }
  },
@@ -50,7 +51,7 @@
   {
    "name": "registry_manifest.json",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
-   "fetched_at": "2026-12-15T00:51:27Z",
+   "fetched_at": "2026-12-15T00:51:15Z",
    "status": "fetched",
    "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
    "in_sources": true
@@ -58,7 +59,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T00:51:28Z",
+   "fetched_at": "2026-12-16T11:51:37Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -229,8 +230,7 @@
      "quote": "HelpingAI-15B is based on the HelpingAI series and further trained using:\n- Supervised learning on large dialogue datasets with emotional labeling  \n- Reinforcement learning with a reward model favoring emotionally supportive responses\n- Constitution training to instill stable and beneficial objectives\n- Knowledge augmentation from psychological resources on emotional intelligence",
      "about": "model",
      "value": [
-      "instruction-tuned",
-      "aligned"
+      "instruction-tuned"
      ],
      "url": "https://huggingface.co/HelpingAI/HelpingAI-15B/blob/99638764d5aa79bfe64a7ef77e3d27e7caecbf51/README.md?code=true#L126-L130"
     }
@@ -275,5 +275,21 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: aligned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 14,
+    "to": 18,
+    "starts": "HelpingAI-15B is based on",
+    "about": "model",
+    "value": [
+     "instruction-tuned",
+     "aligned"
+    ]
+   }
+  }
+ ]
 }

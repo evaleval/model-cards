@@ -3,7 +3,7 @@
  "requested_as": "baidu/ERNIE-4.5-300B-A47B-Paddle",
  "revision": "c96334ddf7c1dae19e50cf5f972d8820531f7e59",
  "run": {
-  "id": "2026-12-15T01-09-27Z",
+  "id": "2026-12-16T11-53-36Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 4050,
     "completion_tokens": 479,
     "cost": 0.000745675,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T01-09-27Z"
    }
   }
  },
@@ -58,7 +59,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T01:09:28Z",
+   "fetched_at": "2026-12-16T11:53:38Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -227,7 +228,6 @@
      "quote": "Each model employed a combination of *Supervised Fine-tuning (SFT)*, *Direct Preference Optimization (DPO)* or a modified reinforcement learning method named *Unified Preference Optimization (UPO)* for post-training.",
      "about": "model",
      "value": [
-      "instruction-tuned",
       "aligned"
      ],
      "url": "https://huggingface.co/baidu/ERNIE-4.5-300B-A47B-Paddle/blob/c96334ddf7c1dae19e50cf5f972d8820531f7e59/README.md?code=true#L52-L52"
@@ -274,6 +274,21 @@
   }
  },
  "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 21,
+    "to": 21,
+    "starts": "Each model employed a combination",
+    "about": "model",
+    "value": [
+     "instruction-tuned",
+     "aligned"
+    ]
+   }
+  },
   {
    "field": "links.code_repository",
    "reason": "not a repository under a GitHub account with the developers' name",

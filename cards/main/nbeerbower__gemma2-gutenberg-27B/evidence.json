@@ -3,7 +3,7 @@
  "requested_as": "nbeerbower/gemma2-gutenberg-27B",
  "revision": "d4febe52e8b7b13a98126dbf1716ed1329f48922",
  "run": {
-  "id": "2026-12-15T15-56-52Z",
+  "id": "2026-12-16T11-53-30Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 1218,
     "completion_tokens": 315,
     "cost": 0.00017547096,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T15-56-52Z"
    }
   }
  },
@@ -50,7 +51,7 @@
   {
    "name": "registry_manifest.json",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
-   "fetched_at": "2026-12-15T15:56:53Z",
+   "fetched_at": "2026-12-15T15:56:47Z",
    "status": "fetched",
    "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
    "in_sources": true
@@ -58,7 +59,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T15:56:53Z",
+   "fetched_at": "2026-12-16T11:53:32Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -231,23 +232,6 @@
      "url": "https://huggingface.co/nbeerbower/gemma2-gutenberg-27B/blob/d4febe52e8b7b13a98126dbf1716ed1329f48922/README.md?code=true#L17-L17"
     }
    ],
-   "about_a_base_model": [
-    {
-     "from": 3,
-     "to": 3,
-     "line_from": 13,
-     "line_to": 13,
-     "section": [
-      "gemma2-gutenberg-27B"
-     ],
-     "quote": "[google/gemma-2-27b-it](https://huggingface.co/google/gemma-2-27b-it) finetuned on [jondurbin/gutenberg-dpo-v0.1](https://huggingface.co/datasets/jondurbin/gutenberg-dpo-v0.1).",
-     "about": "base",
-     "value": [
-      "instruction-tuned"
-     ],
-     "url": "https://huggingface.co/nbeerbower/gemma2-gutenberg-27B/blob/d4febe52e8b7b13a98126dbf1716ed1329f48922/README.md?code=true#L13-L13"
-    }
-   ],
    "url": "https://huggingface.co/nbeerbower/gemma2-gutenberg-27B/resolve/d4febe52e8b7b13a98126dbf1716ed1329f48922/README.md"
   },
   "access_and_adoption.access_type": {
@@ -288,5 +272,20 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 3,
+    "to": 3,
+    "starts": "google/gemma-2-27b-it finetuned on",
+    "about": "base",
+    "value": [
+     "instruction-tuned"
+    ]
+   }
+  }
+ ]
 }

@@ -11,6 +11,7 @@ page for readers from the same table (schema/reading-instructions-v2.md).
 
 read_readme(repo_id, readme_text, lineage, log_dir) returns
     {"status": "read" | "read in part" | "not read", "answers": [...], "refused": [...], "problems": [...], "call": {...}}
+from_stored(folder of cards) gives the same for a run that asks nobody and checks the replies of an earlier run again.
 
     status    "read" if the reply carries the id of its request and its closing line and every line of it could
               be read. "read in part" if it was cut off or a line could not be read. "not read" if there is no
@@ -52,6 +53,7 @@ import json
 import os
 import re
 import secrets
+import shutil
 import unicodedata
 from decimal import Decimal
 
@@ -62,6 +64,14 @@ LANGS, SIZE, CUTOFF = "specifications.languages", "training_context.training_dat
 STEPS, CODE, RISKS = "training_context.adaptations", "links.code_repository", "risks.documented_qualifications"
 ABOUT = ("model", "family", "base")
 STEP_LIST = ("pretrained-only", "instruction-tuned", "aligned", "distilled")
+ALONE = r"(?<![a-z0-9])%s(?![a-z0-9])"                 # a short word counts only where no letter or digit stands next to it
+STEP_WORDS = {                   # A step stays only if the passage holds one of its words, in any case (16 December 2026).
+    "pretrained-only": (r"pre-?\s?train", ALONE % "base", "foundation", r"from\s+scratch", "completion", ALONE % "raw"),
+    "instruction-tuned": ("instruct", "chat", "conversation", "dialog"),
+    "aligned": ("preference", "rlhf", r"human\s+feedback", "align", "safety", "kahneman", ALONE % "dpo", ALONE % "ppo",
+                ALONE % "orpo", ALONE % "simpo", ALONE % "kto", ALONE % "ipo", ALONE % "cpo", ALONE % "sppo"),
+    "distilled": ("distil", "teacher"),
+}
 CATEGORIES = ("limitation", "usage-condition", "safeguard")
 MAX_RANGE = 20                   # passages one answer may span, as in the old pipeline
 MAX_REPLY = 60000                # tokens of one reply, with the reasoning of the reading model. On 30 November 2026 one
@@ -168,9 +178,12 @@ TABLE = [
              "name of the repository alone states nothing, also where a heading or a sentence only repeats it. A step the "
              "README says was not applied, a merge, a quantization, an adapter or a fine-tuning of no stated kind is no "
              "answer.",
-     "checked": "Each value has to be one of the four. Code cannot check whether the passage states the step. The quotation "
-                "is in the evidence for a reader. Code adds instruction-tuned where the name of the repository holds "
-                "instruct or chat.",
+     "checked": "Each value has to be one of the four, and it stays only if the passage holds a word for it. For "
+                "pretrained-only the words are pretrain, base, foundation, from scratch, completion and raw. For "
+                "instruction-tuned they are instruct, chat, conversation and dialog. For aligned they are preference, RLHF, "
+                "human feedback, align, safety, Kahneman, DPO, PPO, ORPO, SimPO, KTO, IPO, CPO and SPPO. For distilled "
+                "they are distil and teacher. Whether the passage states the step is for a reader to judge. Code adds "
+                "instruction-tuned where the name of the repository holds instruct or chat.",
      "settings": [["the reading model does not take the name of the repository as a statement", False]]},
     {"part": CODE, "name": "Code repository",
      "told": "A GitHub repository the README gives as the developers' own code for this model (training, inference or data "
@@ -459,12 +472,16 @@ def cutoff(value, seen, span):
 def steps(value, seen, span):
     if not isinstance(value, list) or not value:
         raise Refused("the value is not a list of steps")
-    kept = [step for step in STEP_LIST if step in value]
-    left = [step for step in value if step not in STEP_LIST]
-    why = "left out, because it is none of the four steps: %s" % ", ".join(json.dumps(step, ensure_ascii=False) for step in left)
+    listed = [step for step in STEP_LIST if step in value]
+    kept = [step for step in listed if any(re.search(word, seen, re.I) for word in STEP_WORDS[step])]
+    unlisted = [json.dumps(step, ensure_ascii=False) for step in value if step not in STEP_LIST]
+    unnamed = [step for step in listed if step not in kept]
+    why = "; ".join(reason % ", ".join(names) for reason, names in (
+        ("left out, because it is none of the four steps: %s", unlisted),
+        ("left out, because the passage holds no word for the step: %s", unnamed)) if names)
     if not kept:
         raise Refused(why)
-    return kept, {}, why if left else None
+    return kept, {}, why or None
 
 
 def repository(value, seen, span):
@@ -747,22 +764,58 @@ def parse(reply, request_id, vis, text):
     return answers, refused, state
 
 
-def read_readme(repo_id, readme_text, lineage, log_dir):
-    """One call for one README. See the top of this file for what it returns."""
+def stored_reply(folder, log_dir):
+    """What an earlier run got for a README, from the card folder it wrote: (call, reply, reading). call is the entry
+    of that run with the id of the run that asked, reply is {'text', 'finish', 'usage'} or None if the call had
+    failed, and reading is what the earlier run noted. The request and the reply are copied to log_dir as they are."""
+    earlier = json.load(open(os.path.join(folder, "evidence.json")))["run"]
+    reading, kept = earlier.get("reading") or {}, os.path.join(folder, "calls", "README.md")
+    if not reading.get("call"):
+        return None, None, reading
+    if os.path.isdir(kept):
+        shutil.copytree(kept, os.path.join(log_dir, "README.md"))
+    call, path = dict(reading["call"]), os.path.join(kept, "response.json")
+    call.setdefault("asked_in_run", earlier["id"])               # a run from stored replies of such a run keeps the first id
+    if not os.path.exists(path):
+        return call, None, reading
+    data = json.load(open(path))
+    choice = data["choices"][0]
+    return call, {"text": choice["message"]["content"], "finish": choice.get("finish_reason"), "usage": data.get("usage") or {}}, reading
+
+
+def from_stored(stored_root):
+    """read_readme for a run that asks nobody (--stored-replies): the reply that an earlier run got for a README is
+    checked again. stored_root holds the card folders of that run, named as the folders of this run are."""
+    def read_again(repo_id, readme_text, lineage, log_dir):
+        return read_readme(repo_id, readme_text, lineage, log_dir, stored=os.path.join(stored_root, os.path.basename(os.path.dirname(log_dir))))
+    return read_again
+
+
+def read_readme(repo_id, readme_text, lineage, log_dir, stored=None):
+    """One call for one README. See the top of this file for what it returns. stored names the card folder of an
+    earlier run. The reading model is then not asked, and the reply of that run goes through the checks again."""
     vis = passages(readme_text)
     out = {"status": "read", "answers": [], "refused": [], "problems": [], "call": None}
     if not vis:
         return dict(out, problems=["the README has no text below its metadata, so the reading model was not asked"])
-    request_id = secrets.token_hex(4)
-    out["call"] = {"request_id": request_id, "model": llm.MODEL, "provider": llm.PROVIDER, "reasoning": llm.REASONING,
-                   "passages": len(vis), "stored_in": "calls/README.md"}
-    user = "README\n%s\nEND OF README\n\n%s" % (render(vis.values()), task_text(repo_id, lineage, request_id))
-    try:
-        reply = llm.call(system_text(), user, os.path.join(log_dir, "README.md"), max_tokens=MAX_REPLY)
-    except llm.SpendingLimit:
-        raise                                                    # no card is written, and the run ends (__main__.py)
-    except llm.LLMError as e:
-        return dict(out, status="not read", problems=["the call to the reading model failed: %s" % e])
+    if stored:
+        out["call"], reply, earlier = stored_reply(stored, log_dir)
+        if out["call"] is None:
+            return dict(out, status="not read", problems=["the earlier run did not ask the reading model for this README"])
+        if reply is None:                                        # the call of the earlier run had failed
+            return dict(out, status=earlier["status"], problems=earlier["problems"])
+        request_id = out["call"]["request_id"]
+    else:
+        request_id = secrets.token_hex(4)
+        out["call"] = {"request_id": request_id, "model": llm.MODEL, "provider": llm.PROVIDER, "reasoning": llm.REASONING,
+                       "passages": len(vis), "stored_in": "calls/README.md"}
+        user = "README\n%s\nEND OF README\n\n%s" % (render(vis.values()), task_text(repo_id, lineage, request_id))
+        try:
+            reply = llm.call(system_text(), user, os.path.join(log_dir, "README.md"), max_tokens=MAX_REPLY)
+        except llm.SpendingLimit:
+            raise                                                # no card is written, and the run ends (__main__.py)
+        except llm.LLMError as e:
+            return dict(out, status="not read", problems=["the call to the reading model failed: %s" % e])
     out["call"].update({k: reply["usage"].get(k) for k in ("prompt_tokens", "completion_tokens", "cost")}, finish=reply["finish"])
     out["answers"], out["refused"], state = parse(reply["text"], request_id, vis, readme_text)
     if not state["id"]:

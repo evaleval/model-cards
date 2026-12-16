@@ -3,7 +3,7 @@
  "requested_as": "Saxo/Linkbricks-Horizon-AI-Superb-27B",
  "revision": "59ba69a2089d9a1fc39400a65823f6a52a23588a",
  "run": {
-  "id": "2026-12-15T15-56-54Z",
+  "id": "2026-12-16T11-53-30Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 1508,
     "completion_tokens": 1444,
     "cost": 0.00052364928,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T15-56-54Z"
    }
   }
  },
@@ -50,7 +51,7 @@
   {
    "name": "registry_manifest.json",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
-   "fetched_at": "2026-12-15T15:56:55Z",
+   "fetched_at": "2026-12-15T15:56:47Z",
    "status": "fetched",
    "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
    "in_sources": true
@@ -58,7 +59,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T15:56:55Z",
+   "fetched_at": "2026-12-16T11:53:32Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -235,7 +236,6 @@
      "quote": "AI 와 빅데이터 분석 전문 기업인 Linkbricks의 데이터사이언티스트인 지윤성(Saxo) 박사가 <br>\ngemma-2-27b-it 베이스모델을 사용해서 H100-80G 8개를 통해 약 40%정도의 파라미터를 한국어 CPT(Continued-Pretraining)->SFT->DPO한 한글 포함 다국어 언어 모델<br>\n9천만건의 한글 뉴스 코퍼스를 기준으로 다양한 테스크별 한국어-중국어-영어-일본어 교차 학습 데이터와 수학 및 논리판단 데이터를 통하여 한중일영 언어 교차 증강 처리와 복잡한 논리 문제 역시 대응 가능하도록 훈련한 모델이다.<br> \n-토크나이저는 단어 확장 없이 베이스 모델 그대로 사용<br>\n-고객 리뷰나 소셜 포스팅 고차원 분석 및 코딩과 작문, 수학, 논리판단 등이 강화된 모델<br>\n-Deepspeed Stage=3, rslora 및 BAdam Layer Mode 사용 <br>\n\"transformers_version\": \"4.43.2\"\n<br><br>\n\nFinetuned by Mr. Yunsung Ji (Saxo), a data scientist at Linkbricks, a company specializing in AI and big data analytics <br>\nabout 40% of total parameters Korean CPT(Continued-Pretraining)->SFT->DPO training model based on gemma-2-27b-it through 8 H100-80Gs as a multi language model <br>\nIt is a model that has been trained to handle Korean-Chinese-English-Japanese cross-training data and 90M korean news corpus and logic judgment data for various tasks to enable cross-fertilization processing and complex Korean logic & math problems.",
      "about": "model",
      "value": [
-      "instruction-tuned",
       "aligned"
      ],
      "url": "https://huggingface.co/Saxo/Linkbricks-Horizon-AI-Superb-27B/blob/59ba69a2089d9a1fc39400a65823f6a52a23588a/README.md?code=true#L42-L53"
@@ -324,6 +324,21 @@
      "amount": "90M",
      "unit": "examples"
     }
+   }
+  },
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 2,
+    "to": 3,
+    "starts": "AI 와 빅데이터 분석",
+    "about": "model",
+    "value": [
+     "instruction-tuned",
+     "aligned"
+    ]
    }
   }
  ]

@@ -3,7 +3,7 @@
  "requested_as": "HelpingAI/HelpingAI2.5-10B",
  "revision": "3c1aa0b0be0c33267388078ee4d27d93966def28",
  "run": {
-  "id": "2026-12-15T01-09-27Z",
+  "id": "2026-12-16T11-53-36Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 2827,
     "completion_tokens": 726,
     "cost": 0.0007163,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T01-09-27Z"
    }
   }
  },
@@ -58,7 +59,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T01:09:28Z",
+   "fetched_at": "2026-12-16T11:53:38Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -296,28 +297,8 @@
    "url": "https://huggingface.co/api/models/HelpingAI/HelpingAI2.5-10B"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
-   "document": "README.md",
-   "passages": [
-    {
-     "from": 27,
-     "to": 27,
-     "line_from": 123,
-     "line_to": 123,
-     "section": [
-      "🤖 HelpingAI2.5-10B",
-      "🎯 Training Details",
-      "Methodology"
-     ],
-     "quote": "- Constitutional AI training for ethical guidelines",
-     "about": "model",
-     "value": [
-      "aligned"
-     ],
-     "url": "https://huggingface.co/HelpingAI/HelpingAI2.5-10B/blob/3c1aa0b0be0c33267388078ee4d27d93966def28/README.md?code=true#L123-L123"
-    }
-   ],
-   "url": "https://huggingface.co/HelpingAI/HelpingAI2.5-10B/resolve/3c1aa0b0be0c33267388078ee4d27d93966def28/README.md"
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model. 1 answer of the reading model failed a check (see refused)"
   },
   "access_and_adoption.access_type": {
    "filled_by": "copied",
@@ -371,6 +352,20 @@
      "amount": "152.5M",
      "unit": "examples"
     }
+   }
+  },
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: aligned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 27,
+    "to": 27,
+    "starts": "- Constitutional AI training for",
+    "about": "model",
+    "value": [
+     "aligned"
+    ]
    }
   }
  ]

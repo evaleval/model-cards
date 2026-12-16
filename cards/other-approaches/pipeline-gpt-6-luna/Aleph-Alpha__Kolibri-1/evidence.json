@@ -3,7 +3,7 @@
  "requested_as": "Aleph-Alpha/Kolibri-1",
  "revision": "89dc958db810bb8d6371403b129b246d88095ddb",
  "run": {
-  "id": "2026-12-15T01-09-28Z",
+  "id": "2026-12-16T11-53-36Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 24539,
     "completion_tokens": 1046,
     "cost": 0.0035903,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T01-09-28Z"
    }
   }
  },
@@ -82,7 +83,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T01:09:29Z",
+   "fetched_at": "2026-12-16T11:53:38Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -388,8 +389,7 @@
      "quote": "Post-training was split into two phases: A supervised fine-tuning stage that\ninstilled reasoning and instruction following capabilities and a\nreinforcement learning stage that fine-tuned the long-context behavior\nacross a broad set of environments.",
      "about": "model",
      "value": [
-      "instruction-tuned",
-      "aligned"
+      "instruction-tuned"
      ],
      "url": "https://huggingface.co/Aleph-Alpha/Bienenelfe-1/blob/89dc958db810bb8d6371403b129b246d88095ddb/README.md?code=true#L716-L719"
     }
@@ -455,6 +455,21 @@
      "amount": "201-billion",
      "unit": "tokens"
     }
+   }
+  },
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: aligned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 368,
+    "to": 368,
+    "starts": "Post-training was split into two",
+    "about": "model",
+    "value": [
+     "instruction-tuned",
+     "aligned"
+    ]
    }
   }
  ]

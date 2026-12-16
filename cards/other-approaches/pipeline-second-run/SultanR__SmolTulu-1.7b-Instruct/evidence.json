@@ -3,7 +3,7 @@
  "requested_as": "SultanR/SmolTulu-1.7b-Instruct",
  "revision": "038ba8a7e8a2bff3c6ae2b352fafbc698d539f93",
  "run": {
-  "id": "2026-12-15T01-09-20Z",
+  "id": "2026-12-16T11-53-33Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 3136,
     "completion_tokens": 564,
     "cost": 0.0002297904,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T01-09-20Z"
    }
   }
  },
@@ -74,7 +75,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T01:09:20Z",
+   "fetched_at": "2026-12-16T11:53:35Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -232,7 +233,7 @@
    "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
+   "filled_by": "copied and read",
    "document": "README.md",
    "passages": [
     {
@@ -246,12 +247,12 @@
      "quote": "Something important to note, this model has only undergone SFT and DPO!",
      "about": "model",
      "value": [
-      "instruction-tuned",
       "aligned"
      ],
      "url": "https://huggingface.co/SultanR/SmolTulu-1.7b-Instruct/blob/038ba8a7e8a2bff3c6ae2b352fafbc698d539f93/README.md?code=true#L127-L127"
     }
    ],
+   "from_the_name": "the name of the repository holds 'Instruct', which counts as instruction-tuned",
    "url": "https://huggingface.co/SultanR/SmolTulu-1.7b-Instruct/resolve/038ba8a7e8a2bff3c6ae2b352fafbc698d539f93/README.md"
   },
   "access_and_adoption.access_type": {
@@ -299,5 +300,21 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 7,
+    "to": 7,
+    "starts": "Something important to note, this",
+    "about": "model",
+    "value": [
+     "instruction-tuned",
+     "aligned"
+    ]
+   }
+  }
+ ]
 }

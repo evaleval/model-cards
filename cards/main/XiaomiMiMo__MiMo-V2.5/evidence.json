@@ -3,7 +3,7 @@
  "requested_as": "XiaomiMiMo/MiMo-V2.5",
  "revision": "e810e497e21470fcaa726f403ecbf2c369cddb13",
  "run": {
-  "id": "2026-12-15T00-51-19Z",
+  "id": "2026-12-16T11-51-35Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 4533,
     "completion_tokens": 752,
     "cost": 0.00028812392,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T00-51-19Z"
    }
   }
  },
@@ -50,7 +51,7 @@
   {
    "name": "registry_manifest.json",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
-   "fetched_at": "2026-12-15T00:51:19Z",
+   "fetched_at": "2026-12-15T00:51:15Z",
    "status": "fetched",
    "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
    "in_sources": true
@@ -58,7 +59,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T00:51:20Z",
+   "fetched_at": "2026-12-16T11:51:37Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -290,8 +291,6 @@
      "quote": "- **Agentic Capabilities**: Post-training incorporates SFT, large-scale agentic RL, and Multi-Teacher On-Policy Distillation (MOPD), achieving strong performance on agentic tasks and multimodal understanding benchmarks.",
      "about": "model",
      "value": [
-      "instruction-tuned",
-      "aligned",
       "distilled"
      ],
      "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5/blob/e810e497e21470fcaa726f403ecbf2c369cddb13/README.md?code=true#L78-L78"
@@ -337,5 +336,22 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned, aligned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 18,
+    "to": 18,
+    "starts": "- **Agentic Capabilities**: Post-training incorporates",
+    "about": "model",
+    "value": [
+     "instruction-tuned",
+     "aligned",
+     "distilled"
+    ]
+   }
+  }
+ ]
 }

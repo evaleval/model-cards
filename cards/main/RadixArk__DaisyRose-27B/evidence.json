@@ -3,7 +3,7 @@
  "requested_as": "RadixArk/DaisyRose-27B",
  "revision": "64a4ec665091bb0c1931babce4e97e686eef3c5c",
  "run": {
-  "id": "2026-12-15T00-51-15Z",
+  "id": "2026-12-16T11-51-35Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 6349,
     "completion_tokens": 1284,
     "cost": 0.00096319496,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T00-51-15Z"
    }
   }
  },
@@ -66,7 +67,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T00:51:16Z",
+   "fetched_at": "2026-12-16T11:51:37Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -232,27 +233,8 @@
    "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
-   "document": "README.md",
-   "passages": [
-    {
-     "from": 5,
-     "to": 5,
-     "line_from": 33,
-     "line_to": 33,
-     "section": [
-      "DaisyRose-27B",
-      "1. General Information"
-     ],
-     "quote": "DaisyRose-27B is RadixArk's first model: a multimodal reasoning model built on Qwen3.8-27B with reinforcement learning only, without any supervised fine-tuning or distillation.",
-     "about": "model",
-     "value": [
-      "aligned"
-     ],
-     "url": "https://huggingface.co/RadixArk/DaisyRose-27B/blob/64a4ec665091bb0c1931babce4e97e686eef3c5c/README.md?code=true#L33-L33"
-    }
-   ],
-   "url": "https://huggingface.co/RadixArk/DaisyRose-27B/resolve/64a4ec665091bb0c1931babce4e97e686eef3c5c/README.md"
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model. 1 answer of the reading model failed a check (see refused)"
   },
   "access_and_adoption.access_type": {
    "filled_by": "copied",
@@ -338,6 +320,20 @@
      "amount": "1,200",
      "unit": "examples"
     }
+   }
+  },
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: aligned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 5,
+    "to": 5,
+    "starts": "DaisyRose-27B is RadixArk's first model:",
+    "about": "model",
+    "value": [
+     "aligned"
+    ]
    }
   }
  ]

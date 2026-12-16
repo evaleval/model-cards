@@ -3,7 +3,7 @@
  "requested_as": "HelpingAI/HelpingAI-15B",
  "revision": "99638764d5aa79bfe64a7ef77e3d27e7caecbf51",
  "run": {
-  "id": "2026-12-15T01-09-28Z",
+  "id": "2026-12-16T11-53-36Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 3240,
     "completion_tokens": 337,
     "cost": 0.000573425,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T01-09-28Z"
    }
   }
  },
@@ -58,7 +59,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T01:09:29Z",
+   "fetched_at": "2026-12-16T11:53:38Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -229,8 +230,7 @@
      "quote": "- Supervised learning on large dialogue datasets with emotional labeling  \n- Reinforcement learning with a reward model favoring emotionally supportive responses",
      "about": "model",
      "value": [
-      "instruction-tuned",
-      "aligned"
+      "instruction-tuned"
      ],
      "url": "https://huggingface.co/HelpingAI/HelpingAI-15B/blob/99638764d5aa79bfe64a7ef77e3d27e7caecbf51/README.md?code=true#L127-L128"
     }
@@ -275,5 +275,21 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: aligned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 15,
+    "to": 16,
+    "starts": "- Supervised learning on large",
+    "about": "model",
+    "value": [
+     "instruction-tuned",
+     "aligned"
+    ]
+   }
+  }
+ ]
 }

@@ -3,7 +3,7 @@
  "requested_as": "meditsolutions/Llama-3.2-SUN-1B-chat",
  "revision": "af0dfce759ebf16446dff41229e1f73e0b34ac58",
  "run": {
-  "id": "2026-12-15T15-56-54Z",
+  "id": "2026-12-16T11-53-30Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 1453,
     "completion_tokens": 786,
     "cost": 0.00033697496,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T15-56-54Z"
    }
   }
  },
@@ -58,7 +59,7 @@
   {
    "name": "registry_manifest.json",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
-   "fetched_at": "2026-12-15T15:56:55Z",
+   "fetched_at": "2026-12-15T15:56:47Z",
    "status": "fetched",
    "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
    "in_sources": true
@@ -66,7 +67,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T15:56:55Z",
+   "fetched_at": "2026-12-16T11:53:32Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -227,26 +228,11 @@
    "reason": "the README states no cutoff for this model, and the chat template of the base model meta-llama/Llama-3.2-1B-Instruct has the same cutoff line, so the line is not this model's own"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
-   "document": "README.md",
-   "passages": [
-    {
-     "from": 17,
-     "to": 17,
-     "line_from": 47,
-     "line_to": 47,
-     "section": [
-      "MedIT SUN 1B"
-     ],
-     "quote": "- Incorporates supervised fine-tuning for improved performance",
-     "about": "model",
-     "value": [
-      "instruction-tuned"
-     ],
-     "url": "https://huggingface.co/meditsolutions/Llama-3.2-SUN-1B-chat/blob/af0dfce759ebf16446dff41229e1f73e0b34ac58/README.md?code=true#L47-L47"
-    }
-   ],
-   "url": "https://huggingface.co/meditsolutions/Llama-3.2-SUN-1B-chat/resolve/af0dfce759ebf16446dff41229e1f73e0b34ac58/README.md"
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "id (the name of the repository)",
+   "from_the_name": "the name of the repository holds 'chat', which counts as instruction-tuned",
+   "url": "https://huggingface.co/api/models/meditsolutions/Llama-3.2-SUN-1B-chat"
   },
   "access_and_adoption.access_type": {
    "filled_by": "copied",
@@ -286,5 +272,20 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 17,
+    "to": 17,
+    "starts": "Incorporates supervised fine-tuning for",
+    "about": "model",
+    "value": [
+     "instruction-tuned"
+    ]
+   }
+  }
+ ]
 }

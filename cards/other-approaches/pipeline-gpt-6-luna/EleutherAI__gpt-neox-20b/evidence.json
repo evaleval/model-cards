@@ -3,7 +3,7 @@
  "requested_as": "EleutherAI/gpt-neox-20b",
  "revision": "c292233c833e336628618a88a648727eb3dff0a7",
  "run": {
-  "id": "2026-12-15T01-09-27Z",
+  "id": "2026-12-16T11-53-36Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 3721,
     "completion_tokens": 674,
     "cost": 0.00080205,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T01-09-27Z"
    }
   }
  },
@@ -90,7 +91,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T01:09:28Z",
+   "fetched_at": "2026-12-16T11:53:38Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -271,27 +272,8 @@
    "reason": "the README states no cutoff for this model, and the repository ships no chat template"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
-   "document": "README.md",
-   "passages": [
-    {
-     "from": 35,
-     "to": 35,
-     "line_from": 73,
-     "line_to": 75,
-     "section": [
-      "Uses and limitations",
-      "Out-of-scope use"
-     ],
-     "quote": "GPT-NeoX-20B has not been fine-tuned for downstream tasks for which language \nmodels are commonly deployed, such as writing genre prose, or commercial \nchatbots.",
-     "about": "model",
-     "value": [
-      "pretrained-only"
-     ],
-     "url": "https://huggingface.co/EleutherAI/gpt-neox-20b/blob/c292233c833e336628618a88a648727eb3dff0a7/README.md?code=true#L73-L75"
-    }
-   ],
-   "url": "https://huggingface.co/EleutherAI/gpt-neox-20b/resolve/c292233c833e336628618a88a648727eb3dff0a7/README.md"
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model. 1 answer of the reading model failed a check (see refused)"
   },
   "access_and_adoption.access_type": {
    "filled_by": "copied",
@@ -352,6 +334,20 @@
      "amount": "825GiB",
      "unit": "bytes"
     }
+   }
+  },
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: pretrained-only",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 35,
+    "to": 35,
+    "starts": "GPT-NeoX-20B has not been fine-tuned",
+    "about": "model",
+    "value": [
+     "pretrained-only"
+    ]
    }
   }
  ]

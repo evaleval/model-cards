@@ -3,7 +3,7 @@
  "requested_as": "CarrotAI/Llama-3.2-Rabbit-Ko-3B-Instruct",
  "revision": "fd1081dc9ac284125aa48dd13624e4a7885a76fb",
  "run": {
-  "id": "2026-12-15T15-56-54Z",
+  "id": "2026-12-16T11-53-30Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 3069,
     "completion_tokens": 1091,
     "cost": 0.00058501296,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T15-56-54Z"
    }
   }
  },
@@ -50,7 +51,7 @@
   {
    "name": "registry_manifest.json",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
-   "fetched_at": "2026-12-15T15:56:55Z",
+   "fetched_at": "2026-12-15T15:56:47Z",
    "status": "fetched",
    "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
    "in_sources": true
@@ -58,7 +59,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T15:56:55Z",
+   "fetched_at": "2026-12-16T11:53:32Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -236,27 +237,11 @@
    "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
-   "document": "README.md",
-   "passages": [
-    {
-     "from": 12,
-     "to": 13,
-     "line_from": 30,
-     "line_to": 31,
-     "section": [
-      "Model Description",
-      "Training Process"
-     ],
-     "quote": "**SFT (Supervised Fine-Tuning)**\n   - 고품질 한국어 및 영어 데이터셋을 사용하여 기본 모델을 세부 조정",
-     "about": "model",
-     "value": [
-      "instruction-tuned"
-     ],
-     "url": "https://huggingface.co/CarrotAI/Llama-3.2-Rabbit-Ko-3B-Instruct/blob/fd1081dc9ac284125aa48dd13624e4a7885a76fb/README.md?code=true#L30-L31"
-    }
-   ],
-   "url": "https://huggingface.co/CarrotAI/Llama-3.2-Rabbit-Ko-3B-Instruct/resolve/fd1081dc9ac284125aa48dd13624e4a7885a76fb/README.md"
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "id (the name of the repository)",
+   "from_the_name": "the name of the repository holds 'Instruct', which counts as instruction-tuned",
+   "url": "https://huggingface.co/api/models/CarrotAI/Llama-3.2-Rabbit-Ko-3B-Instruct"
   },
   "access_and_adoption.access_type": {
    "filled_by": "copied",
@@ -296,5 +281,20 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 12,
+    "to": 13,
+    "starts": "**SFT (Supervised Fine-Tuning)**",
+    "about": "model",
+    "value": [
+     "instruction-tuned"
+    ]
+   }
+  }
+ ]
 }

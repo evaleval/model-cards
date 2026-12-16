@@ -57,6 +57,9 @@ class Run:
     def is_set_aside(self, repo_id):
         return str(repo_id or "").lower() in self.set_aside
 
+    def start(self, repo_id):
+        """The card of this model is built next (collect). A run that fetches has nothing to do for it."""
+
     def get(self, url):
         """One fetch: {'url', 'status', 'data', 'fetched_at'}. data is None when the server says that the
         address needs a login or is not there. Any other failure raises web.FetchError."""
@@ -97,11 +100,14 @@ class Run:
 class Stored(Run):
     """A run that takes its documents from the card folders of an earlier run (their evidence.json and sources).
     An address the earlier run did not ask for is refused. Only EvalEval's registry is fetched, at the commit
-    the earlier run used. requested lists the ids the earlier cards were asked for."""
+    the earlier run used. requested lists the ids the earlier cards were asked for. A card is built from the
+    documents of its own folder: several folders may hold the same address, such as the record of a base model,
+    as it stood at different times, and then the folder of the card that is built counts (start)."""
 
     def __init__(self, out_root, stored_root, set_aside=()):
         super().__init__(out_root, set_aside=set_aside)
         self.stored_root, self.kept, self.requested, self.registry_commit = stored_root, {}, [], None
+        self.own, self.mine = {}, {}                  # per id the documents of its folder, and those of the card that is built
         pinned = re.compile(re.escape("%s/datasets/%s/resolve/" % (HUB, REGISTRY)) + r"([0-9a-f]{40})/")
         for folder in sorted(os.listdir(stored_root)):
             path = os.path.join(stored_root, folder, "evidence.json")
@@ -109,15 +115,26 @@ class Stored(Run):
                 continue
             evidence = json.load(open(path))
             self.requested.append(evidence["requested_as"])
+            own = self.own.setdefault(evidence["requested_as"], {})
             for d in evidence["documents"]:
-                self.kept.setdefault(d["url"], (d, os.path.join(stored_root, folder, "sources", d["name"])))
+                own.setdefault(d["url"], (d, os.path.join(stored_root, folder, "sources", d["name"])))
+                self.kept.setdefault(d["url"], own[d["url"]])
                 commit = pinned.match(d["url"])
                 if commit and self.registry_commit not in (None, commit.group(1)):
                     raise ValueError("the stored cards were built with more than one commit of the registry")
                 self.registry_commit = commit.group(1) if commit else self.registry_commit
 
+    def start(self, repo_id):
+        self.mine = self.own.get(repo_id, {})
+
+    def get(self, url):
+        key = (url, self.mine[url][1]) if url in self.mine else url
+        if key not in self.seen:
+            self.seen[key] = self._fetch(url)
+        return self.seen[key]
+
     def _fetch(self, url):
-        entry, path = self.kept.get(url, (None, None))
+        entry, path = self.mine.get(url) or self.kept.get(url, (None, None))
         absent = re.search(r"\(HTTP (\d{3})\)$", entry["status"]) if entry else None
         if entry and entry["status"].startswith("fetched") and entry.get("in_sources"):
             data = open(path, "rb").read()
@@ -156,6 +173,7 @@ def collect(run, repo_id):
     """The sources of one model: its Hub record, then config.json and README.md at the commit of that record.
     Returns {'record', 'retrieved', 'config', 'readme', 'documents', 'files'}. config and readme are None
     when the file could not be had, and its entry in documents says why."""
+    run.start(repo_id)
     record, got = hub_record(run, repo_id)
     if record is None:
         raise NoRecord("the repository %s (HTTP %s), so it is gone or private" % (ABSENT[got["status"]], got["status"]))

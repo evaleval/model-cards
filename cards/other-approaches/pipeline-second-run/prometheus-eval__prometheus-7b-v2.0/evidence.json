@@ -3,7 +3,7 @@
  "requested_as": "prometheus-eval/prometheus-7b-v2.0",
  "revision": "66ffb1fc20beebfb60a3964a957d9011723116c5",
  "run": {
-  "id": "2026-12-15T01-09-16Z",
+  "id": "2026-12-16T11-53-33Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 3029,
     "completion_tokens": 1097,
     "cost": 0.00038817408,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T01-09-16Z"
    }
   }
  },
@@ -74,7 +75,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T01:09:17Z",
+   "fetched_at": "2026-12-16T11:53:35Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -248,26 +249,8 @@
    "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
-   "document": "README.md",
-   "passages": [
-    {
-     "from": 9,
-     "to": 9,
-     "line_from": 30,
-     "line_to": 30,
-     "section": [
-      "TL;DR"
-     ],
-     "quote": "It is fine-tuned on 100K feedback within the [Feedback Collection](https://huggingface.co/datasets/prometheus-eval/Feedback-Collection) and 200K feedback within the [Preference Collection](https://huggingface.co/datasets/prometheus-eval/Preference-Collection).",
-     "about": "model",
-     "value": [
-      "instruction-tuned"
-     ],
-     "url": "https://huggingface.co/prometheus-eval/prometheus-7b-v2.0/blob/66ffb1fc20beebfb60a3964a957d9011723116c5/README.md?code=true#L30-L30"
-    }
-   ],
-   "url": "https://huggingface.co/prometheus-eval/prometheus-7b-v2.0/resolve/66ffb1fc20beebfb60a3964a957d9011723116c5/README.md"
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model. 1 answer of the reading model failed a check (see refused)"
   },
   "access_and_adoption.access_type": {
    "filled_by": "copied",
@@ -352,6 +335,20 @@
      "amount": "200K",
      "unit": "examples"
     }
+   }
+  },
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 9,
+    "to": 9,
+    "starts": "It is fine-tuned on 100K",
+    "about": "model",
+    "value": [
+     "instruction-tuned"
+    ]
    }
   }
  ]

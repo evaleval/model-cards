@@ -3,7 +3,7 @@
  "requested_as": "Saxo/Linkbricks-Horizon-AI-Avengers-V4-32B",
  "revision": "d1dfe69b99f94e0411cff3db5eab368b177021a2",
  "run": {
-  "id": "2026-12-15T15-56-56Z",
+  "id": "2026-12-16T11-53-30Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 1841,
     "completion_tokens": 4256,
     "cost": 0.00139517896,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T15-56-56Z"
    }
   }
  },
@@ -50,7 +51,7 @@
   {
    "name": "registry_manifest.json",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
-   "fetched_at": "2026-12-15T15:56:57Z",
+   "fetched_at": "2026-12-15T15:56:47Z",
    "status": "fetched",
    "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
    "in_sources": true
@@ -58,7 +59,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T15:56:57Z",
+   "fetched_at": "2026-12-16T11:53:32Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -235,7 +236,6 @@
      "quote": "Finetuned by Mr. Yunsung Ji (Saxo), a data scientist and CEO at Linkbricks Horiozn-AI, a company specializing in AI and big data analytics <br>\nabout 35% of total parameters SFT->DPO->ORPO training model based on Saxo/Linkbricks-Horizon-AI-Avengers-V3-32B through 8 H100-80Gs as multi-lingual boosting language model <br>\nIt is a model that has been trained to handle Japanese-Korean-Chinese-English cross-training data and 80M  multi-lingual news corpus and logic judgment data for various tasks to enable cross-fertilization processing and complex Korean logic & math problems.",
      "about": "model",
      "value": [
-      "instruction-tuned",
       "aligned"
      ],
      "url": "https://huggingface.co/Saxo/Linkbricks-Horizon-AI-Avengers-V4-32B/blob/d1dfe69b99f94e0411cff3db5eab368b177021a2/README.md?code=true#L62-L64"
@@ -312,6 +312,21 @@
      "amount": "80M",
      "unit": "examples"
     }
+   }
+  },
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 4,
+    "to": 4,
+    "starts": "Finetuned by Mr. Yunsung Ji",
+    "about": "model",
+    "value": [
+     "instruction-tuned",
+     "aligned"
+    ]
    }
   }
  ]

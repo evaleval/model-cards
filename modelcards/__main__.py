@@ -1,7 +1,7 @@
 """Command line.
 
     python -m modelcards build <repo id> ... [--list FILE] [--out DIR] [--no-read] [--set-aside FILE] [--stored DIR]
-                                             [--registry-commit COMMIT]
+                                             [--stored-replies] [--registry-commit COMMIT]
     python -m modelcards papers --cards DIR --out NEW_DIR
     python -m modelcards instructions
 
@@ -14,6 +14,8 @@ The cards have no section risks, and since 14 December 2026 no option reads the 
 --stored names a folder of cards from an earlier run. The cards are then built again from the Hub record,
 config.json and README that run kept. Papers come from the cache of the old pipeline as in every run. --out has
 to be another folder. Without a repo id every card of that folder is built.
+--stored-replies, together with --stored, also takes the replies of the reading model from that run. The reading
+model is not asked and no key is needed. Every reply goes through the checks of today's code again.
 --registry-commit names the commit of EvalEval's registry that the run looks its ids up in, so that every card of a
 long run, or of several runs side by side, has the same one. Without it the registry is taken as it stands when
 the run begins. A run from stored sources uses the commit of the earlier run and takes no other.
@@ -62,6 +64,7 @@ def main():
     b.add_argument("--no-read", action="store_true", help="do not call the reading model")
     b.add_argument("--set-aside", help="the file with the models that are set aside, or none")
     b.add_argument("--stored", help="a folder of cards from an earlier run, whose kept documents are used and nothing else")
+    b.add_argument("--stored-replies", action="store_true", help="with --stored: check the replies of that run again and do not ask the reading model")
     b.add_argument("--registry-commit", help="the commit of EvalEval's registry to use (40 characters), instead of the newest one")
     p = commands.add_parser("papers", help="write a second set of cards in which the papers on a card fill what its README left empty")
     p.add_argument("--cards", required=True, help="a folder of cards that build made")
@@ -75,6 +78,8 @@ def main():
         print("%d cards written to %s, %d of them with a paper. %d rows in differences.md, %d fields filled from a paper."
               % (len(result["cards"]), args.out, result["with_a_paper"], len(result["rows"]), sum(r["outcome"] == second.FILLED for r in result["rows"])))
         return
+    if args.stored_replies and (not args.stored or args.no_read):
+        parser.error("--stored-replies goes together with --stored, and not with --no-read")
     if args.stored and os.path.abspath(args.stored) == os.path.abspath(args.out):
         parser.error("--out has to be another folder than --stored, or the stored cards and their replies would be replaced")
     read.QUOTATIONS = False                               # a run reads five fields, and its cards have the fields of the schema file
@@ -97,7 +102,8 @@ def main():
         registry, failed = None, {m: {"reason": "EvalEval's registry could not be read: %s" % e, "card": False} for m in models}
     for repo_id in models if registry else []:
         try:
-            done = card.build(repo_id, args.out, run, registry, read=not args.no_read)
+            done = card.build(repo_id, args.out, run, registry, read=not args.no_read,
+                              **({"read_readme": read.from_stored(args.stored)} if args.stored_replies else {}))
             built.append(repo_id)
             if done["incomplete"]:
                 failed[repo_id] = {"reason": done["incomplete"], "card": True}

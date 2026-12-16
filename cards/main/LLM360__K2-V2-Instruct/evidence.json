@@ -3,7 +3,7 @@
  "requested_as": "LLM360/K2-V2-Instruct",
  "revision": "6ef3e31ccda25fa16bf0f5e4d8cb8273edde7d18",
  "run": {
-  "id": "2026-12-15T15-56-50Z",
+  "id": "2026-12-16T11-53-30Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 8351,
     "completion_tokens": 1155,
     "cost": 0.00112146496,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T15-56-50Z"
    }
   }
  },
@@ -58,7 +59,7 @@
   {
    "name": "registry_manifest.json",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json",
-   "fetched_at": "2026-12-15T15:56:51Z",
+   "fetched_at": "2026-12-15T15:56:47Z",
    "status": "fetched",
    "sha256": "4cc961a757fc0a5470985a5a7b89242d4594b63c6cd6eb62c33f1f795ac2e207",
    "in_sources": true
@@ -66,7 +67,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T15:56:51Z",
+   "fetched_at": "2026-12-16T11:53:32Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -241,27 +242,11 @@
    "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
-   "document": "README.md",
-   "passages": [
-    {
-     "from": 60,
-     "to": 61,
-     "line_from": 228,
-     "line_to": 228,
-     "section": [
-      "K2-V2-Instruct",
-      "Evaluation Summary"
-     ],
-     "quote": "Below we report the evaluation results for K2-V2 after supervised fine-tuning (SFT). These variants correspond to three levels of reasoning effort (Low < Medium < High).",
-     "about": "family",
-     "value": [
-      "instruction-tuned"
-     ],
-     "url": "https://huggingface.co/IFM/K2-V2-Instruct/blob/6ef3e31ccda25fa16bf0f5e4d8cb8273edde7d18/README.md?code=true#L228-L228"
-    }
-   ],
-   "url": "https://huggingface.co/IFM/K2-V2-Instruct/resolve/6ef3e31ccda25fa16bf0f5e4d8cb8273edde7d18/README.md"
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "id (the name of the repository)",
+   "from_the_name": "the name of the repository holds 'Instruct', which counts as instruction-tuned",
+   "url": "https://huggingface.co/api/models/LLM360/K2-V2-Instruct"
   },
   "access_and_adoption.access_type": {
    "filled_by": "copied",
@@ -317,5 +302,20 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 60,
+    "to": 61,
+    "starts": "Below we report the evaluation",
+    "about": "family",
+    "value": [
+     "instruction-tuned"
+    ]
+   }
+  }
+ ]
 }

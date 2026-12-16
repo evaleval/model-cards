@@ -3,7 +3,7 @@
  "requested_as": "MiniMaxAI/MiniMax-M1-80k",
  "revision": "8d1494b1a260e22040d5b9b2eb332eb44500b34d",
  "run": {
-  "id": "2026-12-15T01-09-18Z",
+  "id": "2026-12-16T11-53-33Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 10633,
     "completion_tokens": 1055,
     "cost": 0.00040312496,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T01-09-18Z"
    }
   }
  },
@@ -66,7 +67,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T01:09:19Z",
+   "fetched_at": "2026-12-16T11:53:35Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -219,27 +220,8 @@
    "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
-   "document": "README.md",
-   "passages": [
-    {
-     "from": 11,
-     "to": 12,
-     "line_from": 79,
-     "line_to": 84,
-     "section": [
-      "MiniMax-M1",
-      "1. Model Overview"
-     ],
-     "quote": "MiniMax-M1 is trained using large-scale reinforcement learning (RL) on diverse problems ranging from\ntraditional mathematical reasoning to sandbox-based, real-world software engineering environments.\nWe develop an efficient RL scaling framework for M1 highlighting two perspectives: (1) We propose\nCISPO, a novel algorithm that clips importance sampling weights instead of token updates, which\noutperforms other competitive RL variants; (2) Our hybrid-attention design naturally enhances the\nefficiency of RL, where we address unique challenges when scaling RL with the hybrid architecture.",
-     "about": "model",
-     "value": [
-      "aligned"
-     ],
-     "url": "https://huggingface.co/MiniMaxAI/MiniMax-M1-80k/blob/8d1494b1a260e22040d5b9b2eb332eb44500b34d/README.md?code=true#L79-L84"
-    }
-   ],
-   "url": "https://huggingface.co/MiniMaxAI/MiniMax-M1-80k/resolve/8d1494b1a260e22040d5b9b2eb332eb44500b34d/README.md"
+   "filled_by": null,
+   "reason": "the README states none of the four adaptation steps for this model. 1 answer of the reading model failed a check (see refused)"
   },
   "access_and_adoption.access_type": {
    "filled_by": "copied",
@@ -300,5 +282,20 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: aligned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 11,
+    "to": 12,
+    "starts": "MiniMax-M1 is trained using large-scale",
+    "about": "model",
+    "value": [
+     "aligned"
+    ]
+   }
+  }
+ ]
 }

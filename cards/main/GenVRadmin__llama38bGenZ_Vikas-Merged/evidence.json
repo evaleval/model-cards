@@ -3,7 +3,7 @@
  "requested_as": "GenVRadmin/llama38bGenZ_Vikas-Merged",
  "revision": "a15de41fcf74b13bdc8d9b680bdc7836fc5aecfe",
  "run": {
-  "id": "2026-12-15T15-56-46Z",
+  "id": "2026-12-16T11-53-30Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 1463,
     "completion_tokens": 2772,
     "cost": 0.00092183896,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T15-56-46Z"
    }
   }
  },
@@ -58,7 +59,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T15:56:47Z",
+   "fetched_at": "2026-12-16T11:53:32Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -251,7 +252,6 @@
      "quote": "We first pre-trained the model on 100 million plus Indic language tokens.\nThen, it was finetuned on close sourced GenZ_Vikas datasets consisting 7.5 million SFT pairs, including 5.5 million Hindi SFT pairs.\nFinally it underwent DPO training to align it with human preferences.",
      "about": "model",
      "value": [
-      "instruction-tuned",
       "aligned"
      ],
      "url": "https://huggingface.co/GenVRadmin/llama38bGenZ_Vikas-Merged/blob/a15de41fcf74b13bdc8d9b680bdc7836fc5aecfe/README.md?code=true#L29-L31"
@@ -341,6 +341,21 @@
      "amount": "100 million plus",
      "unit": "tokens"
     }
+   }
+  },
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 46,
+    "to": 48,
+    "starts": "We first pre-trained the model",
+    "about": "model",
+    "value": [
+     "instruction-tuned",
+     "aligned"
+    ]
    }
   }
  ]

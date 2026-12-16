@@ -3,7 +3,7 @@
  "requested_as": "HuggingFaceM4/idefics-9b-instruct",
  "revision": "7065afb8a5bb03015700b315f6751dc3dd4e16eb",
  "run": {
-  "id": "2026-12-15T01-09-28Z",
+  "id": "2026-12-16T11-53-36Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 15431,
     "completion_tokens": 1286,
     "cost": 0.0025718,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T01-09-28Z"
    }
   }
  },
@@ -138,7 +139,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T01:09:29Z",
+   "fetched_at": "2026-12-16T11:53:38Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -564,27 +565,11 @@
    "reason": "the README states no cutoff for this model, and the repository ships no chat template"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
-   "document": "README.md",
-   "passages": [
-    {
-     "from": 104,
-     "to": 104,
-     "line_from": 244,
-     "line_to": 244,
-     "section": [
-      "Training Details",
-      "IDEFICS-instruct"
-     ],
-     "quote": "We start from the base IDEFICS models and fine-tune the models by unfreezing all the parameters (vision encoder, language model, cross-attentions).",
-     "about": "model",
-     "value": [
-      "instruction-tuned"
-     ],
-     "url": "https://huggingface.co/HuggingFaceM4/idefics-9b-instruct/blob/7065afb8a5bb03015700b315f6751dc3dd4e16eb/README.md?code=true#L244-L244"
-    }
-   ],
-   "url": "https://huggingface.co/HuggingFaceM4/idefics-9b-instruct/resolve/7065afb8a5bb03015700b315f6751dc3dd4e16eb/README.md"
+   "filled_by": "copied",
+   "document": "hub_record.json",
+   "key": "id (the name of the repository)",
+   "from_the_name": "the name of the repository holds 'instruct', which counts as instruction-tuned",
+   "url": "https://huggingface.co/api/models/HuggingFaceM4/idefics-9b-instruct"
   },
   "access_and_adoption.access_type": {
    "filled_by": "copied",
@@ -632,6 +617,20 @@
   }
  },
  "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 104,
+    "to": 104,
+    "starts": "We start from the base IDEFICS",
+    "about": "model",
+    "value": [
+     "instruction-tuned"
+    ]
+   }
+  },
   {
    "field": "training_context.training_data_size",
    "reason": "no word for the unit tokens stands in the passage",

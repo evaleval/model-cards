@@ -54,7 +54,7 @@ The reading model is called through OpenRouter, and the cards here were read by 
     python -m modelcards build --list models.txt --out my-cards --no-read
     python -m modelcards build --stored cards/main --out cards-again
 
-The option `--no-read` builds cards without the reading model and needs no key, and the five fields that are read stay empty. The option `--stored` builds the cards of a folder again from the Hub record, `config.json` and README that the folder holds, and it fetches only the registry and the papers that a README names. Without `--registry-commit` a run looks the identifiers up in the registry as it stands on that day, whereas the cards here were built with commit `a2b331e7f56ab327f1f0c3d4658d3b7283079b06` of the registry dataset. Reading a paper needs the program `pdftotext`, and the code has so far been run only on Python 3.14.
+The option `--no-read` builds cards without the reading model and needs no key, and the five fields that are read stay empty. The option `--stored` builds the cards of a folder again from the Hub record, `config.json` and README that the folder holds, and it fetches only the registry and the papers that a README names. With `--stored-replies` it also takes the replies of the reading model from that folder, so it needs no key, and every reply goes through the checks again. Without `--registry-commit` a run looks the identifiers up in the registry as it stands on that day, whereas the cards here were built with commit `a2b331e7f56ab327f1f0c3d4658d3b7283079b06` of the registry dataset. Reading a paper needs the program `pdftotext`, and the code has so far been run only on Python 3.14.
 
 The code is the package `modelcards`, and where its comments speak of the old pipeline, they mean an earlier version, from which the modules `segment`, `names`, `web` and `llm` come.
 
@@ -62,7 +62,7 @@ The code is the package `modelcards`, and where its comments speak of the old pi
 
     python -m pytest -q
 
-34 of the 419 tests read the text of a paper, and since these texts are not in the repository, those tests are skipped.
+34 of the 421 tests read the text of a paper, and since these texts are not in the repository, those tests are skipped.
 
 ## Earlier version
 

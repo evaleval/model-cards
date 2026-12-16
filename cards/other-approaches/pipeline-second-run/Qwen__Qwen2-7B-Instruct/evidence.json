@@ -3,7 +3,7 @@
  "requested_as": "Qwen/Qwen2-7B-Instruct",
  "revision": "f2826a00ceef68f0f2b946d945ecc0477ce4450c",
  "run": {
-  "id": "2026-12-15T01-09-18Z",
+  "id": "2026-12-16T11-53-33Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 3954,
     "completion_tokens": 1190,
     "cost": 0.00042099232,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T01-09-18Z"
    }
   }
  },
@@ -66,7 +67,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T01:09:19Z",
+   "fetched_at": "2026-12-16T11:53:35Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -253,7 +254,6 @@
      "quote": "We pretrained the models with a large amount of data, and we post-trained the models with both supervised finetuning and direct preference optimization.",
      "about": "family",
      "value": [
-      "instruction-tuned",
       "aligned"
      ],
      "url": "https://huggingface.co/Qwen/Qwen2-7B-Instruct/blob/f2826a00ceef68f0f2b946d945ecc0477ce4450c/README.md?code=true#L28-L28"
@@ -316,5 +316,21 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 15,
+    "to": 15,
+    "starts": "We pretrained the models",
+    "about": "family",
+    "value": [
+     "instruction-tuned",
+     "aligned"
+    ]
+   }
+  }
+ ]
 }

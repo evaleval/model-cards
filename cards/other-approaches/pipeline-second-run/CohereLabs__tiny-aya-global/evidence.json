@@ -3,7 +3,7 @@
  "requested_as": "CohereLabs/tiny-aya-global",
  "revision": "4694bd755a1e47bc65376ea9bc8d822d6911f4c1",
  "run": {
-  "id": "2026-12-15T01-09-18Z",
+  "id": "2026-12-16T11-53-33Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 3146,
     "completion_tokens": 952,
     "cost": 0.0003448424,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T01-09-18Z"
    }
   }
  },
@@ -65,7 +66,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T01:09:19Z",
+   "fetched_at": "2026-12-16T11:53:35Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -381,7 +382,6 @@
      "quote": "After pretraining, this model uses supervised fine-tuning (SFT) and preference training to align model behavior to human preferences for helpfulness and safety.",
      "about": "model",
      "value": [
-      "instruction-tuned",
       "aligned"
      ],
      "url": "https://huggingface.co/CohereLabs/tiny-aya-global/blob/4694bd755a1e47bc65376ea9bc8d822d6911f4c1/README.md?code=true#L182-L182"
@@ -512,6 +512,21 @@
      "xh",
      "yo",
      "zu"
+    ]
+   }
+  },
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 25,
+    "to": 25,
+    "starts": "After pretraining, this model uses",
+    "about": "model",
+    "value": [
+     "instruction-tuned",
+     "aligned"
     ]
    }
   }

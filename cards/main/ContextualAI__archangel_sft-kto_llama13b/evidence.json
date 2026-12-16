@@ -3,7 +3,7 @@
  "requested_as": "ContextualAI/archangel_sft-kto_llama13b",
  "revision": "4527adfa3f437bcb611862cac4e2400966cb00b0",
  "run": {
-  "id": "2026-12-15T15-56-46Z",
+  "id": "2026-12-16T11-53-30Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 1535,
     "completion_tokens": 1424,
     "cost": 0.00052041528,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T15-56-46Z"
    }
   }
  },
@@ -58,7 +59,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T15:56:47Z",
+   "fetched_at": "2026-12-16T11:53:32Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -218,7 +219,6 @@
      "quote": "This repo contains the model checkpoints for:\n- model family <b>llama13b</b>\n- optimized with the loss <b>SFT+KTO</b>\n- aligned using the SHP, Anthropic HH and Open Assistant datasets.",
      "about": "model",
      "value": [
-      "instruction-tuned",
       "aligned"
      ],
      "url": "https://huggingface.co/ContextualAI/archangel_sft-kto_llama13b/blob/4527adfa3f437bcb611862cac4e2400966cb00b0/README.md?code=true#L24-L27"
@@ -278,5 +278,21 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 2,
+    "to": 5,
+    "starts": "This repo contains the model",
+    "about": "model",
+    "value": [
+     "instruction-tuned",
+     "aligned"
+    ]
+   }
+  }
+ ]
 }

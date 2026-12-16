@@ -3,7 +3,7 @@
  "requested_as": "LiquidAI/LFM2-8B-A1B",
  "revision": "7ed1404fdf502a5446c1b67d4fe1533158d6f2ad",
  "run": {
-  "id": "2026-12-15T01-09-26Z",
+  "id": "2026-12-16T11-53-36Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 5947,
     "completion_tokens": 547,
     "cost": 0.0010168,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T01-09-26Z"
    }
   }
  },
@@ -66,7 +67,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T01:09:26Z",
+   "fetched_at": "2026-12-16T11:53:38Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -263,22 +264,6 @@
    "document": "README.md",
    "passages": [
     {
-     "from": 46,
-     "to": 46,
-     "line_from": 116,
-     "line_to": 116,
-     "section": [
-      "LFM2-8B-A1B",
-      "📄 Model details"
-     ],
-     "quote": "* Very large-scale SFT on 50% downstream tasks, 50% general domains",
-     "about": "model",
-     "value": [
-      "instruction-tuned"
-     ],
-     "url": "https://huggingface.co/LiquidAI/LFM2-8B-A1B/blob/7ed1404fdf502a5446c1b67d4fe1533158d6f2ad/README.md?code=true#L116-L116"
-    },
-    {
      "from": 47,
      "to": 47,
      "line_from": 117,
@@ -356,6 +341,20 @@
      "amount": "12 trillion",
      "unit": "tokens"
     }
+   }
+  },
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 46,
+    "to": 46,
+    "starts": "* Very large-scale SFT on 50%",
+    "about": "model",
+    "value": [
+     "instruction-tuned"
+    ]
    }
   }
  ]

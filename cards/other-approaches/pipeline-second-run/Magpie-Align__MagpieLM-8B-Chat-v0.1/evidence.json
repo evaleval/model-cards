@@ -3,7 +3,7 @@
  "requested_as": "Magpie-Align/MagpieLM-8B-Chat-v0.1",
  "revision": "60cf460249e1f34524ece37a17df3a1d63415e72",
  "run": {
-  "id": "2026-12-15T01-09-18Z",
+  "id": "2026-12-16T11-53-33Z",
   "read": true,
   "reading": {
    "status": "read",
@@ -18,7 +18,8 @@
     "prompt_tokens": 5546,
     "completion_tokens": 739,
     "cost": 0.00029840216,
-    "finish": "stop"
+    "finish": "stop",
+    "asked_in_run": "2026-12-15T01-09-18Z"
    }
   }
  },
@@ -74,7 +75,7 @@
   {
    "name": "registry_canonical_models.parquet",
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/canonical_models.parquet",
-   "fetched_at": "2026-12-15T01:09:19Z",
+   "fetched_at": "2026-12-16T11:53:35Z",
    "status": "fetched",
    "sha256": "e134f1e0e29633c0e53ebd4af31c32195a6ece13b7735e2ef30eaeb5df9413c6",
    "in_sources": false
@@ -246,25 +247,9 @@
    "reason": "the README states no cutoff for this model, and the chat template names no cutoff"
   },
   "training_context.adaptations": {
-   "filled_by": "read",
+   "filled_by": "copied and read",
    "document": "README.md",
    "passages": [
-    {
-     "from": 8,
-     "to": 10,
-     "line_from": 30,
-     "line_to": 33,
-     "section": [
-      "🐦 MagpieLM-8B-Chat-v0.1",
-      "🧐 About This Model"
-     ],
-     "quote": "We apply the following standard alignment pipeline with two carefully crafted synthetic datasets.\n\nWe first perform SFT using [Magpie-Align/MagpieLM-SFT-Data-v0.1](https://huggingface.co/datasets/Magpie-Align/MagpieLM-SFT-Data-v0.1).\n* **SFT Model Checkpoint:** [Magpie-Align/MagpieLM-8B-SFT-v0.1](https://huggingface.co/Magpie-Align/MagpieLM-8B-SFT-v0.1)",
-     "about": "model",
-     "value": [
-      "instruction-tuned"
-     ],
-     "url": "https://huggingface.co/Magpie-Align/MagpieLM-8B-Chat-v0.1/blob/60cf460249e1f34524ece37a17df3a1d63415e72/README.md?code=true#L30-L33"
-    },
     {
      "from": 11,
      "to": 11,
@@ -282,6 +267,7 @@
      "url": "https://huggingface.co/Magpie-Align/MagpieLM-8B-Chat-v0.1/blob/60cf460249e1f34524ece37a17df3a1d63415e72/README.md?code=true#L35-L35"
     }
    ],
+   "from_the_name": "the name of the repository holds 'Chat', which counts as instruction-tuned",
    "url": "https://huggingface.co/Magpie-Align/MagpieLM-8B-Chat-v0.1/resolve/60cf460249e1f34524ece37a17df3a1d63415e72/README.md"
   },
   "access_and_adoption.access_type": {
@@ -322,5 +308,20 @@
    "url": "https://huggingface.co/datasets/evaleval/entity-registry-data/resolve/a2b331e7f56ab327f1f0c3d4658d3b7283079b06/manifest.json"
   }
  },
- "refused": []
+ "refused": [
+  {
+   "field": "training_context.adaptations",
+   "reason": "left out, because the passage holds no word for the step: instruction-tuned",
+   "answer": {
+    "field": "training_context.adaptations",
+    "from": 8,
+    "to": 10,
+    "starts": "We apply the following standard",
+    "about": "model",
+    "value": [
+     "instruction-tuned"
+    ]
+   }
+  }
+ ]
 }
